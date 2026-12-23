@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "batch": "initial-batch-003",
+  "package": "com.openai.chatgpt",
+  "version_code": 2632129,
+  "min_sdk": 32,
+  "certificate_stamp_sha256": "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+  "individual_status": {
+    "pass": 16,
+    "warn": 0,
+    "error": 0
+  },
+  "batch_status": "INCOMPLETE",
+  "batch_findings": [
+    {
+      "level": "ERROR",
+      "code": "base_apk_missing",
+      "message": "base.apk is absent; configuration splits alone are not installable."
+    }
+  ],
+  "summary": {
+    "files": 16,
+    "locale_splits": 13,
+    "density_splits": 1,
+    "abi_splits": 2,
+    "new_native_libraries": 22,
+    "hdpi_raster_assets": 126,
+    "new_bytes": 43665892
+  },
+  "files": [
+    {
+      "filename": "split_config.ar.apk",
+      "split": "config.ar",
+      "size_bytes": 1990866,
+      "sha256": "7ef4ab73f397aa9b4950895c807af86a5b2f87e4e5a0649a44e6bb1b7600485a",
+      "classification": "locale",
+      "batch": "003"
+    },
+    {
+      "filename": "split_config.arm64_v8a.apk",
+      "split": "config.arm64_v8a",
+      "size_bytes": 18043955,
+      "sha256": "7461cc2fb0a1ff52957ac873ecf43790def73a30e057f8395d7c92dabcda3121",
+      "classification": "abi",
+      "batch": "003"
+    },
+    {
+      "filename": "split_config.armeabi_v7a.apk",
+      "split": "config.armeabi_v7a",
+      "size_bytes": 12502089,
+      "sha256": "0938af2ee7eb0bf201cbbc401d2cc73d4113e2b1bcb1ee71106d7c975ec4fe46",
+      "classification": "abi",
+      "batch": "003"
+    },
+    {
+      "filename": "split_config.de.apk",
+      "split": "config.de",
+      "size_bytes": 827602,
+      "sha256": "d9813add2789e7f58d3bfac4c6353aaea95fc7cb15a805ec54fa25fe7439de00",
+      "classification": "locale",
+      "batch": "003"
+    },
+    {
+      "filename": "split_config.en.apk",
+      "split": "config.en",
+      "size_bytes": 1171666,
+      "sha256": "47b7ee7eb2eb179de9a0cea32ac595c4a45224ecf72b2551524da5107c1af27a",
+      "classification": "locale",
+      "batch": "003"
+    },
+    {
+      "filename": "split_config.es.apk",
+      "split": "config.es",
+      "size_bytes": 1310930,
+      "sha256": "95343c4ae26d29533816b0207a6af5b84d14acd7479b4e5e9d1b4c4bd53e57a0",
+      "classification": "locale",
+      "batch": "003"
+    },
+    {
+      "filename": "split_config.et.apk",
+      "split": "config.et",
+      "size_bytes": 774354,
+      "sha256": "ed97cdd80bacf9704cc96bf696b8121b187639068ae8c4a033d53d0144961b92",
+      "classification": "locale",
+      "batch": "003"
+    },
+    {
+      "filename": "split_config.fi.apk",
+      "split": "config.fi",
+      "size_bytes": 794834,
+      "sha256": "e4461e49ae533c7ee3f728d1c3dac15a211c9d7e9df933e261407cd0821c6705",
+      "classification": "locale",
+      "batch": "003"
+    },
+    {
+      "filename": "split_config.fr.apk",
+      "split": "config.fr",
+      "size_bytes": 1384658,
+      "sha256": "8217352718768c1d2ca93061d036b3f2a8ce4010a50f056190b952a81a5e385a",
+      "classification": "locale",
+      "batch": "003"
+    },
+    {
+      "filename": "split_config.hdpi.apk",
+      "split": "config.hdpi",
+      "size_bytes": 222910,
+      "sha256": "6722f47b5f85656f3e10ca3f1a5c3fa3bb24ddb0b33f613b935c5163ea1da560",
+      "classification": "density",
+      "batch": "003"
+    },
+    {
+      "filename": "split_config.hi.apk",
+      "split": "config.hi",
+      "size_bytes": 1237202,
+      "sha256": "eb60eb9258f2caae7ef03ae877954935b61bc6a47a9b92f3587c2c1aa2734d71",
+      "classification": "locale",
+      "batch": "003"
+    },
+    {
+      "filename": "split_config.hu.apk",
+      "split": "config.hu",
+      "size_bytes": 843986,
+      "sha256": "6c2b7fd6cc39cdbf18d5a7432a70867f5348f437825b6d0a41b9a59d1f90f48b",
+      "classification": "locale",
+      "batch": "003"
+    },
+    {
+      "filename": "split_config.in.apk",
+      "split": "config.in",
+      "size_bytes": 774354,
+      "sha256": "1222f3753c842b820fb5ed91323abcdece2851a19e9a50eae74a15dec4cf8aee",
+      "classification": "locale",
+      "batch": "003"
+    },
+    {
+      "filename": "split_config.it.apk",
+      "split": "config.it",
+      "size_bytes": 811218,
+      "sha256": "2162a9ccdc8df62405c4ca4848cf6e70baec874e9086fcd984f5b7d149836eb4",
+      "classification": "locale",
+      "batch": "003"
+    },
+    {
+      "filename": "split_config.iw.apk",
+      "split": "config.iw",
+      "size_bytes": 69842,
+      "sha256": "84d47e3d29369d1718b80465537b47e3d147762c110a3af8459dcfa79abf6a27",
+      "classification": "locale",
+      "batch": "003"
+    },
+    {
+      "filename": "split_config.ja.apk",
+      "split": "config.ja",
+      "size_bytes": 905426,
+      "sha256": "9ef8f6134d46bc4e117e3fe3e8ddb44043676dfab0dcba82930af01f2a3a8063",
+      "classification": "locale",
+      "batch": "003"
+    }
+  ],
+  "combined_release_abi_result": {
+    "abi_library_counts": {
+      "arm64-v8a": 11,
+      "armeabi-v7a": 11,
+      "x86": 11,
+      "x86_64": 11
+    },
+    "library_name_sets_match_across_all_four_abis": true,
+    "dependency_sets_match_by_library_across_all_four_abis": true,
+    "elf_hardening": {
+      "rw_non_executable_stack": 44,
+      "gnu_relro": 44,
+      "bind_now": 44
+    },
+    "libraries_without_dt_soname": [
+      "libcapture.so",
+      "libdatastore_shared_counter.so"
+    ]
+  },
+  "cryptographic_signature_verification": "not performed; signing-block structure and stamp fingerprint were inspected only",
+  "binary_modification": "none; original input APK bytes preserved"
+}
