@@ -43,6 +43,7 @@ import androidx.work.WorkManager
 import io.github.mojealterego.chatplus.R
 import io.github.mojealterego.chatplus.data.huggingface.HuggingFaceApi
 import io.github.mojealterego.chatplus.data.model.ModelDownloadWorker
+import io.github.mojealterego.chatplus.data.model.ModelStorage
 import io.github.mojealterego.chatplus.data.model.ModelSettingsStore
 import io.github.mojealterego.chatplus.data.security.HuggingFaceTokenVault
 import io.github.mojealterego.chatplus.domain.model.GgufFile
@@ -73,10 +74,7 @@ fun LocalModelsScreen(onBack: () -> Unit) {
     var installedModels by remember { mutableStateOf(emptyList<File>()) }
 
     fun refreshInstalled() {
-        val root = File(context.filesDir, "models")
-        installedModels = if (root.exists()) {
-            root.walkTopDown().filter { it.isFile && it.extension.equals("gguf", true) }.toList()
-        } else emptyList()
+        installedModels = ModelStorage.installedFiles(context)
     }
 
     LaunchedEffect(Unit) { refreshInstalled() }
