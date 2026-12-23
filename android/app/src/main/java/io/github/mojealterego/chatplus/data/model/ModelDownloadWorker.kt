@@ -65,17 +65,42 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
         val modelDirectory = File(applicationContext.filesDir, "models/$repoDirectory").apply {
             if (!exists() && !mkdirs()) throw IOException("Cannot create the model directory.")
         }
-        val safeName = path.substringAfterLast('/').replace(Regex("[^A-Za-z0-9._-]"), "_")
-        val destination = File(modelDirectory, safeName)
-        val partial = File(modelDirectory, "$safeName.part")
+        val safeRelativePath = path.split('/').joinToString(File.separator) {
+            it.replace(Regex("[^A-Za-z0-9._-]"), "_")
+        }
+        val destination = File(modelDirectory, safeRelativePath)
+        val partial = File(destination.parentFile, destination.name + ".part")
+        if (!destination.parentFile?.exists().orFalse() && !destination.parentFile?.mkdirs().orFalse()) {
+            throw IOException("Cannot create the model subdirectory.")
+        }
 
-        if (destination.isFile && (expectedSize <= 0L || destination.length() == expectedSize)) {
+        if (destination.isFile && (expectedSize <= 0L || destination.length() == expectedSize) &&
+            (expectedSha.isNullOrBlank() || sha256(destination).equals(expectedSha, ignoreCase = true))
+        ) {
             return Result.success(workDataOf(KEY_RESULT_PATH to destination.absolutePath))
         }
         if (destination.exists() && !destination.delete()) throw IOException("Cannot replace an invalid local model.")
         if (expectedSize > 0L && partial.length() > expectedSize && !partial.delete()) {
             throw IOException("Cannot reset an oversized partial download.")
         }
+        val remainingBytes = if (expectedSize > 0L) (expectedSize - partial.length()).coerceAtLeast(0L) else 0L
+        if (remainingBytes > 0L && modelDirectory.usableSpace < remainingBytes) {
+            throw IOException("Not enough free storage for this GGUF model.")
+        }
+        if (expectedSize > 0L && partial.length() == expectedSize) {
+            val actualSha = sha256(partial)
+            if (!expectedSha.isNullOrBlank() && !actualSha.equals(expectedSha, ignoreCase = true)) {
+                partial.delete()
+                return failure("SHA-256 verification failed. The partial file was discarded.")
+            }
+            if (!partial.renameTo(destination)) throw IOException("Cannot finalize the resumed model.")
+            return Result.success(workDataOf(
+                KEY_RESULT_PATH to destination.absolutePath,
+                KEY_RESULT_SHA256 to actualSha,
+                KEY_RESULT_SIZE to destination.length()
+            ))
+        }
+        val safeName = destination.name
 
         val url = HttpUrl.Builder()
             .scheme("https").host("huggingface.co")
@@ -236,3 +261,5 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
         }
     }
 }
+
+private fun Boolean?.orFalse(): Boolean = this == true
