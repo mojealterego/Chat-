@@ -25,4 +25,16 @@
     <string name="workspace_control_label">Din arbetsyta. Din kontroll.</string>
     <string name="providers">AI-leverantörer</string>
     <string name="search_conversations">Sök konversationer</string>
+    <string name="local_models_title">Lokala modeller</string>
+    <string name="hf_back">Tillbaka</string>
+    <string name="hf_repo_label">Hugging Face-arkiv</string>
+    <string name="hf_revision_label">Revision eller gren</string>
+    <string name="hf_token_label">Hugging Face-lästoken (valfritt)</string>
+    <string name="hf_save_token">Spara token</string>
+    <string name="hf_storage_note">Stora GGUF-filer lagras i appens privata lagring. Kontrollera ledigt utrymme före nedladdning; modellvikter läggs inte till i Git-arkivet.</string>
+    <string name="hf_model_settings">Inställningar för lokal modell</string>
+    <string name="hf_searching">Söker…</string>
+    <string name="hf_discover_gguf">Hitta GGUF-filer</string>
+    <string name="hf_download">Ladda ned</string>
+    <string name="hf_downloaded">Installerad</string>
 </resources>
