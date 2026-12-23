@@ -24,6 +24,7 @@ for path in files:
 ET.parse("branding/chatplus-mark.svg")
 print(f"Validated {len(files)} Android XML files and the SVG brand master")
 PY
+python3 tools/validate_chatplus_brand.py
 
 if command -v kotlinc >/dev/null 2>&1 && command -v java >/dev/null 2>&1; then
     TMP_DIR="$(mktemp -d)"
