@@ -15,6 +15,10 @@ Independent Android application ID: `io.github.mojealterego.chatplus`.
 - Persisted local runtime settings: context size, CPU threads, GPU layers, batch size, temperature, top-p, repeat penalty, mmap and mlock.
 - App-specific model storage (`getExternalFilesDir("models")`, with internal fallback); model binaries are not committed to Git.
 
+## Launcher branding
+
+The launcher uses `mipmap-anydpi-v26/ic_launcher.xml` and `ic_launcher_round.xml`. The foreground is the native VectorDrawable `res/drawable/ic_chatplus_mark.xml`; the icon background has a separate `chatplus_icon_background` token; Android 13 themed icons use `drawable/ic_chatplus_monochrome.xml`. The canonical vector source is `branding/chatplus-mark.svg`. Run `python3 tools/validate_chatplus_brand.py` after changing any launcher or brand resource.
+
 ## Important implementation boundary
 
 The GGUF screen currently discovers and downloads model files and stores runtime configuration. It does **not** load or execute GGUF models yet. The llama.cpp native runtime, JNI/NDK integration, device-specific acceleration, tokenizer/chat-template handling and inference tests are still required. Runtime settings are persisted but are not yet consumed by an inference backend.
