@@ -65,8 +65,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
     }
 
     private suspend fun download(repository: String, revision: String, path: String, expectedSize: Long, expectedSha: String?): Result {
-        val repoDirectory = repository.replace('/', '_').replace(Regex("[^A-Za-z0-9._-]"), "_")
-        val modelDirectory = File(applicationContext.filesDir, "models/$repoDirectory").apply {
+        val modelDirectory = ModelStorage.repositoryDirectory(applicationContext, repository).apply {
             if (!exists() && !mkdirs()) throw IOException("Cannot create the model directory.")
         }
         val destination = File(modelDirectory, path).canonicalFile
