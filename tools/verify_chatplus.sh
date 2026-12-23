@@ -25,7 +25,7 @@ ET.parse("branding/chatplus-mark.svg")
 print(f"Validated {len(files)} Android XML files and the SVG brand master")
 PY
 
-echo "[4/4] Kotlin domain state smoke test"
+echo "[4/5] Kotlin domain state smoke test"
 if command -v kotlinc >/dev/null 2>&1 && command -v java >/dev/null 2>&1; then
     TMP_DIR="$(mktemp -d)"
     trap 'rm -rf "$TMP_DIR"' EXIT
@@ -34,6 +34,21 @@ if command -v kotlinc >/dev/null 2>&1 && command -v java >/dev/null 2>&1; then
       tools/kotlin/ChatUiStateSmoke.kt \
       -include-runtime -d "$TMP_DIR/chatplus-domain-smoke.jar"
     java -jar "$TMP_DIR/chatplus-domain-smoke.jar"
+else
+    echo "SKIP: kotlinc/java unavailable"
+fi
+
+echo "[5/5] Kotlin GGUF domain smoke test"
+if command -v kotlinc >/dev/null 2>&1 && command -v java >/dev/null 2>&1; then
+    TMP_DIR="${TMPDIR:-/tmp}/chatplus-gguf-smoke-$"
+    mkdir -p "$TMP_DIR"
+    trap 'rm -rf "$TMP_DIR"' EXIT
+    kotlinc \
+      android/app/src/main/java/io/github/mojealterego/chatplus/domain/model/GgufModel.kt \
+      android/app/src/main/java/io/github/mojealterego/chatplus/domain/model/ModelRuntimeSettings.kt \
+      tools/kotlin/GgufModelSmoke.kt \
+      -include-runtime -d "$TMP_DIR/chatplus-gguf-domain-smoke.jar"
+    java -jar "$TMP_DIR/chatplus-gguf-domain-smoke.jar"
 else
     echo "SKIP: kotlinc/java unavailable"
 fi
