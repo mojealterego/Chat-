@@ -1,7 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-  <title id="title">Chat+ mark</title>
-  <desc id="desc">A mint speech bubble with a violet plus sign on a deep navy background.</desc>
-  <rect width="512" height="512" rx="112" fill="#0B1020"/>
-  <path d="M128 108h256c31 0 56 25 56 56v164c0 31-25 56-56 56H263l-78 78v-78h-57c-31 0-56-25-56-56V164c0-31 25-56 56-56Z" fill="none" stroke="#65E6C6" stroke-width="24" stroke-linejoin="round"/>
-  <path d="M256 177v138M187 246h138" fill="none" stroke="#9B8CFF" stroke-width="26" stroke-linecap="round"/>
+  <title id="title">Chat+ C+ circuit mark</title>
+  <desc id="desc">Original C-shaped circuit ribbon around a luminous plus sign, in cyan, blue and violet.</desc>
+  <defs>
+    <linearGradient id="brand" x1="110" y1="98" x2="408" y2="412" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#28F3EC"/>
+      <stop offset="0.52" stop-color="#0878FF"/>
+      <stop offset="1" stop-color="#B12BFF"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#000126"/>
+  <path d="M381 116 C345 83 301 73 255 80 C164 94 103 166 100 254 C97 344 160 418 250 430 C302 438 351 419 385 382"
+        fill="none" stroke="url(#brand)" stroke-width="42" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M381 116 H286 C226 116 180 145 156 194 M385 382 H292 C231 382 184 351 160 302"
+        fill="none" stroke="#000126" stroke-width="8" stroke-linecap="round"/>
+  <path d="M256 198 V314 M198 256 H314" fill="none" stroke="url(#brand)" stroke-width="37" stroke-linecap="round" filter="url(#glow)"/>
+  <circle cx="381" cy="116" r="18" fill="url(#brand)" stroke="#000126" stroke-width="8"/>
+  <circle cx="385" cy="382" r="18" fill="url(#brand)" stroke="#000126" stroke-width="8"/>
+  <circle cx="156" cy="194" r="17" fill="url(#brand)" stroke="#000126" stroke-width="8"/>
 </svg>
