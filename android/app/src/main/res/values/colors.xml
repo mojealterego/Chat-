@@ -8,4 +8,8 @@
     <color name="chatplus_ink">#172033</color>
     <color name="chatplus_muted">#778196</color>
     <color name="chatplus_line">#E4E9F0</color>
+    <color name="chatplus_icon_background">#000126</color>
+    <color name="chatplus_icon_cyan">#28F3EC</color>
+    <color name="chatplus_icon_blue">#0878FF</color>
+    <color name="chatplus_icon_violet">#B12BFF</color>
 </resources>
