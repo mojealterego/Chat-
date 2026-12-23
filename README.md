@@ -10,6 +10,8 @@ All 10 individual files pass the static ZIP, binary-manifest, signing-block-stru
 
 The uploaded APK bytes have been preserved unchanged. These are compiled delivery artifacts, not editable application source code. Patching or repacking them without rebuilding and re-signing a complete compatible set would invalidate their integrity.
 
+See the [per-file engineering report](docs/apkm/initial-batch-001-file-by-file.md), [batch summary](docs/apkm/initial-batch-001.md), and [native ABI comparison](docs/apkm/native-abi-compare-001.md).
+
 ## Repository layout
 
 ```text
@@ -19,6 +21,8 @@ apkm/
 
 docs/apkm/
   initial-batch-001.md
+  initial-batch-001-file-by-file.md
+  native-abi-compare-001.md
 
 tools/
   apkm_audit.py
