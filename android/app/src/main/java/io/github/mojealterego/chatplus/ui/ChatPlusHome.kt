@@ -52,8 +52,7 @@ private val ChatUiStateSaver = listSaver<ChatUiState, String>(
         )
     },
     restore = { saved ->
-        val version = saved.getOrNull(0)
-        if (version != SAVED_STATE_VERSION) {
+        if (saved.getOrNull(0) != SAVED_STATE_VERSION) {
             ChatUiState()
         } else {
             val restoredPhase = saved.getOrNull(2)
@@ -61,7 +60,6 @@ private val ChatUiStateSaver = listSaver<ChatUiState, String>(
                 ?: ChatPhase.EMPTY
             val draft = saved.getOrNull(1).orEmpty()
             val wasLoading = restoredPhase == ChatPhase.LOADING
-
             ChatUiState(
                 draft = draft,
                 phase = if (wasLoading) ChatPhase.ERROR else restoredPhase,
@@ -78,7 +76,7 @@ private val ChatUiStateSaver = listSaver<ChatUiState, String>(
 )
 
 @Composable
-fun ChatPlusHome() {
+fun ChatPlusHome(onOpenLocalModels: () -> Unit) {
     var state by rememberSaveable(stateSaver = ChatUiStateSaver) {
         mutableStateOf(ChatUiState())
     }
@@ -104,16 +102,11 @@ fun ChatPlusHome() {
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )
-                Surface(
-                    color = MaterialTheme.colorScheme.surfaceVariant,
+                Button(
+                    onClick = onOpenLocalModels,
                     shape = RoundedCornerShape(100.dp)
                 ) {
-                    Text(
-                        text = stringResource(R.string.workspace_control_label),
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    Text(stringResource(R.string.local_models_title))
                 }
             }
 
@@ -126,9 +119,7 @@ fun ChatPlusHome() {
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                )
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
             ) {
                 Column(modifier = Modifier.padding(22.dp)) {
                     Text(
@@ -148,9 +139,7 @@ fun ChatPlusHome() {
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant
-                )
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
             ) {
                 Column(modifier = Modifier.padding(18.dp)) {
                     Text(
@@ -169,9 +158,7 @@ fun ChatPlusHome() {
 
             OutlinedTextField(
                 value = state.draft,
-                onValueChange = { value ->
-                    state = ChatReducer.reduce(state, ChatEvent.DraftChanged(value))
-                },
+                onValueChange = { value -> state = ChatReducer.reduce(state, ChatEvent.DraftChanged(value)) },
                 modifier = Modifier.fillMaxWidth(),
                 label = { Text(stringResource(R.string.composer_hint)) },
                 minLines = 3,
@@ -180,13 +167,9 @@ fun ChatPlusHome() {
             )
 
             Button(
-                onClick = {
-                    state = ChatReducer.reduce(state, ChatEvent.SubmitRequested)
-                },
+                onClick = { state = ChatReducer.reduce(state, ChatEvent.SubmitRequested) },
                 modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.primary
-                ),
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                 shape = RoundedCornerShape(16.dp)
             ) {
                 Text(
@@ -205,7 +188,6 @@ fun ChatPlusHome() {
                     isError = true
                 )
             }
-
             Spacer(Modifier.height(8.dp))
         }
     }
@@ -217,11 +199,8 @@ private fun StatusPanel(text: String, isError: Boolean = false) {
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(
-            containerColor = if (isError) {
-                MaterialTheme.colorScheme.error.copy(alpha = 0.12f)
-            } else {
-                MaterialTheme.colorScheme.surface
-            }
+            containerColor = if (isError) MaterialTheme.colorScheme.error.copy(alpha = 0.12f)
+            else MaterialTheme.colorScheme.surface
         )
     ) {
         Text(
