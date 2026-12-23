@@ -25,4 +25,16 @@
     <string name="workspace_control_label">พื้นที่ทำงานของคุณ คุณควบคุมได้</string>
     <string name="providers">ผู้ให้บริการ AI</string>
     <string name="search_conversations">ค้นหาบทสนทนา</string>
+    <string name="local_models_title">โมเดลในเครื่อง</string>
+    <string name="hf_back">ย้อนกลับ</string>
+    <string name="hf_repo_label">ที่เก็บ Hugging Face</string>
+    <string name="hf_revision_label">รีวิชันหรือสาขา</string>
+    <string name="hf_token_label">โทเค็นอ่าน Hugging Face (ไม่บังคับ)</string>
+    <string name="hf_save_token">บันทึกโทเค็น</string>
+    <string name="hf_storage_note">ไฟล์ GGUF ขนาดใหญ่จะเก็บในพื้นที่ส่วนตัวของแอป ตรวจสอบพื้นที่ว่างก่อนดาวน์โหลด และจะไม่นำไฟล์น้ำหนักโมเดลเข้า Git repository</string>
+    <string name="hf_model_settings">การตั้งค่าโมเดลในเครื่อง</string>
+    <string name="hf_searching">กำลังค้นหา…</string>
+    <string name="hf_discover_gguf">ค้นหาไฟล์ GGUF</string>
+    <string name="hf_download">ดาวน์โหลด</string>
+    <string name="hf_downloaded">ติดตั้งแล้ว</string>
 </resources>
