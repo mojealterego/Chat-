@@ -20,6 +20,8 @@ import io.github.mojealterego.chatplus.R
 import io.github.mojealterego.chatplus.data.security.HuggingFaceTokenVault
 import io.github.mojealterego.chatplus.domain.model.GgufFile
 import io.github.mojealterego.chatplus.domain.model.HfRepoId
+import io.github.mojealterego.chatplus.domain.model.ModelDownloadPolicy
+import io.github.mojealterego.chatplus.domain.model.ResumeDecision
 import okhttp3.HttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -86,8 +88,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
         if (expectedSize > 0L && partial.length() > expectedSize && !partial.delete()) {
             throw IOException("Cannot reset an oversized partial download.")
         }
-        val remainingBytes = if (expectedSize > 0L) (expectedSize - partial.length()).coerceAtLeast(0L) else 0L
-        if (remainingBytes > 0L && modelDirectory.usableSpace < remainingBytes) {
+        if (!ModelDownloadPolicy.hasEnoughStorage(modelDirectory.usableSpace, expectedSize.coerceAtLeast(0L), partial.length())) {
             throw IOException("Not enough free storage for this GGUF model.")
         }
         if (expectedSize > 0L && partial.length() == expectedSize) {
@@ -124,17 +125,13 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
                 throw SecurityException("Hugging Face denied access. Check the read token or model license acceptance.")
             }
             if (!response.isSuccessful) throw IOException("Hugging Face download failed (HTTP ${response.code}).")
-            if (offset > 0L && response.code == 200) {
-                if (!partial.delete()) throw IOException("Cannot restart the partial model download.")
-                offset = 0L
-            } else if (offset > 0L && response.code != 206) {
-                throw IOException("Server did not honor the resume request.")
-            }
-            if (response.code == 206) {
-                val range = response.header("Content-Range").orEmpty()
-                if (!range.startsWith("bytes $offset-")) {
-                    throw IOException("The resumed download returned an unexpected byte range.")
+            when (val decision = ModelDownloadPolicy.decideResume(offset, response.code, response.header("Content-Range"))) {
+                is ResumeDecision.Append -> offset = decision.offsetBytes
+                ResumeDecision.Restart -> {
+                    if (!partial.delete()) throw IOException("Cannot restart the partial model download.")
+                    offset = 0L
                 }
+                is ResumeDecision.Reject -> throw IOException(decision.reason)
             }
 
             val body = response.body ?: throw IOException("Hugging Face returned an empty download.")
@@ -169,7 +166,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
         }
 
         val actualSize = partial.length()
-        if (expectedSize > 0L && actualSize != expectedSize) throw IOException("Model size verification failed.")
+        if (!ModelDownloadPolicy.isExpectedSize(expectedSize, actualSize)) throw IOException("Model size verification failed.")
         val actualSha = sha256(partial)
         if (!expectedSha.isNullOrBlank() && !actualSha.equals(expectedSha, ignoreCase = true)) {
             partial.delete()
