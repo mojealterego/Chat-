@@ -17,7 +17,7 @@ Independent Android application ID: `io.github.mojealterego.chatplus`.
 
 ## Launcher branding
 
-The launcher uses `mipmap-anydpi-v26/ic_launcher.xml` and `ic_launcher_round.xml`. The foreground is the native VectorDrawable `res/drawable/ic_chatplus_mark.xml`; the icon background has a separate `chatplus_icon_background` token; Android 13 themed icons use `drawable/ic_chatplus_monochrome.xml`. The canonical vector source is `branding/chatplus-mark.svg`. Run `python3 tools/validate_chatplus_brand.py` after changing any launcher or brand resource.
+The launcher uses `mipmap-anydpi-v26/ic_launcher.xml` and `ic_launcher_round.xml`. The foreground is the native VectorDrawable `res/drawable/ic_chatplus_mark.xml`; the icon background has a separate `chatplus_icon_background` token; Android 13 themed icons use `drawable/ic_chatplus_monochrome.xml`. The canonical vector source is `../branding/chatplus-mark.svg`. Run `python3 ../tools/validate_chatplus_brand.py` after changing any launcher or brand resource.
 
 ## Important implementation boundary
 
