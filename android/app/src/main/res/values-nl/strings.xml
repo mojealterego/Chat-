@@ -10,7 +10,7 @@
     <string name="history">Geschiedenis</string>
     <string name="settings">Instellingen</string>
     <string name="offline_title">Offline werkruimte</string>
-    <string name="offline_body">Je concept blijft op dit apparaat. Verbind een AI-provider om een live antwoord te ontvangen.</string>
+    <string name="offline_body">Je concept blijft op dit scherm zolang de app open is. Verbind een AI-provider wanneer je klaar bent.</string>
     <string name="assistant_thinking">Chat+ denkt na…</string>
     <string name="retry">Opnieuw proberen</string>
     <string name="cancel">Annuleren</string>
@@ -22,7 +22,7 @@
     <string name="stop_response">Antwoord stoppen</string>
     <string name="delete_conversation">Gesprek verwijderen</string>
     <string name="network_error">Geen verbinding. Je concept is veilig.</string>
-    <string name="privacy_label">Jouw werkruimte. Jouw controle.</string>
+    <string name="workspace_control_label">Jouw werkruimte. Jouw controle.</string>
     <string name="providers">AI-providers</string>
     <string name="search_conversations">Gesprekken zoeken</string>
 </resources>
