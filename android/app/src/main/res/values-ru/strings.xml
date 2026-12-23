@@ -25,4 +25,16 @@
     <string name="workspace_control_label">Ваше пространство. Ваш контроль.</string>
     <string name="providers">Поставщики ИИ</string>
     <string name="search_conversations">Поиск бесед</string>
+    <string name="local_models_title">Локальные модели</string>
+    <string name="hf_back">Назад</string>
+    <string name="hf_repo_label">Репозиторий Hugging Face</string>
+    <string name="hf_revision_label">Ревизия или ветка</string>
+    <string name="hf_token_label">Токен чтения Hugging Face (необязательно)</string>
+    <string name="hf_save_token">Сохранить токен</string>
+    <string name="hf_storage_note">Большие файлы GGUF хранятся в закрытом хранилище приложения. Перед загрузкой проверьте свободное место; веса моделей не добавляются в Git-репозиторий.</string>
+    <string name="hf_model_settings">Настройки локальной модели</string>
+    <string name="hf_searching">Поиск…</string>
+    <string name="hf_discover_gguf">Найти файлы GGUF</string>
+    <string name="hf_download">Скачать</string>
+    <string name="hf_downloaded">Установлено</string>
 </resources>
