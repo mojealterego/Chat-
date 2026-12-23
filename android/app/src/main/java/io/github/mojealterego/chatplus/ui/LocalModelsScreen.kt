@@ -55,6 +55,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
+private const val MAX_VISIBLE_GGUF_FILES = 60
+
 @Composable
 fun LocalModelsScreen(onBack: () -> Unit) {
     val context = LocalContext.current
@@ -169,19 +171,27 @@ fun LocalModelsScreen(onBack: () -> Unit) {
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                Text(
+                    "Available model storage: ${ModelSizeFormatter.format(ModelStorage.root(context).usableSpace)}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
                 error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             }
         }
 
         if (files.isNotEmpty()) {
             Text("GGUF files · ${files.size}", style = MaterialTheme.typography.titleMedium)
-            files.forEach { file ->
+            files.take(MAX_VISIBLE_GGUF_FILES).forEach { file ->
                 GgufDownloadCard(
                     repositoryId = repositoryId.trim(),
                     revision = resolvedRevision,
                     file = file,
                     onDownloadQueued = { refreshInstalled() }
                 )
+            }
+            if (files.size > MAX_VISIBLE_GGUF_FILES) {
+                Text("Showing the first $MAX_VISIBLE_GGUF_FILES files. Narrow the repository or revision to inspect other files.")
             }
         }
 
