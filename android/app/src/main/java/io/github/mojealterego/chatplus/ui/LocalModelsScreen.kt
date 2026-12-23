@@ -66,7 +66,7 @@ fun LocalModelsScreen(onBack: () -> Unit) {
     val settingsStore = remember { ModelSettingsStore(context) }
     var repositoryId by rememberSaveable { mutableStateOf("") }
     var revision by rememberSaveable { mutableStateOf("main") }
-    var token by rememberSaveable { mutableStateOf("") }
+    var token by remember { mutableStateOf("") }
     var tokenMessage by remember { mutableStateOf<String?>(null) }
     var files by remember { mutableStateOf<List<GgufFile>>(emptyList()) }
     var resolvedRevision by remember { mutableStateOf("main") }
