@@ -10,7 +10,7 @@
     <string name="history">Historik</string>
     <string name="settings">Inställningar</string>
     <string name="offline_title">Arbetsyta offline</string>
-    <string name="offline_body">Ditt utkast stannar på den här enheten. Anslut en AI-leverantör för att få ett svar i realtid.</string>
+    <string name="offline_body">Ditt utkast finns kvar på den här skärmen så länge appen är öppen. Anslut en AI-leverantör när du är redo.</string>
     <string name="assistant_thinking">Chat+ tänker…</string>
     <string name="retry">Försök igen</string>
     <string name="cancel">Avbryt</string>
@@ -22,7 +22,7 @@
     <string name="stop_response">Stoppa svaret</string>
     <string name="delete_conversation">Ta bort konversation</string>
     <string name="network_error">Anslutningen är inte tillgänglig. Ditt utkast är säkert.</string>
-    <string name="privacy_label">Din arbetsyta. Din kontroll.</string>
+    <string name="workspace_control_label">Din arbetsyta. Din kontroll.</string>
     <string name="providers">AI-leverantörer</string>
     <string name="search_conversations">Sök konversationer</string>
 </resources>
