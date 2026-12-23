@@ -26,7 +26,7 @@ The application uses Hugging Face Hub APIs rather than scraping HTML. The Hub's 
 | mmap | enabled | Memory-mapped model loading |
 | mlock | disabled | Requires mmap; may be unavailable or restricted on Android |
 
-Settings are validated and persisted in app-private preferences. They are configuration data only: they are not yet passed to an inference engine.
+The UI also provides three validated quick profiles: Low memory (2048 context / 128 batch), Balanced (4096 / 256) and Long context (8192 / 512). Settings are validated and persisted in app-private preferences. They are configuration data only: they are not yet passed to an inference engine.
 
 ## Credentials and privacy
 
