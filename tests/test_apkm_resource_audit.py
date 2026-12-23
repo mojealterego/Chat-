@@ -42,7 +42,7 @@ def _manifest(package="io.github.mojealterego.chatplus", split="config.pl"):
 
 class SplitClassificationTests(unittest.TestCase):
     def test_locale_splits(self):
-        for code in ("ko", "ms", "nl", "pl", "pt", "ru", "sv", "th"):
+        for code in ("ar", "de", "en", "es", "et", "fi", "fr", "hi", "hu", "in", "it", "iw", "ja", "ko", "ms", "nl", "pl", "pt", "ru", "sv", "th", "tr", "uk", "vi", "zh"):
             self.assertEqual(classify_split(f"config.{code}"), ("locale", code))
 
     def test_density_splits(self):
@@ -50,9 +50,16 @@ class SplitClassificationTests(unittest.TestCase):
             self.assertEqual(classify_split(f"config.{dpi}"), ("density", dpi))
 
     def test_abi_splits(self):
-        self.assertEqual(classify_split("config.x86"), ("abi", "x86"))
-        self.assertEqual(classify_split("config.x86_64"), ("abi", "x86_64"))
-        self.assertEqual(classify_split("config.arm64-v8a"), ("abi", "arm64-v8a"))
+        expected = {
+            "x86": "x86",
+            "x86_64": "x86_64",
+            "arm64-v8a": "arm64-v8a",
+            "arm64_v8a": "arm64-v8a",
+            "armeabi-v7a": "armeabi-v7a",
+            "armeabi_v7a": "armeabi-v7a",
+        }
+        for qualifier, normalized in expected.items():
+            self.assertEqual(classify_split(f"config.{qualifier}"), ("abi", normalized))
 
     def test_non_config_splits(self):
         self.assertEqual(classify_split("base"), ("base", None))
