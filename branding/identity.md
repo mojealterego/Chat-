@@ -50,3 +50,10 @@ Required comparison dimensions:
 ## Rebrand boundary
 
 The Chat+ identity is applied to first-party source resources under the independent application ID. Third-party APK bytes are preserved and never modified to impersonate an independent Chat+ release.
+
+
+## Updated launcher identity
+
+The launcher is now an original open **C+ circuit ribbon**: cyan-to-blue-to-violet paths around a plus sign on deep icon navy. Android uses a native VectorDrawable foreground and a separate monochrome vector for themed icons. The canonical source is `branding/chatplus-mark.svg`.
+
+The uploaded `icon.png` is the OpenAI mark and is retained only as a reference. It is not used as the Chat+ logo. The supplied `com.openai.chatgpt` APK splits remain third-party compiled artifacts; they are not re-labelled or modified to impersonate Chat+.
