@@ -1,0 +1,238 @@
+package io.github.mojealterego.chatplus.data.model
+
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.Context
+import android.os.Build
+import androidx.core.app.NotificationCompat
+import androidx.work.BackoffPolicy
+import androidx.work.Constraints
+import androidx.work.CoroutineWorker
+import androidx.work.Data
+import androidx.work.ExistingWorkPolicy
+import androidx.work.ForegroundInfo
+import androidx.work.NetworkType
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.WorkManager
+import androidx.work.WorkerParameters
+import androidx.work.workDataOf
+import io.github.mojealterego.chatplus.R
+import io.github.mojealterego.chatplus.data.security.HuggingFaceTokenVault
+import io.github.mojealterego.chatplus.domain.model.GgufFile
+import okhttp3.HttpUrl
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import java.io.File
+import java.io.FileOutputStream
+import java.io.IOException
+import java.security.MessageDigest
+import java.util.concurrent.TimeUnit
+
+class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : CoroutineWorker(appContext, params) {
+    private val client = OkHttpClient.Builder()
+        .connectTimeout(30, TimeUnit.SECONDS)
+        .readTimeout(0, TimeUnit.MILLISECONDS)
+        .build()
+
+    override suspend fun doWork(): Result {
+        val repository = inputData.getString(KEY_REPOSITORY) ?: return failure("Missing repository ID.")
+        val revision = inputData.getString(KEY_REVISION) ?: return failure("Missing model revision.")
+        val path = inputData.getString(KEY_PATH) ?: return failure("Missing GGUF file path.")
+        val expectedSize = inputData.getLong(KEY_SIZE, -1L)
+        val expectedSha = inputData.getString(KEY_SHA256)?.lowercase()
+
+        if (!repository.matches(Regex("^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$")) ||
+            revision.isBlank() || revision.contains("..") ||
+            path.split('/').any { it.isBlank() || it == "." || it == ".." } ||
+            !path.endsWith(".gguf", ignoreCase = true)
+        ) return failure("Unsafe model path.")
+
+        return try {
+            setForeground(createForegroundInfo("Preparing \${path.substringAfterLast('/')}"))
+            download(repository, revision, path, expectedSize, expectedSha)
+        } catch (error: SecurityException) {
+            failure(error.message ?: "Model download was denied.")
+        } catch (error: IOException) {
+            if (runAttemptCount < MAX_RETRIES && !isStopped) Result.retry()
+            else failure(error.message ?: "Model download failed.")
+        } catch (error: Exception) {
+            failure(error.message ?: "Unexpected model download failure.")
+        }
+    }
+
+    private suspend fun download(repository: String, revision: String, path: String, expectedSize: Long, expectedSha: String?): Result {
+        val repoDirectory = repository.replace('/', '_').replace(Regex("[^A-Za-z0-9._-]"), "_")
+        val modelDirectory = File(applicationContext.filesDir, "models/$repoDirectory").apply {
+            if (!exists() && !mkdirs()) throw IOException("Cannot create the model directory.")
+        }
+        val safeName = path.substringAfterLast('/').replace(Regex("[^A-Za-z0-9._-]"), "_")
+        val destination = File(modelDirectory, safeName)
+        val partial = File(modelDirectory, "$safeName.part")
+
+        if (destination.isFile && (expectedSize <= 0L || destination.length() == expectedSize)) {
+            return Result.success(workDataOf(KEY_RESULT_PATH to destination.absolutePath))
+        }
+        if (destination.exists() && !destination.delete()) throw IOException("Cannot replace an invalid local model.")
+        if (expectedSize > 0L && partial.length() > expectedSize && !partial.delete()) {
+            throw IOException("Cannot reset an oversized partial download.")
+        }
+
+        val url = HttpUrl.Builder()
+            .scheme("https").host("huggingface.co")
+            .addPathSegments("$repository/resolve/$revision/$path")
+            .addQueryParameter("download", "true")
+            .build()
+
+        val token = HuggingFaceTokenVault(applicationContext).read()
+        var offset = partial.length()
+        val requestBuilder = Request.Builder()
+            .url(url)
+            .header("Accept-Encoding", "identity")
+            .apply { if (!token.isNullOrBlank()) header("Authorization", "Bearer $token") }
+        if (offset > 0L) requestBuilder.header("Range", "bytes=$offset-")
+
+        client.newCall(requestBuilder.get().build()).execute().use { response ->
+            if (response.code == 401 || response.code == 403) {
+                throw SecurityException("Hugging Face denied access. Check the read token or model license acceptance.")
+            }
+            if (!response.isSuccessful) throw IOException("Hugging Face download failed (HTTP \${response.code}).")
+            if (offset > 0L && response.code == 200) {
+                if (!partial.delete()) throw IOException("Cannot restart the partial model download.")
+                offset = 0L
+            } else if (offset > 0L && response.code != 206) {
+                throw IOException("Server did not honor the resume request.")
+            }
+            if (response.code == 206) {
+                val range = response.header("Content-Range").orEmpty()
+                if (!range.startsWith("bytes $offset-")) {
+                    throw IOException("The resumed download returned an unexpected byte range.")
+                }
+            }
+
+            val body = response.body ?: throw IOException("Hugging Face returned an empty download.")
+            val total = if (expectedSize > 0L) expectedSize else {
+                val remaining = body.contentLength().coerceAtLeast(0L)
+                if (offset > 0L) offset + remaining else remaining
+            }
+            body.byteStream().use { input ->
+                FileOutputStream(partial, offset > 0L).buffered(256 * 1024).use { output ->
+                    val buffer = ByteArray(256 * 1024)
+                    var downloaded = offset
+                    var lastProgress = 0L
+                    while (true) {
+                        if (isStopped) throw IOException("Download was stopped.")
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        output.write(buffer, 0, count)
+                        downloaded += count
+                        if (downloaded - lastProgress >= PROGRESS_INTERVAL_BYTES) {
+                            lastProgress = downloaded
+                            val percent = if (total > 0L) ((downloaded * 100L) / total).toInt().coerceIn(0, 100) else 0
+                            setProgress(workDataOf(KEY_PROGRESS to percent, KEY_DOWNLOADED to downloaded, KEY_SIZE to total))
+                            setForeground(createForegroundInfo("Downloading $safeName — $percent%"))
+                        }
+                    }
+                    output.flush()
+                    if (total > 0L && downloaded != total) {
+                        throw IOException("Download incomplete: received $downloaded of $total bytes.")
+                    }
+                }
+            }
+        }
+
+        val actualSize = partial.length()
+        if (expectedSize > 0L && actualSize != expectedSize) throw IOException("Model size verification failed.")
+        val actualSha = sha256(partial)
+        if (!expectedSha.isNullOrBlank() && !actualSha.equals(expectedSha, ignoreCase = true)) {
+            partial.delete()
+            return failure("SHA-256 verification failed. The downloaded file was discarded.")
+        }
+        if (destination.exists() && !destination.delete()) throw IOException("Cannot replace existing model file.")
+        if (!partial.renameTo(destination)) throw IOException("Cannot finalize the downloaded model.")
+        setProgress(workDataOf(KEY_PROGRESS to 100, KEY_DOWNLOADED to actualSize, KEY_SIZE to actualSize))
+        return Result.success(
+            workDataOf(KEY_RESULT_PATH to destination.absolutePath, KEY_RESULT_SHA256 to actualSha, KEY_RESULT_SIZE to actualSize)
+        )
+    }
+
+    private fun sha256(file: File): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        file.inputStream().buffered(256 * 1024).use { input ->
+            val buffer = ByteArray(256 * 1024)
+            while (true) {
+                val count = input.read(buffer)
+                if (count < 0) break
+                digest.update(buffer, 0, count)
+            }
+        }
+        return digest.digest().joinToString("") { "%02x".format(it) }
+    }
+
+    private fun createForegroundInfo(text: String): ForegroundInfo {
+        val manager = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            manager.createNotificationChannel(
+                NotificationChannel(CHANNEL_ID, "Model downloads", NotificationManager.IMPORTANCE_LOW)
+            )
+        }
+        val notification = NotificationCompat.Builder(applicationContext, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_chatplus_mark)
+            .setContentTitle("Chat+ model download")
+            .setContentText(text)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setProgress(0, 0, true)
+            .build()
+        return ForegroundInfo(NOTIFICATION_ID, notification)
+    }
+
+    private fun failure(message: String): Result = Result.failure(workDataOf(KEY_ERROR to message.take(240)))
+
+    companion object {
+        const val KEY_PROGRESS = "progress"
+        const val KEY_DOWNLOADED = "downloaded_bytes"
+        const val KEY_SIZE = "size_bytes"
+        const val KEY_ERROR = "error"
+        const val KEY_RESULT_PATH = "result_path"
+        const val KEY_RESULT_SHA256 = "result_sha256"
+        const val KEY_RESULT_SIZE = "result_size"
+
+        private const val KEY_REPOSITORY = "repository"
+        private const val KEY_REVISION = "revision"
+        private const val KEY_PATH = "path"
+        private const val KEY_SHA256 = "sha256"
+        private const val CHANNEL_ID = "chatplus_model_downloads"
+        private const val NOTIFICATION_ID = 7301
+        private const val MAX_RETRIES = 5
+        private const val PROGRESS_INTERVAL_BYTES = 2L * 1024L * 1024L
+
+        fun uniqueWorkName(repository: String, path: String): String {
+            val digest = MessageDigest.getInstance("SHA-256")
+                .digest("$repository/$path".toByteArray())
+                .take(12)
+                .joinToString("") { "%02x".format(it) }
+            return "chatplus-gguf-$digest"
+        }
+
+        fun enqueue(context: Context, repository: String, revision: String, file: GgufFile) {
+            val request = OneTimeWorkRequestBuilder<ModelDownloadWorker>()
+                .setInputData(
+                    Data.Builder()
+                        .putString(KEY_REPOSITORY, repository)
+                        .putString(KEY_REVISION, revision)
+                        .putString(KEY_PATH, file.path)
+                        .putLong(KEY_SIZE, file.sizeBytes)
+                        .putString(KEY_SHA256, file.sha256)
+                        .build()
+                )
+                .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+                .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
+                .build()
+            WorkManager.getInstance(context).enqueueUniqueWork(
+                uniqueWorkName(repository, file.path),
+                ExistingWorkPolicy.KEEP,
+                request
+            )
+        }
+    }
+}
