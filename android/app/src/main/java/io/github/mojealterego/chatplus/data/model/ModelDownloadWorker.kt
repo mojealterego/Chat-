@@ -69,10 +69,9 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
         val modelDirectory = File(applicationContext.filesDir, "models/$repoDirectory").apply {
             if (!exists() && !mkdirs()) throw IOException("Cannot create the model directory.")
         }
-        val safeRelativePath = path.split('/').joinToString(File.separator) {
-            it.replace(Regex("[^A-Za-z0-9._-]"), "_")
-        }
-        val destination = File(modelDirectory, safeRelativePath)
+        val destination = File(modelDirectory, path).canonicalFile
+        val rootPath = modelDirectory.canonicalPath + File.separator
+        if (!destination.path.startsWith(rootPath)) throw IOException("Model path escaped the private model directory.")
         val destinationParent = destination.parentFile ?: throw IOException("Invalid model destination.")
         if (!destinationParent.exists() && !destinationParent.mkdirs()) {
             throw IOException("Cannot create the model subdirectory.")
@@ -152,7 +151,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
                         downloaded += count
                         if (downloaded - lastProgress >= PROGRESS_INTERVAL_BYTES) {
                             lastProgress = downloaded
-                            val percent = if (total > 0L) ((downloaded * 100L) / total).toInt().coerceIn(0, 100) else 0
+                            val percent = if (total > 0L) ((downloaded.toDouble() / total.toDouble()) * 100.0).toInt().coerceIn(0, 100) else 0
                             setProgress(workDataOf(KEY_PROGRESS to percent, KEY_DOWNLOADED to downloaded, KEY_SIZE to total))
                             setForeground(createForegroundInfo("Downloading $safeName — $percent%"))
                         }
