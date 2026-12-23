@@ -48,7 +48,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
         ) return failure("Unsafe model path.")
 
         return try {
-            setForeground(createForegroundInfo("Preparing \${path.substringAfterLast('/')}"))
+            setForeground(createForegroundInfo("Preparing ${path.substringAfterLast('/')}"))
             download(repository, revision, path, expectedSize, expectedSha)
         } catch (error: SecurityException) {
             failure(error.message ?: "Model download was denied.")
@@ -95,7 +95,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
             if (response.code == 401 || response.code == 403) {
                 throw SecurityException("Hugging Face denied access. Check the read token or model license acceptance.")
             }
-            if (!response.isSuccessful) throw IOException("Hugging Face download failed (HTTP \${response.code}).")
+            if (!response.isSuccessful) throw IOException("Hugging Face download failed (HTTP ${response.code}).")
             if (offset > 0L && response.code == 200) {
                 if (!partial.delete()) throw IOException("Cannot restart the partial model download.")
                 offset = 0L
