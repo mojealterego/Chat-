@@ -25,4 +25,16 @@
     <string name="workspace_control_label">Jouw werkruimte. Jouw controle.</string>
     <string name="providers">AI-providers</string>
     <string name="search_conversations">Gesprekken zoeken</string>
+    <string name="local_models_title">Lokale modellen</string>
+    <string name="hf_back">Terug</string>
+    <string name="hf_repo_label">Hugging Face-repository</string>
+    <string name="hf_revision_label">Revisie of branch</string>
+    <string name="hf_token_label">Hugging Face-leestoken (optioneel)</string>
+    <string name="hf_save_token">Token opslaan</string>
+    <string name="hf_storage_note">Grote GGUF-bestanden worden opgeslagen in de privéopslag van de app. Controleer de vrije ruimte vóór het downloaden; modelgewichten worden niet aan de Git-repository toegevoegd.</string>
+    <string name="hf_model_settings">Instellingen lokaal model</string>
+    <string name="hf_searching">Zoeken…</string>
+    <string name="hf_discover_gguf">GGUF-bestanden zoeken</string>
+    <string name="hf_download">Downloaden</string>
+    <string name="hf_downloaded">Geïnstalleerd</string>
 </resources>
