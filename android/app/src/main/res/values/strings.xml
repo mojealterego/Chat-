@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Chat+</string>
+    <string name="brand_tagline">One workspace. More ways to think.</string>
+    <string name="welcome_title">Make room for better thinking</string>
+    <string name="welcome_body">Ask, write, research, and build in one AI workspace.</string>
+    <string name="composer_hint">Message Chat+</string>
+    <string name="send">Send</string>
+    <string name="new_chat">New chat</string>
+    <string name="history">History</string>
+    <string name="settings">Settings</string>
+    <string name="offline_title">Offline workspace</string>
+    <string name="offline_body">Your draft stays on this device. Connect an AI provider to receive a live response.</string>
+    <string name="assistant_thinking">Chat+ is thinking…</string>
+    <string name="retry">Try again</string>
+    <string name="cancel">Cancel</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="sources">Sources</string>
+    <string name="add_attachment">Add attachment</string>
+    <string name="voice_input">Voice input</string>
+    <string name="stop_response">Stop response</string>
+    <string name="delete_conversation">Delete conversation</string>
+    <string name="network_error">Connection unavailable. Your draft is safe.</string>
+    <string name="privacy_label">Your workspace. Your control.</string>
+    <string name="providers">AI providers</string>
+    <string name="search_conversations">Search conversations</string>
+</resources>

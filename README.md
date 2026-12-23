@@ -13,9 +13,11 @@ Chat+ is an independent AI workspace. The repository is being built as a first-p
 
 "1000× better" is an engineering ambition, not a measured claim. It will be tested against a repeatable baseline before any comparative claim is made.
 
-## Android foundation
+## Android application
 
-The first-party Android module is under `android/app`. Brand tokens and vector marks live in `branding/`. The initial UI is a shell and explicitly reports that no AI provider is connected; it does not fabricate model replies.
+The first-party Android module is under `android/app`. It includes an independent application ID, Jetpack Compose shell, reducer-driven UI states, Chat+ theme, vector/adaptive icons and 13 complete string bundles.
+
+The initial UI intentionally reports when no AI provider is connected. It does not fabricate AI responses. Durable database history, network provider adapters, retrieval and long-term memory are not implemented yet.
 
 ## APK intake and audit
 
@@ -33,25 +35,26 @@ The supplied APK splits belong to package `com.openai.chatgpt`. Their binaries a
 - `tools/apkm_resource_audit.py`: locale/density/ABI classification, resource and raster inspection.
 - `tools/apkm_release_gate.py`: fail-closed release-set completeness checks.
 - `tools/validate_android_strings.py`: Chat+ localization key, label and placeholder validation.
+- `tools/verify_chatplus.sh`: combined Python, XML/SVG and Kotlin state checks; runs Gradle build only when SDK and Gradle are available.
 
-Run tests from repository root:
+Run all local quality checks:
+
+```bash
+bash tools/verify_chatplus.sh
+```
+
+Run Python tests alone:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Run the resource audit:
+Run the APK resource audit:
 
 ```bash
 python tools/apkm_resource_audit.py path/to/split_config.*.apk --json report.json --markdown report.md
 ```
 
-Run first-party string validation:
-
-```bash
-python tools/validate_android_strings.py android/app/src/main/res
-```
-
-## Current release limits
+## Current limits
 
 The received third-party split batches do not include `base.apk`; no original installation set can be assembled from them. They also do not include source code or a signing configuration. Chat+ is built independently and must receive its own source, provider integrations, persistent storage, security controls, tests and signing pipeline.

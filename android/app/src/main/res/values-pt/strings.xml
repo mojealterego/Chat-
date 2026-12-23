@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Chat+</string>
+    <string name="brand_tagline">Um espaço de trabalho. Mais formas de pensar.</string>
+    <string name="welcome_title">Abra espaço para pensar melhor</string>
+    <string name="welcome_body">Pergunte, escreva, pesquise e crie num único espaço de trabalho com IA.</string>
+    <string name="composer_hint">Mensagem para Chat+</string>
+    <string name="send">Enviar</string>
+    <string name="new_chat">Nova conversa</string>
+    <string name="history">Histórico</string>
+    <string name="settings">Definições</string>
+    <string name="offline_title">Espaço de trabalho offline</string>
+    <string name="offline_body">O seu rascunho permanece neste dispositivo. Ligue um fornecedor de IA para receber uma resposta em tempo real.</string>
+    <string name="assistant_thinking">Chat+ está a pensar…</string>
+    <string name="retry">Tentar novamente</string>
+    <string name="cancel">Cancelar</string>
+    <string name="copy">Copiar</string>
+    <string name="copied">Copiado</string>
+    <string name="sources">Fontes</string>
+    <string name="add_attachment">Adicionar anexo</string>
+    <string name="voice_input">Entrada de voz</string>
+    <string name="stop_response">Parar resposta</string>
+    <string name="delete_conversation">Eliminar conversa</string>
+    <string name="network_error">Ligação indisponível. O seu rascunho está seguro.</string>
+    <string name="privacy_label">O seu espaço. O seu controlo.</string>
+    <string name="providers">Fornecedores de IA</string>
+    <string name="search_conversations">Pesquisar conversas</string>
+</resources>

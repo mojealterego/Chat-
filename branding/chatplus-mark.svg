@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Chat+ mark</title>
+  <desc id="desc">A mint speech bubble with a violet plus sign on a deep navy background.</desc>
+  <rect width="512" height="512" rx="112" fill="#0B1020"/>
+  <path d="M128 108h256c31 0 56 25 56 56v164c0 31-25 56-56 56H263l-78 78v-78h-57c-31 0-56-25-56-56V164c0-31 25-56 56-56Z" fill="none" stroke="#65E6C6" stroke-width="24" stroke-linejoin="round"/>
+  <path d="M256 177v138M187 246h138" fill="none" stroke="#9B8CFF" stroke-width="26" stroke-linecap="round"/>
+</svg>

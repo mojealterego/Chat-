@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Chat+</string>
+    <string name="brand_tagline">Một không gian làm việc. Nhiều cách tư duy hơn.</string>
+    <string name="welcome_title">Dành chỗ cho những ý tưởng tốt hơn</string>
+    <string name="welcome_body">Đặt câu hỏi, viết, nghiên cứu và sáng tạo trong một không gian AI.</string>
+    <string name="composer_hint">Nhắn tin cho Chat+</string>
+    <string name="send">Gửi</string>
+    <string name="new_chat">Cuộc trò chuyện mới</string>
+    <string name="history">Lịch sử</string>
+    <string name="settings">Cài đặt</string>
+    <string name="offline_title">Không gian làm việc ngoại tuyến</string>
+    <string name="offline_body">Bản nháp được giữ trên thiết bị này. Kết nối nhà cung cấp AI để nhận câu trả lời trực tiếp.</string>
+    <string name="assistant_thinking">Chat+ đang suy nghĩ…</string>
+    <string name="retry">Thử lại</string>
+    <string name="cancel">Hủy</string>
+    <string name="copy">Sao chép</string>
+    <string name="copied">Đã sao chép</string>
+    <string name="sources">Nguồn</string>
+    <string name="add_attachment">Thêm tệp đính kèm</string>
+    <string name="voice_input">Nhập bằng giọng nói</string>
+    <string name="stop_response">Dừng phản hồi</string>
+    <string name="delete_conversation">Xóa cuộc trò chuyện</string>
+    <string name="network_error">Không có kết nối. Bản nháp của bạn vẫn an toàn.</string>
+    <string name="privacy_label">Không gian của bạn. Bạn kiểm soát.</string>
+    <string name="providers">Nhà cung cấp AI</string>
+    <string name="search_conversations">Tìm cuộc trò chuyện</string>
+</resources>

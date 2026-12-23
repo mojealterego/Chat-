@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Chat+</string>
+    <string name="brand_tagline">พื้นที่ทำงานเดียว เปิดโอกาสให้คิดได้หลากหลาย</string>
+    <string name="welcome_title">เปิดพื้นที่ให้ความคิดที่ดีกว่า</string>
+    <string name="welcome_body">ถาม เขียน ค้นคว้า และสร้างสรรค์ได้ในพื้นที่ทำงาน AI เดียว</string>
+    <string name="composer_hint">ส่งข้อความถึง Chat+</string>
+    <string name="send">ส่ง</string>
+    <string name="new_chat">แชตใหม่</string>
+    <string name="history">ประวัติ</string>
+    <string name="settings">การตั้งค่า</string>
+    <string name="offline_title">พื้นที่ทำงานออฟไลน์</string>
+    <string name="offline_body">ฉบับร่างของคุณจะอยู่ในอุปกรณ์นี้ เชื่อมต่อผู้ให้บริการ AI เพื่อรับคำตอบแบบเรียลไทม์</string>
+    <string name="assistant_thinking">Chat+ กำลังคิด…</string>
+    <string name="retry">ลองอีกครั้ง</string>
+    <string name="cancel">ยกเลิก</string>
+    <string name="copy">คัดลอก</string>
+    <string name="copied">คัดลอกแล้ว</string>
+    <string name="sources">แหล่งที่มา</string>
+    <string name="add_attachment">เพิ่มไฟล์แนบ</string>
+    <string name="voice_input">ป้อนข้อมูลด้วยเสียง</string>
+    <string name="stop_response">หยุดคำตอบ</string>
+    <string name="delete_conversation">ลบบทสนทนา</string>
+    <string name="network_error">ไม่สามารถเชื่อมต่อได้ ฉบับร่างของคุณยังปลอดภัย</string>
+    <string name="privacy_label">พื้นที่ทำงานของคุณ คุณควบคุมได้</string>
+    <string name="providers">ผู้ให้บริการ AI</string>
+    <string name="search_conversations">ค้นหาบทสนทนา</string>
+</resources>

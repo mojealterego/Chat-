@@ -1,0 +1,38 @@
+{
+  "brand": "Chat+",
+  "tagline": "One workspace. More ways to think.",
+  "application_id": "io.github.mojealterego.chatplus",
+  "colors": {
+    "night": "#0B1020",
+    "panel": "#111A2E",
+    "mint": "#65E6C6",
+    "iris": "#9B8CFF",
+    "paper": "#F7F9FC",
+    "ink": "#172033",
+    "muted": "#778196",
+    "line": "#E4E9F0"
+  },
+  "typography": {
+    "family": "system sans-serif",
+    "display_weight": 650,
+    "body_weight": 400,
+    "body_line_height": 1.45
+  },
+  "shape": {
+    "card_radius_dp": 20,
+    "control_radius_dp": 14,
+    "pill_radius_dp": 999
+  },
+  "spacing_dp": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 32
+  },
+  "motion_ms": {
+    "micro": 120,
+    "standard": 220,
+    "emphasis": 320
+  }
+}

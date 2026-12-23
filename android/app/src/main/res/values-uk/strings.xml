@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Chat+</string>
+    <string name="brand_tagline">Один робочий простір. Більше способів мислити.</string>
+    <string name="welcome_title">Простір для кращих думок</string>
+    <string name="welcome_body">Запитуйте, пишіть, досліджуйте й створюйте в одному AI-просторі.</string>
+    <string name="composer_hint">Повідомлення для Chat+</string>
+    <string name="send">Надіслати</string>
+    <string name="new_chat">Новий чат</string>
+    <string name="history">Історія</string>
+    <string name="settings">Налаштування</string>
+    <string name="offline_title">Офлайн-простір</string>
+    <string name="offline_body">Чернетка залишається на цьому пристрої. Під’єднайте постачальника AI, щоб отримувати відповіді наживо.</string>
+    <string name="assistant_thinking">Chat+ обмірковує відповідь…</string>
+    <string name="retry">Спробувати ще раз</string>
+    <string name="cancel">Скасувати</string>
+    <string name="copy">Копіювати</string>
+    <string name="copied">Скопійовано</string>
+    <string name="sources">Джерела</string>
+    <string name="add_attachment">Додати вкладення</string>
+    <string name="voice_input">Голосове введення</string>
+    <string name="stop_response">Зупинити відповідь</string>
+    <string name="delete_conversation">Видалити розмову</string>
+    <string name="network_error">Немає з’єднання. Чернетка в безпеці.</string>
+    <string name="privacy_label">Ваш простір. Ваш контроль.</string>
+    <string name="providers">Постачальники AI</string>
+    <string name="search_conversations">Шукати розмови</string>
+</resources>

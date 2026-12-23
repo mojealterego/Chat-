@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Chat+</string>
+    <string name="brand_tagline">Tek çalışma alanı. Daha fazla düşünme yolu.</string>
+    <string name="welcome_title">Daha iyi düşünmeye yer açın</string>
+    <string name="welcome_body">Tek bir yapay zekâ çalışma alanında sorun, yazın, araştırın ve üretin.</string>
+    <string name="composer_hint">Chat+ mesajı</string>
+    <string name="send">Gönder</string>
+    <string name="new_chat">Yeni sohbet</string>
+    <string name="history">Geçmiş</string>
+    <string name="settings">Ayarlar</string>
+    <string name="offline_title">Çevrimdışı çalışma alanı</string>
+    <string name="offline_body">Taslağınız bu cihazda kalır. Canlı yanıt almak için bir yapay zekâ sağlayıcısı bağlayın.</string>
+    <string name="assistant_thinking">Chat+ düşünüyor…</string>
+    <string name="retry">Yeniden dene</string>
+    <string name="cancel">İptal</string>
+    <string name="copy">Kopyala</string>
+    <string name="copied">Kopyalandı</string>
+    <string name="sources">Kaynaklar</string>
+    <string name="add_attachment">Ek ekle</string>
+    <string name="voice_input">Sesli giriş</string>
+    <string name="stop_response">Yanıtı durdur</string>
+    <string name="delete_conversation">Sohbeti sil</string>
+    <string name="network_error">Bağlantı yok. Taslağınız güvende.</string>
+    <string name="privacy_label">Çalışma alanınız. Kontrol sizde.</string>
+    <string name="providers">Yapay zekâ sağlayıcıları</string>
+    <string name="search_conversations">Sohbetlerde ara</string>
+</resources>

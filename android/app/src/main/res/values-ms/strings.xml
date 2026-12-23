@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Chat+</string>
+    <string name="brand_tagline">Satu ruang kerja. Lebih banyak cara untuk berfikir.</string>
+    <string name="welcome_title">Luangkan ruang untuk pemikiran yang lebih baik</string>
+    <string name="welcome_body">Bertanya, menulis, menyelidik dan membina dalam satu ruang kerja AI.</string>
+    <string name="composer_hint">Mesej Chat+</string>
+    <string name="send">Hantar</string>
+    <string name="new_chat">Sembang baharu</string>
+    <string name="history">Sejarah</string>
+    <string name="settings">Tetapan</string>
+    <string name="offline_title">Ruang kerja luar talian</string>
+    <string name="offline_body">Draf anda kekal pada peranti ini. Sambungkan penyedia AI untuk menerima jawapan secara langsung.</string>
+    <string name="assistant_thinking">Chat+ sedang berfikir…</string>
+    <string name="retry">Cuba lagi</string>
+    <string name="cancel">Batal</string>
+    <string name="copy">Salin</string>
+    <string name="copied">Disalin</string>
+    <string name="sources">Sumber</string>
+    <string name="add_attachment">Tambah lampiran</string>
+    <string name="voice_input">Input suara</string>
+    <string name="stop_response">Hentikan respons</string>
+    <string name="delete_conversation">Padam perbualan</string>
+    <string name="network_error">Sambungan tidak tersedia. Draf anda selamat.</string>
+    <string name="privacy_label">Ruang kerja anda. Kawalan anda.</string>
+    <string name="providers">Penyedia AI</string>
+    <string name="search_conversations">Cari perbualan</string>
+</resources>

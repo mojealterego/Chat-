@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+echo "[1/4] Python regression tests"
+python3 -m unittest discover -s tests -v
+
+echo "[2/4] Android string contract"
+python3 tools/validate_android_strings.py android/app/src/main/res
+
+echo "[3/4] XML/SVG well-formedness"
+python3 - <<'PY'
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+roots = [Path("android/app/src/main/res")]
+files = sorted(path for root in roots for path in root.rglob("*.xml"))
+if not files:
+    raise SystemExit("No Android XML resources found")
+for path in files:
+    ET.parse(path)
+ET.parse("branding/chatplus-mark.svg")
+print(f"Validated {len(files)} Android XML files and the SVG brand master")
+PY
+
+echo "[4/4] Kotlin domain state smoke test"
+if command -v kotlinc >/dev/null 2>&1 && command -v java >/dev/null 2>&1; then
+    TMP_DIR="$(mktemp -d)"
+    trap 'rm -rf "$TMP_DIR"' EXIT
+    kotlinc \
+      android/app/src/main/java/io/github/mojealterego/chatplus/domain/chat/ChatUiState.kt \
+      tools/kotlin/ChatUiStateSmoke.kt \
+      -include-runtime -d "$TMP_DIR/chatplus-domain-smoke.jar"
+    java -jar "$TMP_DIR/chatplus-domain-smoke.jar"
+else
+    echo "SKIP: kotlinc/java unavailable"
+fi
+
+if command -v gradle >/dev/null 2>&1 && { [[ -n "${ANDROID_HOME:-}" ]] || [[ -n "${ANDROID_SDK_ROOT:-}" ]]; }; then
+    echo "Android SDK and Gradle detected; running Android unit tests and debug assembly"
+    gradle :android:app:testDebugUnitTest :android:app:assembleDebug
+else
+    echo "SKIP: Android Gradle build requires Gradle 9.6+ and Android SDK API 37"
+fi

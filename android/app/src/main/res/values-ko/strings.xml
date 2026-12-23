@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Chat+</string>
+    <string name="brand_tagline">하나의 작업 공간, 더 넓은 사고.</string>
+    <string name="welcome_title">더 나은 생각을 위한 공간</string>
+    <string name="welcome_body">하나의 AI 작업 공간에서 질문하고, 작성하고, 조사하고, 만드세요.</string>
+    <string name="composer_hint">Chat+에 메시지 보내기</string>
+    <string name="send">보내기</string>
+    <string name="new_chat">새 채팅</string>
+    <string name="history">기록</string>
+    <string name="settings">설정</string>
+    <string name="offline_title">오프라인 작업 공간</string>
+    <string name="offline_body">작성 중인 내용은 이 기기에 저장됩니다. 실시간 답변을 받으려면 AI 제공자를 연결하세요.</string>
+    <string name="assistant_thinking">Chat+가 생각하고 있습니다…</string>
+    <string name="retry">다시 시도</string>
+    <string name="cancel">취소</string>
+    <string name="copy">복사</string>
+    <string name="copied">복사됨</string>
+    <string name="sources">출처</string>
+    <string name="add_attachment">첨부 파일 추가</string>
+    <string name="voice_input">음성 입력</string>
+    <string name="stop_response">응답 중지</string>
+    <string name="delete_conversation">대화 삭제</string>
+    <string name="network_error">연결할 수 없습니다. 작성 중인 내용은 안전합니다.</string>
+    <string name="privacy_label">나만의 작업 공간, 나의 제어.</string>
+    <string name="providers">AI 제공자</string>
+    <string name="search_conversations">대화 검색</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Chat+</string>
+    <string name="brand_tagline">Eén werkruimte. Meer manieren om te denken.</string>
+    <string name="welcome_title">Ruimte voor beter denken</string>
+    <string name="welcome_body">Stel vragen, schrijf, doe onderzoek en bouw in één AI-werkruimte.</string>
+    <string name="composer_hint">Bericht aan Chat+</string>
+    <string name="send">Verzenden</string>
+    <string name="new_chat">Nieuwe chat</string>
+    <string name="history">Geschiedenis</string>
+    <string name="settings">Instellingen</string>
+    <string name="offline_title">Offline werkruimte</string>
+    <string name="offline_body">Je concept blijft op dit apparaat. Verbind een AI-provider om een live antwoord te ontvangen.</string>
+    <string name="assistant_thinking">Chat+ denkt na…</string>
+    <string name="retry">Opnieuw proberen</string>
+    <string name="cancel">Annuleren</string>
+    <string name="copy">Kopiëren</string>
+    <string name="copied">Gekopieerd</string>
+    <string name="sources">Bronnen</string>
+    <string name="add_attachment">Bijlage toevoegen</string>
+    <string name="voice_input">Spraakinvoer</string>
+    <string name="stop_response">Antwoord stoppen</string>
+    <string name="delete_conversation">Gesprek verwijderen</string>
+    <string name="network_error">Geen verbinding. Je concept is veilig.</string>
+    <string name="privacy_label">Jouw werkruimte. Jouw controle.</string>
+    <string name="providers">AI-providers</string>
+    <string name="search_conversations">Gesprekken zoeken</string>
+</resources>

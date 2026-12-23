@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Chat+</string>
+    <string name="brand_tagline">一个工作空间，更多思考方式。</string>
+    <string name="welcome_title">为更好的思考留出空间</string>
+    <string name="welcome_body">在一个 AI 工作空间中提问、写作、研究和创作。</string>
+    <string name="composer_hint">发送消息给 Chat+</string>
+    <string name="send">发送</string>
+    <string name="new_chat">新建聊天</string>
+    <string name="history">历史记录</string>
+    <string name="settings">设置</string>
+    <string name="offline_title">离线工作空间</string>
+    <string name="offline_body">草稿会保留在此设备上。连接 AI 服务提供方即可获取实时回复。</string>
+    <string name="assistant_thinking">Chat+ 正在思考…</string>
+    <string name="retry">重试</string>
+    <string name="cancel">取消</string>
+    <string name="copy">复制</string>
+    <string name="copied">已复制</string>
+    <string name="sources">来源</string>
+    <string name="add_attachment">添加附件</string>
+    <string name="voice_input">语音输入</string>
+    <string name="stop_response">停止回复</string>
+    <string name="delete_conversation">删除对话</string>
+    <string name="network_error">当前无法连接。你的草稿仍然安全。</string>
+    <string name="privacy_label">你的工作空间，由你掌控。</string>
+    <string name="providers">AI 服务提供方</string>
+    <string name="search_conversations">搜索对话</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Chat+</string>
+    <string name="brand_tagline">En arbetsyta. Fler sätt att tänka.</string>
+    <string name="welcome_title">Ge plats åt bättre tänkande</string>
+    <string name="welcome_body">Fråga, skriv, undersök och skapa i en och samma AI-arbetsyta.</string>
+    <string name="composer_hint">Meddelande till Chat+</string>
+    <string name="send">Skicka</string>
+    <string name="new_chat">Ny chatt</string>
+    <string name="history">Historik</string>
+    <string name="settings">Inställningar</string>
+    <string name="offline_title">Arbetsyta offline</string>
+    <string name="offline_body">Ditt utkast stannar på den här enheten. Anslut en AI-leverantör för att få ett svar i realtid.</string>
+    <string name="assistant_thinking">Chat+ tänker…</string>
+    <string name="retry">Försök igen</string>
+    <string name="cancel">Avbryt</string>
+    <string name="copy">Kopiera</string>
+    <string name="copied">Kopierat</string>
+    <string name="sources">Källor</string>
+    <string name="add_attachment">Lägg till bilaga</string>
+    <string name="voice_input">Röstinmatning</string>
+    <string name="stop_response">Stoppa svaret</string>
+    <string name="delete_conversation">Ta bort konversation</string>
+    <string name="network_error">Anslutningen är inte tillgänglig. Ditt utkast är säkert.</string>
+    <string name="privacy_label">Din arbetsyta. Din kontroll.</string>
+    <string name="providers">AI-leverantörer</string>
+    <string name="search_conversations">Sök konversationer</string>
+</resources>

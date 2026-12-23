@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="chatplus_night">#0B1020</color>
+    <color name="chatplus_panel">#111A2E</color>
+    <color name="chatplus_mint">#65E6C6</color>
+    <color name="chatplus_iris">#9B8CFF</color>
+    <color name="chatplus_paper">#F7F9FC</color>
+    <color name="chatplus_ink">#172033</color>
+    <color name="chatplus_muted">#778196</color>
+    <color name="chatplus_line">#E4E9F0</color>
+</resources>

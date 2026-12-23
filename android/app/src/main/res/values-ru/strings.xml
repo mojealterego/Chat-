@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Chat+</string>
+    <string name="brand_tagline">Одно рабочее пространство. Больше способов думать.</string>
+    <string name="welcome_title">Пространство для более глубоких идей</string>
+    <string name="welcome_body">Задавайте вопросы, пишите, исследуйте и создавайте в одном ИИ-пространстве.</string>
+    <string name="composer_hint">Сообщение для Chat+</string>
+    <string name="send">Отправить</string>
+    <string name="new_chat">Новый чат</string>
+    <string name="history">История</string>
+    <string name="settings">Настройки</string>
+    <string name="offline_title">Автономное рабочее пространство</string>
+    <string name="offline_body">Черновик остаётся на этом устройстве. Подключите поставщика ИИ, чтобы получать ответы в реальном времени.</string>
+    <string name="assistant_thinking">Chat+ обдумывает ответ…</string>
+    <string name="retry">Повторить</string>
+    <string name="cancel">Отмена</string>
+    <string name="copy">Копировать</string>
+    <string name="copied">Скопировано</string>
+    <string name="sources">Источники</string>
+    <string name="add_attachment">Добавить вложение</string>
+    <string name="voice_input">Голосовой ввод</string>
+    <string name="stop_response">Остановить ответ</string>
+    <string name="delete_conversation">Удалить беседу</string>
+    <string name="network_error">Нет соединения. Черновик сохранён на устройстве.</string>
+    <string name="privacy_label">Ваше пространство. Ваш контроль.</string>
+    <string name="providers">Поставщики ИИ</string>
+    <string name="search_conversations">Поиск бесед</string>
+</resources>
