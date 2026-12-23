@@ -62,6 +62,7 @@ class HuggingFaceApi(
                 for (index in 0 until array.length()) {
                     val entry = array.optJSONObject(index) ?: continue
                     val path = entry.optString("path")
+                    if (entry.optString("type").equals("directory", ignoreCase = true)) continue
                     if (!path.endsWith(".gguf", ignoreCase = true)) continue
                     val size = entry.optLong("size", -1L).takeIf { it >= 0L } ?: -1L
                     val sha256 = entry.optJSONObject("lfs")?.optString("sha256")?.takeIf {
