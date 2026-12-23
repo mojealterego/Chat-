@@ -17,7 +17,7 @@ Chat+ is an independent AI workspace. The repository is being built as a first-p
 
 The first-party Android module is under `android/app`. It includes an independent application ID, Jetpack Compose shell, reducer-driven UI states, Chat+ theme, vector/adaptive icons and 13 complete string bundles.
 
-The initial UI intentionally reports when no AI provider is connected. It does not fabricate AI responses. Durable database history, network provider adapters, retrieval and long-term memory are not implemented yet.
+The initial UI explicitly reports when no AI provider is connected and never fabricates model responses. Drafts currently use Compose saved state for supported activity/process recreation; durable database history, network provider adapters, retrieval and long-term memory are not implemented yet.
 
 ## APK intake and audit
 
