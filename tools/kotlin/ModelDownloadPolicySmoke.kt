@@ -1,0 +1,38 @@
+package io.github.mojealterego.chatplus.domain.model
+
+fun main() {
+    var checks = 0
+    fun expect(condition: Boolean, label: String) {
+        check(condition) { label }
+        checks += 1
+    }
+
+    expect(
+        ModelDownloadPolicy.decideResume(4096L, 206, "bytes 4096-8191/8192") == ResumeDecision.Append(4096L),
+        "valid range resumes at saved offset"
+    )
+    expect(
+        ModelDownloadPolicy.decideResume(4096L, 200, null) == ResumeDecision.Restart,
+        "ignored range triggers safe restart"
+    )
+    expect(
+        ModelDownloadPolicy.decideResume(4096L, 206, "bytes 0-8191/8192") is ResumeDecision.Reject,
+        "mismatched range is rejected"
+    )
+    expect(
+        ModelDownloadPolicy.decideResume(0L, 200, null) == ResumeDecision.Append(0L),
+        "fresh full response accepted"
+    )
+    expect(
+        ModelDownloadPolicy.hasEnoughStorage(4096L, 8192L, 4096L),
+        "storage check accounts for already downloaded bytes"
+    )
+    expect(
+        !ModelDownloadPolicy.hasEnoughStorage(4095L, 8192L, 4096L),
+        "insufficient storage rejected"
+    )
+    expect(ModelDownloadPolicy.isExpectedSize(1024L, 1024L), "exact file size accepted")
+    expect(!ModelDownloadPolicy.isExpectedSize(1024L, 1023L), "wrong file size rejected")
+
+    println("Chat+ GGUF download policy smoke checks: PASS ($checks assertions)")
+}
