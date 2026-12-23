@@ -71,29 +71,39 @@ object ChatReducer {
             }
 
             is ChatEvent.ResponseReceived -> {
-                val response = event.content.trim()
-                when {
-                    state.phase != ChatPhase.LOADING -> state
-                    response.isEmpty() -> state.copy(
-                        phase = ChatPhase.ERROR,
-                        message = "The provider returned an empty response.",
-                        response = null
-                    )
-                    else -> state.copy(
-                        draft = "",
-                        phase = ChatPhase.SUCCESS,
-                        message = null,
-                        response = response
-                    )
+                if (state.phase != ChatPhase.LOADING) {
+                    state
+                } else {
+                    val response = event.content.trim()
+                    if (response.isEmpty()) {
+                        state.copy(
+                            phase = ChatPhase.ERROR,
+                            message = "The provider returned an empty response.",
+                            response = null
+                        )
+                    } else {
+                        state.copy(
+                            draft = "",
+                            phase = ChatPhase.SUCCESS,
+                            message = null,
+                            response = response
+                        )
+                    }
                 }
             }
 
-            is ChatEvent.RequestFailed -> state.copy(
-                phase = ChatPhase.ERROR,
-                message = event.reason.trim().take(MAX_ERROR_LENGTH)
-                    .ifBlank { "The request failed. Try again." },
-                response = null
-            )
+            is ChatEvent.RequestFailed -> {
+                if (state.phase != ChatPhase.LOADING) {
+                    state
+                } else {
+                    state.copy(
+                        phase = ChatPhase.ERROR,
+                        message = event.reason.trim().take(MAX_ERROR_LENGTH)
+                            .ifBlank { "The request failed. Try again." },
+                        response = null
+                    )
+                }
+            }
 
             ChatEvent.RetryRequested -> when {
                 state.draft.isBlank() -> state.copy(
