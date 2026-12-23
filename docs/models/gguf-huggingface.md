@@ -1,0 +1,55 @@
+# Chat+ — GGUF model catalogue and Hugging Face downloads
+
+## Implemented application flow
+
+1. The user enters a Hugging Face model repository ID, for example `owner/model-GGUF`, and an optional branch/revision.
+2. Chat+ resolves the revision to a commit SHA using the Hugging Face model API.
+3. It reads the recursive repository tree and filters `.gguf` files. The file list exposes quantization, byte size and LFS SHA-256 when the Hub provides it.
+4. The user selects a file. WorkManager queues one unique download job per repository/file.
+5. The downloader requests the pinned commit path through the Hub `resolve` endpoint. It uses HTTP Range when a partial file exists, keeps the partial file after retryable network failures, and restarts if the server ignores the range.
+6. On completion, it validates the expected size and LFS SHA-256 when available. It then atomically renames the partial file into the app-private model directory.
+7. Installed GGUF files are listed in the local model screen.
+
+The application uses Hugging Face Hub APIs rather than scraping HTML. The Hub's recursive tree API exposes file sizes and LFS metadata; the resolved revision is pinned for the subsequent download.
+
+## Runtime settings currently persisted
+
+| Setting | Default | Accepted range / behavior |
+|---|---:|---|
+| Context size | 4096 tokens | 512–131072 |
+| CPU threads | 1–8 based on device | 1–64 |
+| GPU layers | 0 | 0–256 |
+| Batch size | 512 | 16–4096 |
+| Temperature | 0.7 | 0–2 |
+| Top-p | 0.9 | 0–1 |
+| Repeat penalty | 1.1 | 0.5–2 |
+| mmap | enabled | Memory-mapped model loading |
+| mlock | disabled | Requires mmap; may be unavailable or restricted on Android |
+
+Settings are validated and persisted in app-private preferences. They are configuration data only: they are not yet passed to an inference engine.
+
+## Credentials and privacy
+
+- Public repositories can be inspected and downloaded without a token.
+- A Hugging Face read token is optional and is encrypted with an AES-GCM key held by Android Keystore.
+- Tokens are not written to logs or WorkManager input data.
+- The downloader uses HTTPS only.
+- Private/gated repositories require the user to have access and to accept the model's terms on Hugging Face. Chat+ does not bypass access controls or licenses.
+- Clearing the token removes its encrypted preference record. If the Keystore key becomes unavailable, the unreadable token is discarded.
+
+## Storage and resilience
+
+- GGUF weights are stored under the app-private `files/models/` directory, not in Git.
+- Nested repository paths are preserved to prevent same-name file collisions.
+- The downloader checks available disk space when the Hub reports the model size.
+- Downloads are unique per repository/file, network-constrained and retried with exponential backoff.
+- A `.part` file is retained for resumable retry; completed files are only exposed after size/hash validation.
+- Model downloads can be several gigabytes. The user must check free device storage and thermal/battery constraints.
+
+## Explicit non-goals / remaining work
+
+- No GGUF binary is committed to this source repository. Model weights remain separately licensed assets downloaded by the user.
+- The current screen does not load or execute a model. llama.cpp/llama.rn native runtime integration, ABI packaging, JNI lifecycle, context allocation and inference tests are separate work.
+- The current settings profile is global, not per-model. Per-model overrides and settings export/import remain future work.
+- Model deletion, storage quota policy, pause/resume controls and a full model details view remain future work.
+- A download without a Hub-provided SHA-256 can only be checked against its expected byte size; it is not cryptographically authenticated by this client.
