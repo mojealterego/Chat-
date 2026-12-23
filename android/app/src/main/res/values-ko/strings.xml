@@ -25,4 +25,16 @@
     <string name="workspace_control_label">나만의 작업 공간, 나의 제어.</string>
     <string name="providers">AI 제공자</string>
     <string name="search_conversations">대화 검색</string>
+    <string name="local_models_title">로컬 모델</string>
+    <string name="hf_back">뒤로</string>
+    <string name="hf_repo_label">Hugging Face 저장소</string>
+    <string name="hf_revision_label">리비전 또는 브랜치</string>
+    <string name="hf_token_label">Hugging Face 읽기 토큰(선택 사항)</string>
+    <string name="hf_save_token">토큰 저장</string>
+    <string name="hf_storage_note">대용량 GGUF 파일은 앱 전용 저장소에 저장됩니다. 다운로드 전에 여유 공간을 확인하세요. 모델 가중치는 Git 저장소에 추가되지 않습니다.</string>
+    <string name="hf_model_settings">로컬 모델 설정</string>
+    <string name="hf_searching">검색 중…</string>
+    <string name="hf_discover_gguf">GGUF 파일 찾기</string>
+    <string name="hf_download">다운로드</string>
+    <string name="hf_downloaded">설치됨</string>
 </resources>
