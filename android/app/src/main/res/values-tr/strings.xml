@@ -10,7 +10,7 @@
     <string name="history">Geçmiş</string>
     <string name="settings">Ayarlar</string>
     <string name="offline_title">Çevrimdışı çalışma alanı</string>
-    <string name="offline_body">Taslağınız bu cihazda kalır. Canlı yanıt almak için bir yapay zekâ sağlayıcısı bağlayın.</string>
+    <string name="offline_body">Taslağınız uygulama açık olduğu sürece bu ekranda kalır. Hazır olduğunuzda bir yapay zekâ sağlayıcısı bağlayın.</string>
     <string name="assistant_thinking">Chat+ düşünüyor…</string>
     <string name="retry">Yeniden dene</string>
     <string name="cancel">İptal</string>
@@ -22,7 +22,7 @@
     <string name="stop_response">Yanıtı durdur</string>
     <string name="delete_conversation">Sohbeti sil</string>
     <string name="network_error">Bağlantı yok. Taslağınız güvende.</string>
-    <string name="privacy_label">Çalışma alanınız. Kontrol sizde.</string>
+    <string name="workspace_control_label">Çalışma alanınız. Kontrol sizde.</string>
     <string name="providers">Yapay zekâ sağlayıcıları</string>
     <string name="search_conversations">Sohbetlerde ara</string>
 </resources>
