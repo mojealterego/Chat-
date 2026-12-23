@@ -350,6 +350,9 @@ def audit_batch(paths: list[Path]) -> dict[str, Any]:
     abi_match = None
     if "x86" in libraries and "x86_64" in libraries:
         abi_match = libraries["x86"] == libraries["x86_64"]
+    native_abi_sets_match = None
+    if len(libraries) > 1:
+        native_abi_sets_match = len({frozenset(names) for names in libraries.values()}) == 1
 
     group: list[Finding] = []
     if any(r.package for r in results) and not any(r.split == "base" or r.filename == "base.apk" for r in results):
@@ -360,8 +363,8 @@ def audit_batch(paths: list[Path]) -> dict[str, Any]:
         group.append(Finding("ERROR", "mixed_versions", f"Multiple version codes: {versions}"))
     if len(stamps) > 1:
         group.append(Finding("ERROR", "mixed_certificate_stamps", "Certificate stamp hashes differ"))
-    if abi_match is False:
-        group.append(Finding("WARN", "abi_library_sets_differ", "x86 and x86_64 library filename sets differ"))
+    if native_abi_sets_match is False:
+        group.append(Finding("WARN", "abi_library_sets_differ", "Native library filename sets differ across supplied ABIs"))
     if not group:
         group.append(Finding("INFO", "batch_consistent", "No cross-file identity mismatch detected"))
 
@@ -377,6 +380,7 @@ def audit_batch(paths: list[Path]) -> dict[str, Any]:
             "packages": packages, "version_codes": versions, "min_sdk_versions": sdks,
             "certificate_stamp_sha256": stamps, "split_names": splits, "native_abis": abis,
             "x86_x86_64_library_sets_match": abi_match,
+            "native_abi_library_sets_match": native_abi_sets_match,
             "batch_status": "INCOMPLETE" if has_group_error else ("PASS" if all_pass else "REVIEW"),
         },
         "group_findings": [asdict(f) for f in group],
@@ -397,6 +401,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"- minSdkVersion(s): {', '.join(s['min_sdk_versions']) or 'unknown'}",
         f"- Native ABI(s): {', '.join(s['native_abis']) or 'none'}",
         f"- x86/x86_64 library filename sets match: **{s['x86_x86_64_library_sets_match']}**",
+        f"- Native library filename sets match across supplied ABIs: **{s['native_abi_library_sets_match']}**",
         f"- Batch status: **{s['batch_status']}**", "", "## Cross-file findings", "",
     ]
     for finding in report["group_findings"]:
