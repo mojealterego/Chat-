@@ -23,6 +23,7 @@ REQUIRED_SUMMARY_FIELDS = {
     "file_count", "files_pass", "files_warn", "files_error", "batch_status"
 }
 VALID_BATCH_STATUSES = {"PASS", "REVIEW", "INCOMPLETE"}
+VALID_FINDING_LEVELS = {"INFO", "WARN", "ERROR"}
 
 
 def release_exit_code(report: dict[str, Any]) -> int:
@@ -45,19 +46,23 @@ def release_exit_code(report: dict[str, Any]) -> int:
         return 2
 
     batch_status = summary.get("batch_status")
-    if batch_status not in VALID_BATCH_STATUSES:
+    if not isinstance(batch_status, str) or batch_status not in VALID_BATCH_STATUSES:
         return 2
-    if any(not isinstance(item, dict) or item.get("level") not in {"INFO", "WARN", "ERROR"}
-           for item in findings):
-        return 2
+
+    levels = []
+    for finding in findings:
+        if not isinstance(finding, dict):
+            return 2
+        level = finding.get("level")
+        if not isinstance(level, str) or level not in VALID_FINDING_LEVELS:
+            return 2
+        levels.append(level)
 
     if files_error > 0:
         return 2
-    if batch_status == "INCOMPLETE" or any(item["level"] == "ERROR" for item in findings):
+    if batch_status == "INCOMPLETE" or "ERROR" in levels:
         return 3
-    if batch_status == "REVIEW" or files_warn > 0 or any(
-        item["level"] == "WARN" for item in findings
-    ):
+    if batch_status == "REVIEW" or files_warn > 0 or "WARN" in levels:
         return 1
     if batch_status != "PASS":
         return 2
