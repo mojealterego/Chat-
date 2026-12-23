@@ -19,6 +19,7 @@ import androidx.work.workDataOf
 import io.github.mojealterego.chatplus.R
 import io.github.mojealterego.chatplus.data.security.HuggingFaceTokenVault
 import io.github.mojealterego.chatplus.domain.model.GgufFile
+import io.github.mojealterego.chatplus.domain.model.HfRepoId
 import okhttp3.HttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -41,8 +42,9 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
         val expectedSize = inputData.getLong(KEY_SIZE, -1L)
         val expectedSha = inputData.getString(KEY_SHA256)?.lowercase()
 
-        if (!repository.matches(Regex("^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$")) ||
+        if (!HfRepoId.isValid(repository) ||
             revision.isBlank() || revision.contains("..") ||
+            revision.split('/').any { it.isBlank() || it == "." || it == ".." } ||
             path.split('/').any { it.isBlank() || it == "." || it == ".." } ||
             !path.endsWith(".gguf", ignoreCase = true)
         ) return failure("Unsafe model path.")
@@ -69,10 +71,11 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
             it.replace(Regex("[^A-Za-z0-9._-]"), "_")
         }
         val destination = File(modelDirectory, safeRelativePath)
-        val partial = File(destination.parentFile, destination.name + ".part")
-        if (!destination.parentFile?.exists().orFalse() && !destination.parentFile?.mkdirs().orFalse()) {
+        val destinationParent = destination.parentFile ?: throw IOException("Invalid model destination.")
+        if (!destinationParent.exists() && !destinationParent.mkdirs()) {
             throw IOException("Cannot create the model subdirectory.")
         }
+        val partial = File(destinationParent, destination.name + ".part")
 
         if (destination.isFile && (expectedSize <= 0L || destination.length() == expectedSize) &&
             (expectedSha.isNullOrBlank() || sha256(destination).equals(expectedSha, ignoreCase = true))
@@ -262,4 +265,3 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
     }
 }
 
-private fun Boolean?.orFalse(): Boolean = this == true
