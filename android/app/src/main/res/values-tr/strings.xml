@@ -25,4 +25,16 @@
     <string name="workspace_control_label">Çalışma alanınız. Kontrol sizde.</string>
     <string name="providers">Yapay zekâ sağlayıcıları</string>
     <string name="search_conversations">Sohbetlerde ara</string>
+    <string name="local_models_title">Yerel modeller</string>
+    <string name="hf_back">Geri</string>
+    <string name="hf_repo_label">Hugging Face deposu</string>
+    <string name="hf_revision_label">Sürüm veya dal</string>
+    <string name="hf_token_label">Hugging Face okuma belirteci (isteğe bağlı)</string>
+    <string name="hf_save_token">Belirteci kaydet</string>
+    <string name="hf_storage_note">Büyük GGUF dosyaları uygulamanın özel depolama alanında tutulur. İndirmeden önce boş alanı kontrol edin; model ağırlıkları Git deposuna eklenmez.</string>
+    <string name="hf_model_settings">Yerel model ayarları</string>
+    <string name="hf_searching">Aranıyor…</string>
+    <string name="hf_discover_gguf">GGUF dosyalarını bul</string>
+    <string name="hf_download">İndir</string>
+    <string name="hf_downloaded">Yüklendi</string>
 </resources>
