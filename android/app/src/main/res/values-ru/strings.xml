@@ -10,7 +10,7 @@
     <string name="history">История</string>
     <string name="settings">Настройки</string>
     <string name="offline_title">Автономное рабочее пространство</string>
-    <string name="offline_body">Черновик остаётся на этом устройстве. Подключите поставщика ИИ, чтобы получать ответы в реальном времени.</string>
+    <string name="offline_body">Черновик остаётся на этом экране, пока приложение открыто. Подключите поставщика ИИ, когда будете готовы.</string>
     <string name="assistant_thinking">Chat+ обдумывает ответ…</string>
     <string name="retry">Повторить</string>
     <string name="cancel">Отмена</string>
@@ -22,7 +22,7 @@
     <string name="stop_response">Остановить ответ</string>
     <string name="delete_conversation">Удалить беседу</string>
     <string name="network_error">Нет соединения. Черновик сохранён на устройстве.</string>
-    <string name="privacy_label">Ваше пространство. Ваш контроль.</string>
+    <string name="workspace_control_label">Ваше пространство. Ваш контроль.</string>
     <string name="providers">Поставщики ИИ</string>
     <string name="search_conversations">Поиск бесед</string>
 </resources>
