@@ -74,6 +74,17 @@ class ChatUiStateTest {
     }
 
     @Test
+    fun staleFailureCannotReplaceReadyState() {
+        val ready = ChatUiState(
+            draft = "Newer draft",
+            phase = ChatPhase.READY,
+            providerConnected = true
+        )
+        val result = ChatReducer.reduce(ready, ChatEvent.RequestFailed("Late failure"))
+        assertEquals(ready, result)
+    }
+
+    @Test
     fun retryRequiresProviderAndRetainsDraft() {
         val failed = ChatUiState(draft = "Prompt", phase = ChatPhase.ERROR)
         val blocked = ChatReducer.reduce(failed, ChatEvent.RetryRequested)
