@@ -25,4 +25,16 @@
     <string name="workspace_control_label">Your workspace. Your control.</string>
     <string name="providers">AI providers</string>
     <string name="search_conversations">Search conversations</string>
+    <string name="local_models_title">Local models</string>
+    <string name="hf_back">Back</string>
+    <string name="hf_repo_label">Hugging Face repository</string>
+    <string name="hf_revision_label">Revision or branch</string>
+    <string name="hf_token_label">Hugging Face read token (optional)</string>
+    <string name="hf_save_token">Save token</string>
+    <string name="hf_storage_note">Large GGUF files are stored in app-private storage. Check free space before downloading; model weights are not added to the Git repository.</string>
+    <string name="hf_model_settings">Local model settings</string>
+    <string name="hf_searching">Searching…</string>
+    <string name="hf_discover_gguf">Find GGUF files</string>
+    <string name="hf_download">Download</string>
+    <string name="hf_downloaded">Installed</string>
 </resources>
