@@ -66,7 +66,7 @@ class HuggingFaceApi(
                 val entry = array.optJSONObject(index) ?: continue
                 val path = entry.optString("path")
                 if (!path.endsWith(".gguf", ignoreCase = true)) continue
-                val size = entry.optLong("size", -1L).coerceAtLeast(0L)
+                val size = entry.optLong("size", -1L).takeIf { it >= 0L } ?: -1L
                 val sha256 = entry.optJSONObject("lfs")?.optString("sha256")?.takeIf {
                     it.matches(Regex("(?i)^[a-f0-9]{64}$"))
                 }
