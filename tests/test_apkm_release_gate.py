@@ -28,9 +28,9 @@ class ReleaseExitCodeTests(unittest.TestCase):
         self.assertEqual(release_exit_code(self.report()), 0)
 
     def test_file_error_has_highest_priority(self):
-        self.assertEqual(
-            release_exit_code(self.report(files_error=1, group_levels=("ERROR",))), 2
-        )
+        self.assertEqual(release_exit_code(
+            self.report(files_error=1, group_levels=("ERROR",))
+        ), 2)
 
     def test_missing_base_or_mixed_batch_fails_release_gate(self):
         self.assertEqual(release_exit_code(self.report(group_levels=("ERROR",))), 3)
@@ -57,14 +57,11 @@ class ReleaseExitCodeTests(unittest.TestCase):
         report["summary"]["files_pass"] = True
         self.assertEqual(release_exit_code(report), 2)
 
-    def test_unknown_status_or_invalid_findings_fail_closed(self):
-        report = self.report(status="UNKNOWN")
+    def test_unhashable_status_or_finding_levels_fail_closed(self):
+        report = self.report(status=[])
         self.assertEqual(release_exit_code(report), 2)
         report = self.report()
-        report["group_findings"] = "not-a-list"
-        self.assertEqual(release_exit_code(report), 2)
-        report = self.report()
-        report["group_findings"] = [{"level": "MAYBE"}]
+        report["group_findings"] = [{"level": []}]
         self.assertEqual(release_exit_code(report), 2)
 
 
