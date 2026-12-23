@@ -1,20 +1,27 @@
-# Chat+ Android application foundation
+# Chat+ Android application
 
-This is a first-party Android application module with the independent application ID `io.github.mojealterego.chatplus`.
+Independent Android application ID: `io.github.mojealterego.chatplus`.
 
-## Current implementation
+## Features in this source baseline
 
-- Native Android application module with Jetpack Compose.
-- Independent app label, vector mark and adaptive launcher icons.
-- Dark Chat+ design tokens and theme.
-- 13 string bundles: English plus ko, ms, nl, pl, pt, ru, sv, th, tr, uk, vi and zh.
-- A pure Kotlin UI reducer for empty, ready, loading, success and error states.
-- Late provider responses and failures are ignored when the UI is no longer loading.
-- Restored `LOADING` state becomes a visible error instead of leaving an endless spinner after process recreation.
-- The initial screen explicitly reports that no AI provider is configured; it does not invent model responses.
-- No network permission, provider key or credential is included in this initial shell.
+- Jetpack Compose application shell and Chat+ brand resources.
+- Reducer-driven chat UI states: EMPTY, READY, LOADING, SUCCESS and ERROR.
+- 13 localized resource bundles.
+- Local GGUF model catalogue backed by the Hugging Face Hub API.
+- Direct GGUF downloads through HTTPS and WorkManager.
+- Resumable HTTP Range downloads with retry and unique-work deduplication.
+- Expected file-size and optional Hub LFS SHA-256 verification before finalizing a model.
+- Encrypted optional Hugging Face read token using Android Keystore AES-GCM.
+- Persisted local runtime settings: context size, CPU threads, GPU layers, batch size, temperature, top-p, repeat penalty, mmap and mlock.
+- App-private model storage; model binaries are not committed to Git.
 
-The current draft is held by Compose `rememberSaveable` and Android saved-instance-state restoration. It is not yet stored in a database. Do not promise retention after force-stop, app data clearing, uninstall, or a device restart without a persistence layer. Offline-first durable history is a future implementation task.
+## Important implementation boundary
+
+The GGUF screen currently discovers and downloads model files and stores runtime configuration. It does **not** load or execute GGUF models yet. The llama.cpp native runtime, JNI/NDK integration, device-specific acceleration, tokenizer/chat-template handling and inference tests are still required. Runtime settings are persisted but are not yet consumed by an inference backend.
+
+Private or gated Hugging Face repositories require a user-provided read token and accepted model terms. Chat+ does not bypass repository access or model licenses.
+
+See [GGUF and Hugging Face architecture](../docs/models/gguf-huggingface.md).
 
 ## Build baseline
 
@@ -22,10 +29,12 @@ The current draft is held by Compose `rememberSaveable` and Android saved-instan
 - Gradle 9.6.0
 - Android SDK compile/target API 37
 - Java 17 or newer
-- AGP built-in Kotlin (AGP 9.4 default KGP 2.2.10)
-- Compose compiler Gradle plugin 2.2.10
+- Compose compiler plugin 2.2.10
 - Compose BOM 2026.09.00
 - Activity Compose 1.13.0
+- WorkManager 2.11.0
+- OkHttp 4.12.0
+- Lifecycle Runtime Compose 2.9.4
 
 AGP 9.4 requires Gradle 9.6, SDK Build Tools 36.0.0 and JDK 17. This environment has Java and Kotlin compiler but no Android SDK or Gradle installation, so APK assembly/device testing has not been claimed.
 
@@ -37,4 +46,4 @@ gradle wrapper --gradle-version 9.6.0
 ./gradlew :android:app:assembleDebug
 ```
 
-See the root README for Python audit, localization and Kotlin reducer checks.
+Run the repository's local checks with `bash tools/verify_chatplus.sh`.
