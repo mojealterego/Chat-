@@ -3,6 +3,7 @@ package io.github.mojealterego.chatplus.data.model
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
+import android.content.pm.ServiceInfo
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.work.BackoffPolicy
@@ -206,7 +207,12 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
             .setOnlyAlertOnce(true)
             .setProgress(0, 0, true)
             .build()
-        return ForegroundInfo(NOTIFICATION_ID, notification)
+        val serviceType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+        } else {
+            0
+        }
+        return ForegroundInfo(NOTIFICATION_ID, notification, serviceType)
     }
 
     private fun failure(message: String): Result = Result.failure(workDataOf(KEY_ERROR to message.take(240)))
