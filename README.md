@@ -17,11 +17,20 @@ Chat+ is an independent AI workspace. The repository is being built as a first-p
 
 The first-party Android module is under `android/app`. It includes an independent application ID, Jetpack Compose shell, reducer-driven UI states, Chat+ theme, vector/adaptive icons and 13 complete string bundles.
 
-The initial UI explicitly reports when no AI provider is connected and never fabricates model responses. Drafts currently use Compose saved state for supported activity/process recreation; durable database history, network provider adapters, retrieval and long-term memory are not implemented yet.
+The local-model manager can inspect GGUF files in Hugging Face repositories, resolve and pin a model revision, queue direct HTTPS downloads through WorkManager, resume partial files, verify expected size and optional LFS SHA-256, and store model weights in app-private storage. An optional Hugging Face read token is encrypted using Android Keystore. Local runtime settings are validated and persisted.
+
+**Inference is not yet implemented.** The GGUF files can be discovered and downloaded, but llama.cpp/llama.rn native runtime integration is still required before Chat+ can execute a local model. See [GGUF and Hugging Face architecture](docs/models/gguf-huggingface.md).
 
 ## Engineering validation
 
 - [Chat+ Android shell validation record](docs/validation/chatplus-shell-validation.md)
+
+Run local checks:
+
+```bash
+bash tools/verify_chatplus.sh
+python -m unittest discover -s tests -v
+```
 
 ## APK intake and audit
 
@@ -33,32 +42,4 @@ The supplied APK splits belong to package `com.openai.chatgpt`. Their binaries a
 - [Combined analysis](docs/apkm/all-batches-001-002.md)
 - [Part 002 validation evidence](docs/apkm/initial-batch-002-validation.md)
 
-### Tools
-
-- `tools/apkm_audit.py`: manifest, ZIP, ABI and signing-block structure.
-- `tools/apkm_resource_audit.py`: locale/density/ABI classification, resource and raster inspection.
-- `tools/apkm_release_gate.py`: fail-closed release-set completeness checks.
-- `tools/validate_android_strings.py`: Chat+ localization key, label and placeholder validation.
-- `tools/verify_chatplus.sh`: combined Python, XML/SVG and Kotlin state checks; runs Gradle build only when SDK and Gradle are available.
-
-Run all local quality checks:
-
-```bash
-bash tools/verify_chatplus.sh
-```
-
-Run Python tests alone:
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-Run the APK resource audit:
-
-```bash
-python tools/apkm_resource_audit.py path/to/split_config.*.apk --json report.json --markdown report.md
-```
-
-## Current limits
-
-The received third-party split batches do not include `base.apk`; no original installation set can be assembled from them. They also do not include source code or a signing configuration. Chat+ is built independently and must receive its own source, provider integrations, persistent storage, security controls, tests and signing pipeline.
+The received third-party split batches do not include `base.apk`; no original installation set can be assembled from them. They also do not include source code or a signing configuration.
