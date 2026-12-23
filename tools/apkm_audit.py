@@ -1,0 +1,449 @@
+#!/usr/bin/env python3
+"""Dependency-free static audit for Android APK split batches.
+
+This tool does not modify or re-sign APKs and does not claim cryptographic
+signature verification. Use Android SDK Build Tools (apksigner) for that.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import struct
+import zipfile
+from collections import Counter
+from dataclasses import asdict, dataclass, field
+from pathlib import Path, PurePosixPath
+from typing import Any
+
+APK_SIG_MAGIC = b"APK Sig Block 42"
+EXPECTED_ELF = {"x86": (1, 3), "x86_64": (2, 62), "armeabi-v7a": (1, 40),
+                "arm64-v8a": (2, 183), "riscv64": (2, 243)}
+MAX_APK_BYTES = 250 * 1024 * 1024
+MAX_ENTRY_BYTES = 100 * 1024 * 1024
+MAX_TOTAL_UNCOMPRESSED = 500 * 1024 * 1024
+MAX_COMPRESSION_RATIO = 250.0
+
+
+class AuditError(ValueError):
+    """Malformed or unsafe APK metadata."""
+
+
+@dataclass
+class Finding:
+    level: str
+    code: str
+    message: str
+
+
+@dataclass
+class ApkResult:
+    path: str
+    filename: str
+    size_bytes: int
+    sha256: str
+    package: str | None = None
+    split: str | None = None
+    split_types: str | None = None
+    version_code: int | str | None = None
+    min_sdk: int | str | None = None
+    has_code: bool | None = None
+    entry_count: int = 0
+    uncompressed_bytes: int = 0
+    signing_block_present: bool = False
+    signing_block_bytes: int | None = None
+    cert_stamp_sha256: str | None = None
+    native_abis: list[str] = field(default_factory=list)
+    native_library_count: int = 0
+    native_libraries: list[dict[str, Any]] = field(default_factory=list)
+    resources_arsc_present: bool = False
+    zip_integrity: str = "not_checked"
+    status: str = "ERROR"
+    findings: list[Finding] = field(default_factory=list)
+
+    def add(self, level: str, code: str, message: str) -> None:
+        self.findings.append(Finding(level, code, message))
+        if level == "ERROR":
+            self.status = "ERROR"
+        elif level == "WARN" and self.status == "PASS":
+            self.status = "WARN"
+
+
+def _u16(data: bytes, offset: int) -> int:
+    if offset < 0 or offset + 2 > len(data):
+        raise AuditError("AXML: truncated uint16")
+    return struct.unpack_from("<H", data, offset)[0]
+
+
+def _u32(data: bytes, offset: int) -> int:
+    if offset < 0 or offset + 4 > len(data):
+        raise AuditError("AXML: truncated uint32")
+    return struct.unpack_from("<I", data, offset)[0]
+
+
+def _decode_length8(data: bytes, offset: int) -> tuple[int, int]:
+    if offset >= len(data):
+        raise AuditError("AXML: truncated UTF-8 length")
+    first = data[offset]
+    if first & 0x80:
+        if offset + 1 >= len(data):
+            raise AuditError("AXML: truncated two-byte UTF-8 length")
+        return ((first & 0x7F) << 8) | data[offset + 1], 2
+    return first, 1
+
+
+def _decode_length16(data: bytes, offset: int) -> tuple[int, int]:
+    first = _u16(data, offset)
+    if first & 0x8000:
+        return ((first & 0x7FFF) << 16) | _u16(data, offset + 2), 4
+    return first, 2
+
+
+def _parse_string_pool(data: bytes, offset: int, chunk_size: int) -> list[str]:
+    header_size = _u16(data, offset + 2)
+    if header_size < 28 or chunk_size < header_size:
+        raise AuditError("AXML: invalid string-pool header")
+    count, flags = _u32(data, offset + 8), _u32(data, offset + 16)
+    strings_start = _u32(data, offset + 20)
+    chunk_end = offset + chunk_size
+    if offset + header_size + count * 4 > chunk_end or not header_size <= strings_start <= chunk_size:
+        raise AuditError("AXML: string-pool offsets out of bounds")
+    result = []
+    for index in range(count):
+        relative = _u32(data, offset + header_size + index * 4)
+        position = offset + strings_start + relative
+        if not offset <= position < chunk_end:
+            raise AuditError("AXML: string offset out of bounds")
+        if flags & 0x100:
+            _, first_size = _decode_length8(data, position)
+            position += first_size
+            byte_length, second_size = _decode_length8(data, position)
+            position += second_size
+            end = position + byte_length
+            if end > chunk_end:
+                raise AuditError("AXML: UTF-8 string exceeds chunk")
+            result.append(data[position:end].decode("utf-8", errors="strict"))
+        else:
+            char_length, length_size = _decode_length16(data, position)
+            position += length_size
+            end = position + char_length * 2
+            if end > chunk_end:
+                raise AuditError("AXML: UTF-16 string exceeds chunk")
+            result.append(data[position:end].decode("utf-16le", errors="strict"))
+    return result
+
+
+def parse_binary_manifest(data: bytes) -> list[tuple[str, dict[str, Any]]]:
+    """Parse start-element attributes from Android binary XML."""
+    if len(data) < 8 or _u16(data, 0) != 0x0003:
+        raise AuditError("AndroidManifest.xml is not Android binary XML")
+    declared_size = _u32(data, 4)
+    if not 8 <= declared_size <= len(data):
+        raise AuditError("AXML: invalid document size")
+    strings: list[str] = []
+    elements: list[tuple[str, dict[str, Any]]] = []
+    offset = _u16(data, 2)
+    if not 8 <= offset <= declared_size:
+        raise AuditError("AXML: invalid document header size")
+
+    while offset < declared_size:
+        if offset + 8 > declared_size:
+            raise AuditError("AXML: truncated chunk header")
+        chunk_type, header_size, chunk_size = _u16(data, offset), _u16(data, offset + 2), _u32(data, offset + 4)
+        if header_size < 8 or chunk_size < header_size or offset + chunk_size > declared_size:
+            raise AuditError("AXML: malformed chunk boundaries")
+        if chunk_type == 0x0001:
+            strings = _parse_string_pool(data, offset, chunk_size)
+        elif chunk_type == 0x0102:
+            ext = offset + header_size
+            if ext + 20 > offset + chunk_size:
+                raise AuditError("AXML: truncated start-element extension")
+            name_index = _u32(data, ext + 4)
+            if name_index >= len(strings):
+                raise AuditError("AXML: element name index outside string pool")
+            attr_start, attr_size, attr_count = _u16(data, ext + 8), _u16(data, ext + 10), _u16(data, ext + 12)
+            attr_base = ext + attr_start
+            if attr_size < 20 or attr_base + attr_count * attr_size > offset + chunk_size:
+                raise AuditError("AXML: malformed attribute table")
+            attrs: dict[str, Any] = {}
+            for index in range(attr_count):
+                attr = attr_base + index * attr_size
+                attr_name_index, raw_index = _u32(data, attr + 4), _u32(data, attr + 8)
+                value_type, value_data = data[attr + 15], _u32(data, attr + 16)
+                if attr_name_index >= len(strings):
+                    raise AuditError("AXML: attribute name index outside string pool")
+                if raw_index != 0xFFFFFFFF:
+                    if raw_index >= len(strings):
+                        raise AuditError("AXML: raw value index outside string pool")
+                    value: Any = strings[raw_index]
+                elif value_type == 0x03:
+                    if value_data >= len(strings):
+                        raise AuditError("AXML: typed string index outside string pool")
+                    value = strings[value_data]
+                elif value_type == 0x10:
+                    value = value_data
+                elif value_type == 0x11:
+                    value = hex(value_data)
+                elif value_type == 0x12:
+                    value = bool(value_data)
+                else:
+                    value = {"type": value_type, "data": value_data}
+                attrs[strings[attr_name_index]] = value
+            elements.append((strings[name_index], attrs))
+        offset += chunk_size
+    if offset != declared_size:
+        raise AuditError("AXML: chunks do not end at declared document size")
+    return elements
+
+
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _signing_block(data: bytes, cd_offset: int) -> tuple[bool, int | None]:
+    magic_start = cd_offset - len(APK_SIG_MAGIC)
+    size_offset = magic_start - 8
+    if size_offset < 8 or data[magic_start:cd_offset] != APK_SIG_MAGIC:
+        return False, None
+    trailing_size = struct.unpack_from("<Q", data, size_offset)[0]
+    start = cd_offset - trailing_size - 8
+    if start < 0 or start + 8 > size_offset:
+        raise AuditError("APK signing block has invalid bounds")
+    if struct.unpack_from("<Q", data, start)[0] != trailing_size:
+        raise AuditError("APK signing block size fields do not match")
+    return True, trailing_size + 8
+
+
+def _parse_elf(data: bytes, abi: str, path: str) -> dict[str, Any]:
+    if len(data) < 20 or data[:4] != b"\x7fELF":
+        raise AuditError(f"{path}: missing or truncated ELF header")
+    elf_class, endian = data[4], data[5]
+    if elf_class not in (1, 2) or endian not in (1, 2):
+        raise AuditError(f"{path}: invalid ELF class or byte order")
+    machine = struct.unpack_from("<H" if endian == 1 else ">H", data, 18)[0]
+    expected = EXPECTED_ELF.get(abi)
+    if expected and (elf_class, machine) != expected:
+        raise AuditError(f"{path}: ELF ABI mismatch: got {elf_class}/{machine}, expected {expected}")
+    return {"path": path, "size_bytes": len(data), "elf_class": 32 if elf_class == 1 else 64,
+            "machine": machine, "abi": abi}
+
+
+def _manifest_summary(data: bytes) -> dict[str, Any]:
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    for name, attrs in parse_binary_manifest(data):
+        grouped.setdefault(name, []).append(attrs)
+    if not grouped.get("manifest"):
+        raise AuditError("AndroidManifest.xml has no manifest root element")
+    root = grouped["manifest"][0]
+    sdk, app = (grouped.get("uses-sdk") or [{}])[0], (grouped.get("application") or [{}])[0]
+    return {"package": root.get("package"), "split": root.get("split"),
+            "split_types": root.get("splitTypes"), "version_code": root.get("versionCode"),
+            "min_sdk": sdk.get("minSdkVersion"), "has_code": app.get("hasCode")}
+
+
+def audit_apk(path: Path) -> ApkResult:
+    if not path.is_file():
+        raise AuditError(f"Not a regular file: {path}")
+    size = path.stat().st_size
+    result = ApkResult(path=path.name, filename=path.name, size_bytes=size,
+                       sha256=_sha256_file(path), status="PASS")
+    if size > MAX_APK_BYTES:
+        result.add("ERROR", "apk_too_large", "APK exceeds size safety limit")
+        return result
+    try:
+        raw = path.read_bytes()
+        with zipfile.ZipFile(path, "r") as archive:
+            infos = archive.infolist()
+            result.entry_count = len(infos)
+            names = [entry.filename for entry in infos]
+            duplicates = sorted(name for name, count in Counter(names).items() if count > 1)
+            if duplicates:
+                result.add("ERROR", "duplicate_zip_entries", f"Duplicate ZIP paths: {duplicates[:5]}")
+            total = 0
+            for info in infos:
+                member = PurePosixPath(info.filename)
+                if member.is_absolute() or ".." in member.parts or "\\" in info.filename:
+                    result.add("ERROR", "unsafe_zip_path", f"Unsafe ZIP path: {info.filename}")
+                if info.flag_bits & 1:
+                    result.add("ERROR", "encrypted_entry", f"Encrypted ZIP entry: {info.filename}")
+                if info.file_size > MAX_ENTRY_BYTES:
+                    result.add("ERROR", "entry_too_large", f"Entry too large: {info.filename}")
+                total += info.file_size
+                if info.compress_size == 0 and info.file_size:
+                    result.add("ERROR", "invalid_compression_size", f"Invalid compressed size: {info.filename}")
+                elif info.compress_size and info.file_size / info.compress_size > MAX_COMPRESSION_RATIO:
+                    result.add("WARN", "high_compression_ratio", f"High compression ratio: {info.filename}")
+            result.uncompressed_bytes = total
+            if total > MAX_TOTAL_UNCOMPRESSED:
+                result.add("ERROR", "archive_too_large", "Uncompressed archive exceeds safety limit")
+            bad_entry = archive.testzip()
+            if bad_entry:
+                result.add("ERROR", "zip_crc_failure", f"CRC failure in {bad_entry}")
+            else:
+                result.zip_integrity = "ok"
+
+            file_set = set(names)
+            if "AndroidManifest.xml" not in file_set:
+                result.add("ERROR", "manifest_missing", "AndroidManifest.xml is missing")
+            else:
+                meta = _manifest_summary(archive.read("AndroidManifest.xml"))
+                result.package, result.split, result.split_types = meta["package"], meta["split"], meta["split_types"]
+                result.version_code, result.min_sdk, result.has_code = meta["version_code"], meta["min_sdk"], meta["has_code"]
+                if not result.package or not result.split:
+                    result.add("ERROR", "split_manifest_incomplete", "Manifest lacks package or split identity")
+            result.resources_arsc_present = "resources.arsc" in file_set
+
+            stamp = archive.read("stamp-cert-sha256") if "stamp-cert-sha256" in file_set else None
+            if stamp is None:
+                result.add("WARN", "cert_stamp_missing", "stamp-cert-sha256 is absent")
+            elif len(stamp) != 32:
+                result.add("ERROR", "cert_stamp_invalid_length", f"Certificate stamp length is {len(stamp)}, expected 32")
+            else:
+                result.cert_stamp_sha256 = stamp.hex()
+
+            native = [name for name in names if name.startswith("lib/") and name.endswith(".so")]
+            result.native_abis = sorted({name.split("/", 2)[1] for name in native if len(name.split("/")) >= 3})
+            result.native_library_count = len(native)
+            for name in native:
+                parts = name.split("/")
+                if len(parts) != 3:
+                    result.add("ERROR", "native_path_invalid", f"Unexpected native path: {name}")
+                    continue
+                try:
+                    result.native_libraries.append(_parse_elf(archive.read(name), parts[1], name))
+                except AuditError as exc:
+                    result.add("ERROR", "elf_invalid", str(exc))
+            if result.has_code is False and any(name.endswith(".dex") for name in names):
+                result.add("WARN", "dex_in_code_free_split", "hasCode=false split contains DEX")
+            if result.split:
+                suffix = path.stem.removeprefix("split_config.")
+                expected_split = f"config.{suffix}"
+                if result.split != expected_split:
+                    result.add("WARN", "filename_split_mismatch", f"Filename implies {expected_split}, manifest says {result.split}")
+
+            result.signing_block_present, result.signing_block_bytes = _signing_block(raw, archive.start_dir)
+            if not result.signing_block_present:
+                result.add("WARN", "signing_block_missing", "APK v2/v3 signing block was not detected")
+            if result.status == "PASS":
+                result.add("INFO", "apk_valid", "ZIP and static APK structure validated")
+    except (zipfile.BadZipFile, OSError, struct.error, UnicodeError, AuditError) as exc:
+        result.add("ERROR", "apk_parse_error", str(exc))
+    return result
+
+
+def audit_batch(paths: list[Path]) -> dict[str, Any]:
+    results = [audit_apk(path) for path in paths]
+    packages = sorted({r.package for r in results if r.package})
+    versions = sorted({str(r.version_code) for r in results if r.version_code is not None})
+    sdks = sorted({str(r.min_sdk) for r in results if r.min_sdk is not None})
+    stamps = sorted({r.cert_stamp_sha256 for r in results if r.cert_stamp_sha256})
+    splits = sorted({r.split for r in results if r.split})
+    abis = sorted({abi for r in results for abi in r.native_abis})
+    libraries: dict[str, set[str]] = {}
+    for result in results:
+        for lib in result.native_libraries:
+            libraries.setdefault(lib["abi"], set()).add(PurePosixPath(lib["path"]).name)
+    abi_match = None
+    if "x86" in libraries and "x86_64" in libraries:
+        abi_match = libraries["x86"] == libraries["x86_64"]
+
+    group: list[Finding] = []
+    if any(r.package for r in results) and not any(r.split == "base" or r.filename == "base.apk" for r in results):
+        group.append(Finding("ERROR", "base_apk_missing", "No base.apk was supplied; the split set is not independently installable"))
+    if len(packages) > 1:
+        group.append(Finding("ERROR", "mixed_packages", f"Multiple package IDs: {packages}"))
+    if len(versions) > 1:
+        group.append(Finding("ERROR", "mixed_versions", f"Multiple version codes: {versions}"))
+    if len(stamps) > 1:
+        group.append(Finding("ERROR", "mixed_certificate_stamps", "Certificate stamp hashes differ"))
+    if abi_match is False:
+        group.append(Finding("WARN", "abi_library_sets_differ", "x86 and x86_64 library filename sets differ"))
+    if not group:
+        group.append(Finding("INFO", "batch_consistent", "No cross-file identity mismatch detected"))
+
+    all_pass = all(r.status == "PASS" for r in results)
+    has_group_error = any(f.level == "ERROR" for f in group)
+    return {
+        "schema_version": 1,
+        "summary": {
+            "file_count": len(results),
+            "files_pass": sum(r.status == "PASS" for r in results),
+            "files_warn": sum(r.status == "WARN" for r in results),
+            "files_error": sum(r.status == "ERROR" for r in results),
+            "packages": packages, "version_codes": versions, "min_sdk_versions": sdks,
+            "certificate_stamp_sha256": stamps, "split_names": splits, "native_abis": abis,
+            "x86_x86_64_library_sets_match": abi_match,
+            "batch_status": "INCOMPLETE" if has_group_error else ("PASS" if all_pass else "REVIEW"),
+        },
+        "group_findings": [asdict(f) for f in group],
+        "files": [asdict(r) for r in results],
+    }
+
+
+def render_markdown(report: dict[str, Any]) -> str:
+    s = report["summary"]
+    lines = [
+        "# APK split batch audit", "",
+        "Static integrity and metadata audit. Does not patch, re-sign, or cryptographically verify APK signatures.", "",
+        "## Summary", "",
+        f"- Files: **{s['file_count']}**",
+        f"- Individual files: **{s['files_pass']} PASS / {s['files_warn']} WARN / {s['files_error']} ERROR**",
+        f"- Package(s): {', '.join(s['packages']) or 'unknown'}",
+        f"- Version code(s): {', '.join(s['version_codes']) or 'unknown'}",
+        f"- minSdkVersion(s): {', '.join(s['min_sdk_versions']) or 'unknown'}",
+        f"- Native ABI(s): {', '.join(s['native_abis']) or 'none'}",
+        f"- x86/x86_64 library filename sets match: **{s['x86_x86_64_library_sets_match']}**",
+        f"- Batch status: **{s['batch_status']}**", "", "## Cross-file findings", "",
+    ]
+    for finding in report["group_findings"]:
+        lines.append(f"- **{finding['level']} {finding['code']}** - {finding['message']}")
+    lines += ["", "## Per-file results", "", "| File | Size | Status | Split | Libraries | SHA-256 |", "|---|---:|---|---|---:|---|"]
+    for item in report["files"]:
+        lines.append(f"| {item['filename']} | {item['size_bytes']:,} B | {item['status']} | {item['split'] or 'unknown'} | {item['native_library_count']} | {item['sha256']} |")
+    lines += ["", "## Native library inventory", "", "| ABI | ELF class | Count | Libraries |", "|---|---:|---:|---|"]
+    inventory: dict[str, dict[str, Any]] = {}
+    for item in report["files"]:
+        for lib in item["native_libraries"]:
+            entry = inventory.setdefault(lib["abi"], {"class": lib["elf_class"], "names": []})
+            entry["names"].append(PurePosixPath(lib["path"]).name)
+    for abi, entry in sorted(inventory.items()):
+        names = ", ".join(sorted(set(entry["names"])))
+        lines.append(f"| {abi} | {entry['class']}-bit | {len(set(entry['names']))} | {names} |")
+    lines += ["", "## Integrity notes", ""]
+    for item in report["files"]:
+        for finding in item["findings"]:
+            if finding["level"] != "INFO":
+                lines.append(f"- {item['filename']} - **{finding['level']} {finding['code']}**: {finding['message']}")
+    lines += [
+        "", "## Handling decision", "",
+        "Original APK bytes are retained unchanged. These are compiled delivery artifacts, not source projects. Binary changes require rebuilding and signing the complete compatible APK set with an authorized signing identity. The missing base APK prevents assembly and installation validation.", "",
+        "Use Android SDK Build Tools: apksigner verify --verbose --print-certs path/to.apk for cryptographic signature verification.", "",
+    ]
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("apks", nargs="+", type=Path, help="APK files to audit")
+    parser.add_argument("--json", dest="json_path", type=Path, help="Write machine-readable report")
+    parser.add_argument("--markdown", dest="markdown_path", type=Path, help="Write Markdown report")
+    args = parser.parse_args(argv)
+    report = audit_batch(args.apks)
+    payload = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
+    if args.json_path:
+        args.json_path.parent.mkdir(parents=True, exist_ok=True)
+        args.json_path.write_text(payload, encoding="utf-8")
+    if args.markdown_path:
+        args.markdown_path.parent.mkdir(parents=True, exist_ok=True)
+        args.markdown_path.write_text(render_markdown(report), encoding="utf-8")
+    if not args.json_path and not args.markdown_path:
+        print(payload, end="")
+    return 1 if report["summary"]["files_error"] else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
