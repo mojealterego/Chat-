@@ -171,7 +171,7 @@ fun LocalModelsScreen(onBack: () -> Unit) {
         }
 
         if (files.isNotEmpty()) {
-            Text("GGUF files · \${files.size}", style = MaterialTheme.typography.titleMedium)
+            Text("GGUF files · ${files.size}", style = MaterialTheme.typography.titleMedium)
             files.forEach { file ->
                 GgufDownloadCard(
                     repositoryId = repositoryId.trim(),
@@ -221,7 +221,7 @@ fun LocalModelsScreen(onBack: () -> Unit) {
         }
 
         if (installedModels.isNotEmpty()) {
-            Text("Installed models · \${installedModels.size}", style = MaterialTheme.typography.titleMedium)
+            Text("Installed models · ${installedModels.size}", style = MaterialTheme.typography.titleMedium)
             installedModels.forEach { model ->
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
@@ -263,7 +263,7 @@ private fun GgufDownloadCard(repositoryId: String, revision: String, file: GgufF
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
             Text(file.fileName, style = MaterialTheme.typography.titleSmall)
             Text(
-                "\${file.quantization} · \${ModelSizeFormatter.format(file.sizeBytes)}",
+                "${file.quantization} · ${ModelSizeFormatter.format(file.sizeBytes)}",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
