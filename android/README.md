@@ -13,7 +13,7 @@ Independent Android application ID: `io.github.mojealterego.chatplus`.
 - Expected file-size and optional Hub LFS SHA-256 verification before finalizing a model.
 - Encrypted optional Hugging Face read token using Android Keystore AES-GCM.
 - Persisted local runtime settings: context size, CPU threads, GPU layers, batch size, temperature, top-p, repeat penalty, mmap and mlock.
-- App-private model storage; model binaries are not committed to Git.
+- App-specific model storage (`getExternalFilesDir("models")`, with internal fallback); model binaries are not committed to Git.
 
 ## Important implementation boundary
 
