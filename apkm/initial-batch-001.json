@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "batch": "initial-batch-001",
+  "package": "com.openai.chatgpt",
+  "version_code": 2632129,
+  "min_sdk": 32,
+  "certificate_stamp_sha256": "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+  "individual_status": {
+    "pass": 10,
+    "warn": 0,
+    "error": 0
+  },
+  "batch_status": "INCOMPLETE",
+  "batch_findings": [
+    {
+      "level": "ERROR",
+      "code": "base_apk_missing",
+      "message": "No base.apk was supplied; the split set is not independently installable."
+    }
+  ],
+  "files": [
+    {
+      "filename": "split_config.tr.apk",
+      "size_bytes": 798930,
+      "split": "config.tr",
+      "native_library_count": 0,
+      "sha256": "992366e047e138ffc39fac00baee4a661f57d12ff19dc919241032757e012905"
+    },
+    {
+      "filename": "split_config.tvdpi.apk",
+      "size_bytes": 387409,
+      "split": "config.tvdpi",
+      "native_library_count": 0,
+      "sha256": "cc732907faef5b6baa7f46d2a43d3f80b6f0aa9674998b4228003a1cc29450d6"
+    },
+    {
+      "filename": "split_config.uk.apk",
+      "size_bytes": 1061074,
+      "split": "config.uk",
+      "native_library_count": 0,
+      "sha256": "e34f1569301caaf1050ffc945bd7f10666a0a5032bbcf57136522d70ca871bf8"
+    },
+    {
+      "filename": "split_config.vi.apk",
+      "size_bytes": 884946,
+      "split": "config.vi",
+      "native_library_count": 0,
+      "sha256": "725adb2b0d669f692dfb8a2cd5eae33cb39efbe4189a8fd887d038dad13d611c"
+    },
+    {
+      "filename": "split_config.x86.apk",
+      "size_bytes": 21169137,
+      "split": "config.x86",
+      "native_library_count": 11,
+      "abi": "x86",
+      "elf_class": 32,
+      "elf_machine": 3,
+      "sha256": "8c99e2791b859150481191aeda04c1cb9c17d760192e285c0e79033aa04c17ac"
+    },
+    {
+      "filename": "split_config.x86_64.apk",
+      "size_bytes": 20091922,
+      "split": "config.x86_64",
+      "native_library_count": 11,
+      "abi": "x86_64",
+      "elf_class": 64,
+      "elf_machine": 62,
+      "sha256": "bf673b29268336025561d7da861d5848563447754cdcadc1c51427df51e9dba9"
+    },
+    {
+      "filename": "split_config.xhdpi.apk",
+      "size_bytes": 395068,
+      "split": "config.xhdpi",
+      "native_library_count": 0,
+      "sha256": "e2f7fa5a50a9737dcdebbe87f93a1136e5a922db872611491e78a46ca2f16fec"
+    },
+    {
+      "filename": "split_config.xxhdpi.apk",
+      "size_bytes": 456633,
+      "split": "config.xxhdpi",
+      "native_library_count": 0,
+      "sha256": "07eaa61176ef3271ca84ab4de360e3a9aa9ed0a7ee491823b6e444ef99add1d0"
+    },
+    {
+      "filename": "split_config.xxxhdpi.apk",
+      "size_bytes": 952352,
+      "split": "config.xxxhdpi",
+      "native_library_count": 0,
+      "sha256": "7c860c9fb39a250c3f8ec92ed9502c7f4d930b59d520269868d2b6dd0401c969"
+    },
+    {
+      "filename": "split_config.zh.apk",
+      "size_bytes": 1749202,
+      "split": "config.zh",
+      "native_library_count": 0,
+      "sha256": "bd27af4ba7296cc98176f6945b528f0d50d7fd0b6619bf44b8fede16614ac665"
+    }
+  ],
+  "native_library_filenames_match_across_x86_and_x86_64": true,
+  "signature_note": "All ten splits have the same 32-byte stamp-cert-sha256 value and structurally valid APK signing-block size fields. This is not a cryptographic signature verification result.",
+  "binary_modification": "None. Original input APK bytes were preserved."
+}
