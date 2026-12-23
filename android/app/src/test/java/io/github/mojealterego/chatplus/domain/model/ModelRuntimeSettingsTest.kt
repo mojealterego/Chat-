@@ -36,6 +36,13 @@ class ModelRuntimeSettingsTest {
     }
 
     @Test
+    fun allBuiltInPresetsPassValidation() {
+        ModelRuntimePreset.values().forEach { preset ->
+            assertTrue("$preset must produce valid settings", preset.createSettings().validate().isEmpty())
+        }
+    }
+
+    @Test
     fun normalizedSettingsStayInsideSupportedRanges() {
         val normalized = ModelRuntimeSettings(
             contextSize = 999_999,
