@@ -6,9 +6,14 @@ import java.io.File
 import java.security.MessageDigest
 
 object ModelStorage {
-    fun root(context: Context): File =
-        context.applicationContext.getExternalFilesDir("models")
-            ?: File(context.applicationContext.filesDir, "models")
+    fun root(context: Context): File {
+        val app = context.applicationContext
+        val external = app.getExternalFilesDir("models")
+        if (external != null && (external.isDirectory || external.mkdirs())) return external
+        return File(app.filesDir, "models").apply {
+            if (!exists() && !mkdirs()) throw IllegalStateException("Cannot create private model storage.")
+        }
+    }
 
     fun repositoryDirectory(context: Context, repositoryId: String): File {
         require(HfRepoId.isValid(repositoryId))
@@ -20,12 +25,9 @@ object ModelStorage {
         return File(root(context), "$safeName-$digest")
     }
 
-    fun installedFiles(context: Context): List<File> {
-        val directory = root(context)
-        if (!directory.exists()) return emptyList()
-        return directory.walkTopDown()
+    fun installedFiles(context: Context): List<File> =
+        root(context).walkTopDown()
             .filter { it.isFile && it.extension.equals("gguf", ignoreCase = true) }
             .sortedBy { it.name.lowercase() }
             .toList()
-    }
 }
