@@ -18,13 +18,13 @@ All 13 locale bundles were fetched from the current GitHub `main` branch. Each c
 | Python regression tests | 14/14 PASS (prior shell baseline) | APK split audits and localization contract |
 | Locale key parity | 13/13 PASS | 37 unique string keys per bundle |
 | Chat reducer smoke test | 19 assertions PASS (prior shell baseline) | Chat UI state transitions |
-| GGUF model/settings smoke test | 14 assertions PASS | Repository ID validation, GGUF paths, quantization, SHA metadata, size formatting and settings validation |
+| GGUF model/settings smoke test | 15 assertions PASS | Repository ID validation, GGUF paths, quantization, SHA metadata, size formatting and settings validation |
 | GGUF download policy smoke test | 8 assertions PASS | HTTP Range resume/restart/reject, storage calculation and expected size |
 | Android Gradle/JUnit tests | NOT RUN | Gradle and Android SDK are unavailable in this environment |
 | Android APK assembly | NOT RUN | Gradle and Android SDK are unavailable in this environment |
 | Device/emulator download test | NOT RUN | No assembled APK or emulator available |
 
-The new JUnit tests are committed but have not been executed through Gradle. The 14-assertion GGUF domain smoke test and 8-assertion download-policy smoke test were compiled and executed locally with kotlinc. These checks do not prove that the Android application module compiles.
+The new JUnit tests are committed but have not been executed through Gradle. The 15-assertion GGUF domain smoke test and 8-assertion download-policy smoke test were compiled and executed locally with kotlinc. These checks do not prove that the Android application module compiles.
 
 ## Android toolchain
 
