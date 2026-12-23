@@ -11,7 +11,7 @@ object ModelStorage {
         val external = app.getExternalFilesDir("models")
         if (external != null && (external.isDirectory || external.mkdirs())) return external
         return File(app.filesDir, "models").apply {
-            if (!exists() && !mkdirs()) throw IllegalStateException("Cannot create private model storage.")
+            if (!exists()) mkdirs()
         }
     }
 
