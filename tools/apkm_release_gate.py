@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Release gate for APK split batches.
+"""Fail-closed release gate for Android APK split batches.
 
 Exit codes:
   0: every APK and the complete split batch pass
   1: review required (warnings only)
-  2: one or more APKs are structurally invalid
+  2: invalid APK(s) or malformed/inconsistent audit report
   3: individual APKs pass, but the batch is incomplete or inconsistent
 """
 from __future__ import annotations
@@ -19,19 +19,48 @@ try:
 except ImportError:
     from apkm_audit import audit_batch, render_markdown
 
+REQUIRED_SUMMARY_FIELDS = {
+    "file_count", "files_pass", "files_warn", "files_error", "batch_status"
+}
+VALID_BATCH_STATUSES = {"PASS", "REVIEW", "INCOMPLETE"}
+
 
 def release_exit_code(report: dict[str, Any]) -> int:
-    """Return a non-zero status for invalid files or invalid release sets."""
-    summary = report.get("summary", {})
-    if int(summary.get("files_error", 0)) > 0:
+    """Fail closed when the audit report is malformed or internally inconsistent."""
+    if not isinstance(report, dict):
         return 2
-    findings = report.get("group_findings", [])
-    if any(item.get("level") == "ERROR" for item in findings):
+
+    summary = report.get("summary")
+    findings = report.get("group_findings")
+    if not isinstance(summary, dict) or not REQUIRED_SUMMARY_FIELDS.issubset(summary):
+        return 2
+    if not isinstance(findings, list):
+        return 2
+
+    counts = [summary.get(key) for key in ("file_count", "files_pass", "files_warn", "files_error")]
+    if any(type(value) is not int or value < 0 for value in counts):
+        return 2
+    file_count, files_pass, files_warn, files_error = counts
+    if file_count == 0 or files_pass + files_warn + files_error != file_count:
+        return 2
+
+    batch_status = summary.get("batch_status")
+    if batch_status not in VALID_BATCH_STATUSES:
+        return 2
+    if any(not isinstance(item, dict) or item.get("level") not in {"INFO", "WARN", "ERROR"}
+           for item in findings):
+        return 2
+
+    if files_error > 0:
+        return 2
+    if batch_status == "INCOMPLETE" or any(item["level"] == "ERROR" for item in findings):
         return 3
-    if int(summary.get("files_warn", 0)) > 0 or any(
-        item.get("level") == "WARN" for item in findings
+    if batch_status == "REVIEW" or files_warn > 0 or any(
+        item["level"] == "WARN" for item in findings
     ):
         return 1
+    if batch_status != "PASS":
+        return 2
     return 0
 
 
@@ -43,6 +72,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     report = audit_batch(args.apks)
     payload = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
+
     if args.json_path:
         args.json_path.parent.mkdir(parents=True, exist_ok=True)
         args.json_path.write_text(payload, encoding="utf-8")
