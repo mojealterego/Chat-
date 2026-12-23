@@ -43,6 +43,13 @@ class GgufModelTest {
     }
 
     @Test
+    fun preservesUnknownHubFileSize() {
+        val file = GgufFile.fromHub("model.gguf", -1L, null)
+        assertEquals(-1L, file.sizeBytes)
+        assertEquals("Unknown size", ModelSizeFormatter.format(file.sizeBytes))
+    }
+
+    @Test
     fun formatsModelSizes() {
         assertEquals("0 B", ModelSizeFormatter.format(0L))
         assertEquals("1.00 KB", ModelSizeFormatter.format(1024L))
