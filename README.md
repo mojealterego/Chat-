@@ -26,20 +26,34 @@ docs/apkm/
 
 tools/
   apkm_audit.py
+  apkm_release_gate.py
 
 tests/
   test_apkm_audit.py
+  test_apkm_release_gate.py
 ```
 
-## Audit the next batch
+## Audit and release-gate commands
 
-Python 3.11+; the tool uses only the standard library.
+Python 3.11+.
+
+Run a static audit and emit both reports:
 
 ```bash
 python tools/apkm_audit.py path/to/split_config.*.apk \
   --json apkm/batch-002.json \
   --markdown docs/apkm/batch-002.md
 ```
+
+Run the strict release gate. Unlike the informational audit, this exits non-zero when the complete split set is missing its base APK or contains mismatched identities:
+
+```bash
+python tools/apkm_release_gate.py path/to/split_config.*.apk \
+  --json apkm/batch-002.json \
+  --markdown docs/apkm/batch-002.md
+```
+
+Exit codes: `0` = complete clean batch, `1` = warnings/review, `2` = invalid APK file(s), `3` = incomplete or inconsistent batch.
 
 Run regression tests:
 
