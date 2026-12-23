@@ -1,0 +1,53 @@
+package io.github.mojealterego.chatplus.domain.model
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class ModelDownloadPolicyTest {
+    @Test
+    fun resumesOnlyWhenContentRangeStartsAtExistingOffset() {
+        assertEquals(
+            ResumeDecision.Append(4096L),
+            ModelDownloadPolicy.decideResume(4096L, 206, "bytes 4096-8191/8192")
+        )
+    }
+
+    @Test
+    fun restartsWhenServerIgnoresRange() {
+        assertEquals(
+            ResumeDecision.Restart,
+            ModelDownloadPolicy.decideResume(4096L, 200, null)
+        )
+    }
+
+    @Test
+    fun acceptsNormalFullResponseFromZeroOffset() {
+        assertEquals(
+            ResumeDecision.Append(0L),
+            ModelDownloadPolicy.decideResume(0L, 200, null)
+        )
+    }
+
+    @Test
+    fun rejectsMismatchedRangeAndUnexpectedStatus() {
+        assertTrue(ModelDownloadPolicy.decideResume(4096L, 206, "bytes 0-8191/8192") is ResumeDecision.Reject)
+        assertTrue(ModelDownloadPolicy.decideResume(4096L, 500, null) is ResumeDecision.Reject)
+        assertTrue(ModelDownloadPolicy.decideResume(-1L, 200, null) is ResumeDecision.Reject)
+    }
+
+    @Test
+    fun checksRemainingStorageNotWholeModelSize() {
+        assertTrue(ModelDownloadPolicy.hasEnoughStorage(4096L, 8192L, 4096L))
+        assertFalse(ModelDownloadPolicy.hasEnoughStorage(4095L, 8192L, 4096L))
+        assertFalse(ModelDownloadPolicy.hasEnoughStorage(8192L, 4096L, 4097L))
+    }
+
+    @Test
+    fun verifiesExpectedSizeWhenHubProvidesIt() {
+        assertTrue(ModelDownloadPolicy.isExpectedSize(0L, 1024L))
+        assertTrue(ModelDownloadPolicy.isExpectedSize(1024L, 1024L))
+        assertFalse(ModelDownloadPolicy.isExpectedSize(1024L, 1023L))
+    }
+}
