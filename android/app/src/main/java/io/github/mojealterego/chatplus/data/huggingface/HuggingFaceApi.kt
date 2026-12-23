@@ -126,9 +126,12 @@ class HuggingFaceApi(
 
     private fun parseNextLink(header: String?): HttpUrl? {
         if (header.isNullOrBlank()) return null
-        val next = header.split(',').firstOrNull { it.contains("rel=\"next\"") } ?: return null
+        val next = header.split(',').firstOrNull {
+            it.contains("rel=\"next\"", ignoreCase = true) || it.contains("rel=next", ignoreCase = true)
+        } ?: return null
         val rawUrl = Regex("<([^>]+)>").find(next)?.groupValues?.getOrNull(1) ?: return null
-        val parsed = rawUrl.toHttpUrlOrNull() ?: return null
+        val absoluteUrl = if (rawUrl.startsWith("/")) "https://huggingface.co$rawUrl" else rawUrl
+        val parsed = absoluteUrl.toHttpUrlOrNull() ?: return null
         if (parsed.scheme != "https" || parsed.host != "huggingface.co") {
             throw IOException("Hugging Face returned an unsafe pagination URL.")
         }
