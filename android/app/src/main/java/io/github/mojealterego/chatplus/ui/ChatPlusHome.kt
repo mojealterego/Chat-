@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -39,9 +38,12 @@ import io.github.mojealterego.chatplus.domain.chat.ChatPhase
 import io.github.mojealterego.chatplus.domain.chat.ChatReducer
 import io.github.mojealterego.chatplus.domain.chat.ChatUiState
 
+private const val SAVED_STATE_VERSION = "1"
+
 private val ChatUiStateSaver = listSaver<ChatUiState, String>(
     save = {
         listOf(
+            SAVED_STATE_VERSION,
             it.draft,
             it.phase.name,
             it.message.orEmpty(),
@@ -50,13 +52,28 @@ private val ChatUiStateSaver = listSaver<ChatUiState, String>(
         )
     },
     restore = { saved ->
-        ChatUiState(
-            draft = saved[0],
-            phase = ChatPhase.valueOf(saved[1]),
-            message = saved[2].ifBlank { null },
-            response = saved[3].ifBlank { null },
-            providerConnected = saved[4].toBoolean()
-        )
+        val version = saved.getOrNull(0)
+        if (version != SAVED_STATE_VERSION) {
+            ChatUiState()
+        } else {
+            val restoredPhase = saved.getOrNull(2)
+                ?.let { runCatching { ChatPhase.valueOf(it) }.getOrNull() }
+                ?: ChatPhase.EMPTY
+            val draft = saved.getOrNull(1).orEmpty()
+            val wasLoading = restoredPhase == ChatPhase.LOADING
+
+            ChatUiState(
+                draft = draft,
+                phase = if (wasLoading) ChatPhase.ERROR else restoredPhase,
+                message = if (wasLoading) {
+                    "The previous request ended when the app was closed. Your draft is retained."
+                } else {
+                    saved.getOrNull(3)?.ifBlank { null }
+                },
+                response = saved.getOrNull(4)?.ifBlank { null },
+                providerConnected = saved.getOrNull(5)?.toBooleanStrictOrNull() ?: false
+            )
+        }
     }
 )
 
@@ -92,7 +109,7 @@ fun ChatPlusHome() {
                     shape = RoundedCornerShape(100.dp)
                 ) {
                     Text(
-                        text = stringResource(R.string.privacy_label),
+                        text = stringResource(R.string.workspace_control_label),
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
