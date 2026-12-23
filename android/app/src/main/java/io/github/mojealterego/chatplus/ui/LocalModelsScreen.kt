@@ -185,31 +185,31 @@ fun LocalModelsScreen(onBack: () -> Unit) {
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(stringResource(R.string.hf_model_settings), style = MaterialTheme.typography.titleMedium)
-                SettingsIntField("Context tokens", settings.contextSize) {
+                SettingsIntField("Context tokens", settings.contextSize, 512, 131072) {
                     updateSettings(settings.copy(contextSize = it), settingsStore) { settings = it }
                 }
-                SettingsIntField("CPU threads", settings.threads) {
+                SettingsIntField("CPU threads", settings.threads, 1, 64) {
                     updateSettings(settings.copy(threads = it), settingsStore) { settings = it }
                 }
-                SettingsIntField("GPU layers", settings.gpuLayers) {
+                SettingsIntField("GPU layers", settings.gpuLayers, 0, 256) {
                     updateSettings(settings.copy(gpuLayers = it), settingsStore) { settings = it }
                 }
-                SettingsIntField("Batch size", settings.batchSize) {
+                SettingsIntField("Batch size", settings.batchSize, 16, 4096) {
                     updateSettings(settings.copy(batchSize = it), settingsStore) { settings = it }
                 }
-                SettingsFloatField("Temperature", settings.temperature) {
+                SettingsFloatField("Temperature", settings.temperature, 0f, 2f) {
                     updateSettings(settings.copy(temperature = it), settingsStore) { settings = it }
                 }
-                SettingsFloatField("Top-p", settings.topP) {
+                SettingsFloatField("Top-p", settings.topP, 0f, 1f) {
                     updateSettings(settings.copy(topP = it), settingsStore) { settings = it }
                 }
-                SettingsFloatField("Repeat penalty", settings.repeatPenalty) {
+                SettingsFloatField("Repeat penalty", settings.repeatPenalty, 0.5f, 2f) {
                     updateSettings(settings.copy(repeatPenalty = it), settingsStore) { settings = it }
                 }
                 SettingsToggle("Memory mapping (mmap)", settings.useMmap) {
                     updateSettings(settings.copy(useMmap = it, useMlock = settings.useMlock && it), settingsStore) { settings = it }
                 }
-                SettingsToggle("Lock model pages in RAM (mlock)", settings.useMlock) {
+                SettingsToggle("Lock model pages in RAM (mlock)", settings.useMlock, enabled = settings.useMmap) {
                     updateSettings(settings.copy(useMlock = it), settingsStore) { settings = it }
                 }
                 Text(
@@ -291,31 +291,68 @@ private fun GgufDownloadCard(repositoryId: String, revision: String, file: GgufF
 }
 
 @Composable
-private fun SettingsIntField(label: String, value: Int, onValue: (Int) -> Unit) {
+private fun SettingsIntField(
+    label: String,
+    value: Int,
+    minimum: Int,
+    maximum: Int,
+    onValue: (Int) -> Unit
+) {
+    var text by rememberSaveable(value) { mutableStateOf(value.toString()) }
+    val parsed = text.toIntOrNull()
+    val invalid = text.isNotEmpty() && (parsed == null || parsed !in minimum..maximum)
     OutlinedTextField(
-        value = value.toString(),
-        onValueChange = { it.toIntOrNull()?.let(onValue) },
+        value = text,
+        onValueChange = { next ->
+            text = next
+            next.toIntOrNull()?.takeIf { it in minimum..maximum }?.let(onValue)
+        },
         modifier = Modifier.fillMaxWidth(),
         label = { Text(label) },
+        isError = invalid,
+        supportingText = if (invalid) {
+            { Text("Allowed range: $minimum–$maximum") }
+        } else null,
         singleLine = true
     )
 }
 
 @Composable
-private fun SettingsFloatField(label: String, value: Float, onValue: (Float) -> Unit) {
+private fun SettingsFloatField(
+    label: String,
+    value: Float,
+    minimum: Float,
+    maximum: Float,
+    onValue: (Float) -> Unit
+) {
+    var text by rememberSaveable(value) { mutableStateOf(value.toString()) }
+    val parsed = text.toFloatOrNull()
+    val invalid = text.isNotEmpty() && (parsed == null || !parsed.isFinite() || parsed !in minimum..maximum)
     OutlinedTextField(
-        value = value.toString(),
-        onValueChange = { text -> text.toFloatOrNull()?.takeIf { it.isFinite() }?.let(onValue) },
+        value = text,
+        onValueChange = { next ->
+            text = next
+            next.toFloatOrNull()?.takeIf { it.isFinite() && it in minimum..maximum }?.let(onValue)
+        },
         modifier = Modifier.fillMaxWidth(),
         label = { Text(label) },
+        isError = invalid,
+        supportingText = if (invalid) {
+            { Text("Allowed range: $minimum–$maximum") }
+        } else null,
         singleLine = true
     )
 }
 
 @Composable
-private fun SettingsToggle(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+private fun SettingsToggle(
+    label: String,
+    checked: Boolean,
+    enabled: Boolean = true,
+    onCheckedChange: (Boolean) -> Unit
+) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Checkbox(checked = checked, onCheckedChange = onCheckedChange)
+        Checkbox(checked = checked, enabled = enabled, onCheckedChange = onCheckedChange)
         Text(label, style = MaterialTheme.typography.bodyMedium)
     }
 }
