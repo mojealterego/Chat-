@@ -57,24 +57,27 @@ class HuggingFaceApi(
             pages += 1
             if (pages > MAX_TREE_PAGES) throw IOException("The model repository contains too many file pages.")
             val response = execute(nextUrl, token)
-            val array = try {
-                JSONArray(response.body?.string().orEmpty())
-            } catch (error: Exception) {
-                throw IOException("Hugging Face returned an invalid repository file list.", error)
-            }
-            for (index in 0 until array.length()) {
-                val entry = array.optJSONObject(index) ?: continue
-                val path = entry.optString("path")
-                if (!path.endsWith(".gguf", ignoreCase = true)) continue
-                val size = entry.optLong("size", -1L).takeIf { it >= 0L } ?: -1L
-                val sha256 = entry.optJSONObject("lfs")?.optString("sha256")?.takeIf {
-                    it.matches(Regex("(?i)^[a-f0-9]{64}$"))
+            val nextPage = try {
+                val array = JSONArray(response.body?.string().orEmpty())
+                for (index in 0 until array.length()) {
+                    val entry = array.optJSONObject(index) ?: continue
+                    val path = entry.optString("path")
+                    if (!path.endsWith(".gguf", ignoreCase = true)) continue
+                    val size = entry.optLong("size", -1L).takeIf { it >= 0L } ?: -1L
+                    val sha256 = entry.optJSONObject("lfs")?.optString("sha256")?.takeIf {
+                        it.matches(Regex("(?i)^[a-f0-9]{64}$"))
+                    }
+                    runCatching { GgufFile.fromHub(path, size, sha256) }
+                        .getOrNull()?.let(allFiles::add)
                 }
-                runCatching { GgufFile.fromHub(path, size, sha256) }
-                    .getOrNull()?.let(allFiles::add)
+                parseNextLink(response.header("Link"))
+            } catch (error: Exception) {
+                if (error is IOException) throw error
+                throw IOException("Hugging Face returned an invalid repository file list.", error)
+            } finally {
+                response.close()
             }
-            nextUrl = parseNextLink(response.header("Link"))
-            response.close()
+            nextUrl = nextPage
         }
 
         return HfModelFiles(
