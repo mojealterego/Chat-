@@ -19,6 +19,10 @@ The first-party Android module is under `android/app`. It includes an independen
 
 The initial UI explicitly reports when no AI provider is connected and never fabricates model responses. Drafts currently use Compose saved state for supported activity/process recreation; durable database history, network provider adapters, retrieval and long-term memory are not implemented yet.
 
+## Engineering validation
+
+- [Chat+ Android shell validation record](docs/validation/chatplus-shell-validation.md)
+
 ## APK intake and audit
 
 The supplied APK splits belong to package `com.openai.chatgpt`. Their binaries are preserved byte-for-byte and are used only for static analysis. They are not Chat+ source code and are not rebranded by changing labels or signing metadata.
