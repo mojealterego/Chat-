@@ -24,6 +24,7 @@ fun main() {
 
     val defaults = ModelRuntimeSettings()
     expect(defaults.validate().isEmpty(), "default runtime settings valid")
+    expect(ModelRuntimePreset.values().all { it.createSettings().validate().isEmpty() }, "all built-in runtime presets valid")
     expect(
         ModelRuntimeSettings(useMmap = false, useMlock = true).validate().isNotEmpty(),
         "mlock requires mmap"
