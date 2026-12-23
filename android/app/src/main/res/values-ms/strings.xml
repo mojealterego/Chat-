@@ -25,4 +25,16 @@
     <string name="workspace_control_label">Ruang kerja anda. Kawalan anda.</string>
     <string name="providers">Penyedia AI</string>
     <string name="search_conversations">Cari perbualan</string>
+    <string name="local_models_title">Model setempat</string>
+    <string name="hf_back">Kembali</string>
+    <string name="hf_repo_label">Repositori Hugging Face</string>
+    <string name="hf_revision_label">Semakan atau cabang</string>
+    <string name="hf_token_label">Token baca Hugging Face (pilihan)</string>
+    <string name="hf_save_token">Simpan token</string>
+    <string name="hf_storage_note">Fail GGUF besar disimpan dalam storan peribadi aplikasi. Semak ruang kosong sebelum memuat turun; pemberat model tidak dimasukkan ke repositori Git.</string>
+    <string name="hf_model_settings">Tetapan model setempat</string>
+    <string name="hf_searching">Mencari…</string>
+    <string name="hf_discover_gguf">Cari fail GGUF</string>
+    <string name="hf_download">Muat turun</string>
+    <string name="hf_downloaded">Dipasang</string>
 </resources>
