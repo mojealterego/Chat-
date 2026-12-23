@@ -10,7 +10,7 @@
     <string name="history">Sejarah</string>
     <string name="settings">Tetapan</string>
     <string name="offline_title">Ruang kerja luar talian</string>
-    <string name="offline_body">Draf anda kekal pada peranti ini. Sambungkan penyedia AI untuk menerima jawapan secara langsung.</string>
+    <string name="offline_body">Draf anda kekal pada skrin ini selagi aplikasi dibuka. Sambungkan penyedia AI apabila bersedia.</string>
     <string name="assistant_thinking">Chat+ sedang berfikir…</string>
     <string name="retry">Cuba lagi</string>
     <string name="cancel">Batal</string>
@@ -22,7 +22,7 @@
     <string name="stop_response">Hentikan respons</string>
     <string name="delete_conversation">Padam perbualan</string>
     <string name="network_error">Sambungan tidak tersedia. Draf anda selamat.</string>
-    <string name="privacy_label">Ruang kerja anda. Kawalan anda.</string>
+    <string name="workspace_control_label">Ruang kerja anda. Kawalan anda.</string>
     <string name="providers">Penyedia AI</string>
     <string name="search_conversations">Cari perbualan</string>
 </resources>
