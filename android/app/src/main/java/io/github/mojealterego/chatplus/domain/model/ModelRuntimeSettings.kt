@@ -33,3 +33,49 @@ data class ModelRuntimeSettings(
         useMlock = useMlock && useMmap
     )
 }
+
+
+enum class ModelRuntimePreset(val label: String) {
+    LOW_MEMORY("Low memory"),
+    BALANCED("Balanced"),
+    LONG_CONTEXT("Long context");
+
+    fun createSettings(): ModelRuntimeSettings {
+        val cpuThreads = Runtime.getRuntime().availableProcessors().coerceIn(1, 8)
+        return when (this) {
+            LOW_MEMORY -> ModelRuntimeSettings(
+                contextSize = 2048,
+                threads = cpuThreads.coerceAtMost(4),
+                gpuLayers = 0,
+                batchSize = 128,
+                temperature = 0.7f,
+                topP = 0.9f,
+                repeatPenalty = 1.1f,
+                useMmap = true,
+                useMlock = false
+            )
+            BALANCED -> ModelRuntimeSettings(
+                contextSize = 4096,
+                threads = cpuThreads,
+                gpuLayers = 0,
+                batchSize = 256,
+                temperature = 0.7f,
+                topP = 0.9f,
+                repeatPenalty = 1.1f,
+                useMmap = true,
+                useMlock = false
+            )
+            LONG_CONTEXT -> ModelRuntimeSettings(
+                contextSize = 8192,
+                threads = cpuThreads,
+                gpuLayers = 0,
+                batchSize = 512,
+                temperature = 0.7f,
+                topP = 0.9f,
+                repeatPenalty = 1.1f,
+                useMmap = true,
+                useMlock = false
+            )
+        }
+    }
+}
