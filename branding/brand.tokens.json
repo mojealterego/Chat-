@@ -34,5 +34,16 @@
     "micro": 120,
     "standard": 220,
     "emphasis": 320
+  },
+  "icon": {
+    "symbol": "C+ circuit ribbon",
+    "background": "#000126",
+    "gradient": [
+      "#28F3EC",
+      "#0878FF",
+      "#B12BFF"
+    ],
+    "master_svg": "branding/chatplus-mark.svg",
+    "vector_drawable": "android/app/src/main/res/drawable/ic_chatplus_mark.xml"
   }
 }
