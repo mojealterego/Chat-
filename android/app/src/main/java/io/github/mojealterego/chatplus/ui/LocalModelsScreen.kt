@@ -49,6 +49,7 @@ import io.github.mojealterego.chatplus.data.security.HuggingFaceTokenVault
 import io.github.mojealterego.chatplus.domain.model.GgufFile
 import io.github.mojealterego.chatplus.domain.model.HfRepoId
 import io.github.mojealterego.chatplus.domain.model.ModelRuntimeSettings
+import io.github.mojealterego.chatplus.domain.model.ModelRuntimePreset
 import io.github.mojealterego.chatplus.domain.model.ModelSizeFormatter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -198,6 +199,20 @@ fun LocalModelsScreen(onBack: () -> Unit) {
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(stringResource(R.string.hf_model_settings), style = MaterialTheme.typography.titleMedium)
+                Text("Quick profiles", style = MaterialTheme.typography.labelLarge)
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    ModelRuntimePreset.values().forEach { preset ->
+                        Button(
+                            onClick = {
+                                val presetSettings = preset.createSettings()
+                                settingsStore.save(presetSettings)
+                                settings = presetSettings
+                            }
+                        ) {
+                            Text(preset.label)
+                        }
+                    }
+                }
                 SettingsIntField("Context tokens", settings.contextSize, 512, 131072) {
                     updateSettings(settings.copy(contextSize = it), settingsStore) { settings = it }
                 }
