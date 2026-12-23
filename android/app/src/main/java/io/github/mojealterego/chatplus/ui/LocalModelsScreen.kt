@@ -250,6 +250,9 @@ private fun GgufDownloadCard(repositoryId: String, revision: String, file: GgufF
     val work = workInfos.firstOrNull()
     val percent = work?.progress?.getInt(ModelDownloadWorker.KEY_PROGRESS, 0) ?: 0
     val state = work?.state
+    LaunchedEffect(state) {
+        if (state == WorkInfo.State.SUCCEEDED) onDownloadQueued()
+    }
     val status = when (state) {
         WorkInfo.State.ENQUEUED -> "Queued"
         WorkInfo.State.RUNNING -> "Downloading · $percent%"
