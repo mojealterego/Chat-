@@ -1,75 +1,57 @@
 # Chat+
 
-Chat+ is the target repository for the application work. The initial repository was empty when work began, so the first increment establishes a repeatable intake and quality gate for Android split APK batches.
+Chat+ is an independent AI workspace. The repository is being built as a first-party product, not as a re-label of another vendor's signed APKs.
 
-## Initial APK batch
+## Product direction
 
-The first received batch contains 10 configuration splits for package `com.openai.chatgpt`, version code `2632129`, with `minSdkVersion 32`.
+- Independent Android application ID: `io.github.mojealterego.chatplus`.
+- Provider-agnostic architecture; each AI provider must be an explicit adapter.
+- User-controlled context, history and memory.
+- Source transparency and clear separation between model output, retrieved evidence and local data.
+- Offline-safe draft handling, conflict-aware persistence and explicit error/retry states.
+- Measured quality goals: task success, factuality, p50/p95/p99 latency, token and network use, memory, battery and frame time.
 
-All 10 individual files pass the static ZIP, binary-manifest, signing-block-structure, certificate-stamp consistency, and (where present) ELF architecture checks. The group is incomplete because no `base.apk` was supplied, so this set cannot be assembled or installation-tested independently.
+"1000× better" is an engineering ambition, not a measured claim. It will be tested against a repeatable baseline before any comparative claim is made.
 
-The uploaded APK bytes have been preserved unchanged. These are compiled delivery artifacts, not editable application source code. Patching or repacking them without rebuilding and re-signing a complete compatible set would invalidate their integrity.
+## Android foundation
 
-See the [per-file engineering report](docs/apkm/initial-batch-001-file-by-file.md), [batch summary](docs/apkm/initial-batch-001.md), and [native ABI comparison](docs/apkm/native-abi-compare-001.md).
+The first-party Android module is under `android/app`. Brand tokens and vector marks live in `branding/`. The initial UI is a shell and explicitly reports that no AI provider is connected; it does not fabricate model replies.
 
-## Repository layout
+## APK intake and audit
 
-```text
-apkm/
-  README.md
-  initial-batch-001.json
+The supplied APK splits belong to package `com.openai.chatgpt`. Their binaries are preserved byte-for-byte and are used only for static analysis. They are not Chat+ source code and are not rebranded by changing labels or signing metadata.
 
-docs/apkm/
-  initial-batch-001.md
-  initial-batch-001-file-by-file.md
-  native-abi-compare-001.md
+- [Part 001 report](docs/apkm/initial-batch-001-file-by-file.md)
+- [Part 002 report](docs/apkm/initial-batch-002.md)
+- [Combined split inventory](apkm/all-splits-index.json)
+- [Combined analysis](docs/apkm/all-batches-001-002.md)
+- [Part 002 validation evidence](docs/apkm/initial-batch-002-validation.md)
 
-tools/
-  apkm_audit.py
-  apkm_release_gate.py
+### Tools
 
-tests/
-  test_apkm_audit.py
-  test_apkm_release_gate.py
-```
+- `tools/apkm_audit.py`: manifest, ZIP, ABI and signing-block structure.
+- `tools/apkm_resource_audit.py`: locale/density/ABI classification, resource and raster inspection.
+- `tools/apkm_release_gate.py`: fail-closed release-set completeness checks.
+- `tools/validate_android_strings.py`: Chat+ localization key, label and placeholder validation.
 
-## Audit and release-gate commands
-
-Python 3.11+.
-
-Run a static audit and emit both reports:
-
-```bash
-python tools/apkm_audit.py path/to/split_config.*.apk \
-  --json apkm/batch-002.json \
-  --markdown docs/apkm/batch-002.md
-```
-
-Run the strict release gate. Unlike the informational audit, this exits non-zero when the complete split set is missing its base APK or contains mismatched identities:
-
-```bash
-python tools/apkm_release_gate.py path/to/split_config.*.apk \
-  --json apkm/batch-002.json \
-  --markdown docs/apkm/batch-002.md
-```
-
-Exit codes: `0` = complete clean batch, `1` = warnings/review, `2` = invalid APK file(s), `3` = incomplete or inconsistent batch.
-
-Run regression tests:
+Run tests from repository root:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## Engineering policy
+Run the resource audit:
 
-1. Preserve every received binary byte-for-byte until its provenance, purpose, and replacement source are understood.
-2. Do not mark an APK as improved merely because it was renamed, recompressed, or repacked.
-3. For actual application changes, obtain the corresponding source project or an authorized build pipeline, then build, sign, install, and test the complete APK set.
-4. Keep each incoming batch auditable: SHA-256, package identity, version code, split identity, min SDK, architecture, native libraries, and certificate-stamp consistency.
-5. Never mix package IDs, version codes, or signing identities inside one install set.
-6. Treat `base.apk` and its matching configuration splits as one versioned release unit.
+```bash
+python tools/apkm_resource_audit.py path/to/split_config.*.apk --json report.json --markdown report.md
+```
 
-## Current limitation
+Run first-party string validation:
 
-The present input does not contain `base.apk`, source code, Gradle files, or a signing configuration. This increment improves the intake, safety, and validation pipeline; it does not change application behavior.
+```bash
+python tools/validate_android_strings.py android/app/src/main/res
+```
+
+## Current release limits
+
+The received third-party split batches do not include `base.apk`; no original installation set can be assembled from them. They also do not include source code or a signing configuration. Chat+ is built independently and must receive its own source, provider integrations, persistent storage, security controls, tests and signing pipeline.

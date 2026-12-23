@@ -1,11 +1,16 @@
-# Android APK intake
+# APK intake policy
 
-Place original APKs here in their received form. Keep each delivery batch separate in its audit records (initial-batch-001.json, batch-002.json, and so on). Never overwrite an earlier batch's manifest.
+Keep uploaded APK bytes immutable. The repository records hashes and structural analyses; compiled vendor APKs must not be renamed or patched to impersonate Chat+.
 
-For each file, retain its original filename and SHA-256. The audit tool reports ZIP integrity, binary manifest identity, split name, min SDK, signing-block structure, 32-byte stamp-cert-sha256 value, native ABI path/class/machine compatibility, and dangerous ZIP paths or size conditions.
+Every incoming part receives an immediate per-file audit:
+- SHA-256 and exact file size;
+- Android binary manifest, package, version and split identity;
+- ZIP CRC, duplicate and unsafe archive paths, entry/expansion limits;
+- resources.arsc presence and ZIP storage method;
+- image decode and payload deduplication (read-only);
+- native ABI classification and ELF review when present;
+- signing-block structure and stamp fingerprint, explicitly not treated as cryptographic signature verification.
 
-The audit is static. A signing block's presence and a matching certificate-stamp value are not a substitute for cryptographic signature verification. When Android SDK Build Tools are available, also run:
+A collection of valid individual splits is not a valid release unless the matching base APK and required configurations are present. The strict release gate must fail closed on missing base APK, duplicate split identity, or mixed package/version/stamp.
 
-    apksigner verify --verbose --print-certs path/to/file.apk
-
-Do not patch resources or native libraries in-place. Make source-level changes in the owning project, then rebuild and sign the whole compatible release set.
+Use `apksigner verify --verbose --print-certs file.apk` for cryptographic signature verification when Android Build Tools are available.
