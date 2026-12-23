@@ -38,8 +38,12 @@ The supplied APK splits belong to package `com.openai.chatgpt`. Their binaries a
 
 - [Part 001 report](docs/apkm/initial-batch-001-file-by-file.md)
 - [Part 002 report](docs/apkm/initial-batch-002.md)
+- [Part 003 per-file report](docs/apkm/initial-batch-003.md)
+- [Part 003 validation evidence](docs/apkm/initial-batch-003-validation.md)
 - [Combined split inventory](apkm/all-splits-index.json)
-- [Combined analysis](docs/apkm/all-batches-001-002.md)
-- [Part 002 validation evidence](docs/apkm/initial-batch-002-validation.md)
+- [Original release metadata](apkm/source-metadata-2632129.json)
+- [Combined analysis — parts 001–003](docs/apkm/all-batches-001-003.md)
 
-The received third-party split batches do not include `base.apk`; no original installation set can be assembled from them. They also do not include source code or a signing configuration.
+The three supplied batches now contain 36 unique configuration splits (25 locale, 7 density and 4 ABI). All 36 pass individual structural checks, but the release set remains **INCOMPLETE** because `base.apk` is missing. No installation or emulator verification is claimed.
+
+Chat+ has its own C+ circuit identity. The supplied OpenAI icon remains a reference and is not used as the Chat+ launcher mark.
