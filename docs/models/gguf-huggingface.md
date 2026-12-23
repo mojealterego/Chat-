@@ -39,7 +39,7 @@ Settings are validated and persisted in app-private preferences. They are config
 
 ## Storage and resilience
 
-- GGUF weights are stored under the app-private `files/models/` directory, not in Git.
+- GGUF weights are stored under Android app-specific external storage (`getExternalFilesDir("models")`) with an app-private internal-storage fallback, not in Git.
 - Nested repository paths are preserved to prevent same-name file collisions.
 - The downloader checks available disk space when the Hub reports the model size.
 - Downloads are unique per repository/file, network-constrained and retried with exponential backoff.
