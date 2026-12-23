@@ -41,6 +41,10 @@ def classify_split(split_name: str | None) -> tuple[str, str | None]:
         return "density", qualifier
     if qualifier in ABIS:
         return "abi", qualifier
+    # Manifest split IDs use underscores for ABI names; lib/ paths use hyphens.
+    normalized_abi = qualifier.replace("_", "-")
+    if normalized_abi in ABIS:
+        return "abi", normalized_abi
     if len(qualifier) in (2, 3) and qualifier.isalpha():
         return "locale", qualifier.lower()
     if qualifier.lower().startswith("b+"):
