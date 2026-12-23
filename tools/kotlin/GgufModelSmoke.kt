@@ -19,6 +19,8 @@ fun main() {
     expect(runCatching { GgufFile.fromHub("../escape.gguf", 1L, null) }.isFailure, "reject traversal path")
     expect(runCatching { GgufFile.fromHub("model.bin", 1L, null) }.isFailure, "reject non-GGUF")
     expect(ModelSizeFormatter.format(1024L) == "1.00 KB", "size formatting")
+    expect(ModelSizeFormatter.format(-1L) == "Unknown size", "unknown size formatting")
+    expect(GgufFile.fromHub("model.gguf", -1L, null).sizeBytes == -1L, "unknown Hub file size retained")
 
     val defaults = ModelRuntimeSettings()
     expect(defaults.validate().isEmpty(), "default runtime settings valid")
