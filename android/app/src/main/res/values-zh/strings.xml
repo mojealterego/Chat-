@@ -25,4 +25,16 @@
     <string name="workspace_control_label">你的工作空间，由你掌控。</string>
     <string name="providers">AI 服务提供方</string>
     <string name="search_conversations">搜索对话</string>
+    <string name="local_models_title">本地模型</string>
+    <string name="hf_back">返回</string>
+    <string name="hf_repo_label">Hugging Face 仓库</string>
+    <string name="hf_revision_label">修订版本或分支</string>
+    <string name="hf_token_label">Hugging Face 读取令牌（可选）</string>
+    <string name="hf_save_token">保存令牌</string>
+    <string name="hf_storage_note">大型 GGUF 文件保存在应用私有存储中。下载前请检查可用空间；模型权重不会加入 Git 仓库。</string>
+    <string name="hf_model_settings">本地模型设置</string>
+    <string name="hf_searching">正在搜索…</string>
+    <string name="hf_discover_gguf">查找 GGUF 文件</string>
+    <string name="hf_download">下载</string>
+    <string name="hf_downloaded">已安装</string>
 </resources>
