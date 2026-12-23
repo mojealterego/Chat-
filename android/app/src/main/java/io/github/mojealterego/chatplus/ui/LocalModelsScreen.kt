@@ -1,6 +1,8 @@
 package io.github.mojealterego.chatplus.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -27,6 +29,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -298,21 +303,24 @@ private fun SettingsIntField(
     maximum: Int,
     onValue: (Int) -> Unit
 ) {
-    var text by rememberSaveable(value) { mutableStateOf(value.toString()) }
+    var text by rememberSaveable { mutableStateOf(value.toString()) }
+    LaunchedEffect(value) { text = value.toString() }
     val parsed = text.toIntOrNull()
     val invalid = text.isNotEmpty() && (parsed == null || parsed !in minimum..maximum)
+    val commit: () -> Unit = {
+        parsed?.takeIf { it in minimum..maximum }?.let(onValue)
+    }
     OutlinedTextField(
         value = text,
-        onValueChange = { next ->
-            text = next
-            next.toIntOrNull()?.takeIf { it in minimum..maximum }?.let(onValue)
-        },
-        modifier = Modifier.fillMaxWidth(),
+        onValueChange = { text = it },
+        modifier = Modifier.fillMaxWidth().onFocusChanged { if (!it.isFocused) commit() },
         label = { Text(label) },
         isError = invalid,
         supportingText = if (invalid) {
             { Text("Allowed range: $minimum–$maximum") }
         } else null,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+        keyboardActions = KeyboardActions(onDone = { commit() }),
         singleLine = true
     )
 }
@@ -325,21 +333,24 @@ private fun SettingsFloatField(
     maximum: Float,
     onValue: (Float) -> Unit
 ) {
-    var text by rememberSaveable(value) { mutableStateOf(value.toString()) }
+    var text by rememberSaveable { mutableStateOf(value.toString()) }
+    LaunchedEffect(value) { text = value.toString() }
     val parsed = text.toFloatOrNull()
     val invalid = text.isNotEmpty() && (parsed == null || !parsed.isFinite() || parsed !in minimum..maximum)
+    val commit: () -> Unit = {
+        parsed?.takeIf { it.isFinite() && it in minimum..maximum }?.let(onValue)
+    }
     OutlinedTextField(
         value = text,
-        onValueChange = { next ->
-            text = next
-            next.toFloatOrNull()?.takeIf { it.isFinite() && it in minimum..maximum }?.let(onValue)
-        },
-        modifier = Modifier.fillMaxWidth(),
+        onValueChange = { text = it },
+        modifier = Modifier.fillMaxWidth().onFocusChanged { if (!it.isFocused) commit() },
         label = { Text(label) },
         isError = invalid,
         supportingText = if (invalid) {
             { Text("Allowed range: $minimum–$maximum") }
         } else null,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
+        keyboardActions = KeyboardActions(onDone = { commit() }),
         singleLine = true
     )
 }
