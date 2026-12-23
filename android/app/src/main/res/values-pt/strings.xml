@@ -10,7 +10,7 @@
     <string name="history">Histórico</string>
     <string name="settings">Definições</string>
     <string name="offline_title">Espaço de trabalho offline</string>
-    <string name="offline_body">O seu rascunho permanece neste dispositivo. Ligue um fornecedor de IA para receber uma resposta em tempo real.</string>
+    <string name="offline_body">O seu rascunho permanece neste ecrã enquanto a aplicação estiver aberta. Ligue um fornecedor de IA quando estiver pronto.</string>
     <string name="assistant_thinking">Chat+ está a pensar…</string>
     <string name="retry">Tentar novamente</string>
     <string name="cancel">Cancelar</string>
@@ -22,7 +22,7 @@
     <string name="stop_response">Parar resposta</string>
     <string name="delete_conversation">Eliminar conversa</string>
     <string name="network_error">Ligação indisponível. O seu rascunho está seguro.</string>
-    <string name="privacy_label">O seu espaço. O seu controlo.</string>
+    <string name="workspace_control_label">O seu espaço. O seu controlo.</string>
     <string name="providers">Fornecedores de IA</string>
     <string name="search_conversations">Pesquisar conversas</string>
 </resources>
