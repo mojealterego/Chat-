@@ -22,7 +22,7 @@ data class GgufFile(
         require(path.isNotBlank() && !path.startsWith('/'))
         require(path.split('/').none { it.isBlank() || it == "." || it == ".." })
         require(path.endsWith(".gguf", ignoreCase = true))
-        require(sizeBytes >= 0L)
+        require(sizeBytes >= -1L)
         require(sha256 == null || SHA256_PATTERN.matches(sha256))
     }
 
