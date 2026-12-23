@@ -3,32 +3,46 @@
 ## Current implementation
 
 The first-party Android module contains:
-- presentation: a Compose home screen, brand theme and versioned saveable UI state;
-- domain: pure Kotlin ChatUiState and ChatReducer;
+- presentation: Compose home screen, local model manager, brand theme and saveable UI state;
+- domain: pure Kotlin chat reducer, GGUF metadata validation and runtime settings validation;
+- data: Hugging Face Hub API client, Android Keystore token vault, WorkManager download worker and local settings store;
 - resources: 13 locale bundles, colors, theme, vector and adaptive launcher icons;
-- tests: reducer transitions, stale-event handling and string-resource consistency.
+- tests: chat reducer, GGUF metadata and runtime-settings tests.
 
-No data, network or provider adapter is present yet. The initial send action deliberately enters ERROR when a provider is absent; the draft remains visible. This avoids an artificial response and gives the next engineering slice a clear integration seam.
-
-The draft currently uses Compose `rememberSaveable` with Android saved-instance-state restoration. This protects the current screen state during supported activity/process recreation. It is not a Room/DataStore persistence guarantee and is not guaranteed after force-stop, clearing app data or uninstall.
-
-## UI state machine
+## Chat state machine
 
 `EMPTY -> READY -> LOADING -> SUCCESS`
 
 Failure transitions to ERROR while preserving the draft. Retry returns to READY only when a provider is connected. Disconnect moves any non-empty draft to ERROR. A response or failure is accepted only while LOADING; stale events are ignored. Empty responses become ERROR. A restored LOADING state becomes ERROR with its draft intact rather than showing an endless spinner. ClearConversation clears the transcript/draft but preserves provider connection state.
 
-The reducer is a pure function. It performs no I/O, logging, storage or network calls and is directly unit-testable.
+The chat reducer is pure Kotlin and performs no I/O.
 
-## Next implementation boundaries
+## GGUF data flow
 
-1. Durable local storage: Room with schema migrations, transactional message writes, process-death recovery and offline queue.
-2. Provider domain contract: request/response, cancellation, capability and retry semantics.
-3. Provider adapters: authenticated HTTP clients, timeouts, retry budgets and secret storage.
-4. Orchestration: cancellation, streaming, deduplication and idempotent request IDs.
-5. Retrieval: provenance-bearing chunks, citation normalization and source visibility.
-6. Memory: explicit user controls, retention limits, export and deletion.
-7. Security: Android Keystore, encrypted credential persistence, redacted logs, TLS-only transport and least privilege.
-8. Quality: unit/integration/UI tests, emulator matrix, Macrobenchmark and Baseline Profiles.
+`LocalModelsScreen -> HuggingFaceApi -> Hub model metadata + recursive tree -> GgufFile`
 
-Do not mark any of those items implemented until the code and corresponding tests exist.
+`ModelDownloadWorker -> HTTPS resolve/{commit}/{path} -> .part -> size/SHA-256 check -> app-private models directory`
+
+- Repository IDs and model paths are validated before network or filesystem operations.
+- A model revision is resolved to a commit SHA before file enumeration and download.
+- Pagination links are accepted only from `https://huggingface.co`.
+- Downloads use WorkManager with network constraints, unique work names and exponential retry.
+- HTTP Range resumes a partial file. If the server ignores Range, the partial is discarded and the download restarts.
+- The final model is not renamed into its installed filename until checks complete.
+- Optional Hugging Face read tokens are encrypted with Android Keystore AES-GCM.
+- No credential is stored in WorkManager input data or application logs.
+
+## Runtime settings
+
+Context size, CPU threads, GPU layers, batch size, temperature, top-p, repeat penalty, mmap and mlock are validated and persisted in app-private preferences. mlock requires mmap. These settings are not yet wired to a model runtime.
+
+## Explicit remaining boundaries
+
+1. Integrate llama.cpp/llama.rn native inference for supported ABIs and device accelerators.
+2. Pass the persisted settings into the native runtime and validate device memory before context allocation.
+3. Add model deletion, quota management, pause/resume and model-specific profiles.
+4. Add HTTP mock-server integration tests for Hub pagination, redirects, range resume, 401/403/404/429, interrupted streams and checksum mismatch.
+5. Add WorkManager instrumentation tests, Compose UI tests, emulator/device matrix and long-download thermal/battery checks.
+6. Add inference quality and performance benchmarks (tokens/s, first-token latency, p50/p95/p99, memory and thermal throttling).
+
+Do not claim a model is running until the native runtime is integrated and inference tests pass.
