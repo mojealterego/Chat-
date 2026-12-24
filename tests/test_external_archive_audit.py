@@ -35,6 +35,9 @@ class ExternalArchiveAuditTests(unittest.TestCase):
     def test_backslash_path_is_rejected(self):
         with self.assertRaises(ArchiveAuditError): audit_zip(self.make_zip([(r"..\\escape.txt", b"bad")]))
 
+    def test_repeated_separator_is_rejected(self):
+        with self.assertRaises(ArchiveAuditError): audit_zip(self.make_zip([("folder//file.txt", b"bad")]))
+
     def test_duplicate_casefolded_paths_are_rejected(self):
         with self.assertRaises(ArchiveAuditError): audit_zip(self.make_zip([("Readme.md", b"a"), ("README.MD", b"b")]))
 
