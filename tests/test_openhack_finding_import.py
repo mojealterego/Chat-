@@ -54,6 +54,13 @@ class OpenHackFindingImportTests(unittest.TestCase):
         with self.assertRaises(FindingImportError): parse_openhack_report(b'{"version":2,"findings":[]}')
         with self.assertRaises(FindingImportError): parse_openhack_report(b"x" * (20 * 1024 * 1024 + 1))
 
+    def test_rejects_non_string_enums_and_boolean_version(self):
+        for changes in ({"severity": []}, {"validation": {}}):
+            with self.subTest(changes=changes), self.assertRaises(FindingImportError):
+                normalize_finding(dict(VALID, **changes))
+        with self.assertRaises(FindingImportError):
+            parse_openhack_report(b'{"version":true,"findings":[]}')
+
     def test_rejects_control_characters(self):
         with self.assertRaises(FindingImportError):
             normalize_finding(dict(VALID, summary="bad\x00value"))
