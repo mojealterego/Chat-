@@ -8,15 +8,78 @@
   "expanded_bytes": 165882356,
   "compressed_archive_bytes": 81885067,
   "archives": [
-    {"name":"Awesome-AI-Hacking-Agents-main.zip","entries":2,"files":1,"expanded_bytes":41697,"crc":"PASS"},
-    {"name":"OpenHack-main.zip","entries":343,"files":300,"expanded_bytes":13329972,"crc":"PASS"},
-    {"name":"TermuxToNethunter-main.zip","entries":4,"files":3,"expanded_bytes":20738,"crc":"PASS"},
-    {"name":"rs-module-main.zip","entries":10,"files":8,"expanded_bytes":12579545,"crc":"PASS"},
-    {"name":"searchsploit-module-main.zip","entries":4,"files":3,"expanded_bytes":296,"crc":"PASS"},
-    {"name":"strykerapp-main.zip","entries":1568,"files":1296,"expanded_bytes":100752719,"crc":"PASS"},
-    {"name":"cve-2022-27255-stryker-main.zip","entries":27,"files":21,"expanded_bytes":30987924,"crc":"PASS"},
-    {"name":"awesome-gamedev-agent-skills-main.zip","entries":584,"files":355,"expanded_bytes":8169465,"crc":"PASS"}
+    {
+      "name": "Awesome-AI-Hacking-Agents-main.zip",
+      "entries": 2,
+      "files": 1,
+      "expanded_bytes": 41697,
+      "crc": "PASS",
+      "sha256": "fb26c59f1d2dcd846063b7b9872465519d6c737b4dc90a3b4b08c8c9e1a57930"
+    },
+    {
+      "name": "OpenHack-main.zip",
+      "entries": 343,
+      "files": 300,
+      "expanded_bytes": 13329972,
+      "crc": "PASS",
+      "sha256": "3135f345a19e51b9aadce4d5d766e9bd863dc495321b75a261514643cf4d0831"
+    },
+    {
+      "name": "TermuxToNethunter-main.zip",
+      "entries": 4,
+      "files": 3,
+      "expanded_bytes": 20738,
+      "crc": "PASS",
+      "sha256": "c52b4ba558b3d5bb4882120cf62b88bcd6c6c3d9c87631ef0d4c90224bbff8ca"
+    },
+    {
+      "name": "rs-module-main.zip",
+      "entries": 10,
+      "files": 8,
+      "expanded_bytes": 12579545,
+      "crc": "PASS",
+      "sha256": "8757825e4e9fb2e3b53b057267b6b11b562afa8d890943f4f810d72c811cc382"
+    },
+    {
+      "name": "searchsploit-module-main.zip",
+      "entries": 4,
+      "files": 3,
+      "expanded_bytes": 296,
+      "crc": "PASS",
+      "sha256": "de72e09225e7d679b9d8e36dfd0ed2ca938c0f2ad105f4ca2fa1dc72b03137a7"
+    },
+    {
+      "name": "strykerapp-main.zip",
+      "entries": 1568,
+      "files": 1296,
+      "expanded_bytes": 100752719,
+      "crc": "PASS",
+      "sha256": "4d0506c77a4fcc8cae66b7123eb0e451c60609233eed2dc38d4692b0057649ea"
+    },
+    {
+      "name": "cve-2022-27255-stryker-main.zip",
+      "entries": 27,
+      "files": 21,
+      "expanded_bytes": 30987924,
+      "crc": "PASS",
+      "sha256": "94f600f9ab6f29f25975baa2a9010e12278675304da227c5a2c2c22aa547ea74"
+    },
+    {
+      "name": "awesome-gamedev-agent-skills-main.zip",
+      "entries": 584,
+      "files": 355,
+      "expanded_bytes": 8169465,
+      "crc": "PASS",
+      "sha256": "95d4f43b7ea6c08a63bfb1bfd1efe34c1396d37584ab6f0d2996c161e8668496"
+    }
   ],
   "execution_performed": false,
-  "source_archives_modified": false
+  "source_archives_modified": false,
+  "audit_limits": {
+    "max_archive_bytes": 209715200,
+    "max_entry_bytes": 268435456,
+    "max_total_expanded_bytes": 1073741824,
+    "max_entries": 20000,
+    "max_compression_ratio": 200
+  }
 }
