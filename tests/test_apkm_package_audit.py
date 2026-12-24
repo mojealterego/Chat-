@@ -48,14 +48,14 @@ class ApkPackageAuditTests(unittest.TestCase):
 
     def test_all_architectures_have_matching_hardened_native_libraries(self):
         audit = REPORT["split_audit"]
-        self.assertEqual(audit["native_libraries_by_abi"], {
+        self.assertEqual(audit["abi_library_counts"], {
             "arm64-v8a": 11,
             "armeabi-v7a": 11,
             "x86": 11,
             "x86_64": 11,
         })
-        self.assertTrue(audit["native_library_names_match_all_abis"])
-        self.assertTrue(audit["native_needed_dependency_sets_match_all_abis"])
+        self.assertTrue(audit["library_name_sets_match"])
+        self.assertTrue(audit["dt_needed_sets_match"])
         self.assertEqual(audit["elf_hardening"], {
             "non_executable_stack_rw": 44,
             "gnu_relro": 44,
