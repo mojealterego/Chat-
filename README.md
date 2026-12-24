@@ -47,3 +47,12 @@ The supplied APK splits belong to package `com.openai.chatgpt`. Their binaries a
 The APKM folder contains 36 verified configuration splits, 3 additional payload assets and 3 META-INF control files. The signed manifest declares 40 payloads; 39/40 are present and match their SHA-1 digests. The only missing payload is `base.apk`. All 36 splits pass individual structural, ZIP, image and ELF checks. The original signed files remain unchanged.
 
 The APKM folder audit is complete for the files received. The package installation set remains **INCOMPLETE** until `base.apk` is available. The separate `APK` folder is not included in this audit.
+
+## External tool and Agent Skills intake
+
+- [Assessment of all eight supplied archives](docs/integrations/external-tool-assessment.md)
+- [GameDev Agent Skills routing and integration contract](docs/integrations/gamedev-agent-skills.md)
+- [Machine-readable archive inventory](docs/integrations/external-archive-inventory.json)
+- [Safe ZIP intake auditor](tools/external_archive_audit.py)
+
+All eight source archives passed ZIP CRC validation. No supplied executable, APK, native library, exploit PoC or installer was executed. High-risk and license-restricted projects are kept out of the Android app until a separate integration and licensing review is complete.
