@@ -14,3 +14,12 @@ Every incoming part receives an immediate per-file audit:
 A collection of valid individual splits is not a valid release unless the matching base APK and required configurations are present. The strict release gate must fail closed on missing base APK, duplicate split identity, or mixed package/version/stamp.
 
 Use `apksigner verify --verbose --print-certs file.apk` for cryptographic signature verification when Android Build Tools are available.
+
+## Full APKM package audit
+
+The current release intake includes the 36 split APKs, `info.json`, `icon.png`, `APKM_installer.url`, and the three META-INF signature files. Run the META-INF auditor with `--files-dir` to verify every payload digest. Do not edit or re-sign source APKs.
+
+- [Full APKM package report](../docs/apkm/package-audit-2632129.md)
+- [Machine-readable report and per-file hashes](package-audit-2632129.json)
+
+Current result: 39/40 manifest payloads are present and match their SHA-1 digests; only `base.apk` is absent. The META-INF CMS signature is valid against the embedded APKMirror.com certificate, but certificate trust was not established. The APKs and META-INF are third-party signed artifacts and must remain immutable. The APKM `icon.png` is not Chat+ branding.
