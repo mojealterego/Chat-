@@ -94,3 +94,27 @@ Wdrożono pierwsze poprawki dla dwóch instalatorów i fail-closed ochronę dla 
 ### Current verification boundary
 
 A fresh inventory pass over the extracted inputs confirms 1 987/1 987 regular files have SHA-256 records, 1 819 are text-decodable and 168 are binary. All eight ZIP CRC checks pass. The newly added tests are committed but have not been executed in this session; no passing test count is claimed.
+
+### APKM split stamp certificate sidecars — 10 files (2026-12-24)
+
+All 10 newly received files were read as binary:
+- `split_config.zh-stamp-cert-sha256`
+- `split_config.xxxhdpi-stamp-cert-sha256`
+- `split_config.xxhdpi-stamp-cert-sha256`
+- `split_config.xhdpi-stamp-cert-sha256`
+- `split_config.x86-stamp-cert-sha256`
+- `split_config.x86_64-stamp-cert-sha256`
+- `split_config.vi-stamp-cert-sha256`
+- `split_config.uk-stamp-cert-sha256`
+- `split_config.tvdpi-stamp-cert-sha256`
+- `split_config.tr-stamp-cert-sha256`
+
+Each is exactly 32 bytes. All ten payloads are byte-for-byte identical. The embedded 32-byte value is:
+`3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d`.
+
+These are binary certificate-digest sidecars, not editable configuration or source. They were deliberately not rewritten. Added:
+- `tools/apk_stamp_sidecars.py`: strict file-type/length/symlink validation, cross-split digest consistency, optional expected digest check, atomic JSON report.
+- `tests/test_apk_stamp_sidecars.py`: seven focused test cases for valid files, malformed length/name, split mismatch, expected digest, symlinks and JSON output.
+
+Important limit: this validates sidecar format and consistency only. It does not cryptographically verify APK signatures or prove that this digest belongs to the APK signer. That requires the APK files and Android signing verification, which belong to the later APK folder batch.
+
