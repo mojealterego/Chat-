@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-24",
+  "source": "Actual APKM folder files received in this conversation; APK binaries preserved unchanged.",
+  "release": {
+    "app_name": "ChatGPT",
+    "package": "com.openai.chatgpt",
+    "version": "1.2026.321",
+    "version_code": 2632129,
+    "title": "ChatGPT 1.2026.321 (120-640dpi) (Android 12L+)",
+    "min_api": 32,
+    "post_date": "2026-11-23 04:54:12",
+    "apkm_version": 5,
+    "apk_id": 17431438,
+    "release_id": 17362111
+  },
+  "summary": {
+    "expected_manifest_payloads": 40,
+    "received_manifest_payloads": 39,
+    "manifest_payload_digests_pass": 39,
+    "manifest_payload_mismatches": 0,
+    "missing_payloads": [
+      "base.apk"
+    ],
+    "split_apks_expected": 36,
+    "split_apks_received": 36,
+    "split_apks_pass": 36,
+    "locale_splits": 25,
+    "density_splits": 7,
+    "abi_splits": 4,
+    "raster_assets": 1043,
+    "raster_assets_decoded": 1043,
+    "native_libraries": 44,
+    "native_libraries_hardened": 44,
+    "meta_inf_control_files": 3,
+    "expected_apkm_files": 43,
+    "received_apkm_files": 42,
+    "split_apk_bytes": 99838024,
+    "non_apk_payload_bytes": 16041,
+    "meta_inf_bytes": 7604,
+    "total_received_apkm_bytes": 99861669,
+    "release_status": "INCOMPLETE"
+  },
+  "manifest_signature": {
+    "manifest_sha256": "0ab63a55c82087447e9f9d9b55cc2125a2ea788595df3d114d53e9af3dda0be0",
+    "sf_sha256": "92c184bb271582fef0250c44e42858b61f41ff384507682b5fd4fc51773ee994",
+    "rsa_sha256": "e69395ef85d72b842eb48439def2981c21d7c6597200c29c03dcf02df2a1e3b2",
+    "manifest_entry_count": 40,
+    "sf_entry_count": 40,
+    "entry_names_match": true,
+    "whole_manifest_sha1_matches": true,
+    "main_attributes_sha1_matches": true,
+    "section_digests_pass": 40,
+    "section_digests_expected": 40,
+    "cms_signature_valid": true,
+    "certificate_trust_validated": false,
+    "signer": "APKMirror.com",
+    "serial": "1449ABD5",
+    "certificate_sha256": "7b1a6d25e5e8711a6e79283df10c648b47a420c4e5413c2c51351a8ca508de25",
+    "not_before_utc": "2019-07-24T14:20:09Z",
+    "not_after_utc": "2119-06-30T14:20:09Z",
+    "note": "CMS verification proves signature consistency with the embedded APKMirror.com certificate; it does not establish a trusted chain or identify OpenAI as signer."
+  },
+  "source_metadata": {
+    "path": "info.json",
+    "sha256": "47e2c39139e5003db2b178fd74199facc476ead2b9722df432f02e9d99f2c0f6",
+    "expected_languages": 25,
+    "expected_abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86",
+      "x86_64"
+    ],
+    "expected_dpi": [
+      120,
+      160,
+      213,
+      240,
+      320,
+      480,
+      640
+    ],
+    "capabilities": []
+  },
+  "package_assets": {
+    "info_json": {
+      "path": "info.json",
+      "size_bytes": 1116,
+      "sha256": "47e2c39139e5003db2b178fd74199facc476ead2b9722df432f02e9d99f2c0f6"
+    },
+    "installer_shortcut": {
+      "path": "APKM_installer.url",
+      "size_bytes": 58,
+      "sha256": "59b706c92cf23da65a07f58abf8bbbdc5a47bec34c040e6c87f2ff5348125cae",
+      "target": "https://www.apkmirror.com/installer"
+    },
+    "package_icon": {
+      "path": "icon.png",
+      "size_bytes": 14867,
+      "sha256": "4e2fd1df4ed6e215262bdfff54c272c83176ba8bf58e0392b2123d6acb762d14",
+      "format": "PNG",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "alpha": "fully opaque",
+      "role": "original third-party package asset; never substitute for Chat+ C+ branding"
+    }
+  },
+  "meta_inf_files": [
+    {
+      "name": "MANIFEST.MF",
+      "size_bytes": 2943,
+      "sha256": "0ab63a55c82087447e9f9d9b55cc2125a2ea788595df3d114d53e9af3dda0be0",
+      "stored_repository_path": "apkm/meta-inf/MANIFEST.MF.base64"
+    },
+    {
+      "name": "APKMIRRO.SF",
+      "size_bytes": 3064,
+      "sha256": "92c184bb271582fef0250c44e42858b61f41ff384507682b5fd4fc51773ee994",
+      "stored_repository_path": "apkm/meta-inf/APKMIRRO.SF.base64"
+    },
+    {
+      "name": "APKMIRRO.RSA",
+      "size_bytes": 1597,
+      "sha256": "e69395ef85d72b842eb48439def2981c21d7c6597200c29c03dcf02df2a1e3b2",
+      "stored_repository_path": "apkm/meta-inf/APKMIRRO.RSA.base64"
+    }
+  ],
+  "split_audit": {
+    "index_path": "apkm/all-splits-index.json",
+    "package_version_consistent": true,
+    "has_code_false_all_36": true,
+    "unique_split_ids": 36,
+    "zip_crc_pass": 36,
+    "unsafe_paths": 0,
+    "duplicate_entries": 0,
+    "apk_signing_blocks_structurally_present": 36,
+    "signing_block_bytes_each": 12288,
+    "common_stamp_cert_sha256": "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
+    "density_raster_breakdown": {
+      "ldpi": 162,
+      "mdpi": 126,
+      "hdpi": 126,
+      "tvdpi": 251,
+      "xhdpi": 126,
+      "xxhdpi": 126,
+      "xxxhdpi": 126
+    },
+    "abi_library_counts": {
+      "arm64-v8a": 11,
+      "armeabi-v7a": 11,
+      "x86": 11,
+      "x86_64": 11
+    },
+    "library_name_sets_match": true,
+    "dt_needed_sets_match": true,
+    "elf_hardening": {
+      "non_executable_stack_rw": 44,
+      "gnu_relro": 44,
+      "bind_now": 44
+    }
+  },
+  "manifest_payload_files": [
+    {
+      "name": "split_config.x86_64.apk",
+      "manifest_sha1": "yTb6le+fdjKW5fbQjJ9Hdiuj0kg=",
+      "sha256": "bf673b29268336025561d7da861d5848563447754cdcadc1c51427df51e9dba9",
+      "size_bytes": 20091922,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.tvdpi.apk",
+      "manifest_sha1": "r617MUplXiC5Jc0afiKx+lB0hx4=",
+      "sha256": "cc732907faef5b6baa7f46d2a43d3f80b6f0aa9674998b4228003a1cc29450d6",
+      "size_bytes": 387409,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.fr.apk",
+      "manifest_sha1": "JzIrwVgzxXx2CJb+i+by60o2dSM=",
+      "sha256": "8217352718768c1d2ca93061d036b3f2a8ce4010a50f056190b952a81a5e385a",
+      "size_bytes": 1384658,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.iw.apk",
+      "manifest_sha1": "gV+hLZpAKEoBgekzfD9oF9sahZg=",
+      "sha256": "84d47e3d29369d1718b80465537b47e3d147762c110a3af8459dcfa79abf6a27",
+      "size_bytes": 69842,
+      "status": "PASS"
+    },
+    {
+      "name": "icon.png",
+      "manifest_sha1": "DlzOTUk0u4XE4XQHJCpc1Vx83dk=",
+      "sha256": "4e2fd1df4ed6e215262bdfff54c272c83176ba8bf58e0392b2123d6acb762d14",
+      "size_bytes": 14867,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.ja.apk",
+      "manifest_sha1": "zpLu1OgKEcf1ccOxfU22DQRL31k=",
+      "sha256": "9ef8f6134d46bc4e117e3fe3e8ddb44043676dfab0dcba82930af01f2a3a8063",
+      "size_bytes": 905426,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.xxxhdpi.apk",
+      "manifest_sha1": "2v8g/cJDYbv2NLQqqxmoZ5Pba00=",
+      "sha256": "7c860c9fb39a250c3f8ec92ed9502c7f4d930b59d520269868d2b6dd0401c969",
+      "size_bytes": 952352,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.en.apk",
+      "manifest_sha1": "Qs6DqC2DJNy8zlN4HVqj9mNfyYw=",
+      "sha256": "47b7ee7eb2eb179de9a0cea32ac595c4a45224ecf72b2551524da5107c1af27a",
+      "size_bytes": 1171666,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.et.apk",
+      "manifest_sha1": "mlwYS2CPJvdH7Wjw08B24xPgvdU=",
+      "sha256": "ed97cdd80bacf9704cc96bf696b8121b187639068ae8c4a033d53d0144961b92",
+      "size_bytes": 774354,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.pl.apk",
+      "manifest_sha1": "sfwSyFdYj4FFI3k5SVKIXnPM9BA=",
+      "sha256": "4b59e741d3702268cf983f2cb99863310d46f98bed3a46d65df0425165a15c8b",
+      "size_bytes": 835794,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.hdpi.apk",
+      "manifest_sha1": "FOmGMdsVLP7C1VMslhg8U6w7KVw=",
+      "sha256": "6722f47b5f85656f3e10ca3f1a5c3fa3bb24ddb0b33f613b935c5163ea1da560",
+      "size_bytes": 222910,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.xhdpi.apk",
+      "manifest_sha1": "GhB+QLuXVljLXy8n+axbrc85ob0=",
+      "sha256": "e2f7fa5a50a9737dcdebbe87f93a1136e5a922db872611491e78a46ca2f16fec",
+      "size_bytes": 395068,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.x86.apk",
+      "manifest_sha1": "YLDVnTn7XioFVKwos+v4A5HOhAs=",
+      "sha256": "8c99e2791b859150481191aeda04c1cb9c17d760192e285c0e79033aa04c17ac",
+      "size_bytes": 21169137,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.de.apk",
+      "manifest_sha1": "06KGpTBBncZc+adAFUj9JJQyEgk=",
+      "sha256": "d9813add2789e7f58d3bfac4c6353aaea95fc7cb15a805ec54fa25fe7439de00",
+      "size_bytes": 827602,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.hu.apk",
+      "manifest_sha1": "BpokfD0x+bwhAVX8YazDJmmQUEo=",
+      "sha256": "6c2b7fd6cc39cdbf18d5a7432a70867f5348f437825b6d0a41b9a59d1f90f48b",
+      "size_bytes": 843986,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.tr.apk",
+      "manifest_sha1": "poljPe8elvKyN2SsBk7lvJ6FNfQ=",
+      "sha256": "992366e047e138ffc39fac00baee4a661f57d12ff19dc919241032757e012905",
+      "size_bytes": 798930,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.pt.apk",
+      "manifest_sha1": "KhCOK3iRwEEDjWWKsDPZJHO8TR4=",
+      "sha256": "8d51c6aca6fb1b855b375ec2554401bbd0994ab1548e85c2c96893b4cddb144f",
+      "size_bytes": 1368274,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.ldpi.apk",
+      "manifest_sha1": "+Am4oruqz2XdyNT5T/v1Io8+k0o=",
+      "sha256": "8dd1f10cacad885601f49afb01be18d6ece453c0384b62c0966c0bf15daf2551",
+      "size_bytes": 271717,
+      "status": "PASS"
+    },
+    {
+      "name": "APKM_installer.url",
+      "manifest_sha1": "WXG2Fx7AAOCZOW45becgkaGPhgg=",
+      "sha256": "59b706c92cf23da65a07f58abf8bbbdc5a47bec34c040e6c87f2ff5348125cae",
+      "size_bytes": 58,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.arm64_v8a.apk",
+      "manifest_sha1": "WW/Z6dVB3bvzLaQEmb9obD3IyH4=",
+      "sha256": "7461cc2fb0a1ff52957ac873ecf43790def73a30e057f8395d7c92dabcda3121",
+      "size_bytes": 18043955,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.ms.apk",
+      "manifest_sha1": "2cpF/fpe4VXZR43bzLeux69iK0Q=",
+      "sha256": "46b2932c03163ee8baf7366bf80de70c02235fd033c8a3b6a9a4303a351848f8",
+      "size_bytes": 790738,
+      "status": "PASS"
+    },
+    {
+      "name": "info.json",
+      "manifest_sha1": "NOsQ1ZLzqZN4UxNjFLzOPaXE8k8=",
+      "sha256": "47e2c39139e5003db2b178fd74199facc476ead2b9722df432f02e9d99f2c0f6",
+      "size_bytes": 1116,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.hi.apk",
+      "manifest_sha1": "IpTOok+clfcUYPijikvlBUkV1lw=",
+      "sha256": "eb60eb9258f2caae7ef03ae877954935b61bc6a47a9b92f3587c2c1aa2734d71",
+      "size_bytes": 1237202,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.ar.apk",
+      "manifest_sha1": "31fMT6z4v0y6pHBv1bpDSXggUs4=",
+      "sha256": "7ef4ab73f397aa9b4950895c807af86a5b2f87e4e5a0649a44e6bb1b7600485a",
+      "size_bytes": 1990866,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.it.apk",
+      "manifest_sha1": "VxpIozfpeV0Kz2OSr3/JiUMYbtQ=",
+      "sha256": "2162a9ccdc8df62405c4ca4848cf6e70baec874e9086fcd984f5b7d149836eb4",
+      "size_bytes": 811218,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.ru.apk",
+      "manifest_sha1": "gBGaHEKNtrZ++PamY8eE4RVbF4w=",
+      "sha256": "34423518a1842b2e23b8b6f7a73c1452cb26b39722b45ce89fec2be09218f7d6",
+      "size_bytes": 1102034,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.armeabi_v7a.apk",
+      "manifest_sha1": "Ano37AVj6QdJ+5VNWpgWE/gbA7M=",
+      "sha256": "0938af2ee7eb0bf201cbbc401d2cc73d4113e2b1bcb1ee71106d7c975ec4fe46",
+      "size_bytes": 12502089,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.mdpi.apk",
+      "manifest_sha1": "PnfG8y4y+4u/oPEcjtp1XXwpa7A=",
+      "sha256": "22d9dc985d1316dfcf0d0be47af0bf37a99ea6feca8b79a8c398769b4cbb8519",
+      "size_bytes": 194238,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.nl.apk",
+      "manifest_sha1": "8l7goT/IV7ihZ3dgjWSiTryLO8o=",
+      "sha256": "dfb20dfad16dd4ae57536dfb27880b596047b016ea759f7c1b40f3fc9cd7d2e3",
+      "size_bytes": 807122,
+      "status": "PASS"
+    },
+    {
+      "name": "base.apk",
+      "manifest_sha1": "Y6kIoRZfGO388MA10LnLKOOJ9IY=",
+      "sha256": null,
+      "size_bytes": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "split_config.th.apk",
+      "manifest_sha1": "rH1kf8VyIY/EWtWuK6g6VGQ/awY=",
+      "sha256": "017db113b5f48ad338108f086d49b0105c075aa5a1b15a09d8ac3b9e4aa5e9d7",
+      "size_bytes": 1229010,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.uk.apk",
+      "manifest_sha1": "faPX7cdvpp++vSKals9d/nQ95gA=",
+      "sha256": "e34f1569301caaf1050ffc945bd7f10666a0a5032bbcf57136522d70ca871bf8",
+      "size_bytes": 1061074,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.sv.apk",
+      "manifest_sha1": "1mWNHcsTziGrRHvnCL1UnS3GPU0=",
+      "sha256": "04f7f5e26f072455c315bdcee98e2d4577d32b046ac3011fefe748774b3d9e94",
+      "size_bytes": 790738,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.in.apk",
+      "manifest_sha1": "yUn0+Z6ulYkmgX6MLC0Z370VuiA=",
+      "sha256": "1222f3753c842b820fb5ed91323abcdece2851a19e9a50eae74a15dec4cf8aee",
+      "size_bytes": 774354,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.zh.apk",
+      "manifest_sha1": "oaElahkczwrIinBItbkwdIE+1pM=",
+      "sha256": "bd27af4ba7296cc98176f6945b528f0d50d7fd0b6619bf44b8fede16614ac665",
+      "size_bytes": 1749202,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.ko.apk",
+      "manifest_sha1": "9N36Aifa/MfLCXhB1m+TkulbYAs=",
+      "sha256": "4c67b0bec0204054876f87e6bf3544a9ff40c16683eaa0a0af414313c99d7fd6",
+      "size_bytes": 835794,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.vi.apk",
+      "manifest_sha1": "hoyZdcNzZlJKhTt+46kfbfvre34=",
+      "sha256": "725adb2b0d669f692dfb8a2cd5eae33cb39efbe4189a8fd887d038dad13d611c",
+      "size_bytes": 884946,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.fi.apk",
+      "manifest_sha1": "kb9S6TadZQzW8wfxXfhm7u/NfKg=",
+      "sha256": "e4461e49ae533c7ee3f728d1c3dac15a211c9d7e9df933e261407cd0821c6705",
+      "size_bytes": 794834,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.xxhdpi.apk",
+      "manifest_sha1": "m+RyiCowjODfnIkzpzwXODn8mvc=",
+      "sha256": "07eaa61176ef3271ca84ab4de360e3a9aa9ed0a7ee491823b6e444ef99add1d0",
+      "size_bytes": 456633,
+      "status": "PASS"
+    },
+    {
+      "name": "split_config.es.apk",
+      "manifest_sha1": "2IGB1yw5qjEiKecgoDsgAZY7x0Q=",
+      "sha256": "95343c4ae26d29533816b0207a6af5b84d14acd7479b4e5e9d1b4c4bd53e57a0",
+      "size_bytes": 1310930,
+      "status": "PASS"
+    }
+  ],
+  "integrity_policy": "Do not patch the third-party APKs, MANIFEST.MF, APKMIRRO.SF or APKMIRRO.RSA. Any edit invalidates signed digests or signatures. Chat+ uses its independent C+ assets and application ID."
+}
