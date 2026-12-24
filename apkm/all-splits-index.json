@@ -358,5 +358,44 @@
       "x86",
       "x86_64"
     ]
-  }
+  },
+  "meta_inf": {
+    "artifacts": {
+      "MANIFEST.MF": {
+        "size_bytes": 2943,
+        "sha256": "0ab63a55c82087447e9f9d9b55cc2125a2ea788595df3d114d53e9af3dda0be0"
+      },
+      "APKMIRRO.SF": {
+        "size_bytes": 3064,
+        "sha256": "92c184bb271582fef0250c44e42858b61f41ff384507682b5fd4fc51773ee994"
+      },
+      "APKMIRRO.RSA": {
+        "size_bytes": 1597,
+        "sha256": "e69395ef85d72b842eb48439def2981c21d7c6597200c29c03dcf02df2a1e3b2"
+      }
+    },
+    "manifest_entries": 40,
+    "signature_file_entries": 40,
+    "entry_names_match": true,
+    "manifest_sha1_matches_sf": true,
+    "main_attributes_digest_matches": true,
+    "section_digests_pass": 40,
+    "cms_signature_valid": true,
+    "signer_subject": "C=US, ST=California, L=San Francisco, O=APKMirror.com, OU=APKMirror.com, CN=APKMirror.com",
+    "signer_sha256_fingerprint": "7b1a6d25e5e8711a6e79283df10c648b47a420c4e5413c2c51351a8ca508de25",
+    "certificate_trust_chain_validated": false,
+    "payload_file_digests_checked": 0,
+    "base_apk_declared_in_manifest": true,
+    "base_apk_binary_received": false,
+    "warning": "CMS signature verifies using embedded APKMirror certificate; this does not establish certificate trust or OpenAI authorship. Payload files were not included with this META-INF upload."
+  },
+  "base_apk_declared_in_manifest": true,
+  "manifest_declared_payload_count": 40,
+  "manifest_declared_auxiliary_files": [
+    "base.apk",
+    "icon.png",
+    "info.json",
+    "APKM_installer.url"
+  ],
+  "manifest_declared_names_match_split_index": true
 }
