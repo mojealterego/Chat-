@@ -17,8 +17,9 @@ def _safe_name(raw: str) -> str:
     if not raw or "\x00" in raw or "\\" in raw:
         raise ArchiveAuditError(f"Unsafe archive path: {raw!r}")
     path = PurePosixPath(raw)
-    parts = raw.split("/")
-    if path.is_absolute() or any(part in ("", ".", "..") for part in parts if part != ""):
+    normalized = raw[:-1] if raw.endswith("/") else raw
+    parts = normalized.split("/")
+    if path.is_absolute() or any(part in ("", ".", "..") for part in parts):
         raise ArchiveAuditError(f"Path traversal or ambiguous path: {raw!r}")
     if any(":" in part for part in parts):
         raise ArchiveAuditError(f"Drive-qualified path is not allowed: {raw!r}")
