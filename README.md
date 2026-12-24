@@ -39,15 +39,11 @@ The supplied APK splits belong to package `com.openai.chatgpt`. Their binaries a
 - [Part 001 report](docs/apkm/initial-batch-001-file-by-file.md)
 - [Part 002 report](docs/apkm/initial-batch-002.md)
 - [Part 003 per-file report](docs/apkm/initial-batch-003.md)
-- [Part 003 validation evidence](docs/apkm/initial-batch-003-validation.md)
+- [Complete APKM package audit](docs/apkm/package-audit-2632129.md)
+- [Full manifest payload and SHA-256 index](apkm/package-audit-2632129.json)
 - [Combined split inventory](apkm/all-splits-index.json)
 - [Original release metadata](apkm/source-metadata-2632129.json)
-- [Combined analysis — parts 001–003](docs/apkm/all-batches-001-003.md)
 
-The three supplied batches now contain 36 unique configuration splits (25 locale, 7 density and 4 ABI). All 36 pass individual structural checks, but the release set remains **INCOMPLETE** because `base.apk` is missing. No installation or emulator verification is claimed.
+The APKM folder contains 36 verified configuration splits, 3 additional payload assets and 3 META-INF control files. The signed manifest declares 40 payloads; 39/40 are present and match their SHA-1 digests. The only missing payload is `base.apk`. All 36 splits pass individual structural, ZIP, image and ELF checks. The original signed files remain unchanged.
 
-Chat+ has its own C+ circuit identity. The supplied OpenAI icon remains a reference and is not used as the Chat+ launcher mark.
-
-## META-INF signature evidence
-
-Original APKMirror META-INF files are preserved byte-for-byte as Base64 snapshots under [apkm/meta-inf](apkm/meta-inf/). Their detached PKCS#7 signature and 40 manifest-section digests were verified locally. The signer certificate identifies APKMirror.com, not OpenAI; certificate trust was not established. The manifest declares `base.apk`, but its binary was not included with the META-INF upload, so the release set remains **INCOMPLETE**. See [the META-INF audit](docs/apkm/meta-inf-audit.md).
+The APKM folder audit is complete for the files received. The package installation set remains **INCOMPLETE** until `base.apk` is available. The separate `APK` folder is not included in this audit.
