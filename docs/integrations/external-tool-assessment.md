@@ -18,7 +18,7 @@ Oceniono osiem dostarczonych archiwów ZIP. Archiwa są materiałami źródłowy
 ## Zweryfikowany stan archiwów
 
 - Wszystkie 8 archiwów przeszło test CRC ZIP.
-- 2 296 wpisów łącznie, 2 296? — liczba wpisów obejmuje katalogi; liczba plików wynika z audytu każdego archiwum.
+- 2 542 wpisy łącznie (w tym katalogi), 1 987 plików regularnych.
 - StrykerOSS zawiera ponad 100 MB danych rozpakowanych; nie kopiować go w całości do repozytorium Chat+.
 - rs-module zawiera binaria o łącznym rozmiarze ponad 12 MB.
 - CVE-2022-27255 zawiera nagranie PoC, slajdy i kod exploitujący; materiały te nie są składnikami aplikacji Chat+.
