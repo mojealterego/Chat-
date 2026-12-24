@@ -49,8 +49,26 @@ class ArchiveInventoryTests(unittest.TestCase):
                 archive.writestr("same.txt", b"one")
                 archive.writestr("same.txt", b"two")
             records = inspect_archive(path)
-        self.assertTrue(any("duplicate_member_name" in item.reasons for item in records))
+        self.assertTrue(any("duplicate_or_casefold_collision" in item.reasons for item in records))
 
+
+    def test_casefold_collisions_are_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "casefold.zip")
+            with zipfile.ZipFile(path, "w") as archive:
+                archive.writestr("Readme.txt", b"one")
+                archive.writestr("README.TXT", b"two")
+            records = inspect_archive(path)
+        self.assertIn("duplicate_or_casefold_collision", records[1].reasons)
+
+    def test_directory_paths_are_preserved_in_inventory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "directory.zip")
+            with zipfile.ZipFile(path, "w") as archive:
+                archive.writestr("src/", b"")
+            records = inspect_archive(path)
+        self.assertEqual(records[0].path, "src/")
+        self.assertEqual(records[0].status, "DIRECTORY")
     def test_member_size_limit_is_enforced(self):
         with tempfile.TemporaryDirectory() as directory:
             path = self.make_zip(directory, {"large.bin": b"x" * 2048})
