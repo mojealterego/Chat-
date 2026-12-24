@@ -42,7 +42,7 @@ def safe_member_name(name: str) -> tuple[bool, str]:
         return False, "empty_or_platform_ambiguous_path"
     if name.startswith("/") or re.match(r"^[A-Za-z]:", name):
         return False, "absolute_path"
-    parts = name.rstrip("/").split("/")
+    parts = name.split("/")
     if any(part in ("", ".", "..") for part in parts):
         return False, "path_traversal_or_empty_segment"
     return True, ""
@@ -83,7 +83,7 @@ def inspect_archive(
             mode = (info.external_attr >> 16) & 0o170000
             reasons: list[str] = []
             kind = "directory" if is_dir else "file"
-            safe, reason = safe_member_name(name.rstrip("/") if is_dir else name)
+            safe, reason = safe_member_name(name[:-1] if is_dir and name.endswith("/") else name)
             if not safe:
                 reasons.append(reason)
             if mode == stat.S_IFLNK:
