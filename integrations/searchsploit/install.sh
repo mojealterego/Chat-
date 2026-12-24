@@ -30,16 +30,28 @@ bin="$HOME/.local/bin"
 [[ ! -e "$dest" ]] || die 'This pinned version is already installed'
 [[ ! -e "$bin/searchsploit" && ! -L "$bin/searchsploit" ]] || die 'Refusing to overwrite an existing searchsploit command'
 mkdir -p "$root" "$bin"
-git clone --quiet --shared --no-hardlinks "$source_dir" "$dest"
-git -C "$dest" checkout --quiet --detach "$commit"
-printf '%s\n' "$commit" > "$dest/.chatplus-exploitdb-commit"
+[[ ! -L "$root" && ! -L "$bin" ]] || die 'Install directories must not be symlinks'
+stage="$(mktemp -d "$root/.staging.XXXXXX")"
+cleanup() { rm -rf -- "$stage"; }
+trap cleanup EXIT INT TERM
+git clone --quiet --shared --no-hardlinks "$source_dir" "$stage/repository"
+git -C "$stage/repository" checkout --quiet --detach "$commit"
+printf '%s\n' "$commit" > "$stage/.chatplus-exploitdb-commit"
+mv "$stage" "$dest"
+trap - EXIT INT TERM
 tmp="$(mktemp "$bin/.searchsploit.XXXXXX")"
 cat > "$tmp" <<EOF
 #!/bin/sh
+# CHATPLUS-MANAGED-SEARCHSPLOIT
 set -eu
-exec "$dest/searchsploit" "\$@"
+exec "$dest/searchsploit" "$@"
 EOF
 chmod 700 "$tmp"
+if [[ -e "$bin/searchsploit" || -L "$bin/searchsploit" ]]; then
+  rm -f -- "$tmp"
+  rm -rf -- "$dest"
+  die 'Refusing to overwrite an existing searchsploit command'
+fi
 mv "$tmp" "$bin/searchsploit"
 echo "Installed pinned Exploit-DB revision $commit"
 echo 'The database is for reference/search only; this installer does not execute exploits.'
