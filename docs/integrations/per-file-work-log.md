@@ -83,3 +83,14 @@ Nie wolno używać wildcardu, jeśli katalog zawiera inne archiwa niż te osiem 
 ## Status
 
 Wdrożono pierwsze poprawki dla dwóch instalatorów i fail-closed ochronę dla rs-module. Dodatkowo dodano narzędzie per-file inventory oraz testy kontraktów bezpieczeństwa. **Cała partia nie jest ukończona**: pozostałe 1 973 pliki nadal wymagają osobnego rozliczenia i zmian tam, gdzie jest to prawnie i technicznie zasadne.
+
+### CVE-2022-27255 archive — 21 files
+
+- Reviewed the four defensive analysis entry points: two Ghidra scripts and two firmware analysis scripts.
+- The original archive also contains exploit/PoC material; those files are not executed or imported into Chat+.
+- Added the independent read-only firmware signature triage utility and five focused tests. It hashes the firmware and invokes Binwalk in signature-only mode, without extraction or exploit execution.
+- The original 21 source/assets are not yet all individually modified; this archive remains in progress.
+
+### Current verification boundary
+
+A fresh inventory pass over the extracted inputs confirms 1 987/1 987 regular files have SHA-256 records, 1 819 are text-decodable and 168 are binary. All eight ZIP CRC checks pass. The newly added tests are committed but have not been executed in this session; no passing test count is claimed.
