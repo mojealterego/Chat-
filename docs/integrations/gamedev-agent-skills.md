@@ -48,3 +48,16 @@ W tym commicie integrowany jest routing i kontrakt użycia. Nie skopiowano całe
 ## Bezpieczeństwo
 
 Skills są instrukcjami i kodem pomocniczym, nie uprzywilejowanym komponentem systemowym. Zewnętrzne polecenia, skrypty instalacyjne, pobieranie zależności, publikacja i modyfikacja plików wymagają jawnej zgody użytkownika i ograniczenia do workspace projektu.
+
+## Nazwy skillów objętych archiwum
+
+- **Router:** router.
+- **Godot (16):** godot-2d-movement, godot-3d-essentials, godot-animation, godot-audio, godot-csharp, godot-export, godot-gdscript, godot-gdscript-headless-testing, godot-multiplayer, godot-nodes-scenes, godot-physics, godot-resources, godot-shaders, godot-signals-groups, godot-tilemap, godot-ui-control.
+- **Unity (9):** unity-animation, unity-build-pipeline, unity-build-size, unity-csharp-scripting, unity-input-system, unity-navmesh, unity-physics, unity-scriptableobjects, unity-tilemap-2d.
+- **Unreal (6):** unreal-behavior-trees, unreal-blueprints, unreal-cpp-gameplay, unreal-enhanced-input, unreal-niagara, unreal-packaging.
+- **Web (7):** phaser-arcade-physics, phaser-core, pixijs-rendering, threejs-gltf-loading, threejs-materials-lighting, threejs-scene-setup, web-game-playtest.
+- **Other engines (12):** bevy-ecs, defold-core, love2d-core, pygame-core, roblox-characters, roblox-datastores, roblox-luau, roblox-networking, roblox-physics, roblox-simulator-economy, roblox-studio-workflow, roblox-ui.
+- **Ebitengine (1):** ebitengine-game.
+- **Disciplines (16):** ai-behavior-trees-utility-ai, audio-design, camera-systems, create-game-assets, dialogue-systems, game-ai, game-feel, game-ui-ux, game-visuals, input-systems, level-design, performance-optimization, physics-tuning, procedural-gen, save-systems, shader-programming.
+- **Genres (9):** card-game, fps-shooter, platformer, puzzle, roguelike, rpg, survival-crafting, tower-defense, visual-novel.
+- **Workflows (6):** game-docs, game-jam, game-loop, itch-publish, prototype-fast, steam-publish.
