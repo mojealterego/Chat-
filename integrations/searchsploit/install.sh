@@ -34,7 +34,7 @@ mkdir -p "$root" "$bin"
 stage="$(mktemp -d "$root/.staging.XXXXXX")"
 cleanup() { rm -rf -- "$stage"; }
 trap cleanup EXIT INT TERM
-git clone --quiet --shared --no-hardlinks "$source_dir" "$stage/repository"
+git clone --quiet --no-hardlinks "$source_dir" "$stage/repository"
 git -C "$stage/repository" checkout --quiet --detach "$commit"
 printf '%s\n' "$commit" > "$stage/.chatplus-exploitdb-commit"
 mv "$stage" "$dest"
