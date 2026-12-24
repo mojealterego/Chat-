@@ -41,6 +41,10 @@ def inspect_sidecar(path: Path) -> dict[str, str | int]:
         flags |= os.O_NOFOLLOW
     try:
         fd = os.open(path, flags)
+        opened = os.fstat(fd)
+        if not stat.S_ISREG(opened.st_mode) or (opened.st_dev, opened.st_ino) != (info.st_dev, info.st_ino):
+            os.close(fd)
+            raise StampCertificateError(f"{path.name}: file changed during validation")
         with os.fdopen(fd, "rb") as source:
             payload = source.read(DIGEST_BYTES + 1)
     except OSError as exc:
