@@ -47,3 +47,7 @@ The supplied APK splits belong to package `com.openai.chatgpt`. Their binaries a
 The three supplied batches now contain 36 unique configuration splits (25 locale, 7 density and 4 ABI). All 36 pass individual structural checks, but the release set remains **INCOMPLETE** because `base.apk` is missing. No installation or emulator verification is claimed.
 
 Chat+ has its own C+ circuit identity. The supplied OpenAI icon remains a reference and is not used as the Chat+ launcher mark.
+
+## META-INF signature evidence
+
+Original APKMirror META-INF files are preserved byte-for-byte as Base64 snapshots under [apkm/meta-inf](apkm/meta-inf/). Their detached PKCS#7 signature and 40 manifest-section digests were verified locally. The signer certificate identifies APKMirror.com, not OpenAI; certificate trust was not established. The manifest declares `base.apk`, but its binary was not included with the META-INF upload, so the release set remains **INCOMPLETE**. See [the META-INF audit](docs/apkm/meta-inf-audit.md).
