@@ -70,6 +70,16 @@ Nie wolno używać wildcardu, jeśli katalog zawiera inne archiwa niż te osiem 
 - `tools/gamedev_skill_pack.py` and `tests/test_gamedev_skill_pack.py` now implement safe validation and atomic, non-executable import of all 355 files with per-file SHA-256.
 - The importer has not yet been run against the original ZIP as a repository installation. The remaining 272 non-skill files (tests, docs, assets and scripts) are preserved by the importer but have not individually been modified.
 
+
+### StrykerOSS — 1 296 plików
+
+- 1 157 plików tekstowych i 139 binarnych.
+- Przeanalizowano krytyczne granice zaufania w `SetupThread.java`, `GuestFiles.java`, `InstallService.java` i `ExploitDbInstaller.java`.
+- Wykryto ryzyka traversal przy ekstrakcji ZIP, brak limitów ekstrakcji, brak pinowania/checksum pobieranych narzędzi, destrukcyjne zastępowanie katalogów i brak transakcyjnego rollbacku.
+- Raport: [stryker-file-review.md](stryker-file-review.md).
+- Dodano niezależny, defensywny etap firmware triage w Chat+; nie wykonuje ekstrakcji, Ghidra ani exploitów.
+- Pozostałe pliki Stryker wymagają indywidualnego przeglądu. Oryginalny projekt nie został jeszcze zmodyfikowany ani zbudowany.
+
 ## Status
 
 Wdrożono pierwsze poprawki dla dwóch instalatorów i fail-closed ochronę dla rs-module. Dodatkowo dodano narzędzie per-file inventory oraz testy kontraktów bezpieczeństwa. **Cała partia nie jest ukończona**: pozostałe 1 973 pliki nadal wymagają osobnego rozliczenia i zmian tam, gdzie jest to prawnie i technicznie zasadne.
