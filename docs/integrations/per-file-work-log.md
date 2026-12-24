@@ -1,0 +1,67 @@
+# Rejestr pracy plik po pliku — osiem archiwów
+
+## Korekta zakresu
+
+Rzeczywista kontrola ośmiu przekazanych ZIP wykazała:
+
+- 8 archiwów, 8/8 CRC PASS;
+- 2 542 wpisy ZIP łącznie, w tym katalogi;
+- 1 987 plików regularnych;
+- 165 882 356 bajtów po rozpakowaniu;
+- 81 885 067 bajtów skompresowanych.
+
+Wcześniejsza odpowiedź podawała błędne wartości 2 296 plików i 13/14/18 testów bez wystarczającego rozdzielenia zakresów. Powyższe liczby pochodzą z ponownego odczytu wszystkich ośmiu archiwów.
+
+## Zasada rozliczania
+
+Każdy wpis regularnego pliku musi otrzymać osobny rekord SHA-256 i stan. Samo wystąpienie pliku w ZIP nie oznacza, że został ulepszony. Dopuszczalne stany:
+
+- `IMPROVED`: zmiana w Chat+ została rzeczywiście wdrożona i przeszła test;
+- `PRESERVED`: plik zachowano bez zmian, ponieważ jest licencją, materiałem źródłowym lub binarnym artefaktem wymagającym niezmienności;
+- `QUARANTINED`: plik zablokowano z uzasadnieniem bezpieczeństwa/licencji;
+- `REVIEWED_NO_CHANGE`: przeanalizowany, brak bezpiecznej lub uzasadnionej zmiany;
+- `PENDING`: wymaga indywidualnej analizy lub dalszych testów.
+
+Narzędzie `tools/external_archive_inventory.py` generuje pełny raport każdego wpisu bez rozpakowywania lub uruchamiania kodu. Raport zawiera ścieżkę, rozmiar, CRC, SHA-256 i przyczynę odrzucenia. Uruchomienie:
+
+```bash
+python3 tools/external_archive_inventory.py \
+  /path/to/eight-archives/*.zip \
+  --output build/external-archive-file-inventory.json
+```
+
+Nie wolno używać wildcardu, jeśli katalog zawiera inne archiwa niż te osiem przekazanych do tej partii.
+
+## Rzeczywiste zmiany wykonane dotychczas
+
+### TermuxToNethunter — 3 pliki
+
+- `main.sh`: zastąpiony w `integrations/termux-nethunter/main.sh`; wymaga niezależnych SHA-256 i weryfikacji package ID, nie pobiera APK przez HTTP, nie odinstalowuje aplikacji, nie nadaje uprawnień, wymaga jawnego potwierdzenia instalacji.
+- `README.md`: zastąpiony dokumentacją nowego bezpiecznego przepływu.
+- `LICENSE`: niezmieniona; zachowujemy oryginalną licencję Apache-2.0.
+
+### SearchSploit module — 3 pliki
+
+- `install.sh`: zastąpiony instalatorem wymagającym oficjalnego origin i pełnego SHA commita; izoluje checkout pod katalogiem Chat+.
+- `delete.sh`: zastąpiony usuwaniem ograniczonym do plików z markerem własności Chat+.
+- `README.md`: zastąpiony dokumentacją instalacji i ograniczeń.
+
+### rs-module — 8 plików
+
+- `install.sh` i `delete.sh`: Chat+ otrzymał fail-closed odpowiedniki. Nie wykonują operacji uprzywilejowanych.
+- `info.md`: zachowany jako dowód pochodzenia i deklaracji proprietary/telemetry.
+- `extra/rs`, `extra/liblibrouter.so`: zablokowane; brak źródeł, licencji redystrybucyjnej i weryfikowalnego pochodzenia.
+- trzy pliki `auth_*.txt`: zablokowane jako materiał uwierzytelniający/default credential lists.
+- Nie oznaczam tych ośmiu plików jako „ulepszonych”; zostały ocenione i odpowiednio odizolowane.
+
+### Pozostałe archiwa
+
+- OpenHack: 300 plików; istnieje importer wyników i testy kontraktu, ale cały projekt nie został jeszcze portowany ani indywidualnie poprawiony.
+- StrykerOSS: 1 296 plików; pełny projekt Android/GPL-3.0. Nie został skopiowany ani przebudowany jako część Chat+. Wymaga osobnego, plikowego audytu Android, root/chroot, JNI, aktualizacji, procesu i zasobów.
+- CVE-2022-27255: 21 plików; materiały ofensywne są odseparowane. Do integracji kwalifikuje się defensywna analiza firmware; PoC i exploit nie będą uruchamiane.
+- Awesome GameDev Agent Skills: 355 plików; wcześniejszy katalog/routing nie jest równoważny fizycznemu importowi i ulepszeniu wszystkich 355 plików.
+- Awesome-AI-Hacking-Agents: 1 plik; wymaga indywidualnego przeglądu każdej referencji i jej licencji, zanim powstanie bezpieczny katalog.
+
+## Status
+
+Wdrożono pierwsze poprawki dla dwóch instalatorów i fail-closed ochronę dla rs-module. Dodatkowo dodano narzędzie per-file inventory oraz testy kontraktów bezpieczeństwa. **Cała partia nie jest ukończona**: pozostałe 1 973 pliki nadal wymagają osobnego rozliczenia i zmian tam, gdzie jest to prawnie i technicznie zasadne.
