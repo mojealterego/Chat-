@@ -65,3 +65,24 @@ GameDev skills są instrukcjami i narzędziami deweloperskimi, a nie zaufanym ko
 tools/external_archive_audit.py wykonuje audyt ZIP bez ekstrakcji i bez wykonywania kodu. Sprawdza ścieżki, duplikaty, symlinki, szyfrowanie, limity rozmiaru, współczynnik kompresji, CRC i SHA-256. Pliki wykonywalne są tylko oznaczane do dalszej analizy.
 
 Testy: python3 -m unittest discover -s tests -p 'test_external_archive_audit.py' -v oraz python3 -m unittest discover -s tests -p 'test_openhack_finding_import.py' -v.
+
+## Korekta po przeglądzie plik-po-pliku (2026-12-24)
+
+Poprzedni raport opisywał decyzje integracyjne, ale nie oznaczał indywidualnie każdego pliku jako ulepszonego. Nie należy traktować go jako zakończenia zadania. Aktualny, uczciwy rejestr postępu znajduje się w [per-file-work-log.md](per-file-work-log.md).
+
+### Zmiany rzeczywiście wdrożone po ponownej analizie
+
+- `tools/external_archive_inventory.py`: nowy audytor każdego wpisu ZIP, bez ekstrakcji; strumieniowe SHA-256, CRC, kontrola ścieżek, symlinków, typów specjalnych, szyfrowania, duplikatów po NFC/casefold, limitów rozmiaru i ratio kompresji; atomowy zapis raportu.
+- `tests/test_external_archive_inventory.py`: testy nazw ścieżek, traversal, duplikatów, kolizji casefold, limitów i raportu.
+- `integrations/termux-nethunter/main.sh`: bezpieczny przepływ verify/stage/install, hash i package ID, brak HTTP, brak uninstall i grant permissions, jawna zgoda.
+- `integrations/searchsploit/install.sh` oraz `delete.sh`: instalacja wymaga oficjalnego origin i pełnego SHA commita; usuwanie ograniczone do własności Chat+.
+- `integrations/router-scan/install.sh` i `delete.sh`: fail-closed, ponieważ dostarczony moduł jest proprietary i może zbierać telemetrię.
+- Testy kontraktów instalatorów i rejestr decyzji per plik.
+
+### Pliki nadal nieulepszone
+
+Nie importowano jeszcze 1 296 plików StrykerOSS, 300 plików OpenHack ani 355 plików GameDev Skills. W tych projektach istnieją jedynie wcześniejsze fundamenty integracji i dokumentacja. Repozytorium CVE zawiera 21 plików wymagających odrębnego defensywnego przeglądu. Jednoplikowy katalog AI Hacking Agents wymaga sprawdzenia każdej referencji. Nie wolno przedstawiać tych zakresów jako ukończonych.
+
+### Testy
+
+Dodano testy jednostkowe dla audytora i testy kontraktowe instalatorów, w tym `bash -n` dla pięciu skryptów, jeżeli Bash jest dostępny. W tej sesji nie uruchomiono pełnego zestawu testów repozytorium ani emulatora Android; ich wynik pozostaje niepotwierdzony.
