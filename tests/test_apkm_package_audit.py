@@ -82,6 +82,21 @@ class ApkPackageAuditTests(unittest.TestCase):
             "ldpi", "mdpi", "hdpi", "tvdpi", "xhdpi", "xxhdpi", "xxxhdpi"
         })
 
+    def test_receipt_totals_and_missing_base_digest_are_recorded(self):
+        summary = REPORT["summary"]
+        self.assertEqual(summary["expected_apkm_file_count"], 43)
+        self.assertEqual(summary["received_apkm_file_count"], 42)
+        self.assertEqual(summary["received_apkm_bytes"], 99861669)
+        base = next(item for item in REPORT["manifest_payload_files"] if item["name"] == "base.apk")
+        self.assertEqual(base["manifest_sha1"], "Y6kIoRZfGO388MA10LnLKOOJ9IY=")
+        self.assertEqual(base["status"], "MISSING")
+
+    def test_apkm_icon_and_installer_shortcut_are_not_chatplus_assets(self):
+        assets = REPORT["package_assets"]
+        self.assertEqual(assets["installer_shortcut"]["target"], "https://www.apkmirror.com/installer")
+        self.assertFalse(assets["installer_shortcut"]["executed"])
+        self.assertEqual(assets["package_icon"]["role"], "original third-party package asset; never substitute for Chat+ C+ branding")
+
     def test_all_received_non_apk_and_meta_inf_assets_are_hashed(self):
         assets = REPORT["package_assets"]
         self.assertEqual(set(assets), {"info_json", "installer_shortcut", "package_icon"})
