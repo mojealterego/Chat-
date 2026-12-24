@@ -61,3 +61,26 @@ Skills są instrukcjami i kodem pomocniczym, nie uprzywilejowanym komponentem sy
 - **Disciplines (16):** ai-behavior-trees-utility-ai, audio-design, camera-systems, create-game-assets, dialogue-systems, game-ai, game-feel, game-ui-ux, game-visuals, input-systems, level-design, performance-optimization, physics-tuning, procedural-gen, save-systems, shader-programming.
 - **Genres (9):** card-game, fps-shooter, platformer, puzzle, roguelike, rpg, survival-crafting, tower-defense, visual-novel.
 - **Workflows (6):** game-docs, game-jam, game-loop, itch-publish, prototype-fast, steam-publish.
+
+## Safe archive import (new)
+
+The uploaded 355-file pack is not copied into the Android APK or executed as code. Chat+ now includes a deterministic validator/importer for the complete upstream pack:
+
+- `tools/gamedev_skill_pack.py` validates the Apache-2.0 license, exactly 83 skill frontmatters (router + 82 skills), unique names, UTF-8, paths, symlinks, special files, encrypted entries and archive resource limits.
+- It computes SHA-256 for each imported file, writes into a fresh staging directory, refuses overwrite, and installs all content with non-executable permissions.
+- Skill instructions and their referenced scripts remain untrusted data. The importer does not run scripts, install MCP servers, or grant access to repositories.
+
+Run validation:
+
+```bash
+python3 tools/gamedev_skill_pack.py /path/to/awesome-gamedev-agent-skills.zip
+```
+
+Install as an isolated local skill pack:
+
+```bash
+python3 tools/gamedev_skill_pack.py /path/to/awesome-gamedev-agent-skills.zip \
+  --install-to ~/.local/share/chatplus/agent-skills/gamedev
+```
+
+The importer and its tests are implemented. The exact user-supplied archive has not yet been imported into the Chat+ repository, so the 355 source files are not marked as physically integrated.
