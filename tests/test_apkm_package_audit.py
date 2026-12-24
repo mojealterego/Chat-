@@ -60,8 +60,8 @@ class ApkPackageAuditTests(unittest.TestCase):
             "non_executable_stack_rw": 44,
             "gnu_relro": 44,
             "bind_now": 44,
-            "libraries_total": 44,
         })
+        self.assertEqual(REPORT["summary"]["native_libraries"], 44)
 
     def test_image_and_dpi_inventory_is_complete(self):
         summary = REPORT["summary"]
