@@ -55,6 +55,17 @@ class ExternalArchiveAuditTests(unittest.TestCase):
             path.write_bytes(b"not a zip")
             with self.assertRaises(ArchiveAuditError): audit_zip(path)
 
+    def test_suspicious_compression_ratio_is_rejected(self):
+        with self.assertRaises(ArchiveAuditError):
+            audit_zip(self.make_zip([("compressed.txt", b"A" * 200_000)]))
+
+    def test_corrupt_archive_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "broken.zip"
+            path.write_bytes(b"not a zip")
+            with self.assertRaises(ArchiveAuditError):
+                audit_zip(path)
+
     def test_missing_archive_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             with self.assertRaises(ArchiveAuditError): audit_zip(Path(temp) / "missing.zip")
