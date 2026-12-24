@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import stat
@@ -189,8 +190,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-ratio", type=float, default=DEFAULT_MAX_RATIO)
     args = parser.parse_args(argv)
 
-    if min(args.max_files, args.max_member_bytes, args.max_total_bytes) <= 0 or args.max_ratio <= 0:
-        parser.error("all resource limits must be positive")
+    if (
+        min(args.max_files, args.max_member_bytes, args.max_total_bytes) <= 0
+        or not math.isfinite(args.max_ratio)
+        or args.max_ratio <= 0
+    ):
+        parser.error("all resource limits must be finite and positive")
 
     report = build_report(
         args.archives,
