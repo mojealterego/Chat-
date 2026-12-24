@@ -70,12 +70,12 @@ def _headers(section: bytes) -> Dict[str, str]:
 
 
 def _validate_entry_name(name: str) -> None:
-    if not name or "\x00" in name or "\\" in name:
+    if not name or "\x00" in name or "\\" in name or ":" in name:
         raise MetaInfAuditError(f"Unsafe manifest entry name: {name!r}")
     path = PurePosixPath(name)
-    if path.is_absolute() or any(part in ("", ".", "..") for part in path.parts):
+    raw_parts = name.split("/")
+    if path.is_absolute() or any(part in ("", ".", "..") for part in raw_parts):
         raise MetaInfAuditError(f"Unsafe manifest entry path: {name!r}")
-
 
 def _sha1_b64(data: bytes) -> str:
     return base64.b64encode(hashlib.sha1(data).digest()).decode("ascii")
