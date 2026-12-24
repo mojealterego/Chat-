@@ -44,7 +44,7 @@ cat > "$tmp" <<EOF
 #!/bin/sh
 # CHATPLUS-MANAGED-SEARCHSPLOIT
 set -eu
-exec "$dest/searchsploit" "$@"
+exec "$dest/searchsploit" "\\$@"
 EOF
 chmod 700 "$tmp"
 if [[ -e "$bin/searchsploit" || -L "$bin/searchsploit" ]]; then
