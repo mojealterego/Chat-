@@ -23,6 +23,17 @@ Oceniono osiem dostarczonych archiwów ZIP. Archiwa są materiałami źródłowy
 - rs-module zawiera binaria o łącznym rozmiarze ponad 12 MB.
 - CVE-2022-27255 zawiera nagranie PoC, slajdy i kod exploitujący; materiały te nie są składnikami aplikacji Chat+.
 
+## Implemented in Chat+ repository
+
+- `tools/external_archive_audit.py`: read-only ZIP audit; it rejects path traversal, ambiguous separators, duplicate case-folded names, symlinks, encrypted entries, unsupported special files, oversized members, excessive total expansion and suspicious compression ratios. It calculates SHA-256 and checks CRC without extracting or executing archive content.
+- `tests/test_external_archive_audit.py`: 12 focused test cases for valid archives, path traversal, absolute and Windows paths, repeated separators, duplicate paths, symlinks, binary flagging, compression-ratio limits, corrupt and missing archives.
+- `tools/security/finding_import.py`: bounded OpenHack report import contract. It validates finding fields, CWE/severity, source paths and line ranges; rejects malformed JSON, duplicate IDs and control characters; intentionally discards PoC scripts and never executes imported content.
+- `tests/test_openhack_finding_import.py`: 9 focused test cases for schema validation, path safety, duplicate IDs, input bounds and PoC isolation.
+- `docs/integrations/external-archive-inventory.json`: exact archive sizes, file counts and SHA-256 provenance for all eight uploaded ZIPs.
+- `docs/integrations/gamedev-agent-skills.md`: complete skill-name catalog and Chat+ routing contract.
+
+The source GameDev archive's upstream validator was run successfully: 83/83 SKILL.md files and repository wiring passed. The archive intake checks also passed for all eight real ZIPs. The newly committed Python unit-test files have been added to the repository's existing unittest discovery; a full repository test run has not yet been claimed.
+
 ## Granice integracji
 
 ### Android / urządzenie
