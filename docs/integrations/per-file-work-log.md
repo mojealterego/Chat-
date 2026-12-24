@@ -62,6 +62,14 @@ Nie wolno używać wildcardu, jeśli katalog zawiera inne archiwa niż te osiem 
 - Awesome GameDev Agent Skills: 355 plików; wcześniejszy katalog/routing nie jest równoważny fizycznemu importowi i ulepszeniu wszystkich 355 plików.
 - Awesome-AI-Hacking-Agents: 1 plik; wymaga indywidualnego przeglądu każdej referencji i jej licencji, zanim powstanie bezpieczny katalog.
 
+
+### Awesome GameDev Agent Skills — 355 files
+
+- 83/83 `SKILL.md` files were individually read for frontmatter structure; all have `name` and `description`, unique names, valid lowercase slug syntax and descriptions within the importer limit.
+- The archive contains the Apache-2.0 license.
+- `tools/gamedev_skill_pack.py` and `tests/test_gamedev_skill_pack.py` now implement safe validation and atomic, non-executable import of all 355 files with per-file SHA-256.
+- The importer has not yet been run against the original ZIP as a repository installation. The remaining 272 non-skill files (tests, docs, assets and scripts) are preserved by the importer but have not individually been modified.
+
 ## Status
 
 Wdrożono pierwsze poprawki dla dwóch instalatorów i fail-closed ochronę dla rs-module. Dodatkowo dodano narzędzie per-file inventory oraz testy kontraktów bezpieczeństwa. **Cała partia nie jest ukończona**: pozostałe 1 973 pliki nadal wymagają osobnego rozliczenia i zmian tam, gdzie jest to prawnie i technicznie zasadne.
