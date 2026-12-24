@@ -5,7 +5,8 @@ root="$HOME/.local/share/chatplus/exploitdb"
 wrapper="$HOME/.local/bin/searchsploit"
 if [[ -e "$wrapper" || -L "$wrapper" ]]; then
   [[ -f "$wrapper" && ! -L "$wrapper" ]] || { echo 'Refusing to remove non-regular wrapper' >&2; exit 1; }
-  grep -Fq "$root/" "$wrapper" || { echo 'Refusing to remove unmanaged searchsploit command' >&2; exit 1; }
+  grep -Fxq '# CHATPLUS-MANAGED-SEARCHSPLOIT' "$wrapper" || { echo 'Refusing to remove unmanaged searchsploit command' >&2; exit 1; }
+  grep -Fq "$root/" "$wrapper" || { echo 'Ownership marker path mismatch' >&2; exit 1; }
   rm -- "$wrapper"
 fi
 if [[ -d "$root" && ! -L "$root" ]]; then
