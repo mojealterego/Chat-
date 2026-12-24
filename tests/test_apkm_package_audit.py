@@ -5,6 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = json.loads((ROOT / "apkm/package-audit-2632129.json").read_text(encoding="utf-8"))
+SPLITS = json.loads((ROOT / "apkm/all-splits-index.json").read_text(encoding="utf-8"))
 
 
 class ApkPackageAuditTests(unittest.TestCase):
@@ -20,6 +21,11 @@ class ApkPackageAuditTests(unittest.TestCase):
     def test_each_payload_record_has_a_valid_manifest_sha1(self):
         payloads = REPORT["manifest_payload_files"]
         self.assertEqual(len(payloads), 40)
+        names = [item["name"] for item in payloads]
+        self.assertEqual(len(names), len(set(names)))
+        split_names = {item["filename"] for item in SPLITS["splits"]}
+        manifest_split_names = {name for name in names if name.endswith(".apk") and name != "base.apk"}
+        self.assertEqual(manifest_split_names, split_names)
         for item in payloads:
             self.assertRegex(item["manifest_sha1"], r"^[A-Za-z0-9+/]{27}=$")
         present = [item for item in payloads if item["status"] == "PASS"]
@@ -45,6 +51,9 @@ class ApkPackageAuditTests(unittest.TestCase):
         self.assertTrue(audit["all_split_manifests_has_code_false"])
         self.assertEqual(audit["unique_split_ids"], 36)
         self.assertEqual(audit["zip_crc_pass"], 36)
+        self.assertTrue(SPLITS["coverage"]["language_coverage_complete"])
+        self.assertTrue(SPLITS["coverage"]["density_coverage_complete"])
+        self.assertTrue(SPLITS["coverage"]["abi_coverage_complete"])
 
     def test_all_architectures_have_matching_hardened_native_libraries(self):
         audit = REPORT["split_audit"]
