@@ -1,3 +1,5 @@
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -33,6 +35,20 @@ class HardenedExternalInstallerTests(unittest.TestCase):
         self.assertIn(".chatplus-exploitdb-commit", script)
         self.assertIn("Refusing to remove unmanaged", script)
         self.assertIn("Refusing unexpected marker", script)
+
+    @unittest.skipUnless(shutil.which("bash"), "Bash is required for syntax validation")
+    def test_all_shell_entrypoints_parse(self):
+        scripts = (
+            "integrations/termux-nethunter/main.sh",
+            "integrations/searchsploit/install.sh",
+            "integrations/searchsploit/delete.sh",
+            "integrations/router-scan/install.sh",
+            "integrations/router-scan/delete.sh",
+        )
+        for relative in scripts:
+            with self.subTest(script=relative):
+                result = subprocess.run(["bash", "-n", str(ROOT / relative)], capture_output=True, text=True, check=False)
+                self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_proprietary_router_scan_installation_fails_closed(self):
         install = self.read("integrations/router-scan/install.sh")
