@@ -1,0 +1,13 @@
+{
+  "subject": "C=US, ST=California, L=San Francisco, O=APKMirror.com, OU=APKMirror.com, CN=APKMirror.com",
+  "issuer": "C=US, ST=California, L=San Francisco, O=APKMirror.com, OU=APKMirror.com, CN=APKMirror.com",
+  "serial_hex": "1449ABD5",
+  "not_before_utc": "2019-07-24T14:20:09Z",
+  "not_after_utc": "2119-06-30T14:20:09Z",
+  "public_key": "RSA-2048",
+  "signature_algorithm": "sha256WithRSAEncryption",
+  "sha256_fingerprint": "7b1a6d25e5e8711a6e79283df10c648b47a420c4e5413c2c51351a8ca508de25",
+  "cms_signature_valid": true,
+  "certificate_trust_chain_validated": false,
+  "identity_warning": "The certificate identifies APKMirror.com, not OpenAI."
+}
