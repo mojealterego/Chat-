@@ -84,8 +84,8 @@ class ApkPackageAuditTests(unittest.TestCase):
 
     def test_receipt_totals_and_missing_base_digest_are_recorded(self):
         summary = REPORT["summary"]
-        self.assertEqual(summary["expected_apkm_file_count"], 43)
-        self.assertEqual(summary["received_apkm_file_count"], 42)
+        self.assertEqual(summary["expected_apkm_files"], 43)
+        self.assertEqual(summary["received_apkm_files"], 42)
         self.assertEqual(summary["received_apkm_bytes"], 99861669)
         base = next(item for item in REPORT["manifest_payload_files"] if item["name"] == "base.apk")
         self.assertEqual(base["manifest_sha1"], "Y6kIoRZfGO388MA10LnLKOOJ9IY=")
