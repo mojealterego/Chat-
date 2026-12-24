@@ -10,6 +10,8 @@ import os
 import re
 import stat
 import sys
+import tempfile
+import unicodedata
 import zipfile
 from dataclasses import asdict, dataclass
 from typing import Iterable
@@ -86,11 +88,15 @@ def inspect_archive(
             if mode == stat.S_IFLNK:
                 kind = "symlink"
                 reasons.append("symlink_not_followed")
+            elif mode not in (0, stat.S_IFREG, stat.S_IFDIR):
+                kind = "special"
+                reasons.append("unsupported_special_file_type")
             if info.flag_bits & 0x1:
                 reasons.append("encrypted_member_unsupported")
-            if name in seen:
-                reasons.append("duplicate_member_name")
-            seen.add(name)
+            canonical_name = unicodedata.normalize("NFC", name).casefold()
+            if canonical_name in seen:
+                reasons.append("duplicate_or_casefold_collision")
+            seen.add(canonical_name)
 
             if is_dir:
                 records.append(MemberRecord(
@@ -195,13 +201,20 @@ def main(argv: list[str] | None = None) -> int:
     )
     output = os.path.abspath(args.output)
     os.makedirs(os.path.dirname(output), exist_ok=True)
-    temporary = output + ".tmp"
-    with open(temporary, "w", encoding="utf-8") as target:
-        json.dump(report, target, indent=2, ensure_ascii=False)
-        target.write("\n")
-        target.flush()
-        os.fsync(target.fileno())
-    os.replace(temporary, output)
+    fd, temporary = tempfile.mkstemp(prefix=".archive-inventory-", suffix=".tmp", dir=os.path.dirname(output))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as target:
+            json.dump(report, target, indent=2, ensure_ascii=False)
+            target.write("\n")
+            target.flush()
+            os.fsync(target.fileno())
+        os.replace(temporary, output)
+    except Exception:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
+        raise
 
     print(json.dumps(report["summary"], ensure_ascii=False))
     return 0 if all(item["status"] == "PASS" for item in report["archives"]) and report["summary"]["rejected_entries"] == 0 else 2
