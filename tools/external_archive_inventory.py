@@ -12,7 +12,6 @@ import stat
 import sys
 import zipfile
 from dataclasses import asdict, dataclass
-from pathlib import PurePosixPath
 from typing import Iterable
 
 DEFAULT_MAX_FILES = 100_000
@@ -94,9 +93,17 @@ def inspect_archive(
             seen.add(name)
 
             if is_dir:
-                records.append(MemberRecord(path=os.path.basename(path), archive=os.path.basename(path),
-                    kind=kind, size_bytes=0, compressed_bytes=0, sha256=None, crc32=None,
-                    status="REJECTED" if reasons else "DIRECTORY", reasons=tuple(reasons)))
+                records.append(MemberRecord(
+                    archive=os.path.basename(path),
+                    path=name,
+                    kind=kind,
+                    size_bytes=0,
+                    compressed_bytes=0,
+                    sha256=None,
+                    crc32=None,
+                    status="REJECTED" if reasons else "DIRECTORY",
+                    reasons=tuple(reasons),
+                ))
                 continue
 
             total += info.file_size
