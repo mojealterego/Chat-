@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "generated_from": "eight user-supplied ZIP archives",
+  "archive_count": 8,
+  "zip_crc_pass_count": 8,
+  "entry_count_including_directories": 2542,
+  "regular_file_count": 1987,
+  "expanded_bytes": 165882356,
+  "compressed_archive_bytes": 81885067,
+  "archives": [
+    {"name":"Awesome-AI-Hacking-Agents-main.zip","entries":2,"files":1,"expanded_bytes":41697,"crc":"PASS"},
+    {"name":"OpenHack-main.zip","entries":343,"files":300,"expanded_bytes":13329972,"crc":"PASS"},
+    {"name":"TermuxToNethunter-main.zip","entries":4,"files":3,"expanded_bytes":20738,"crc":"PASS"},
+    {"name":"rs-module-main.zip","entries":10,"files":8,"expanded_bytes":12579545,"crc":"PASS"},
+    {"name":"searchsploit-module-main.zip","entries":4,"files":3,"expanded_bytes":296,"crc":"PASS"},
+    {"name":"strykerapp-main.zip","entries":1568,"files":1296,"expanded_bytes":100752719,"crc":"PASS"},
+    {"name":"cve-2022-27255-stryker-main.zip","entries":27,"files":21,"expanded_bytes":30987924,"crc":"PASS"},
+    {"name":"awesome-gamedev-agent-skills-main.zip","entries":584,"files":355,"expanded_bytes":8169465,"crc":"PASS"}
+  ],
+  "execution_performed": false,
+  "source_archives_modified": false
+}
