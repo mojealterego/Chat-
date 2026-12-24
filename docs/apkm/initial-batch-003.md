@@ -62,7 +62,7 @@ Pełne SHA-256, rozmiary i klasyfikacja: [indeks 36 splitów](../../apkm/all-spl
 ## Granice audytu
 
 - ZIP CRC, ścieżki, manifesty, identyfikatory split, rozmiary, hash i obecność bloku podpisu sprawdzono statycznie.
-- Nie wykonano kryptograficznej weryfikacji podpisu przez `apksigner`; strukturalna obecność bloku podpisu nie jest równoważna sprawdzeniu certyfikatu.
+- Nie wykonano `apksigner` dla APK. Późniejszy audyt folderu META-INF osobno zweryfikował podpis CMS/PKCS#7 pliku `APKMIRRO.SF` przy użyciu osadzonego certyfikatu APKMirror; nie jest to weryfikacja zaufania certyfikatu ani oficjalnego podpisu OpenAI.
 - Nie wykonano instalacji ani testu emulatorowego: brak `base.apk`.
 - Splity konfiguracji nie zawierają DEX z logiką aplikacji. Nie można z nich raportować ekranu, uprawnień, endpointów ani kodu aplikacji.
 - Wszystkie oryginalne binaria pozostają byte-for-byte niezmienione. Chat+ otrzymuje własne źródła i własną identyfikację.
