@@ -42,3 +42,10 @@ Wszystkie cztery splity ABI dostarczają ten sam zestaw 11 nazw bibliotek. Klasy
 Przekazane APK są skompilowanymi splitami konfiguracji pakietu `com.openai.chatgpt`, a nie kodem źródłowym Chat+. Nie zawierają DEX i bez `base.apk` nie da się ich połączyć i uruchomić. Oryginalne binaria pozostają bez zmian. Chat+ ma odrębny application ID, własne ikony i zasoby źródłowe.
 
 Statyczny audyt nie jest kryptograficzną weryfikacją podpisu. Nie deklarujemy `apksigner`, instalacji ani testów emulatorowych.
+
+
+## META-INF reconciliation
+
+The supplied `MANIFEST.MF` and `APKMIRRO.SF` declare 40 payload entries: the 36 indexed configuration splits plus `base.apk`, `icon.png`, `info.json`, and `APKM_installer.url`. All 40 names reconcile. The manifest confirms that the original set expects `base.apk`, but does not contain its bytes. Therefore `base_apk_received=false` remains correct and the release gate remains **INCOMPLETE**.
+
+The detached PKCS#7 signature verifies against the embedded certificate; all 40 manifest-section digests, the whole-manifest digest, and main-attributes digest match. The signer certificate is APKMirror.com, not OpenAI. Certificate trust was not validated. Individual payload digests remain unchecked until the actual APK and auxiliary files are supplied.
