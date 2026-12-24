@@ -40,7 +40,7 @@ class MetaInfParserTests(unittest.TestCase):
             _headers(b"Name: first.apk\r\nName: second.apk\r\n\r\n")
 
     def test_manifest_path_traversal_is_rejected(self):
-        for name in ("../escape.apk", "/absolute.apk", "folder/../../escape.apk", "bad\\name.apk", ""):
+        for name in ("../escape.apk", "/absolute.apk", "folder/../../escape.apk", "bad\\name.apk", "", ".", "folder//file.apk", "C:/escape.apk"):
             with self.subTest(name=name), self.assertRaises(MetaInfAuditError):
                 _validate_entry_name(name)
 
