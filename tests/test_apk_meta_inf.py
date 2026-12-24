@@ -1,5 +1,6 @@
 import base64
 import hashlib
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -54,6 +55,7 @@ class MetaInfParserTests(unittest.TestCase):
         self.assertEqual(sha256, hashlib.sha256(data).hexdigest())
         self.assertEqual(size, len(data))
 
+    @unittest.skipUnless(shutil.which("openssl"), "OpenSSL is required for CMS verification")
     def test_uploaded_meta_inf_signature_and_section_digests(self):
         fixture = Path("apkm/meta-inf")
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -69,6 +71,7 @@ class MetaInfParserTests(unittest.TestCase):
         self.assertFalse(result["certificate_trust_validated"])
         self.assertEqual(len(result["payload_files_unchecked"]), 40)
 
+    @unittest.skipUnless(shutil.which("openssl"), "OpenSSL is required for CMS verification")
     def test_uploaded_payload_directory_is_incomplete_when_files_are_missing(self):
         fixture = Path("apkm/meta-inf")
         with tempfile.TemporaryDirectory() as temp_dir:
