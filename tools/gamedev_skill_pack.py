@@ -29,7 +29,7 @@ class SkillPackError(ValueError):
 def validate_path(name: str) -> str:
     if not name or "\x00" in name or "\\" in name or name.startswith("/") or re.match(r"^[A-Za-z]:", name):
         raise SkillPackError(f"Unsafe archive path: {name!r}")
-    parts = name.rstrip("/").split("/")
+    parts = (name[:-1] if name.endswith("/") else name).split("/")
     if any(part in ("", ".", "..") for part in parts):
         raise SkillPackError(f"Unsafe archive path: {name!r}")
     return PurePosixPath(name).as_posix()
