@@ -49,10 +49,10 @@ def normalize_finding(item):
     if not isinstance(item, dict):
         raise FindingImportError("Each finding must be a JSON object")
     severity = item.get("severity")
-    if severity not in SEVERITIES:
+    if not isinstance(severity, str) or severity not in SEVERITIES:
         raise FindingImportError("Unsupported finding severity")
     validation = item.get("validation", "pending")
-    if validation not in VALIDATIONS:
+    if not isinstance(validation, str) or validation not in VALIDATIONS:
         raise FindingImportError("Unsupported validation status")
     cwe = _text(item.get("cwe"), "cwe", 16)
     if not CWE_PATTERN.fullmatch(cwe):
@@ -89,7 +89,7 @@ def parse_openhack_report(raw):
         report = json.loads(raw.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise FindingImportError("Report is not valid UTF-8 JSON") from exc
-    if not isinstance(report, dict) or report.get("version") != 1:
+    if not isinstance(report, dict) or isinstance(report.get("version"), bool) or report.get("version") != 1:
         raise FindingImportError("Unsupported OpenHack report envelope")
     findings = report.get("findings")
     if not isinstance(findings, list) or len(findings) > MAX_FINDINGS:
