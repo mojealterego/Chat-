@@ -40,6 +40,10 @@ The supplied APK splits belong to package `com.openai.chatgpt`. Their binaries a
 - [Part 002 report](docs/apkm/initial-batch-002.md)
 - [Part 003 per-file report](docs/apkm/initial-batch-003.md)
 - [Complete APKM package audit](docs/apkm/package-audit-2632129.md)
+- [Per-file review ledger for the eight external archives](docs/integrations/per-file-work-log.md)
+- [Non-extracting per-file ZIP inventory tool](tools/external_archive_inventory.py)
+- [Hardened Termux/NetHunter and SearchSploit adapters](integrations/)
+
 - [Full manifest payload and SHA-256 index](apkm/package-audit-2632129.json)
 - [Combined split inventory](apkm/all-splits-index.json)
 - [Original release metadata](apkm/source-metadata-2632129.json)
