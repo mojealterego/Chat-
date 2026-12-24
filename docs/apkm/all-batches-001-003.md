@@ -41,7 +41,7 @@ Wszystkie cztery splity ABI dostarczają ten sam zestaw 11 nazw bibliotek. Klasy
 
 Przekazane APK są skompilowanymi splitami konfiguracji pakietu `com.openai.chatgpt`, a nie kodem źródłowym Chat+. Nie zawierają DEX i bez `base.apk` nie da się ich połączyć i uruchomić. Oryginalne binaria pozostają bez zmian. Chat+ ma odrębny application ID, własne ikony i zasoby źródłowe.
 
-Statyczny audyt nie jest kryptograficzną weryfikacją podpisu. Nie deklarujemy `apksigner`, instalacji ani testów emulatorowych.
+Doprecyzowanie: podpis CMS/PKCS#7 pliku `APKMIRRO.SF` został kryptograficznie zweryfikowany z osadzonym certyfikatem APKMirror; nie walidowano zaufanego łańcucha certyfikacji i nie uruchomiono `apksigner` na APK. Nie deklarujemy instalacji ani testów emulatorowych.
 
 
 ## META-INF reconciliation
