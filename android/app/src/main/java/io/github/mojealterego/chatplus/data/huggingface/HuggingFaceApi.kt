@@ -216,6 +216,10 @@ class HuggingFaceApi(
             }
         }
 
+        if (declaredLength >= 0L && total.toLong() != declaredLength) {
+            throw IOException("Hugging Face JSON response length does not match Content-Length.")
+        }
+
         return try {
             StandardCharsets.UTF_8.newDecoder()
                 .onMalformedInput(CodingErrorAction.REPORT)
