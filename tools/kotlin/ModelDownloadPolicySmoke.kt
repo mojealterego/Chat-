@@ -86,6 +86,10 @@ fun main() {
         "unbounded response without Hub metadata cannot be installed"
     )
     expect(
+        !ModelDownloadPolicy.hasReliableCompletionBoundary(-1L, false, false, null, 0L),
+        "empty HTTP response cannot prove model completion"
+    )
+    expect(
         !ModelDownloadPolicy.hasReliableCompletionBoundary(-1L, false, true, null, 1024L),
         "partial response without total cannot be installed"
     )
