@@ -11,6 +11,7 @@ Independent Android application ID: `io.github.mojealterego.chatplus`.
 - Direct GGUF downloads through HTTPS and WorkManager.
 - Resumable HTTP Range downloads with strict byte-count checks, retry and destination-keyed unique-work serialization.
 - Revision-isolated partial files and hash-verified reuse of already installed models; size-only cache hits are not trusted.
+- WorkManager revision tags let the UI distinguish a completed old revision from the currently selected revision without reading worker input data.
 - Expected file-size and optional Hub LFS SHA-256 verification before finalizing a model.
 - Encrypted optional Hugging Face read token using Android Keystore AES-GCM.
 - Persisted local runtime settings: context size, CPU threads, GPU layers, batch size, temperature, top-p, repeat penalty, mmap and mlock.
