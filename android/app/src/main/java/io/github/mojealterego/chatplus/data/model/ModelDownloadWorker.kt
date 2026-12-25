@@ -20,7 +20,6 @@ import androidx.work.workDataOf
 import io.github.mojealterego.chatplus.R
 import io.github.mojealterego.chatplus.data.security.HuggingFaceTokenVault
 import io.github.mojealterego.chatplus.domain.model.GgufFile
-import io.github.mojealterego.chatplus.domain.model.HfRepoId
 import io.github.mojealterego.chatplus.domain.model.ModelDownloadPolicy
 import io.github.mojealterego.chatplus.domain.model.ResumeDecision
 import okhttp3.HttpUrl
@@ -76,10 +75,12 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
         if (!destinationParent.exists() && !destinationParent.mkdirs()) {
             throw IOException("Cannot create the model subdirectory.")
         }
-        val partial = File(destinationParent, destination.name + ".part")
+        val partial = ModelPartialFile.forRevision(destination, revision)
 
-        if (destination.isFile && destination.length() > 0L && (expectedSize <= 0L || destination.length() == expectedSize) &&
-            (expectedSha.isNullOrBlank() || sha256(destination).equals(expectedSha, ignoreCase = true))
+        if (destination.isFile && destination.length() > 0L &&
+            (expectedSize <= 0L || destination.length() == expectedSize) &&
+            !expectedSha.isNullOrBlank() &&
+            sha256(destination).equals(expectedSha, ignoreCase = true)
         ) {
             return Result.success(workDataOf(KEY_RESULT_PATH to destination.absolutePath))
         }
@@ -284,6 +285,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
 
     companion object {
         const val KEY_PROGRESS = "progress"
+        const val KEY_REVISION = "revision"
         const val KEY_DOWNLOADED = "downloaded_bytes"
         const val KEY_SIZE = "size_bytes"
         const val KEY_ERROR = "error"
@@ -292,7 +294,6 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
         const val KEY_RESULT_SIZE = "result_size"
 
         private const val KEY_REPOSITORY = "repository"
-        private const val KEY_REVISION = "revision"
         private const val KEY_PATH = "path"
         private const val KEY_SHA256 = "sha256"
         private const val CHANNEL_ID = "chatplus_model_downloads"
