@@ -247,3 +247,10 @@ Important limit: this validates sidecar format and consistency only. It does not
 - `ModelPartialFile.openForWrite` rejects any pre-existing non-regular file in both append and truncate modes; two corresponding JUnit and local-smoke assertions are committed but await a fresh local execution.
 - The Hugging Face JVM tests use exactly one test-scoped `org.json:json:20261213` implementation, avoiding Android's mocked `org.json` stubs in local JVM tests.
 - Provider-adapter tests are committed with deterministic local OkHttp interceptors; they have **not** been executed because the Android Gradle/JUnit toolchain is unavailable.
+
+
+### Hugging Face revision selector path validation — 2026-12-25
+
+- The provider adapter now validates revision selectors as slash-delimited path segments before URL construction. Valid nested refs such as `refs/pr/12` remain supported; leading/trailing slashes, empty segments, dot and dot-dot segments are rejected.
+- Added a no-network JUnit case that verifies six malformed selectors are rejected before the interceptor receives any request.
+- The provider adapter test set now contains **10 deterministic JUnit methods**. All remain committed but **NOT RUN** because Gradle and the Android SDK are unavailable in this environment.
