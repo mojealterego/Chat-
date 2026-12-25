@@ -57,10 +57,10 @@ class HuggingFaceApiTest {
         assertEquals(2, result.files.size)
         assertEquals(
             listOf("model-F16.gguf", "model-Q4_K_M.gguf"),
-            result.files.map { it.fileName }
+            result.files.map { it.path.substringAfterLast('/') }
         )
-        assertNull(result.files.first { it.fileName == "model-F16.gguf" }.sha256)
-        assertEquals(digest, result.files.first { it.fileName == "model-Q4_K_M.gguf" }.sha256)
+        assertNull(result.files.first { it.path.endsWith("model-F16.gguf") }.sha256)
+        assertEquals(digest, result.files.first { it.path.endsWith("model-Q4_K_M.gguf") }.sha256)
         assertEquals(3, requests.size)
         requests.forEach { request ->
             assertEquals("https", request.url.scheme)
