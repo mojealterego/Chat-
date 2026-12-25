@@ -294,8 +294,13 @@ private fun GgufDownloadCard(repositoryId: String, revision: String, file: GgufF
         WorkInfo.State.SUCCEEDED ->
             if (matchesSelectedRevision) "Installed" else "A different revision was installed; download the selected revision"
         WorkInfo.State.FAILED ->
-            work.outputData.getString(ModelDownloadWorker.KEY_ERROR) ?: "Download failed"
-        WorkInfo.State.CANCELLED -> "Cancelled"
+            if (matchesSelectedRevision) {
+                work?.outputData?.getString(ModelDownloadWorker.KEY_ERROR) ?: "Download failed"
+            } else {
+                "Previous revision download failed"
+            }
+        WorkInfo.State.CANCELLED ->
+            if (matchesSelectedRevision) "Cancelled" else "Previous revision download cancelled"
         else -> null
     }
 
