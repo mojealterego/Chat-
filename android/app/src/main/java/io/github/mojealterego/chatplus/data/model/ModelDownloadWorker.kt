@@ -139,26 +139,28 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
                 is ResumeDecision.Reject -> throw IOException(decision.reason)
             }
 
+            val requiredResponseBytes = expectedResponseBytes
+            val declaredTotalBytes = declaredTotalBytes
             val body = response.body ?: throw IOException("Hugging Face returned an empty download.")
-            if (expectedResponseBytes != null && totalBytesFromRange == null && expectedSize <= 0L) {
+            if (requiredResponseBytes != null && totalBytesFromRange == null && expectedSize <= 0L) {
                 if (partial.exists() && !partial.delete()) {
                     throw IOException("Cannot discard an unbounded partial model download.")
                 }
                 throw IOException("Cannot safely finalize a partial response without a known model size.")
             }
-            if (totalBytesFromRange != null && expectedSize > 0L && totalBytesFromRange != expectedSize) {
+            if (declaredTotalBytes != null && expectedSize > 0L && declaredTotalBytes != expectedSize) {
                 throw IOException("Content-Range total does not match the Hugging Face model metadata.")
             }
 
             val responseContentLength = body.contentLength()
-            if (expectedResponseBytes != null && responseContentLength >= 0L &&
-                responseContentLength != expectedResponseBytes
+            if (requiredResponseBytes != null && responseContentLength >= 0L &&
+                responseContentLength != requiredResponseBytes
             ) {
                 throw IOException("HTTP body length does not match the declared Content-Range.")
             }
             val total = when {
                 expectedSize > 0L -> expectedSize
-                totalBytesFromRange != null -> totalBytesFromRange
+                declaredTotalBytes != null -> declaredTotalBytes
                 responseContentLength >= 0L -> try {
                     Math.addExact(offset, responseContentLength)
                 } catch (_: ArithmeticException) {
@@ -184,8 +186,8 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
                         if (isStopped) throw IOException("Download was stopped.")
                         val count = input.read(buffer)
                         if (count < 0) break
-                        if (expectedResponseBytes != null &&
-                            count.toLong() > expectedResponseBytes - bytesReceivedFromResponse
+                        if (requiredResponseBytes != null &&
+                            count.toLong() > requiredResponseBytes - bytesReceivedFromResponse
                         ) {
                             throw IOException("HTTP body exceeded the declared Content-Range length.")
                         }
@@ -200,16 +202,16 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
                         }
                     }
                     output.flush()
-                    if (expectedResponseBytes != null &&
-                        bytesReceivedFromResponse != expectedResponseBytes
+                    if (requiredResponseBytes != null &&
+                        bytesReceivedFromResponse != requiredResponseBytes
                     ) {
                         throw IOException(
                             "Partial response incomplete: received $bytesReceivedFromResponse of $expectedResponseBytes bytes."
                         )
                     }
-                    if (totalBytesFromRange != null && downloaded != totalBytesFromRange) {
+                    if (declaredTotalBytes != null && downloaded != declaredTotalBytes) {
                         throw IOException(
-                            "Download incomplete: received $downloaded of $totalBytesFromRange declared bytes."
+                            "Download incomplete: received $downloaded of $declaredTotalBytes declared bytes."
                         )
                     }
                     if (total > 0L && downloaded != total) {
