@@ -129,6 +129,28 @@ class ModelPartialFileTest {
     }
 
     @Test
+    fun rejectsDirectoryPartialForBothFreshWritesAndResume() {
+        val directory = Files.createTempDirectory("chatplus-partial-directory").toFile()
+        try {
+            val partial = directory.resolve("model.gguf.part").apply { mkdirs() }
+            listOf(false, true).forEach { append ->
+                try {
+                    ModelPartialFile.openForWrite(
+                        partial,
+                        append = append,
+                        expectedExistingBytes = 0L
+                    )
+                    throw AssertionError("Expected a directory partial path to be rejected")
+                } catch (_: IOException) {
+                    assertTrue(partial.isDirectory)
+                }
+            }
+        } finally {
+            directory.deleteRecursively()
+        }
+    }
+
+    @Test
     fun freshWriteTruncatesOnlyTheRegularPartial() {
         val directory = Files.createTempDirectory("chatplus-partial").toFile()
         try {
