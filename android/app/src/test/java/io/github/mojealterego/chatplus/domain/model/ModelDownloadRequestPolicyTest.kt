@@ -104,8 +104,8 @@ class ModelDownloadRequestPolicyTest {
     @Test
     fun createsStableCaseInsensitiveRevisionTagsOnlyForPinnedShas() {
         val expected = "chatplus-revision:${revision}"
-        assertEquals(expected, ModelDownloadRequestPolicy.revisionTag(revision))
-        assertEquals(expected, ModelDownloadRequestPolicy.revisionTag(revision.uppercase()))
+        assertEquals(expected, ModelDownloadRequestPolicy.revisionTagOrNull(revision))
+        assertEquals(expected, ModelDownloadRequestPolicy.revisionTagOrNull(revision.uppercase()))
 
         assertNull(ModelDownloadRequestPolicy.revisionTagOrNull("main"))
     }
