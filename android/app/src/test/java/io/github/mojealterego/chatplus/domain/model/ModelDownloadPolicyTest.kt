@@ -77,6 +77,17 @@ class ModelDownloadPolicyTest {
     }
 
     @Test
+    fun requiresReliableCompletionBoundaryBeforeInstallingUnknownSizeModels() {
+        assertTrue(ModelDownloadPolicy.hasReliableCompletionBoundary(1024L, false, false, null, -1L))
+        assertTrue(ModelDownloadPolicy.hasReliableCompletionBoundary(-1L, true, false, null, -1L))
+        assertTrue(ModelDownloadPolicy.hasReliableCompletionBoundary(-1L, false, false, null, 1024L))
+        assertTrue(ModelDownloadPolicy.hasReliableCompletionBoundary(-1L, false, true, 2048L, 1024L))
+        assertFalse(ModelDownloadPolicy.hasReliableCompletionBoundary(-1L, false, false, null, -1L))
+        assertFalse(ModelDownloadPolicy.hasReliableCompletionBoundary(-1L, false, true, null, 1024L))
+        assertFalse(ModelDownloadPolicy.hasReliableCompletionBoundary(-1L, false, true, 0L, 1024L))
+    }
+
+    @Test
     fun validatesEachChunkAgainstAvailableStorageAndKnownTotal() {
         assertTrue(ModelDownloadPolicy.canWriteChunk(1024L, 512L, 2048L, 512L))
         assertFalse(ModelDownloadPolicy.canWriteChunk(1792L, 512L, 2048L, 4096L))
