@@ -4,6 +4,8 @@ import java.io.File
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.LinkOption
+import java.nio.file.DirectoryStream
+import java.nio.file.Path
 
 /**
  * Resolves model storage paths without trusting symbolic links in attacker-controlled
@@ -99,6 +101,61 @@ object ModelStorageSafety {
             throw IOException("Model destination escaped its repository directory.")
         }
         return canonical
+    }
+
+    /**
+     * Enumerates regular files without recursing into symbolic-link directories.
+     * Results are confined to the validated root and sorted by normalized relative path.
+     */
+    @Throws(IOException::class)
+    fun listRegularFiles(rootDirectory: File, extension: String): List<File> {
+        val root = rootDirectory.toPath().toAbsolutePath().normalize()
+        if (extension.isBlank() || extension.startsWith('.')) {
+            throw IOException("A plain file extension is required.")
+        }
+        if (Files.isSymbolicLink(root) ||
+            !Files.isDirectory(root, LinkOption.NOFOLLOW_LINKS)
+        ) {
+            throw IOException("Model storage root is not a regular directory.")
+        }
+
+        val canonicalRoot = rootDirectory.canonicalFile.toPath()
+        val results = ArrayList<File>()
+
+        fun visit(directory: Path) {
+            if (Files.isSymbolicLink(directory) ||
+                !Files.isDirectory(directory, LinkOption.NOFOLLOW_LINKS)
+            ) {
+                return
+            }
+            val canonicalDirectory = directory.toFile().canonicalFile.toPath()
+            if (!canonicalDirectory.startsWith(canonicalRoot)) {
+                throw IOException("Model storage traversal escaped its root directory.")
+            }
+
+            val stream: DirectoryStream<Path> = Files.newDirectoryStream(directory)
+            stream.use { entries ->
+                for (entry in entries) {
+                    if (Files.isSymbolicLink(entry)) continue
+                    when {
+                        Files.isDirectory(entry, LinkOption.NOFOLLOW_LINKS) -> visit(entry)
+                        Files.isRegularFile(entry, LinkOption.NOFOLLOW_LINKS) &&
+                            entry.fileName.toString().endsWith(".$extension", ignoreCase = true) -> {
+                            val canonicalFile = entry.toFile().canonicalFile.toPath()
+                            if (!canonicalFile.startsWith(canonicalRoot)) {
+                                throw IOException("Model file escaped its storage root.")
+                            }
+                            results.add(canonicalFile.toFile())
+                        }
+                    }
+                }
+            }
+        }
+
+        visit(root)
+        return results.sortedBy {
+            canonicalRoot.relativize(it.toPath()).toString().replace(File.separatorChar, '/').lowercase()
+        }
     }
 
     private const val MAX_PATH_LENGTH = 4096
