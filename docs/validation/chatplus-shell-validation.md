@@ -46,7 +46,6 @@ No model weights are committed to Git. The `.gguf` and partial-download extensio
 - APK stamp-sidecar validation: **10/10** focused Python tests passed against 20 binary sidecar fixtures. The 10 current uploaded files were also read directly and hashed; their Git blob SHA-1 matches the committed raw 32-byte payload.
 - GGUF download policy and installed-content reuse: Kotlin smoke source compiled with `kotlinc` and executed successfully — **38/38 assertions PASS**. A size-only installed-model cache hit is now rejected.
 - Model file finalizer: Kotlin smoke test compiled and executed — **5/5 assertions PASS**; verified replacement preserves the previous destination on failed installation.
-- Model partial-file handling: Kotlin smoke test compiled and executed — **15/15 assertions PASS in the previous run**; two new directory-path assertions are committed but not yet rerun. Coverage includes no-follow file operations, symlink rejection for read/append/truncate, exact resume offsets, revision-specific partial names, bounded filenames and destination-scoped cleanup.
 - Android Gradle/JUnit and APK assembly remain unverified in this environment because the Android SDK and Gradle are unavailable. These focused checks are not a substitute for full Android module build or WorkManager instrumentation tests.
 
 - GGUF download request policy: Kotlin smoke test compiled and executed — **14/14 assertions PASS**; rejects mutable refs, path traversal/encoding ambiguity, invalid size, control characters and malformed digest metadata.
@@ -71,3 +70,16 @@ No model weights are committed to Git. The `.gguf` and partial-download extensio
 - Added `HuggingFaceApiTest.kt` with ten deterministic OkHttp-interceptor tests. All responses are synthesized locally; no test contacts Hugging Face.
 - Covered: successful two-page pagination, quoted commas in Link headers, foreign-origin pagination, page cycles, malformed immutable revisions, oversized and truncated JSON, safe handling of 401/403/404/429, redirect refusal and conflicting duplicate file metadata.
 - These JUnit tests are committed but **NOT RUN** through Gradle. They are not included in the smoke PASS counts. The new `org.json` test dependency supplies a real JSON implementation for JVM tests rather than Android's mocked platform stub.
+
+## Aktualny stan weryfikacji po hardeningu — 2026-12-25
+
+| Zakres | Wynik |
+|---|---:|
+| GGUF download policy (Range, granice rozmiaru, chunk guard i cache SHA-256) | 38/38 PASS |
+| Bezpieczna podmiana istniejącego modelu | 5/5 PASS |
+| Pliki częściowe: symlinki, katalogi, offset, rewizje i sprzątanie | 17/17 PASS |
+| Walidacja żądania pobrania GGUF | 14/14 PASS |
+| Model storage: containment i enumeracja bez podążania za symlinkami | 11/11 PASS |
+| SHA-256 plików bez podążania za symlinkami | 5/5 PASS |
+
+Testy `HuggingFaceApiTest.kt` (10 przypadków) są zapisane, ale **NOT RUN** — brak środowiska Gradle/Android SDK. Test `tests/test_apk_stamp_sidecar_index.py` również jest zapisany, ale test powiązany z rzeczywistym checkoutem nie został uruchomiony; sprawdzono jedynie staging fixture. Pełny Android Gradle/JUnit, APK assembly i WorkManager instrumentation pozostają **NOT RUN**.
