@@ -65,5 +65,35 @@ fun main() {
     expect(ModelDownloadPolicy.isExpectedSize(1024L, 1024L), "exact file size accepted")
     expect(!ModelDownloadPolicy.isExpectedSize(1024L, 1023L), "wrong file size rejected")
 
+    val hash = "a".repeat(64)
+    expect(
+        ModelDownloadPolicy.canReuseInstalledModel(true, 1024L, 1024L, hash, hash),
+        "installed model is reusable with exact hash and size"
+    )
+    expect(
+        ModelDownloadPolicy.canReuseInstalledModel(true, -1L, 1024L, hash, hash),
+        "installed model is reusable with exact hash when Hub size is unknown"
+    )
+    expect(
+        !ModelDownloadPolicy.canReuseInstalledModel(true, 1024L, 1024L, null, null),
+        "size-only cache hit is rejected"
+    )
+    expect(
+        !ModelDownloadPolicy.canReuseInstalledModel(true, 1024L, 1024L, hash, "b".repeat(64)),
+        "installed model content hash mismatch is rejected"
+    )
+    expect(
+        !ModelDownloadPolicy.canReuseInstalledModel(true, 2048L, 1024L, hash, hash),
+        "installed model size mismatch is rejected"
+    )
+    expect(
+        !ModelDownloadPolicy.canReuseInstalledModel(false, 1024L, 1024L, hash, hash),
+        "non-regular installed destination is rejected"
+    )
+    expect(
+        !ModelDownloadPolicy.canReuseInstalledModel(true, -2L, 1024L, hash, hash),
+        "invalid expected model size is rejected"
+    )
+
     println("Chat+ GGUF download policy smoke checks: PASS ($checks assertions)")
 }
