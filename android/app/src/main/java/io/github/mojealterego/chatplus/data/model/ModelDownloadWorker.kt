@@ -218,6 +218,15 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
                         ) {
                             throw IOException("HTTP body exceeded the declared Content-Range length.")
                         }
+                        if (!ModelDownloadPolicy.canWriteChunk(
+                                currentBytes = downloaded,
+                                chunkBytes = count.toLong(),
+                                totalBytes = total.takeIf { it > 0L },
+                                availableBytes = modelDirectory.usableSpace
+                            )
+                        ) {
+                            throw IOException("Model download chunk exceeds available storage or the declared model size.")
+                        }
                         output.write(buffer, 0, count)
                         bytesReceivedFromResponse += count
                         downloaded += count
