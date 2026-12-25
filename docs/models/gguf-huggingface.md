@@ -45,7 +45,7 @@ The UI also provides three validated quick profiles: Low memory (2048 context / 
 - The downloader checks available disk space when the Hub reports the model size.
 - Downloads are unique per repository/file, network-constrained and retried with exponential backoff. The stable destination key serializes revision changes so only one worker can replace a given installed filename at a time.
 - The screen reads the pinned revision tag from WorkInfo.tags. A successful download for a previous revision is not shown as success for the currently selected revision and does not permanently disable its Download action.
-- A revision-scoped `.part` file is retained for resumable retry; completed files are only exposed after size/hash validation. Stale partials are pruned only for the destination that has just been installed. A partial response with an unknown total is not finalized when Hub size metadata is also unavailable. A symlink or other non-regular `.part` path is rejected before use.
+- A revision-scoped `.part` file is retained for resumable retry; completed files are only exposed after size/hash validation. Stale partials are pruned only for the destination that has just been installed. A partial response with an unknown total is not finalized when Hub size metadata is also unavailable. A symlink, directory or other non-regular `.part` path is rejected before use for both resume and fresh writes.
 - Model downloads can be several gigabytes. The user must check free device storage and thermal/battery constraints.
 
 ## Explicit non-goals / remaining work
