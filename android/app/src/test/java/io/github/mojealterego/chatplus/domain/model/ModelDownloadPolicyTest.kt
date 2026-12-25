@@ -2,7 +2,7 @@ package io.github.mojealterego.chatplus.domain.model
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
+import org.junit.AssertTrue
 import org.junit.Test
 
 class ModelDownloadPolicyTest {
@@ -11,6 +11,10 @@ class ModelDownloadPolicyTest {
         assertEquals(
             ResumeDecision.Append(4096L),
             ModelDownloadPolicy.decideResume(4096L, 206, "bytes 4096-8191/8192")
+        )
+        assertEquals(
+            ResumeDecision.Append(4096L),
+            ModelDownloadPolicy.decideResume(4096L, 206, "bytes 4096-8191/*")
         )
     }
 
@@ -28,6 +32,24 @@ class ModelDownloadPolicyTest {
             ResumeDecision.Append(0L),
             ModelDownloadPolicy.decideResume(0L, 200, null)
         )
+    }
+
+    @Test
+    fun rejectsMalformedOrImpossibleContentRanges() {
+        val invalidRanges = listOf(
+            "bytes 4096-8191/8192extra",
+            "bytes 4096-8191/8191",
+            "bytes 4096-4095/8192",
+            "bytes 4096-9223372036854775808/9223372036854775809",
+            "bytes 4096 -8191/8192",
+            "bytes 4096-8191"
+        )
+        invalidRanges.forEach { range ->
+            assertTrue(
+                "Expected rejection for Content-Range: $range",
+                ModelDownloadPolicy.decideResume(4096L, 206, range) is ResumeDecision.Reject
+            )
+        }
     }
 
     @Test
