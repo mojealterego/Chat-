@@ -19,12 +19,12 @@ All 13 locale bundles were fetched from the current GitHub `main` branch. Each c
 | Locale key parity | 13/13 PASS | 37 unique string keys per bundle |
 | Chat reducer smoke test | 19 assertions PASS (prior shell baseline) | Chat UI state transitions |
 | GGUF model/settings smoke test | 15 assertions PASS | Repository ID validation, GGUF paths, quantization, SHA metadata, size formatting and settings validation |
-| GGUF download policy smoke test | 22/22 PASS | HTTP Range, storage, exact content identity and safe cache reuse |
+| GGUF download policy smoke test | 30/30 PASS | HTTP Range, storage, exact content identity and safe cache reuse |
 | Android Gradle/JUnit tests | NOT RUN | Gradle and Android SDK are unavailable in this environment |
 | Android APK assembly | NOT RUN | Gradle and Android SDK are unavailable in this environment |
 | Device/emulator download test | NOT RUN | No assembled APK or emulator available |
 
-The new JUnit tests are committed but have not been executed through Gradle. Six focused Kotlin smoke programs were compiled and run locally with kotlinc: download policy (22/22), verified model finalizer (5/5), revision-isolated partial files (15/15), request validation (14/14) and model storage safety (8/8), file integrity (5/5). These checks do not prove that the Android application module compiles.
+The new JUnit tests are committed but have not been executed through Gradle. Six focused Kotlin smoke programs were compiled and run locally with kotlinc: download policy (30/30), verified model finalizer (5/5), revision-isolated partial files (15/15), request validation (14/14) and model storage safety (8/8), file integrity (5/5). These checks do not prove that the Android application module compiles.
 
 ## Android toolchain
 
@@ -44,7 +44,7 @@ No model weights are committed to Git. The `.gguf` and partial-download extensio
 ## Incremental verification — 2026-12-25
 
 - APK stamp-sidecar validation: **10/10** focused Python tests passed against 20 binary sidecar fixtures. The 10 current uploaded files were also read directly and hashed; their Git blob SHA-1 matches the committed raw 32-byte payload.
-- GGUF download policy and installed-content reuse: Kotlin smoke source compiled with `kotlinc` and executed successfully — **22/22 assertions PASS**. A size-only installed-model cache hit is now rejected.
+- GGUF download policy and installed-content reuse: Kotlin smoke source compiled with `kotlinc` and executed successfully — **30/30 assertions PASS**. A size-only installed-model cache hit is now rejected.
 - Model file finalizer: Kotlin smoke test compiled and executed — **5/5 assertions PASS**; verified replacement preserves the previous destination on failed installation.
 - Model partial-file handling: Kotlin smoke test compiled and executed — **15/15 assertions PASS**; verified no-follow file operations, symlink rejection for read/append/truncate, exact resume offsets, revision-specific partial names, bounded filenames and destination-scoped cleanup.
 - Android Gradle/JUnit and APK assembly remain unverified in this environment because the Android SDK and Gradle are unavailable. These focused checks are not a substitute for full Android module build or WorkManager instrumentation tests.
@@ -59,3 +59,5 @@ No model weights are committed to Git. The `.gguf` and partial-download extensio
 - Model storage safety: Kotlin smoke test compiled and executed — **8/8 assertions PASS**; direct-child directory policy, traversal, intermediate/final symlink rejection and unchanged symlink targets.
 
 - Model file integrity: Kotlin smoke test compiled and executed — **5/5 assertions PASS**; known SHA-256, symlink target preservation and rejection of directory inputs.
+
+- Incremental download chunk policy: included in GGUF download policy smoke suite — **30/30 assertions PASS**; rejects disk-space shortage, declared-size overflow and `Long` counter overflow, including unknown total size.
