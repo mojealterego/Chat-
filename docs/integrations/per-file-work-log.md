@@ -199,3 +199,11 @@ Important limit: this validates sidecar format and consistency only. It does not
 - Empty HTTP responses are not accepted as completion evidence.
 - Invalid/unbounded response metadata raises a non-retryable response error and the revision-scoped partial is removed.
 - Added domain policy coverage for Hub size, Hub SHA-256, HTTP Content-Length, unknown partial total and zero-length response. Current policy smoke count: **38/38 PASS**.
+
+
+### Committed sidecar index regression coverage — 2026-12-25
+
+- Added `tests/test_apk_stamp_sidecar_index.py` to the normal unittest discovery suite.
+- The repository-bound test verifies that the exact 20 indexed sidecars exist, each is a regular non-symlink 32-byte file and each carries the audited digest and payload SHA-256.
+- Negative cases cover a changed payload, an extra sidecar and a symlink.
+- A 20-file staging mirror based on the verified common Git blob passed the index/name/size/digest/hash, tamper, extra-file and symlink checks. The checkout-bound unittest has not yet been executed against a local clone.
