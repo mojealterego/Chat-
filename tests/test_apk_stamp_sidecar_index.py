@@ -55,7 +55,7 @@ def _read_regular_file_no_follow(path: Path, limit: int) -> bytes:
     return payload
 
 
-def validate_sidecar_index(directory: Path) -> dict:
+def validate_sidecar_index(directory: Path, expected_count: int = EXPECTED_COUNT) -> dict:
     index_path = directory / "index.json"
     try:
         index_bytes = _read_regular_file_no_follow(index_path, 256 * 1024)
@@ -65,8 +65,10 @@ def validate_sidecar_index(directory: Path) -> dict:
 
     if not isinstance(index, dict) or index.get("schema_version") != 1:
         raise SidecarIndexError("Unsupported sidecar index schema.")
-    if index.get("sidecar_count") != EXPECTED_COUNT:
-        raise SidecarIndexError(f"Expected an index of exactly {EXPECTED_COUNT} sidecars.")
+    if expected_count < 1:
+        raise SidecarIndexError("Expected sidecar count must be positive.")
+    if index.get("sidecar_count") != expected_count:
+        raise SidecarIndexError(f"Expected an index of exactly {expected_count} sidecars.")
     if index.get("sidecar_size_bytes") != SIDECAR_BYTES:
         raise SidecarIndexError("Index sidecar byte length does not match the binary contract.")
     if index.get("certificate_digest_hex", "").casefold() != EXPECTED_DIGEST_HEX:
@@ -77,13 +79,13 @@ def validate_sidecar_index(directory: Path) -> dict:
         raise SidecarIndexError("Index does not assert identical split payloads.")
 
     indexed_files = index.get("files")
-    if not isinstance(indexed_files, list) or len(indexed_files) != EXPECTED_COUNT:
+    if not isinstance(indexed_files, list) or len(indexed_files) != expected_count:
         raise SidecarIndexError("Index file list has an invalid shape or count.")
     if any(not isinstance(name, str) or not SIDECAR_NAME.fullmatch(name) for name in indexed_files):
         raise SidecarIndexError("Index contains a non-canonical sidecar filename.")
     if indexed_files != sorted(indexed_files, key=str.casefold):
         raise SidecarIndexError("Index file list is not deterministically sorted.")
-    if len({name.casefold() for name in indexed_files}) != EXPECTED_COUNT:
+    if len({name.casefold() for name in indexed_files}) != expected_count:
         raise SidecarIndexError("Index contains duplicate sidecar names.")
 
     actual_files = sorted(
@@ -143,7 +145,7 @@ class SidecarIndexTests(unittest.TestCase):
             )
             (directory / filename).write_bytes(b"x" * SIDECAR_BYTES)
             with self.assertRaises(SidecarIndexError):
-                validate_sidecar_index(directory)
+                validate_sidecar_index(directory, expected_count=1)
 
     def test_rejects_extra_sidecar_file(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -166,7 +168,7 @@ class SidecarIndexTests(unittest.TestCase):
                 bytes.fromhex(EXPECTED_DIGEST_HEX)
             )
             with self.assertRaises(SidecarIndexError):
-                validate_sidecar_index(directory)
+                validate_sidecar_index(directory, expected_count=1)
 
     def test_rejects_symlink_sidecar(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -176,9 +178,20 @@ class SidecarIndexTests(unittest.TestCase):
             target.write_bytes(bytes.fromhex(EXPECTED_DIGEST_HEX))
             link = directory / filename
             link.symlink_to(target)
-            (directory / "index.json").write_text("{}", encoding="utf-8")
+            (directory / "index.json").write_text(
+                json.dumps({
+                    "schema_version": 1,
+                    "sidecar_count": 1,
+                    "sidecar_size_bytes": SIDECAR_BYTES,
+                    "certificate_digest_hex": EXPECTED_DIGEST_HEX,
+                    "sidecar_payload_sha256": EXPECTED_PAYLOAD_SHA256,
+                    "all_sidecar_payloads_byte_identical": True,
+                    "files": [filename],
+                }),
+                encoding="utf-8",
+            )
             with self.assertRaises(SidecarIndexError):
-                validate_sidecar_index(directory)
+                validate_sidecar_index(directory, expected_count=1)
 
 
 if __name__ == "__main__":
