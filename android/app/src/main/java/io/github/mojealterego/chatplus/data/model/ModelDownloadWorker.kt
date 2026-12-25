@@ -28,6 +28,12 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
 import java.io.IOException
+import java.nio.ByteBuffer
+import java.nio.channels.FileChannel
+import java.nio.file.Files
+import java.nio.file.LinkOption
+import java.nio.file.OpenOption
+import java.nio.file.StandardOpenOption
 import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
 
@@ -66,27 +72,28 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
     }
 
     private suspend fun download(repository: String, revision: String, path: String, expectedSize: Long, expectedSha: String?): Result {
-        val modelDirectory = ModelStorage.repositoryDirectory(applicationContext, repository).apply {
-            if (!exists() && !mkdirs()) throw IOException("Cannot create the model directory.")
-        }
-        val destination = File(modelDirectory, path).canonicalFile
-        val rootPath = modelDirectory.canonicalPath + File.separator
-        if (!destination.path.startsWith(rootPath)) throw IOException("Model path escaped the private model directory.")
+        val modelDirectory = ModelStorage.repositoryDirectory(applicationContext, repository)
+        val destination = ModelStorageSafety.resolveDestination(modelDirectory, path)
         val destinationParent = destination.parentFile ?: throw IOException("Invalid model destination.")
         if (!destinationParent.exists() && !destinationParent.mkdirs()) {
             throw IOException("Cannot create the model subdirectory.")
         }
+        val revalidatedDestination = ModelStorageSafety.resolveDestination(modelDirectory, path)
+        if (revalidatedDestination != destination) {
+            throw IOException("Model destination changed during directory preparation.")
+        }
         val partial = ModelPartialFile.forRevision(destination, revision)
 
-        val installedSha256 = if (destination.isFile && !expectedSha.isNullOrBlank()) {
+        val installedIsRegular = Files.isRegularFile(destination.toPath(), LinkOption.NOFOLLOW_LINKS)
+        val installedSha256 = if (installedIsRegular && !expectedSha.isNullOrBlank()) {
             sha256(destination)
         } else {
             null
         }
         if (ModelDownloadPolicy.canReuseInstalledModel(
-                isRegularFile = destination.isFile,
+                isRegularFile = installedIsRegular,
                 expectedSizeBytes = expectedSize,
-                actualSizeBytes = destination.length(),
+                actualSizeBytes = if (installedIsRegular) destination.length() else 0L,
                 expectedSha256 = expectedSha,
                 actualSha256 = installedSha256
             )
@@ -263,13 +270,21 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
     }
 
     private fun sha256(file: File): String {
+        val path = file.toPath()
+        if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) {
+            throw IOException("Model hash input must be a regular non-symlink file.")
+        }
         val digest = MessageDigest.getInstance("SHA-256")
-        file.inputStream().buffered(256 * 1024).use { input ->
-            val buffer = ByteArray(256 * 1024)
+        val options = setOf<OpenOption>(StandardOpenOption.READ, LinkOption.NOFOLLOW_LINKS)
+        FileChannel.open(path, options).use { channel ->
+            val buffer = ByteBuffer.allocate(256 * 1024)
             while (true) {
-                val count = input.read(buffer)
+                buffer.clear()
+                val count = channel.read(buffer)
                 if (count < 0) break
-                digest.update(buffer, 0, count)
+                if (count == 0) continue
+                buffer.flip()
+                digest.update(buffer)
             }
         }
         return digest.digest().joinToString("") { "%02x".format(it) }
