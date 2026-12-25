@@ -24,7 +24,7 @@ All 13 locale bundles were fetched from the current GitHub `main` branch. Each c
 | Android APK assembly | NOT RUN | Gradle and Android SDK are unavailable in this environment |
 | Device/emulator download test | NOT RUN | No assembled APK or emulator available |
 
-The new JUnit tests are committed but have not been executed through Gradle. Six focused Kotlin smoke programs were compiled and run locally with kotlinc: download policy (38/38), verified model finalizer (5/5), revision-isolated partial files (15/15), request validation (14/14) and model storage safety (8/8), file integrity (5/5). These checks do not prove that the Android application module compiles.
+The new JUnit tests are committed but have not been executed through Gradle. Six focused Kotlin smoke programs were compiled and run locally with kotlinc: download policy (38/38), verified model finalizer (5/5), revision-isolated partial files (15/15), request validation (14/14) and model storage safety (11/11), file integrity (5/5). These checks do not prove that the Android application module compiles.
 
 ## Android toolchain
 
@@ -56,7 +56,7 @@ No model weights are committed to Git. The `.gguf` and partial-download extensio
 
 - Hugging Face model metadata is rejected before listing files unless the resolved revision is a full 40–64 character hexadecimal commit SHA.
 
-- Model storage safety: Kotlin smoke test compiled and executed — **8/8 assertions PASS**; direct-child directory policy, traversal, intermediate/final symlink rejection and unchanged symlink targets.
+- Model storage safety: Kotlin smoke test compiled and executed — **11/11 assertions PASS**; direct-child directory policy, traversal, intermediate/final symlink rejection, unchanged symlink targets and symlink-safe installed-model enumeration.
 
 - Model file integrity: Kotlin smoke test compiled and executed — **5/5 assertions PASS**; known SHA-256, symlink target preservation and rejection of directory inputs.
 
