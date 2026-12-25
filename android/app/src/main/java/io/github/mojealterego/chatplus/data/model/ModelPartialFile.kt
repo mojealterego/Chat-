@@ -26,11 +26,29 @@ object ModelPartialFile {
         }
         val parent = destination.parentFile
             ?: throw IOException("Model destination has no parent directory.")
+        val identity = destination.name + "\u0000" + resolvedRevision.lowercase()
         val revisionDigest = MessageDigest.getInstance("SHA-256")
-            .digest(resolvedRevision.lowercase().toByteArray(Charsets.UTF_8))
-            .take(12)
+            .digest(identity.toByteArray(Charsets.UTF_8))
+            .take(16)
             .joinToString("") { "%02x".format(it) }
-        return java.io.File(parent, "${destination.name}.$revisionDigest.part")
+        return java.io.File(parent, ".chatplus-model-$revisionDigest.part")
+    }
+
+    /**
+     * Best-effort cleanup after a successful install. WorkManager's destination-keyed
+     * unique work serializes writers for this destination, so no other revision worker
+     * for the same target can be using these abandoned partials at the same time.
+     */
+    fun deleteStalePartials(destination: java.io.File) {
+        val parent = destination.parentFile ?: return
+        val legacyPartial = java.io.File(parent, destination.name + ".part")
+        runCatching { Files.deleteIfExists(legacyPartial.toPath()) }
+        parent.listFiles()
+            ?.asSequence()
+            ?.filter { it.name.startsWith(".chatplus-model-") && it.name.endsWith(".part") }
+            ?.forEach { candidate ->
+                runCatching { Files.deleteIfExists(candidate.toPath()) }
+            }
     }
 
     @Throws(IOException::class)
