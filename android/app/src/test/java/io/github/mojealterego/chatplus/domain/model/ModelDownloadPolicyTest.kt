@@ -77,6 +77,18 @@ class ModelDownloadPolicyTest {
     }
 
     @Test
+    fun validatesEachChunkAgainstAvailableStorageAndKnownTotal() {
+        assertTrue(ModelDownloadPolicy.canWriteChunk(1024L, 512L, 2048L, 512L))
+        assertFalse(ModelDownloadPolicy.canWriteChunk(1792L, 512L, 2048L, 4096L))
+        assertFalse(ModelDownloadPolicy.canWriteChunk(1024L, 512L, 2048L, 511L))
+        assertTrue(ModelDownloadPolicy.canWriteChunk(1024L, 512L, null, 512L))
+        assertFalse(ModelDownloadPolicy.canWriteChunk(Long.MAX_VALUE, 1L, null, Long.MAX_VALUE))
+        assertFalse(ModelDownloadPolicy.canWriteChunk(-1L, 1L, null, 10L))
+        assertFalse(ModelDownloadPolicy.canWriteChunk(1L, 0L, null, 10L))
+        assertFalse(ModelDownloadPolicy.canWriteChunk(1L, 1L, 0L, 10L))
+    }
+
+    @Test
     fun verifiesExpectedSizeWhenHubProvidesIt() {
         assertTrue(ModelDownloadPolicy.isExpectedSize(0L, 1024L))
         assertTrue(ModelDownloadPolicy.isExpectedSize(1024L, 1024L))
