@@ -222,64 +222,64 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
                 body.byteStream().use { input ->
                     ModelPartialFile.openForWrite(partial, append = offset > 0L, expectedExistingBytes = offset)
                         .buffered(256 * 1024).use { output ->
-                        val buffer = ByteArray(256 * 1024)
-                        var downloaded = offset
-                        var bytesReceivedFromResponse = 0L
-                        var lastProgress = 0L
-                        while (true) {
-                            if (isStopped) throw IOException("Download was stopped.")
-                            val count = input.read(buffer)
-                            if (count < 0) break
-                            if (requiredResponseBytes != null &&
-                                count.toLong() > requiredResponseBytes - bytesReceivedFromResponse
-                            ) {
-                                throw InvalidModelResponseException("HTTP body exceeded the declared Content-Range length.")
-                            }
-                            if (!ModelDownloadPolicy.canWriteChunk(
-                                    currentBytes = downloaded,
-                                    chunkBytes = count.toLong(),
-                                    totalBytes = total.takeIf { it > 0L },
-                                    availableBytes = modelDirectory.usableSpace
-                                )
-                            ) {
-                                val chunkBytes = count.toLong()
-                                val exceedsDeclaredTotal = total > 0L &&
-                                    (downloaded > total || chunkBytes > total - downloaded)
-                                val counterWouldOverflow = downloaded > Long.MAX_VALUE - chunkBytes
-                                if (exceedsDeclaredTotal || counterWouldOverflow) {
-                                    throw InvalidModelResponseException(
-                                        "Hugging Face response exceeds the declared model size."
-                                    )
+                            val buffer = ByteArray(256 * 1024)
+                            var downloaded = offset
+                            var bytesReceivedFromResponse = 0L
+                            var lastProgress = 0L
+                            while (true) {
+                                if (isStopped) throw IOException("Download was stopped.")
+                                val count = input.read(buffer)
+                                if (count < 0) break
+                                if (requiredResponseBytes != null &&
+                                    count.toLong() > requiredResponseBytes - bytesReceivedFromResponse
+                                ) {
+                                    throw InvalidModelResponseException("HTTP body exceeded the declared Content-Range length.")
                                 }
-                                throw IOException("Not enough free storage to continue the model download.")
+                                if (!ModelDownloadPolicy.canWriteChunk(
+                                        currentBytes = downloaded,
+                                        chunkBytes = count.toLong(),
+                                        totalBytes = total.takeIf { it > 0L },
+                                        availableBytes = modelDirectory.usableSpace
+                                    )
+                                ) {
+                                    val chunkBytes = count.toLong()
+                                    val exceedsDeclaredTotal = total > 0L &&
+                                        (downloaded > total || chunkBytes > total - downloaded)
+                                    val counterWouldOverflow = downloaded > Long.MAX_VALUE - chunkBytes
+                                    if (exceedsDeclaredTotal || counterWouldOverflow) {
+                                        throw InvalidModelResponseException(
+                                            "Hugging Face response exceeds the declared model size."
+                                        )
+                                    }
+                                    throw IOException("Not enough free storage to continue the model download.")
+                                }
+                                output.write(buffer, 0, count)
+                                bytesReceivedFromResponse += count
+                                downloaded += count
+                                if (downloaded - lastProgress >= PROGRESS_INTERVAL_BYTES) {
+                                    lastProgress = downloaded
+                                    val percent = if (total > 0L) ((downloaded.toDouble() / total.toDouble()) * 100.0).toInt().coerceIn(0, 100) else 0
+                                    setProgress(workDataOf(KEY_PROGRESS to percent, KEY_DOWNLOADED to downloaded, KEY_SIZE to total))
+                                    setForeground(createForegroundInfo("Downloading $safeName — $percent%"))
+                                }
                             }
-                            output.write(buffer, 0, count)
-                            bytesReceivedFromResponse += count
-                            downloaded += count
-                            if (downloaded - lastProgress >= PROGRESS_INTERVAL_BYTES) {
-                                lastProgress = downloaded
-                                val percent = if (total > 0L) ((downloaded.toDouble() / total.toDouble()) * 100.0).toInt().coerceIn(0, 100) else 0
-                                setProgress(workDataOf(KEY_PROGRESS to percent, KEY_DOWNLOADED to downloaded, KEY_SIZE to total))
-                                setForeground(createForegroundInfo("Downloading $safeName — $percent%"))
+                            output.flush()
+                            if (requiredResponseBytes != null &&
+                                bytesReceivedFromResponse != requiredResponseBytes
+                            ) {
+                                throw IOException(
+                                    "Partial response incomplete: received $bytesReceivedFromResponse of $requiredResponseBytes bytes."
+                                )
+                            }
+                            if (declaredTotalBytes != null && downloaded != declaredTotalBytes) {
+                                throw IOException(
+                                    "Download incomplete: received $downloaded of $declaredTotalBytes declared bytes."
+                                )
+                            }
+                            if (total > 0L && downloaded != total) {
+                                throw IOException("Download incomplete: received $downloaded of $total bytes.")
                             }
                         }
-                        output.flush()
-                        if (requiredResponseBytes != null &&
-                            bytesReceivedFromResponse != requiredResponseBytes
-                        ) {
-                            throw IOException(
-                                "Partial response incomplete: received $bytesReceivedFromResponse of $requiredResponseBytes bytes."
-                            )
-                        }
-                        if (declaredTotalBytes != null && downloaded != declaredTotalBytes) {
-                            throw IOException(
-                                "Download incomplete: received $downloaded of $declaredTotalBytes declared bytes."
-                            )
-                        }
-                        if (total > 0L && downloaded != total) {
-                            throw IOException("Download incomplete: received $downloaded of $total bytes.")
-                        }
-                    }
                 }
             }
         } catch (error: InvalidModelResponseException) {
