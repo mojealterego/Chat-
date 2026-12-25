@@ -27,7 +27,6 @@ import okhttp3.HttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
-import java.io.FileOutputStream
 import java.io.IOException
 import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
@@ -83,13 +82,15 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
         ) {
             return Result.success(workDataOf(KEY_RESULT_PATH to destination.absolutePath))
         }
-        if (expectedSize > 0L && partial.length() > expectedSize && !partial.delete()) {
-            throw IOException("Cannot reset an oversized partial download.")
+        var partialBytes = ModelPartialFile.sizeOrZero(partial)
+        if (expectedSize > 0L && partialBytes > expectedSize) {
+            if (!partial.delete()) throw IOException("Cannot reset an oversized partial download.")
+            partialBytes = 0L
         }
-        if (!ModelDownloadPolicy.hasEnoughStorage(modelDirectory.usableSpace, expectedSize.coerceAtLeast(0L), partial.length())) {
+        if (!ModelDownloadPolicy.hasEnoughStorage(modelDirectory.usableSpace, expectedSize.coerceAtLeast(0L), partialBytes)) {
             throw IOException("Not enough free storage for this GGUF model.")
         }
-        if (expectedSize > 0L && partial.length() == expectedSize) {
+        if (expectedSize > 0L && partialBytes == expectedSize) {
             val actualSha = sha256(partial)
             if (!expectedSha.isNullOrBlank() && !actualSha.equals(expectedSha, ignoreCase = true)) {
                 partial.delete()
@@ -111,7 +112,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
             .build()
 
         val token = HuggingFaceTokenVault(applicationContext).read()
-        var offset = partial.length()
+        var offset = partialBytes
         val requestBuilder = Request.Builder()
             .url(url)
             .header("Accept-Encoding", "identity")
@@ -176,7 +177,8 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
                 throw IOException("Not enough free storage for the complete GGUF model.")
             }
             body.byteStream().use { input ->
-                FileOutputStream(partial, offset > 0L).buffered(256 * 1024).use { output ->
+                ModelPartialFile.openForWrite(partial, append = offset > 0L, expectedExistingBytes = offset)
+                    .buffered(256 * 1024).use { output ->
                     val buffer = ByteArray(256 * 1024)
                     var downloaded = offset
                     var bytesReceivedFromResponse = 0L
@@ -220,7 +222,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
             }
         }
 
-        val actualSize = partial.length()
+        val actualSize = ModelPartialFile.sizeOrZero(partial)
         if (!ModelDownloadPolicy.isExpectedSize(expectedSize, actualSize)) throw IOException("Model size verification failed.")
         val actualSha = sha256(partial)
         if (!expectedSha.isNullOrBlank() && !actualSha.equals(expectedSha, ignoreCase = true)) {

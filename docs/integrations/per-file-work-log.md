@@ -138,3 +138,11 @@ Important limit: this validates sidecar format and consistency only. It does not
 - A partial response with unknown resource total is discarded and restarted when Hub size metadata is also unavailable; it cannot be finalized as a complete model.
 - Introduced `ModelFileFinalizer`: only regular, non-symlink partial files from the same directory can replace a destination. The previous installed file is no longer deleted before a new download succeeds; replacement uses atomic move where supported.
 - Added domain policy tests and a local smoke test for byte-range boundaries and verified file replacement. Android WorkManager instrumentation is still pending.
+
+
+### GGUF partial-file symlink hardening — 2026-12-25
+
+- Added `ModelPartialFile` to inspect and open `.part` files through NIO with `NOFOLLOW_LINKS`.
+- Resume append requires the current regular-file size to match the saved offset; missing, symlinked, non-regular or changed files are rejected.
+- The Worker no longer uses `FileOutputStream` on an unchecked path for resumable writes.
+- Added focused JUnit and local Kotlin smoke coverage for symlink rejection, exact append offsets and truncate-on-fresh-download behavior.

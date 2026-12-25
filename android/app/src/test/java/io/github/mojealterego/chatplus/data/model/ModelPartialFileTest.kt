@@ -1,0 +1,88 @@
+package io.github.mojealterego.chatplus.data.model
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.IOException
+import java.nio.file.Files
+
+class ModelPartialFileTest {
+    @Test
+    fun readsOnlyRegularPartialFiles() {
+        val directory = Files.createTempDirectory("chatplus-partial").toFile()
+        try {
+            val partial = directory.resolve("model.gguf.part")
+            assertEquals(0L, ModelPartialFile.sizeOrZero(partial))
+            partial.writeBytes(byteArrayOf(1, 2, 3))
+            assertEquals(3L, ModelPartialFile.sizeOrZero(partial))
+        } finally {
+            directory.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun rejectsSymlinkPartialBeforeReadingOrWriting() {
+        val directory = Files.createTempDirectory("chatplus-partial").toFile()
+        try {
+            val target = directory.resolve("target").apply { writeText("do-not-touch") }
+            val partial = directory.resolve("model.gguf.part")
+            try {
+                Files.createSymbolicLink(partial.toPath(), target.toPath())
+            } catch (_: UnsupportedOperationException) {
+                return
+            }
+            try {
+                ModelPartialFile.sizeOrZero(partial)
+                throw AssertionError("Expected symlink to be rejected")
+            } catch (_: IOException) {
+                assertEquals("do-not-touch", target.readText())
+            }
+            try {
+                ModelPartialFile.openForWrite(partial, append = true, expectedExistingBytes = 11L)
+                throw AssertionError("Expected symlink write to be rejected")
+            } catch (_: IOException) {
+                assertEquals("do-not-touch", target.readText())
+            }
+        } finally {
+            directory.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun appendsOnlyWhenExistingSizeMatchesExpectedOffset() {
+        val directory = Files.createTempDirectory("chatplus-partial").toFile()
+        try {
+            val partial = directory.resolve("model.gguf.part").apply { writeText("abc") }
+            ModelPartialFile.openForWrite(partial, append = true, expectedExistingBytes = 3L).use {
+                it.write("def".toByteArray())
+            }
+            assertEquals("abcdef", partial.readText())
+
+            try {
+                ModelPartialFile.openForWrite(partial, append = true, expectedExistingBytes = 3L)
+                throw AssertionError("Expected size mismatch to be rejected")
+            } catch (_: IOException) {
+                assertEquals("abcdef", partial.readText())
+            }
+        } finally {
+            directory.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun freshWriteTruncatesOnlyTheRegularPartial() {
+        val directory = Files.createTempDirectory("chatplus-partial").toFile()
+        try {
+            val partial = directory.resolve("model.gguf.part").apply { writeText("old-data") }
+            ModelPartialFile.openForWrite(partial, append = false, expectedExistingBytes = 0L).use {
+                it.write("fresh".toByteArray())
+            }
+            assertEquals("fresh", partial.readText())
+            assertTrue(partial.isFile)
+            assertFalse(Files.isSymbolicLink(partial.toPath()))
+        } finally {
+            directory.deleteRecursively()
+        }
+    }
+}
