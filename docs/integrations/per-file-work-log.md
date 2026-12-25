@@ -165,3 +165,13 @@ Important limit: this validates sidecar format and consistency only. It does not
 - ModelDownloadWorker.enqueue now attaches the validated revision tag to each request. The UI distinguishes a finished older revision from the currently selected model revision without reading worker input payloads.
 - Added JUnit and local smoke coverage for deterministic, case-insensitive tags and rejection of mutable branch references. The tag helper returns null for invalid input so Compose never throws while rendering untrusted Hub metadata.
 - HuggingFaceApi now validates the returned commit SHA before building the model list; invalid metadata is rejected at the data boundary.
+
+
+### Model storage root and destination symlink hardening — 2026-12-25
+
+- Added `ModelStorageSafety` to validate direct-child model directories and resolve nested GGUF paths without following symlinks.
+- `ModelStorage.root` now rejects symlinked external/internal model roots and falls back from an unsafe external root to app-private internal storage. Repository directories must be direct, non-symlink children of the validated root.
+- `installedFiles` lists only regular non-symlink GGUF files.
+- `ModelDownloadWorker` resolves every model path through the safety policy before and after creating nested parents; existing symlinks, non-directory parent segments and non-regular final entries are rejected.
+- Installed-model hashing now uses NIO `FileChannel` with `NOFOLLOW_LINKS`, rejecting symlinked or non-regular hash inputs.
+- Added six focused JUnit cases and a local smoke suite for direct-child rules, traversal, final/intermediate symlinks and target preservation. Full Android/WorkManager integration remains unverified until Gradle and the Android SDK are available.
