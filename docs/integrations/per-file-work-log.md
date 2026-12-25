@@ -155,7 +155,7 @@ Important limit: this validates sidecar format and consistency only. It does not
 - Stale partial cleanup is scoped by a destination hash and runs only after a successful install. It also removes the legacy unscoped filename.part file; it does not delete another model's partial in the same directory.
 - Existing installed files are treated as a cache hit only when a valid Hub SHA-256 is present and the actual file hash matches. Equal size without a Hub hash is not a content identity and cannot suppress a requested download.
 - Added domain smoke coverage for matching/mismatching hashes and invalid metadata, plus partial filename stability, revision separation, name length and cleanup isolation.
-- Local Kotlin smoke results after these changes: download policy 22/22, finalizer 5/5, partial-file handling 15/15, request validation 14/14. Android Gradle/JUnit and WorkManager instrumentation remain unverified without the Android toolchain.
+- Local Kotlin smoke results after these changes: download policy 38/38, finalizer 5/5, partial-file handling 15/15, request validation 14/14. Android Gradle/JUnit and WorkManager instrumentation remain unverified without the Android toolchain.
 
 
 ### WorkManager revision status contract correction — 2026-12-25
@@ -189,4 +189,13 @@ Important limit: this validates sidecar format and consistency only. It does not
 - Added `ModelDownloadPolicy.canWriteChunk`, a checked addition and bounds guard for each response block.
 - Before every disk write, the Worker verifies available bytes, the declared total when known, and `Long` overflow. The guard remains active when both Hub size and HTTP Content-Length are unknown.
 - Added eight focused JUnit assertions and eight smoke assertions for exact fit, insufficient disk, total-size overrun, unknown total, invalid inputs and counter overflow.
-- Latest pure policy smoke suite: **30/30 PASS**.
+- Latest pure policy smoke suite: **38/38 PASS**.
+
+
+### Model stream completion boundary — 2026-12-25
+
+- A model cannot be installed after an unbounded response ends without a trusted size/hash boundary.
+- A full HTTP 200 may use a positive Content-Length when Hub metadata is unavailable. A HTTP 206 response must declare a positive total resource size; its partial Content-Length alone does not establish end-of-file.
+- Empty HTTP responses are not accepted as completion evidence.
+- Invalid/unbounded response metadata raises a non-retryable response error and the revision-scoped partial is removed.
+- Added domain policy coverage for Hub size, Hub SHA-256, HTTP Content-Length, unknown partial total and zero-length response. Current policy smoke count: **38/38 PASS**.
