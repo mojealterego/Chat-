@@ -29,8 +29,10 @@ class ApkStampSidecarTests(unittest.TestCase):
                 "split_config.x86-stamp-cert-sha256",
                 "split_config.xxhdpi-stamp-cert-sha256",
             ])
-            report = validate_sidecars(paths, DIGEST.hex())
+            report = validate_sidecars(paths, DIGEST.hex(), expected_count=3)
         self.assertEqual(report["split_count"], 3)
+        self.assertEqual(report["expected_split_count"], 3)
+        self.assertTrue(report["split_count_matches_expected"])
         self.assertEqual(report["certificate_digest_hex"], DIGEST.hex())
         self.assertTrue(report["all_split_digests_identical"])
         self.assertFalse(report["apk_signature_verified"])
@@ -48,9 +50,18 @@ class ApkStampSidecarTests(unittest.TestCase):
             with self.assertRaises(StampCertificateError):
                 inspect_sidecar(path)
 
+    def test_rejects_noncanonical_split_filename(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = self.make_files(root, ["other.zh-stamp-cert-sha256"])[0]
+            with self.assertRaises(StampCertificateError):
+                inspect_sidecar(path)
+
     def test_rejects_cross_split_mismatch(self):
         with tempfile.TemporaryDirectory() as root:
-            paths = self.make_files(root, ["a-stamp-cert-sha256", "b-stamp-cert-sha256"])
+            paths = self.make_files(root, [
+                "split_config.a-stamp-cert-sha256",
+                "split_config.b-stamp-cert-sha256",
+            ])
             paths[1].write_bytes(b"x" * 32)
             with self.assertRaises(StampCertificateError):
                 validate_sidecars(paths)
@@ -62,6 +73,23 @@ class ApkStampSidecarTests(unittest.TestCase):
                 validate_sidecars(paths, "0" * 64)
             with self.assertRaises(StampCertificateError):
                 validate_sidecars(paths, "not-a-digest")
+
+    def test_rejects_unexpected_file_count(self):
+        with tempfile.TemporaryDirectory() as root:
+            paths = self.make_files(root, ["split_config.zh-stamp-cert-sha256"])
+            with self.assertRaises(StampCertificateError):
+                validate_sidecars(paths, expected_count=2)
+            with self.assertRaises(StampCertificateError):
+                validate_sidecars(paths, expected_count=0)
+
+    def test_rejects_case_insensitive_duplicate_names(self):
+        with tempfile.TemporaryDirectory() as root:
+            paths = self.make_files(root, [
+                "split_config.xxhdpi-stamp-cert-sha256",
+                "split_config.XXHDPI-stamp-cert-sha256",
+            ])
+            with self.assertRaises(StampCertificateError):
+                validate_sidecars(paths)
 
     def test_rejects_symlink(self):
         with tempfile.TemporaryDirectory() as root:

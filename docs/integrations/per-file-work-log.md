@@ -118,3 +118,14 @@ These are binary certificate-digest sidecars, not editable configuration or sour
 
 Important limit: this validates sidecar format and consistency only. It does not cryptographically verify APK signatures or prove that this digest belongs to the APK signer. That requires the APK files and Android signing verification, which belong to the later APK folder batch.
 
+
+
+### APK stamp-certificate sidecars — 20 binary files
+
+- Preserved 20 split sidecars byte-for-byte under `apkm/stamp-sidecars/`.
+- The current upload batch contributed 10 files: `th`, `sv`, `ru`, `pt`, `pl`, `nl`, `ms`, `mdpi`, `ldpi` and `ko`.
+- The preceding batch contributed 10 previously inspected files: `zh`, `xxxhdpi`, `xxhdpi`, `xhdpi`, `x86`, `x86_64`, `vi`, `uk`, `tvdpi` and `tr`.
+- All 20 payloads are 32 bytes and byte-identical. Embedded digest: `3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d`; SHA-256 of each 32-byte payload: `1d9c2a02a93816ff5c7ae64f9aad02c23de49dc514620db1a7ad624d2a83679c`.
+- Binary blobs are stored without UTF-8 conversion. The original source bytes are not normalized or rewritten.
+- Added a machine-readable inventory and a separate audit report. Extended the validator with strict canonical filename checks and an optional expected-count guard.
+- Scope limit: these checks do not prove APK signature validity or signer identity. The files are supplemental and are not counted as APKM MANIFEST.MF payload entries.

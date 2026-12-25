@@ -23,3 +23,8 @@ The current release intake includes the 36 split APKs, `info.json`, `icon.png`, 
 - [Machine-readable report and per-file hashes](package-audit-2632129.json)
 
 Current result: 39/40 manifest payloads are present and match their SHA-1 digests; only `base.apk` is absent. The META-INF CMS signature is valid against the embedded APKMirror.com certificate, but certificate trust was not established. The APKs and META-INF are third-party signed artifacts and must remain immutable. The APKM `icon.png` is not Chat+ branding.
+
+
+## Supplemental APK stamp-certificate sidecars
+
+Twenty binary split sidecars are preserved unchanged under [stamp-sidecars/](stamp-sidecars/), with a machine-readable [inventory](stamp-sidecars/index.json) and a detailed [verification report](../docs/apkm/stamp-sidecar-audit.md). All 20 files contain the same 32-byte digest payload. This is a format and cross-split consistency result only; it is not APK signature verification and does not change the signed APKM manifest payload count above.
