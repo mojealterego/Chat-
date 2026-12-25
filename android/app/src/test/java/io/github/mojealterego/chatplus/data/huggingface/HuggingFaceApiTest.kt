@@ -25,7 +25,7 @@ class HuggingFaceApiTest {
         val digest = "b".repeat(64)
         val treePath = "/api/models/owner/model/tree/$revision"
         val requests = ArrayList<Request>()
-        val link = "<https://huggingface.co$treePath?cursor=page2>; title=\"second, page\"; rel=\"next\", " +
+        val link = "<?cursor=page2>; title=\"second, page\"; rel=\"next\", " +
             "<https://huggingface.co$treePath?cursor=last>; rel=\"last\""
 
         val client = fakeClient { request ->
