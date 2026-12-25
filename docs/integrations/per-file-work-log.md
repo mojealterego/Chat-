@@ -182,3 +182,11 @@ Important limit: this validates sidecar format and consistency only. It does not
 - Extracted SHA-256 hashing into `ModelFileIntegrity`, using `FileChannel` with `NOFOLLOW_LINKS`.
 - The Worker uses the shared utility for installed-model cache checks, complete partials and downloaded model verification.
 - Non-regular and symbolic-link hash inputs fail closed. Added three focused JUnit tests and five local smoke assertions, including the canonical SHA-256 for the byte string `abc`.
+
+
+### Incremental GGUF stream storage guard — 2026-12-25
+
+- Added `ModelDownloadPolicy.canWriteChunk`, a checked addition and bounds guard for each response block.
+- Before every disk write, the Worker verifies available bytes, the declared total when known, and `Long` overflow. The guard remains active when both Hub size and HTTP Content-Length are unknown.
+- Added eight focused JUnit assertions and eight smoke assertions for exact fit, insufficient disk, total-size overrun, unknown total, invalid inputs and counter overflow.
+- Latest pure policy smoke suite: **30/30 PASS**.
