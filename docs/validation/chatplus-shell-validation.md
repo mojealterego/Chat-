@@ -24,7 +24,7 @@ All 13 locale bundles were fetched from the current GitHub `main` branch. Each c
 | Android APK assembly | NOT RUN | Gradle and Android SDK are unavailable in this environment |
 | Device/emulator download test | NOT RUN | No assembled APK or emulator available |
 
-The new JUnit tests are committed but have not been executed through Gradle. Four focused Kotlin smoke programs were compiled and run locally with kotlinc: download policy (22/22), verified model finalizer (5/5), revision-isolated partial files (15/15) and request validation (14/14). These checks do not prove that the Android application module compiles.
+The new JUnit tests are committed but have not been executed through Gradle. Five focused Kotlin smoke programs were compiled and run locally with kotlinc: download policy (22/22), verified model finalizer (5/5), revision-isolated partial files (15/15), request validation (14/14) and model storage safety (7/7). These checks do not prove that the Android application module compiles.
 
 ## Android toolchain
 
@@ -55,3 +55,5 @@ No model weights are committed to Git. The `.gguf` and partial-download extensio
 - WorkManager revision-to-UI status uses the supported WorkInfo.tags API; WorkInfo.inputData is not accessed by the Compose screen. The revision tag is derived only from a full commit SHA. The policy smoke test now includes deterministic tag generation and rejects mutable revisions.
 
 - Hugging Face model metadata is rejected before listing files unless the resolved revision is a full 40–64 character hexadecimal commit SHA.
+
+- Model storage safety: Kotlin smoke test compiled and executed — **7/7 assertions PASS**; direct-child directory policy, traversal, intermediate/final symlink rejection and unchanged symlink targets.
