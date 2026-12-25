@@ -82,4 +82,16 @@ class ModelDownloadPolicyTest {
         assertTrue(ModelDownloadPolicy.isExpectedSize(1024L, 1024L))
         assertFalse(ModelDownloadPolicy.isExpectedSize(1024L, 1023L))
     }
+
+    @Test
+    fun reusesInstalledModelOnlyWhenHubHashProvesContentIdentity() {
+        val hash = "a".repeat(64)
+        assertTrue(ModelDownloadPolicy.canReuseInstalledModel(true, 1024L, 1024L, hash, hash))
+        assertTrue(ModelDownloadPolicy.canReuseInstalledModel(true, -1L, 1024L, hash, hash))
+        assertFalse(ModelDownloadPolicy.canReuseInstalledModel(true, 1024L, 1024L, null, null))
+        assertFalse(ModelDownloadPolicy.canReuseInstalledModel(true, 1024L, 1024L, hash, "b".repeat(64)))
+        assertFalse(ModelDownloadPolicy.canReuseInstalledModel(true, 2048L, 1024L, hash, hash))
+        assertFalse(ModelDownloadPolicy.canReuseInstalledModel(true, -1L, 0L, hash, hash))
+        assertFalse(ModelDownloadPolicy.canReuseInstalledModel(false, 1024L, 1024L, hash, hash))
+    }
 }
