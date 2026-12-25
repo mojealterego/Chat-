@@ -103,7 +103,7 @@ object ModelDownloadPolicy {
         return if (isPartialResponse) {
             declaredTotalBytes != null && declaredTotalBytes > 0L
         } else {
-            responseContentLength >= 0L
+            responseContentLength > 0L
         }
     }
 
