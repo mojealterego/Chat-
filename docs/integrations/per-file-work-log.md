@@ -260,3 +260,10 @@ Important limit: this validates sidecar format and consistency only. It does not
 
 - Compiled `ModelPartialFile.kt` with the current 17-assertion `ModelPartialFileSmoke.kt` harness using `kotlinc`.
 - Result: **17/17 PASS**, including symlink and directory rejection for both fresh writes and resumed appends, stable revision-specific names and scoped stale-partial cleanup.
+
+
+### Relative Hugging Face pagination references — 2026-12-25
+
+- `parseNextLink` resolves a relative URI-reference against the current tree-page URL instead of the host root.
+- The success-path local interceptor test now uses a query-relative `?cursor=page2` next-page link and still checks the quoted comma in a Link parameter.
+- Resolved links remain constrained to HTTPS, `huggingface.co`, port 443, no user-info/fragment and the exact repository tree path.
