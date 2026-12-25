@@ -28,7 +28,7 @@ The chat reducer is pure Kotlin and performs no I/O.
 - Pagination links are accepted only from `https://huggingface.co`.
 - Downloads use WorkManager with network constraints, unique work names and exponential retry.
 - HTTP Range resumes a partial file. A `206` response is accepted only when its byte range is well-formed; the actual response byte count and declared resource total are checked before installation. If the server ignores Range, the partial is discarded and the download restarts.
-- Partial files are inspected and written through NIO with `NOFOLLOW_LINKS`; resume is allowed only when the on-disk file size still matches the requested offset.
+- Partial files are inspected and written through NIO with `NOFOLLOW_LINKS`; every existing partial path must be a regular file, and resume is allowed only when the on-disk file size still matches the requested offset.
 - The model storage root and repository directory must be non-symlink direct-child directories. Model destination resolution rejects symlinks in every existing path component and requires all resolved paths to remain under the selected repository directory.
 - Installed model enumeration and cache hashing ignore symlinks; hashing uses a no-follow file channel. The shared ModelFileIntegrity utility is independently testable and is used by the Worker for installed files and verified partials.
 - Each partial filename is derived from the exact destination and pinned commit SHA. Two revisions cannot append into the same `.part` file. The WorkManager unique-work key remains repository plus destination path, serializing replacement of the final installed filename.
