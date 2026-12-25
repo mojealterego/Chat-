@@ -49,6 +49,7 @@ import io.github.mojealterego.chatplus.data.security.HuggingFaceTokenVault
 import io.github.mojealterego.chatplus.domain.model.GgufFile
 import io.github.mojealterego.chatplus.domain.model.HfRepoId
 import io.github.mojealterego.chatplus.domain.model.ModelRuntimeSettings
+import io.github.mojealterego.chatplus.domain.model.ModelDownloadRequestPolicy
 import io.github.mojealterego.chatplus.domain.model.ModelRuntimePreset
 import io.github.mojealterego.chatplus.domain.model.ModelSizeFormatter
 import kotlinx.coroutines.Dispatchers
@@ -278,12 +279,12 @@ private fun GgufDownloadCard(repositoryId: String, revision: String, file: GgufF
     val work = workInfos.firstOrNull()
     val percent = work?.progress?.getInt(ModelDownloadWorker.KEY_PROGRESS, 0) ?: 0
     val state = work?.state
-    val workRevision = work?.inputData?.getString(ModelDownloadWorker.KEY_REVISION)
-    val matchesSelectedRevision = workRevision == revision
+    val matchesSelectedRevision = work?.tags
+        ?.contains(ModelDownloadRequestPolicy.revisionTag(revision)) == true
     val isDownloadActive = state == WorkInfo.State.ENQUEUED || state == WorkInfo.State.RUNNING
     val isInstalledForSelectedRevision = state == WorkInfo.State.SUCCEEDED && matchesSelectedRevision
 
-    LaunchedEffect(state, workRevision) {
+    LaunchedEffect(state, matchesSelectedRevision) {
         if (state == WorkInfo.State.SUCCEEDED) onDownloadQueued()
     }
     val status = when (state) {
