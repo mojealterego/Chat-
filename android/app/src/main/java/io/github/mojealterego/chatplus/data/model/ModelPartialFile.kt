@@ -87,13 +87,17 @@ object ModelPartialFile {
             throw IOException("Expected partial file size cannot be negative.")
         }
         val path = file.toPath()
+        val existsWithoutFollowingLinks = Files.exists(path, LinkOption.NOFOLLOW_LINKS)
+        if (existsWithoutFollowingLinks && !Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) {
+            throw IOException("Model partial path must be a regular non-symlink file.")
+        }
         val options = mutableSetOf<OpenOption>(
             StandardOpenOption.WRITE,
             LinkOption.NOFOLLOW_LINKS
         )
         if (append) {
-            if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) {
-                throw IOException("Cannot resume a missing or non-regular model partial.")
+            if (!existsWithoutFollowingLinks) {
+                throw IOException("Cannot resume a missing model partial.")
             }
             options.add(StandardOpenOption.APPEND)
         } else {
