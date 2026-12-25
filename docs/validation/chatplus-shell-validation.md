@@ -24,7 +24,7 @@ All 13 locale bundles were fetched from the current GitHub `main` branch. Each c
 | Android APK assembly | NOT RUN | Gradle and Android SDK are unavailable in this environment |
 | Device/emulator download test | NOT RUN | No assembled APK or emulator available |
 
-The new JUnit tests are committed but have not been executed through Gradle. Four focused Kotlin smoke programs were compiled and run locally with kotlinc: download policy (22/22), verified model finalizer (5/5), revision-isolated partial files (15/15) and request validation (11/11). These checks do not prove that the Android application module compiles.
+The new JUnit tests are committed but have not been executed through Gradle. Four focused Kotlin smoke programs were compiled and run locally with kotlinc: download policy (22/22), verified model finalizer (5/5), revision-isolated partial files (15/15) and request validation (14/14). These checks do not prove that the Android application module compiles.
 
 ## Android toolchain
 
@@ -49,5 +49,7 @@ No model weights are committed to Git. The `.gguf` and partial-download extensio
 - Model partial-file handling: Kotlin smoke test compiled and executed — **15/15 assertions PASS**; verified no-follow file operations, symlink rejection for read/append/truncate, exact resume offsets, revision-specific partial names, bounded filenames and destination-scoped cleanup.
 - Android Gradle/JUnit and APK assembly remain unverified in this environment because the Android SDK and Gradle are unavailable. These focused checks are not a substitute for full Android module build or WorkManager instrumentation tests.
 
-- GGUF download request policy: Kotlin smoke test compiled and executed — **11/11 assertions PASS**; rejects mutable refs, path traversal/encoding ambiguity, invalid size, control characters and malformed digest metadata.
+- GGUF download request policy: Kotlin smoke test compiled and executed — **14/14 assertions PASS**; rejects mutable refs, path traversal/encoding ambiguity, invalid size, control characters and malformed digest metadata.
 - Model file finalizer: Kotlin smoke test compiled and executed — **5/5 assertions PASS**; atomic replacement preserves the previous destination on failed validation/replacement.
+
+- WorkManager revision-to-UI status uses the supported WorkInfo.tags API; WorkInfo.inputData is not accessed by the Compose screen. The revision tag is derived only from a full commit SHA.
