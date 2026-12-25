@@ -7,17 +7,40 @@ sealed interface ResumeDecision {
 }
 
 object ModelDownloadPolicy {
+    private val contentRangePattern = Regex("^bytes ([0-9]+)-([0-9]+)/([0-9]+|\\*)$")
+
     fun decideResume(existingBytes: Long, statusCode: Int, contentRange: String?): ResumeDecision {
         if (existingBytes < 0L) return ResumeDecision.Reject("Existing byte count cannot be negative.")
         return when {
             existingBytes > 0L && statusCode == 200 -> ResumeDecision.Restart
             statusCode == 200 -> ResumeDecision.Append(0L)
-            statusCode == 206 && contentRange.orEmpty().startsWith("bytes $existingBytes-") ->
-                ResumeDecision.Append(existingBytes)
-            statusCode == 206 -> ResumeDecision.Reject("Partial response does not start at the requested offset.")
+            statusCode == 206 -> validatePartialContentRange(existingBytes, contentRange)
             statusCode == 416 -> ResumeDecision.Reject("The server rejected the requested byte range.")
             else -> ResumeDecision.Reject("Unexpected HTTP status for a model download.")
         }
+    }
+
+    private fun validatePartialContentRange(existingBytes: Long, contentRange: String?): ResumeDecision {
+        val match = contentRangePattern.matchEntire(contentRange.orEmpty())
+            ?: return ResumeDecision.Reject("Partial response has a malformed Content-Range header.")
+        val start = match.groupValues[1].toLongOrNull()
+            ?: return ResumeDecision.Reject("Partial response has an invalid range start.")
+        val end = match.groupValues[2].toLongOrNull()
+            ?: return ResumeDecision.Reject("Partial response has an invalid range end.")
+        val totalText = match.groupValues[3]
+        val total = if (totalText == "*") null else totalText.toLongOrNull()
+            ?: return ResumeDecision.Reject("Partial response has an invalid range total.")
+
+        if (start != existingBytes) {
+            return ResumeDecision.Reject("Partial response does not start at the requested offset.")
+        }
+        if (end < start) {
+            return ResumeDecision.Reject("Partial response range end precedes its start.")
+        }
+        if (total != null && (total <= 0L || end >= total)) {
+            return ResumeDecision.Reject("Partial response range exceeds the declared resource size.")
+        }
+        return ResumeDecision.Append(existingBytes)
     }
 
     fun hasEnoughStorage(availableBytes: Long, expectedBytes: Long, partialBytes: Long): Boolean {
