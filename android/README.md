@@ -7,9 +7,10 @@ Independent Android application ID: `io.github.mojealterego.chatplus`.
 - Jetpack Compose application shell and Chat+ brand resources.
 - Reducer-driven chat UI states: EMPTY, READY, LOADING, SUCCESS and ERROR.
 - 13 localized resource bundles.
-- Local GGUF model catalogue backed by the Hugging Face Hub API.
+- Local GGUF model catalogue backed by the Hugging Face Hub API, with bounded JSON parsing, strict immutable revision validation and same-origin pagination.
 - Direct GGUF downloads through HTTPS and WorkManager.
 - Resumable HTTP Range downloads with strict byte-count checks, retry and destination-keyed unique-work serialization.
+- Hugging Face catalogue requests reject automatic redirects, foreign pagination links, pagination loops and conflicting file metadata.
 - Revision-isolated partial files and hash-verified reuse of already installed models; size-only cache hits are not trusted.
 - WorkManager revision tags let the UI distinguish a completed old revision from the currently selected revision without reading worker input data. Invalid Hub commit metadata is rejected before model listing.
 - Expected file-size and optional Hub LFS SHA-256 verification before finalizing a model; when Hub size/hash is absent, a positive Content-Length on a full HTTP 200 response is required as a completion boundary.
