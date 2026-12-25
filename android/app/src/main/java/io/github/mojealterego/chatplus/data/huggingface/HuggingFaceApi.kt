@@ -40,6 +40,9 @@ class HuggingFaceApi(
         val metadata = executeJson(metadataUrl, token)
         val resolvedRevision = metadata.optString("sha").takeIf(String::isNotBlank)
             ?: throw IOException("Hugging Face did not return a commit revision.")
+        if (!resolvedRevision.matches(Regex("(?i)^[a-f0-9]{40,64}$"))) {
+            throw IOException("Hugging Face returned an invalid immutable model revision.")
+        }
         val gatedValue = metadata.opt("gated")
         val gated = gatedValue != null && gatedValue != JSONObject.NULL && gatedValue != false
 
