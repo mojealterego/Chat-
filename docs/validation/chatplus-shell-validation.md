@@ -63,3 +63,5 @@ No model weights are committed to Git. The `.gguf` and partial-download extensio
 - Incremental download chunk policy: included in GGUF download policy smoke suite — **38/38 assertions PASS**; rejects disk-space shortage, declared-size overflow and `Long` counter overflow, including unknown total size.
 
 - The final completion-boundary guard also rejects a zero-length HTTP 200 response as proof of model completion. The GGUF policy smoke suite now includes this case (**38/38 assertions PASS**).
+
+- The committed sidecar index regression module adds four repository-level checks: exact 20-file inventory, corrupted payload rejection, unexpected sidecar rejection and symlink rejection. A 20-file staging mirror generated from the verified common blob passed the same four conditions; the checkout-bound unittest itself remains pending a local repository test run.
