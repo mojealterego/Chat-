@@ -8,8 +8,8 @@
 4. The user selects a file. WorkManager queues one unique download job per repository/file.
 5. The downloader requests the pinned commit path through the Hub `resolve` endpoint. It uses HTTP Range when a partial file exists, keeps the partial file after retryable network failures, and restarts if the server ignores the range. For `206 Partial Content`, it parses the complete `Content-Range` header and records both the declared response length and (when present) the total resource size.
 6. On completion, it verifies the received body length against the declared range, the assembled file length against the resource total and Hub metadata, and LFS SHA-256 when available. It then replaces the installed model with the verified partial using a same-directory atomic move where supported; the previous destination is retained if validation or replacement fails.
-7. Partial-file reads and writes use NIO with `NOFOLLOW_LINKS`; a resumed append is refused if the file is a symlink/non-regular file or its current length differs from the saved offset.
-7. Installed GGUF files are listed in the local model screen.
+7. Partial-file reads and writes use NIO with `NOFOLLOW_LINKS`; a resumed append is refused if the file is a symlink/non-regular file or its current length differs from the saved offset. Partial filenames are derived from both the target file and pinned commit SHA, preventing bytes from one model revision from being appended to another.
+8. Installed GGUF files are listed in the local model screen.
 
 The application uses Hugging Face Hub APIs rather than scraping HTML. The Hub's recursive tree API exposes file sizes and LFS metadata; the resolved revision is pinned for the subsequent download.
 
@@ -43,8 +43,9 @@ The UI also provides three validated quick profiles: Low memory (2048 context / 
 - GGUF weights are stored under Android app-specific external storage (`getExternalFilesDir("models")`) with an app-private internal-storage fallback, not in Git.
 - Nested repository paths are preserved to prevent same-name file collisions.
 - The downloader checks available disk space when the Hub reports the model size.
-- Downloads are unique per repository/file, network-constrained and retried with exponential backoff.
-- A `.part` file is retained for resumable retry; completed files are only exposed after size/hash validation. A partial response with an unknown total is not finalized when Hub size metadata is also unavailable. A symlink or other non-regular `.part` path is rejected before use.
+- Downloads are unique per repository/file, network-constrained and retried with exponential backoff. The stable destination key serializes revision changes so only one worker can replace a given installed filename at a time.
+- The screen reads the queued WorkManager revision. A successful download for a previous revision is not shown as success for the currently selected revision and does not permanently disable its Download action.
+- A revision-scoped `.part` file is retained for resumable retry; completed files are only exposed after size/hash validation. Stale partials are pruned only for the destination that has just been installed. A partial response with an unknown total is not finalized when Hub size metadata is also unavailable. A symlink or other non-regular `.part` path is rejected before use.
 - Model downloads can be several gigabytes. The user must check free device storage and thermal/battery constraints.
 
 ## Explicit non-goals / remaining work
@@ -53,4 +54,4 @@ The UI also provides three validated quick profiles: Low memory (2048 context / 
 - The current screen does not load or execute a model. llama.cpp/llama.rn native runtime integration, ABI packaging, JNI lifecycle, context allocation and inference tests are separate work.
 - The current settings profile is global, not per-model. Per-model overrides and settings export/import remain future work.
 - Model deletion, storage quota policy, pause/resume controls and a full model details view remain future work.
-- A download without a Hub-provided SHA-256 can only be checked against its expected byte size; it is not cryptographically authenticated by this client.
+- A download without a Hub-provided SHA-256 can only be checked against its expected byte size; it is not cryptographically authenticated by this client. Such a previously installed file is not reused as a cache hit based on size alone; the selected immutable revision is downloaded again.
