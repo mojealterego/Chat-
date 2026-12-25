@@ -83,6 +83,7 @@ class ModelDownloadPolicyTest {
         assertTrue(ModelDownloadPolicy.hasReliableCompletionBoundary(-1L, false, false, null, 1024L))
         assertTrue(ModelDownloadPolicy.hasReliableCompletionBoundary(-1L, false, true, 2048L, 1024L))
         assertFalse(ModelDownloadPolicy.hasReliableCompletionBoundary(-1L, false, false, null, -1L))
+        assertFalse(ModelDownloadPolicy.hasReliableCompletionBoundary(-1L, false, false, null, 0L))
         assertFalse(ModelDownloadPolicy.hasReliableCompletionBoundary(-1L, false, true, null, 1024L))
         assertFalse(ModelDownloadPolicy.hasReliableCompletionBoundary(-1L, false, true, 0L, 1024L))
     }
