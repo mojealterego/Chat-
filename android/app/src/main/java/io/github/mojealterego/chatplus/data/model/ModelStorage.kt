@@ -4,6 +4,7 @@ import android.content.Context
 import io.github.mojealterego.chatplus.domain.model.HfRepoId
 import java.io.File
 import java.io.IOException
+import java.nio.file.Files
 import java.nio.file.LinkOption
 import java.security.MessageDigest
 
