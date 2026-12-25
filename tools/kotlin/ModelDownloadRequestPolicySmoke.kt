@@ -56,5 +56,20 @@ fun main() {
         ModelDownloadRequestPolicy.validationError("../owner/model", revision, "model.gguf", 1024L, digest) != null,
         "invalid repository identifier rejected"
     )
+    expect(
+        ModelDownloadRequestPolicy.revisionTag(revision) == "chatplus-revision:$revision",
+        "revision tag contains the pinned commit"
+    )
+    expect(
+        ModelDownloadRequestPolicy.revisionTag(revision.uppercase()) == "chatplus-revision:$revision",
+        "revision tag is case-insensitive"
+    )
+    var mutableTagRejected = false
+    try {
+        ModelDownloadRequestPolicy.revisionTag("main")
+    } catch (_: IllegalArgumentException) {
+        mutableTagRejected = true
+    }
+    expect(mutableTagRejected, "mutable revision cannot become a WorkManager tag")
     println("Chat+ GGUF download request policy smoke checks: PASS ($checks assertions)")
 }
