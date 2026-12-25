@@ -163,4 +163,5 @@ Important limit: this validates sidecar format and consistency only. It does not
 - Removed the unsupported WorkInfo.inputData access from the Compose screen. Worker input data remains private to the worker execution; the UI now reads public WorkInfo.tags.
 - Added ModelDownloadRequestPolicy.revisionTag, which accepts only a full pinned commit SHA and normalizes it to lowercase.
 - ModelDownloadWorker.enqueue now attaches the validated revision tag to each request. The UI distinguishes a finished older revision from the currently selected model revision without reading worker input payloads.
-- Added JUnit and local smoke coverage for deterministic, case-insensitive tags and rejection of mutable branch references.
+- Added JUnit and local smoke coverage for deterministic, case-insensitive tags and rejection of mutable branch references. The tag helper returns null for invalid input so Compose never throws while rendering untrusted Hub metadata.
+- HuggingFaceApi now validates the returned commit SHA before building the model list; invalid metadata is rejected at the data boundary.
