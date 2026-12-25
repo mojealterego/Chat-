@@ -16,6 +16,10 @@ fun main() {
         "valid range with unknown total is accepted"
     )
     expect(
+        ModelDownloadPolicy.decideResume(4096L, 206, "Bytes 4096-8191/8192") == ResumeDecision.Append(4096L),
+        "HTTP range unit is matched case-insensitively"
+    )
+    expect(
         ModelDownloadPolicy.decideResume(4096L, 200, null) == ResumeDecision.Restart,
         "ignored range triggers safe restart"
     )
