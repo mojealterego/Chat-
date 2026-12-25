@@ -4,10 +4,8 @@ object ModelDownloadRequestPolicy {
     private val commitShaPattern = Regex("^[a-f0-9]{40,64}$", RegexOption.IGNORE_CASE)
     private val sha256Pattern = Regex("^[a-f0-9]{64}$", RegexOption.IGNORE_CASE)
 
-    fun revisionTag(resolvedRevision: String): String {
-        require(commitShaPattern.matches(resolvedRevision)) {
-            "Revision tag requires a pinned full commit SHA."
-        }
+    fun revisionTagOrNull(resolvedRevision: String): String? {
+        if (!commitShaPattern.matches(resolvedRevision)) return null
         return "chatplus-revision:${resolvedRevision.lowercase()}"
     }
 
