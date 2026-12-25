@@ -10,6 +10,7 @@ fun main() {
         ModelFileFinalizer.replaceVerifiedPartial(partial, destination)
         check(destination.readText() == "new-verified-model") { "verified partial replaces old destination" }
         check(!partial.exists()) { "partial path is atomically consumed" }
+        check(destination.isFile) { "installed model remains a regular file" }
 
         val missing = directory.resolve("missing.gguf.part")
         val secondDestination = directory.resolve("second.gguf").apply { writeText("preserve-me") }
