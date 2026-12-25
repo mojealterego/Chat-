@@ -177,13 +177,25 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
                 if (partial.exists() && !partial.delete()) {
                     throw IOException("Cannot discard an unbounded partial model download.")
                 }
-                throw IOException("Cannot safely finalize a partial response without a known model size.")
+                throw InvalidModelResponseException("Partial response has no known full model size.")
             }
             if (declaredTotalBytes != null && expectedSize > 0L && declaredTotalBytes != expectedSize) {
                 throw InvalidModelResponseException("Content-Range total does not match the Hugging Face model metadata.")
             }
 
             val responseContentLength = body.contentLength()
+            if (!ModelDownloadPolicy.hasReliableCompletionBoundary(
+                    expectedSizeBytes = expectedSize,
+                    hasExpectedSha256 = !expectedSha.isNullOrBlank(),
+                    isPartialResponse = response.code == 206,
+                    declaredTotalBytes = declaredTotalBytes,
+                    responseContentLength = responseContentLength
+                )
+            ) {
+                throw InvalidModelResponseException(
+                    "Hugging Face supplied no trustworthy size, hash or response length for this model."
+                )
+            }
             if (requiredResponseBytes != null && responseContentLength >= 0L &&
                 responseContentLength != requiredResponseBytes
             ) {
