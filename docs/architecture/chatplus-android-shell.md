@@ -36,7 +36,7 @@ The chat reducer is pure Kotlin and performs no I/O.
 - An installed model is reused only when a valid Hub SHA-256 is available and the actual installed bytes match it. Size alone cannot establish revision identity; without Hub SHA-256, Chat+ downloads the selected pinned revision rather than treating an equal-size file as a cache hit.
 - Hugging Face resolved revisions are validated as full hexadecimal commit SHAs before model files are shown.
 - The model screen compares the selected revision with the immutable revision tag attached to the WorkManager request and exposed through WorkInfo.tags; malformed metadata is displayed as an invalid state and disables download rather than throwing during composition. A completed download for an older revision no longer disables download of the newly selected revision.
-- The final model is not renamed into its installed filename until size and available SHA-256 checks complete. Replacement uses a same-directory atomic move where supported and never deletes the previous destination before a verified partial exists.
+- The final model is not renamed into its installed filename until an expected Hub size, Hub SHA-256 or positive full-response Content-Length establishes a trustworthy completion boundary and all available checks pass. An unbounded response without that boundary is rejected. Replacement uses a same-directory atomic move where supported and never deletes the previous destination before a verified partial exists.
 - Optional Hugging Face read tokens are encrypted with Android Keystore AES-GCM.
 - No credential is stored in WorkManager input data or application logs.
 
