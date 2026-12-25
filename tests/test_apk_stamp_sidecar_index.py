@@ -92,7 +92,7 @@ def validate_sidecar_index(directory: Path, expected_count: int = EXPECTED_COUNT
         (
             item.name
             for item in directory.iterdir()
-            if item.name.endswith(SIDECAR_SUFFIX)
+            if item.name.casefold().endswith(SIDECAR_SUFFIX)
         ),
         key=str.casefold,
     )
