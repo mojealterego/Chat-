@@ -77,12 +77,26 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
         }
         val partial = ModelPartialFile.forRevision(destination, revision)
 
-        if (destination.isFile && destination.length() > 0L &&
-            (expectedSize <= 0L || destination.length() == expectedSize) &&
-            !expectedSha.isNullOrBlank() &&
-            sha256(destination).equals(expectedSha, ignoreCase = true)
+        val installedSha256 = if (destination.isFile && !expectedSha.isNullOrBlank()) {
+            sha256(destination)
+        } else {
+            null
+        }
+        if (ModelDownloadPolicy.canReuseInstalledModel(
+                isRegularFile = destination.isFile,
+                expectedSizeBytes = expectedSize,
+                actualSizeBytes = destination.length(),
+                expectedSha256 = expectedSha,
+                actualSha256 = installedSha256
+            )
         ) {
-            return Result.success(workDataOf(KEY_RESULT_PATH to destination.absolutePath))
+            return Result.success(
+                workDataOf(
+                    KEY_RESULT_PATH to destination.absolutePath,
+                    KEY_RESULT_SHA256 to installedSha256,
+                    KEY_RESULT_SIZE to destination.length()
+                )
+            )
         }
         var partialBytes = ModelPartialFile.sizeOrZero(partial)
         if (expectedSize > 0L && partialBytes > expectedSize) {
@@ -99,6 +113,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
                 return failure("SHA-256 verification failed. The partial file was discarded.")
             }
             ModelFileFinalizer.replaceVerifiedPartial(partial, destination)
+            ModelPartialFile.deleteStalePartials(destination)
             return Result.success(workDataOf(
                 KEY_RESULT_PATH to destination.absolutePath,
                 KEY_RESULT_SHA256 to actualSha,
@@ -239,6 +254,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
             return failure("SHA-256 verification failed. The downloaded file was discarded.")
         }
         ModelFileFinalizer.replaceVerifiedPartial(partial, destination)
+        ModelPartialFile.deleteStalePartials(destination)
         setProgress(workDataOf(KEY_PROGRESS to 100, KEY_DOWNLOADED to actualSize, KEY_SIZE to actualSize))
         return Result.success(
             workDataOf(KEY_RESULT_PATH to destination.absolutePath, KEY_RESULT_SHA256 to actualSha, KEY_RESULT_SIZE to actualSize)
