@@ -125,6 +125,35 @@ class ModelPartialFileTest {
     }
 
     @Test
+    fun stalePartialCleanupDoesNotTouchOtherModelFiles() {
+        val directory = Files.createTempDirectory("chatplus-partial-cleanup").toFile()
+        try {
+            val firstDestination = directory.resolve("first.gguf")
+            val secondDestination = directory.resolve("second.gguf")
+            val revisionA = "a".repeat(40)
+            val revisionB = "b".repeat(40)
+            val firstPartial = ModelPartialFile.forRevision(firstDestination, revisionA).apply {
+                writeText("first")
+            }
+            val staleFirstPartial = ModelPartialFile.forRevision(firstDestination, revisionB).apply {
+                writeText("stale-first")
+            }
+            val secondPartial = ModelPartialFile.forRevision(secondDestination, revisionA).apply {
+                writeText("second")
+            }
+
+            ModelPartialFile.deleteStalePartials(firstDestination)
+
+            assertFalse(firstPartial.exists())
+            assertFalse(staleFirstPartial.exists())
+            assertTrue(secondPartial.exists())
+            assertEquals("second", secondPartial.readText())
+        } finally {
+            directory.deleteRecursively()
+        }
+    }
+
+    @Test
     fun freshWriteTruncatesOnlyTheRegularPartial() {
         val directory = Files.createTempDirectory("chatplus-partial").toFile()
         try {
