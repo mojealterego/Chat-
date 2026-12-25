@@ -11,6 +11,7 @@ sealed interface ResumeDecision {
 }
 
 object ModelDownloadPolicy {
+    private val sha256Pattern = Regex("^[a-f0-9]{64}$", RegexOption.IGNORE_CASE)
     private val contentRangePattern = Regex(
         "^bytes ([0-9]+)-([0-9]+)/([0-9]+|\\*)$",
         RegexOption.IGNORE_CASE
@@ -64,4 +65,23 @@ object ModelDownloadPolicy {
 
     fun isExpectedSize(expectedBytes: Long, actualBytes: Long): Boolean =
         expectedBytes <= 0L || expectedBytes == actualBytes
+
+    /**
+     * Existing models may be reused only when content identity is proven by a Hub SHA-256.
+     * Size alone is not a revision identity and must never suppress a requested download.
+     */
+    fun canReuseInstalledModel(
+        isRegularFile: Boolean,
+        expectedSizeBytes: Long,
+        actualSizeBytes: Long,
+        expectedSha256: String?,
+        actualSha256: String?
+    ): Boolean {
+        if (!isRegularFile || actualSizeBytes <= 0L) return false
+        if (expectedSizeBytes != -1L && expectedSizeBytes <= 0L) return false
+        if (expectedSizeBytes > 0L && actualSizeBytes != expectedSizeBytes) return false
+        if (expectedSha256.isNullOrBlank() || actualSha256.isNullOrBlank()) return false
+        if (!sha256Pattern.matches(expectedSha256) || !sha256Pattern.matches(actualSha256)) return false
+        return expectedSha256.equals(actualSha256, ignoreCase = true)
+    }
 }
