@@ -82,7 +82,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
 
         val installedIsRegular = Files.isRegularFile(destination.toPath(), LinkOption.NOFOLLOW_LINKS)
         val installedSha256 = if (installedIsRegular && !expectedSha.isNullOrBlank()) {
-            sha256(destination)
+            ModelFileIntegrity.sha256(destination)
         } else {
             null
         }
@@ -111,7 +111,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
             throw IOException("Not enough free storage for this GGUF model.")
         }
         if (expectedSize > 0L && partialBytes == expectedSize) {
-            val actualSha = sha256(partial)
+            val actualSha = ModelFileIntegrity.sha256(partial)
             if (!expectedSha.isNullOrBlank() && !actualSha.equals(expectedSha, ignoreCase = true)) {
                 partial.delete()
                 return failure("SHA-256 verification failed. The partial file was discarded.")
@@ -252,7 +252,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
         val actualSize = ModelPartialFile.sizeOrZero(partial)
         if (actualSize <= 0L) throw IOException("Downloaded GGUF model is empty.")
         if (!ModelDownloadPolicy.isExpectedSize(expectedSize, actualSize)) throw IOException("Model size verification failed.")
-        val actualSha = sha256(partial)
+        val actualSha = ModelFileIntegrity.sha256(partial)
         if (!expectedSha.isNullOrBlank() && !actualSha.equals(expectedSha, ignoreCase = true)) {
             partial.delete()
             return failure("SHA-256 verification failed. The downloaded file was discarded.")
