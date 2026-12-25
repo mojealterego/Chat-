@@ -23,7 +23,41 @@ fun main() {
             rejected = true
         }
         check(rejected) { "changed partial size is rejected" }
-        println("Chat+ model partial-file smoke checks: PASS (5 assertions)")
+
+        val target = directory.resolve("symlink-target").apply { writeText("preserve-this") }
+        val link = directory.resolve("symlink-partial")
+        Files.createSymbolicLink(link.toPath(), target.toPath())
+
+        var symlinkReadRejected = false
+        try {
+            ModelPartialFile.sizeOrZero(link)
+        } catch (_: java.io.IOException) {
+            symlinkReadRejected = true
+        }
+        check(symlinkReadRejected) { "symlink is rejected during size inspection" }
+
+        var symlinkAppendRejected = false
+        try {
+            ModelPartialFile.openForWrite(link, append = true, expectedExistingBytes = 13L).use {
+                it.write("overwrite".toByteArray())
+            }
+        } catch (_: java.io.IOException) {
+            symlinkAppendRejected = true
+        }
+        check(symlinkAppendRejected) { "symlink is rejected during append open" }
+
+        var symlinkTruncateRejected = false
+        try {
+            ModelPartialFile.openForWrite(link, append = false, expectedExistingBytes = 0L).use {
+                it.write("overwrite".toByteArray())
+            }
+        } catch (_: java.io.IOException) {
+            symlinkTruncateRejected = true
+        }
+        check(symlinkTruncateRejected) { "symlink is rejected during fresh write open" }
+        check(target.readText() == "preserve-this") { "symlink target remains unchanged" }
+
+        println("Chat+ model partial-file smoke checks: PASS (9 assertions)")
     } finally {
         directory.deleteRecursively()
     }
