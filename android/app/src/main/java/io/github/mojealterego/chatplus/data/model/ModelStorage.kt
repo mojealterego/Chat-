@@ -15,6 +15,14 @@ object ModelStorage {
         val externalModels = app.getExternalFilesDir("models")
         if (externalParent != null && externalModels != null) {
             runCatching {
+                if (!externalParent.exists() && !externalParent.mkdirs()) {
+                    throw IOException("Cannot create the app-specific external files directory.")
+                }
+                if (Files.isSymbolicLink(externalParent.toPath()) ||
+                    !Files.isDirectory(externalParent.toPath(), LinkOption.NOFOLLOW_LINKS)
+                ) {
+                    throw IOException("App-specific external files directory is not safe.")
+                }
                 ModelStorageSafety.ensureChildDirectory(externalModels, externalParent)
             }.getOrNull()?.let { return it }
         }
