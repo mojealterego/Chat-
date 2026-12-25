@@ -68,6 +68,6 @@ No model weights are committed to Git. The `.gguf` and partial-download extensio
 
 ## Provider adapter test status
 
-- Added `HuggingFaceApiTest.kt` with nine deterministic OkHttp-interceptor tests. All responses are synthesized locally; no test contacts Hugging Face.
+- Added `HuggingFaceApiTest.kt` with ten deterministic OkHttp-interceptor tests. All responses are synthesized locally; no test contacts Hugging Face.
 - Covered: successful two-page pagination, quoted commas in Link headers, foreign-origin pagination, page cycles, malformed immutable revisions, oversized and truncated JSON, safe handling of 401/403/404/429, redirect refusal and conflicting duplicate file metadata.
 - These JUnit tests are committed but **NOT RUN** through Gradle. They are not included in the smoke PASS counts. The new `org.json` test dependency supplies a real JSON implementation for JVM tests rather than Android's mocked platform stub.
