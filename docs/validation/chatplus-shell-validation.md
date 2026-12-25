@@ -83,3 +83,13 @@ No model weights are committed to Git. The `.gguf` and partial-download extensio
 | SHA-256 plików bez podążania za symlinkami | 5/5 PASS |
 
 Testy `HuggingFaceApiTest.kt` (10 przypadków) są zapisane, ale **NOT RUN** — brak środowiska Gradle/Android SDK. Test `tests/test_apk_stamp_sidecar_index.py` również jest zapisany, ale test powiązany z rzeczywistym checkoutem nie został uruchomiony; sprawdzono jedynie staging fixture. Pełny Android Gradle/JUnit, APK assembly i WorkManager instrumentation pozostają **NOT RUN**.
+
+
+## Przyjęcie trzeciej partii APK sidecarów — 2026-12-25
+
+- Dodano 10 nazw: ja, iw, it, in, hu, hi, hdpi, fr, fi, et.
+- Zweryfikowane bezpośrednio bajty: **10/10 plików po 32 bajty**, wspólny embedded digest i payload SHA-256; wszystkie wskazują ten sam Git blob co wcześniejsze 20.
+- Łączny indeks po aktualizacji: **30/30** plików.
+- Test regresyjny rozszerzono o ochronę katalogu przed symlinkiem, sprawdzanie typów całkowitych w JSON, brakujące pliki i duplikaty nazw bez rozróżniania wielkości liter.
+- Test checkout-bound wymaga uruchomienia w lokalnym klonie; w tej sesji nie deklaruję jego wyniku jako PASS.
+- Weryfikacja rzeczywistego podpisu APK i tożsamości signera pozostaje poza zakresem walidacji sidecarów.

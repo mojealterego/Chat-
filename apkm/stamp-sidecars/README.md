@@ -1,1 +1,1 @@
-Files are immutable APK split stamp-certificate SHA-256 sidecars. See ../../docs/apkm/stamp-sidecar-audit.md and index.json. These are supplemental artifacts, not APKM manifest payloads, and matching values do not prove APK signature validity.
+Files are immutable APK split stamp-certificate SHA-256 sidecars. The directory contains 30 indexed binary files. See ../../docs/apkm/stamp-sidecar-audit.md and index.json. These are supplemental artifacts, not APKM manifest payloads, and matching values do not prove APK signature validity.

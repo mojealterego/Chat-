@@ -1,21 +1,45 @@
 # APK stamp-certificate sidecars — inventory and verification
 
-## Inventory
+## Aktualny stan zbioru
 
-The repository preserves 20 split sidecar files under `apkm/stamp-sidecars/`. Each original file is exactly 32 bytes. The 10 files in the latest upload batch (2026-12-25) were checked directly; the preceding 10 files had already been independently read and recorded in the earlier intake report.
+Repozytorium przechowuje **30** binarnych sidecarów split APK w `apkm/stamp-sidecars/`. Każdy z 10 plików z bieżącego uploadu został odczytany bezpośrednio; każdy ma 32 bajty i identyczny payload z poprzednimi 20.
 
-All 20 payloads are byte-identical:
+- Embedded digest bytes: `3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d`
+- SHA-256 każdego 32-bajtowego payloadu: `1d9c2a02a93816ff5c7ae64f9aad02c23de49dc514620db1a7ad624d2a83679c`
+- Liczba plików: **30/30**
+- Długość: **32/32 bajty**
+- Unikalne payloady: **1**
+- Git blob SHA-1 wspólnego payloadu: `02528b56d9e8e188cbeb90223515e44d12be0e41`
 
-- Embedded digest bytes (hex): `3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d`
-- SHA-256 of the 32-byte sidecar payload: `1d9c2a02a93816ff5c7ae64f9aad02c23de49dc514620db1a7ad624d2a83679c`
-- File count: **20/20**
-- Byte length: **32/32**
-- Distinct payload values: **1**
+Maszynowy indeks: [stamp-sidecars/index.json](../../apkm/stamp-sidecars/index.json).
 
-The machine-readable file list is [stamp-sidecars/index.json](../../apkm/stamp-sidecars/index.json).
+## Nowa partia — 10 plików
 
-## Preserved files
+- `split_config.ja-stamp-cert-sha256`
+- `split_config.iw-stamp-cert-sha256`
+- `split_config.it-stamp-cert-sha256`
+- `split_config.in-stamp-cert-sha256`
+- `split_config.hu-stamp-cert-sha256`
+- `split_config.hi-stamp-cert-sha256`
+- `split_config.hdpi-stamp-cert-sha256`
+- `split_config.fr-stamp-cert-sha256`
+- `split_config.fi-stamp-cert-sha256`
+- `split_config.et-stamp-cert-sha256`
 
+Nazwy źródłowe zachowano bez normalizacji, w tym kod `iw`.
+
+## Pełny indeks 30 plików
+
+- `split_config.et-stamp-cert-sha256`
+- `split_config.fi-stamp-cert-sha256`
+- `split_config.fr-stamp-cert-sha256`
+- `split_config.hdpi-stamp-cert-sha256`
+- `split_config.hi-stamp-cert-sha256`
+- `split_config.hu-stamp-cert-sha256`
+- `split_config.in-stamp-cert-sha256`
+- `split_config.iw-stamp-cert-sha256`
+- `split_config.it-stamp-cert-sha256`
+- `split_config.ja-stamp-cert-sha256`
 - `split_config.ko-stamp-cert-sha256`
 - `split_config.ldpi-stamp-cert-sha256`
 - `split_config.mdpi-stamp-cert-sha256`
@@ -37,15 +61,23 @@ The machine-readable file list is [stamp-sidecars/index.json](../../apkm/stamp-s
 - `split_config.xxxhdpi-stamp-cert-sha256`
 - `split_config.zh-stamp-cert-sha256`
 
-## Verification boundary
+## Historia przyjęcia
 
-The validator checks filename shape, regular-file status, exact byte length, safe file opening, duplicate names, common embedded digest, and (when requested) expected digest and file count.
+| Partia | Liczba | Status |
+|---|---:|---|
+| Poprzednia, wcześniej audytowana | 10 | Zachowana bez zmian |
+| 2026-12-25 — poprzedni upload | 10 | Zachowana bez zmian |
+| 2026-12-25 — bieżący upload | 10 | Dodana w tej aktualizacji |
+| **Razem** | **30** | **Wspólny payload** |
 
-This result proves only sidecar format and cross-split consistency. It does **not** verify the APK signing block, CMS signature, APK signer certificate, signer identity, certificate trust, or correspondence between these sidecars and a cryptographically verified APK. Use Android Build Tools (for example, `apksigner verify --verbose --print-certs`) on the actual APK files for signature verification.
+## Granice weryfikacji
 
-These sidecars are preserved as binary source artifacts. They are not members of the 40 payload entries described by the APKM manifest audit and do not change the 39/40 APKM payload result.
+Walidator sprawdza kanoniczne nazwy, regularność katalogu i plików, brak symlinków, długość 32 bajtów, identyczność bajtów, SHA-256 payloadu, unikalność nazw i zgodność katalogu z indeksem. Testy obejmują również typy danych indeksu (bool nie może podszywać się pod integer), brakujące pliki, dodatkowe pliki, podmienione payloady oraz symlink samego katalogu.
 
+Wynik potwierdza wyłącznie format sidecarów i zgodność między splitami. **Nie** potwierdza APK signing block, CMS signature, certyfikatu podpisującego, tożsamości signera, zaufania do certyfikatu ani powiązania tych danych z kryptograficznie zweryfikowanym APK. Do weryfikacji podpisu właściwych APK użyj Android Build Tools, np. `apksigner verify --verbose --print-certs`.
 
-## Repository regression protection
+Sidecary są artefaktami uzupełniającymi. Nie są wpisami payloadów `MANIFEST.MF` pakietu APKM i nie zmieniają wyniku audytu 39/40 payloadów (brak `base.apk`).
 
-The test suite includes `tests/test_apk_stamp_sidecar_index.py`. It checks the full indexed set in a repository checkout and rejects a missing, extra, malformed, tampered, or symlinked sidecar. The test is discovered by `python3 -m unittest discover -s tests -v`.
+## Ochrona regresyjna
+
+Test `tests/test_apk_stamp_sidecar_index.py` jest częścią standardowego odkrywania unittest: `python3 -m unittest discover -s tests -v`. Weryfikuje pełny zbiór 30 plików w checkoutcie i odrzuca brakujące/dodatkowe pliki, błędny indeks, duplikaty, uszkodzone bajty, plik lub katalog będący symlinkiem.

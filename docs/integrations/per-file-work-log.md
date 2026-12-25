@@ -267,3 +267,14 @@ Important limit: this validates sidecar format and consistency only. It does not
 - `parseNextLink` resolves a relative URI-reference against the current tree-page URL instead of the host root.
 - The success-path local interceptor test now uses a query-relative `?cursor=page2` next-page link and still checks the quoted comma in a Link parameter.
 - Resolved links remain constrained to HTTPS, `huggingface.co`, port 443, no user-info/fragment and the exact repository tree path.
+
+
+### APK stamp-certificate sidecars — third upload batch — 2026-12-25
+
+- Read and hashed all 10 new uploaded files directly: `ja`, `iw`, `it`, `in`, `hu`, `hi`, `hdpi`, `fr`, `fi`, `et`.
+- All 10 are exactly 32 bytes, carry embedded digest `3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d`, and have payload SHA-256 `1d9c2a02a93816ff5c7ae64f9aad02c23de49dc514620db1a7ad624d2a83679c`.
+- Git blob SHA-1 is identical to the earlier 20 files: `02528b56d9e8e188cbeb90223515e44d12be0e41`. All 30 sidecars are byte-identical; original payloads were not transformed.
+- Expanded the existing inventory from 20 to 30 paths and added per-batch file lists. No parallel index was created.
+- Hardened the repository regression validator: the sidecar directory itself must be a non-symlink directory opened with `O_DIRECTORY`/`O_NOFOLLOW` where available; schema/count/size fields require exact integer types; booleans cannot masquerade as integers.
+- Expanded negative tests for missing files, duplicate case-insensitive names, symlink directories and invalid expected counts.
+- This remains a sidecar-format consistency result only. APK signature verification, signer identity and trust remain unverified.
