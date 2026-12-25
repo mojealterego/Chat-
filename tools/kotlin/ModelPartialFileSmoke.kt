@@ -63,6 +63,22 @@ fun main() {
         expect(symlinkTruncateRejected, "symlink is rejected during fresh write open")
         expect(target.readText() == "preserve-this", "symlink target remains unchanged")
 
+        val directoryPartial = directory.resolve("directory.gguf.part").apply { mkdirs() }
+        var freshDirectoryRejected = false
+        try {
+            ModelPartialFile.openForWrite(directoryPartial, append = false, expectedExistingBytes = 0L)
+        } catch (_: java.io.IOException) {
+            freshDirectoryRejected = true
+        }
+        expect(freshDirectoryRejected, "fresh write rejects a directory partial")
+        var appendDirectoryRejected = false
+        try {
+            ModelPartialFile.openForWrite(directoryPartial, append = true, expectedExistingBytes = 0L)
+        } catch (_: java.io.IOException) {
+            appendDirectoryRejected = true
+        }
+        expect(appendDirectoryRejected, "resume rejects a directory partial")
+
         val longDestination = directory.resolve("x".repeat(245) + ".gguf")
         val revisionA = "a".repeat(40)
         val revisionB = "b".repeat(40)
