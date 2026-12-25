@@ -175,3 +175,10 @@ Important limit: this validates sidecar format and consistency only. It does not
 - `ModelDownloadWorker` resolves every model path through the safety policy before and after creating nested parents; existing symlinks, non-directory parent segments and non-regular final entries are rejected.
 - Installed-model hashing now uses NIO `FileChannel` with `NOFOLLOW_LINKS`, rejecting symlinked or non-regular hash inputs.
 - Added six focused JUnit cases and a local smoke suite for direct-child rules, traversal, final/intermediate symlinks and target preservation. Full Android/WorkManager integration remains unverified until Gradle and the Android SDK are available.
+
+
+### No-follow model content hashing — 2026-12-25
+
+- Extracted SHA-256 hashing into `ModelFileIntegrity`, using `FileChannel` with `NOFOLLOW_LINKS`.
+- The Worker uses the shared utility for installed-model cache checks, complete partials and downloaded model verification.
+- Non-regular and symbolic-link hash inputs fail closed. Added three focused JUnit tests and five local smoke assertions, including the canonical SHA-256 for the byte string `abc`.

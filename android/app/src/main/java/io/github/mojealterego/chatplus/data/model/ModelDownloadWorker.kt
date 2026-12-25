@@ -28,12 +28,8 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
 import java.io.IOException
-import java.nio.ByteBuffer
-import java.nio.channels.FileChannel
 import java.nio.file.Files
 import java.nio.file.LinkOption
-import java.nio.file.OpenOption
-import java.nio.file.StandardOpenOption
 import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
 
@@ -267,27 +263,6 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
         return Result.success(
             workDataOf(KEY_RESULT_PATH to destination.absolutePath, KEY_RESULT_SHA256 to actualSha, KEY_RESULT_SIZE to actualSize)
         )
-    }
-
-    private fun sha256(file: File): String {
-        val path = file.toPath()
-        if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) {
-            throw IOException("Model hash input must be a regular non-symlink file.")
-        }
-        val digest = MessageDigest.getInstance("SHA-256")
-        val options = setOf<OpenOption>(StandardOpenOption.READ, LinkOption.NOFOLLOW_LINKS)
-        FileChannel.open(path, options).use { channel ->
-            val buffer = ByteBuffer.allocate(256 * 1024)
-            while (true) {
-                buffer.clear()
-                val count = channel.read(buffer)
-                if (count < 0) break
-                if (count == 0) continue
-                buffer.flip()
-                digest.update(buffer)
-            }
-        }
-        return digest.digest().joinToString("") { "%02x".format(it) }
     }
 
     private fun createForegroundInfo(text: String): ForegroundInfo {
