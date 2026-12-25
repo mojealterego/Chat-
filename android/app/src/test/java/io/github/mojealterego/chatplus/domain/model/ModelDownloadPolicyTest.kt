@@ -2,22 +2,22 @@ package io.github.mojealterego.chatplus.domain.model
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.AssertTrue
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ModelDownloadPolicyTest {
     @Test
-    fun resumesOnlyWhenContentRangeStartsAtExistingOffset() {
+    fun returnsExactPartialResponseAndResourceLengths() {
         assertEquals(
-            ResumeDecision.Append(4096L),
+            ResumeDecision.Append(4096L, 4096L, 8192L),
             ModelDownloadPolicy.decideResume(4096L, 206, "bytes 4096-8191/8192")
         )
         assertEquals(
-            ResumeDecision.Append(4096L),
+            ResumeDecision.Append(4096L, 4096L, null),
             ModelDownloadPolicy.decideResume(4096L, 206, "bytes 4096-8191/*")
         )
         assertEquals(
-            ResumeDecision.Append(4096L),
+            ResumeDecision.Append(4096L, 4096L, 8192L),
             ModelDownloadPolicy.decideResume(4096L, 206, "Bytes 4096-8191/8192")
         )
     }
@@ -46,12 +46,17 @@ class ModelDownloadPolicyTest {
             "bytes 4096-4095/8192",
             "bytes 4096-9223372036854775808/9223372036854775809",
             "bytes 4096 -8191/8192",
-            "bytes 4096-8191"
+            "bytes 4096-8191",
+            "bytes 0-9223372036854775807/*"
         )
         invalidRanges.forEach { range ->
             assertTrue(
                 "Expected rejection for Content-Range: $range",
-                ModelDownloadPolicy.decideResume(4096L, 206, range) is ResumeDecision.Reject
+                ModelDownloadPolicy.decideResume(
+                    if (range.startsWith("bytes 0-")) 0L else 4096L,
+                    206,
+                    range
+                ) is ResumeDecision.Reject
             )
         }
     }
