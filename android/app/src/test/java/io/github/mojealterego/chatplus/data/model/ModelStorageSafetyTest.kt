@@ -104,6 +104,45 @@ class ModelStorageSafetyTest {
     }
 
     @Test
+    fun listsRegularModelsWithoutFollowingSymlinkDirectories() {
+        val root = Files.createTempDirectory("chatplus-model-list").toFile()
+        val outside = Files.createTempDirectory("chatplus-model-list-outside").toFile()
+        try {
+            val visible = root.resolve("visible/model.gguf")
+            visible.parentFile.mkdirs()
+            visible.writeText("inside")
+            val external = outside.resolve("hidden.gguf").apply { writeText("outside") }
+            Files.createSymbolicLink(root.resolve("linked").toPath(), outside.toPath())
+
+            val listed = ModelStorageSafety.listRegularFiles(root, "gguf")
+            assertEquals(listOf(visible.canonicalFile), listed)
+            assertTrue(external.exists())
+        } finally {
+            root.deleteRecursively()
+            outside.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun rejectsSymlinkModelListingRoot() {
+        val root = Files.createTempDirectory("chatplus-model-list-root").toFile()
+        val outside = Files.createTempDirectory("chatplus-model-list-outside").toFile()
+        try {
+            val link = root.resolve("models")
+            Files.createSymbolicLink(link.toPath(), outside.toPath())
+            try {
+                ModelStorageSafety.listRegularFiles(link, "gguf")
+                throw AssertionError("Expected symlink listing root to be rejected")
+            } catch (_: IOException) {
+                assertTrue(outside.isDirectory)
+            }
+        } finally {
+            root.deleteRecursively()
+            outside.deleteRecursively()
+        }
+    }
+
+    @Test
     fun rejectsExistingNonDirectoryParentAndDirectoryAsModelFile() {
         val root = Files.createTempDirectory("chatplus-repository").toFile()
         try {
