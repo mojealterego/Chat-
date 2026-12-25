@@ -27,6 +27,10 @@ fun main() {
         "ignored range triggers safe restart"
     )
     expect(
+        ModelDownloadPolicy.decideResume(4096L, 416, null) is ResumeDecision.Reject,
+        "unsatisfiable saved range is rejected so the worker can discard it"
+    )
+    expect(
         ModelDownloadPolicy.decideResume(4096L, 206, "bytes 0-8191/8192") is ResumeDecision.Reject,
         "mismatched range start is rejected"
     )
