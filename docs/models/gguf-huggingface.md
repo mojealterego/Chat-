@@ -59,6 +59,6 @@ The UI also provides three validated quick profiles: Low memory (2048 context / 
 
 ## Hugging Face catalogue response hardening
 
-The catalogue client rejects malformed or oversized JSON (4 MiB maximum), invalid UTF-8, mismatched Content-Length, invalid resolved commit SHA values, pagination cycles and conflicting duplicate GGUF metadata. Next-page links are constrained to the same HTTPS host and exact repository tree path. Automatic HTTP redirects are disabled for catalogue requests. The page and file limits are 100 and 20,000 respectively.
+The catalogue client rejects malformed or oversized JSON (4 MiB maximum), invalid UTF-8, mismatched Content-Length, invalid resolved commit SHA values, pagination cycles and conflicting duplicate GGUF metadata. Next-page links are resolved against the current tree page and constrained to the same HTTPS host and exact repository tree path. Automatic HTTP redirects are disabled for catalogue requests. The page and file limits are 100 and 20,000 respectively.
 
 The repository contains deterministic OkHttp-interceptor tests for normal two-page results, quoted commas in Link headers, foreign-origin links, pagination cycles, invalid revisions, oversized/truncated JSON, common authorization/not-found/rate-limit responses, redirect refusal and conflicting duplicate metadata. These tests are committed but not counted as executed until the Android/JVM Gradle test task runs.
