@@ -32,7 +32,8 @@ The chat reducer is pure Kotlin and performs no I/O.
 - Each partial filename is derived from the exact destination and pinned commit SHA. Two revisions cannot append into the same `.part` file. The WorkManager unique-work key remains repository plus destination path, serializing replacement of the final installed filename.
 - After a successful install, stale partials are pruned only for that destination; partials belonging to other model files in the same directory are retained.
 - An installed model is reused only when a valid Hub SHA-256 is available and the actual installed bytes match it. Size alone cannot establish revision identity; without Hub SHA-256, Chat+ downloads the selected pinned revision rather than treating an equal-size file as a cache hit.
-- The model screen compares the selected revision with the immutable revision tag attached to the WorkManager request and exposed through WorkInfo.tags. A completed download for an older revision no longer disables download of the newly selected revision.
+- Hugging Face resolved revisions are validated as full hexadecimal commit SHAs before model files are shown.
+- The model screen compares the selected revision with the immutable revision tag attached to the WorkManager request and exposed through WorkInfo.tags; malformed metadata is displayed as an invalid state and disables download rather than throwing during composition. A completed download for an older revision no longer disables download of the newly selected revision.
 - The final model is not renamed into its installed filename until size and available SHA-256 checks complete. Replacement uses a same-directory atomic move where supported and never deletes the previous destination before a verified partial exists.
 - Optional Hugging Face read tokens are encrypted with Android Keystore AES-GCM.
 - No credential is stored in WorkManager input data or application logs.
