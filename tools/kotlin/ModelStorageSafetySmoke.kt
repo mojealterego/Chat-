@@ -63,6 +63,24 @@ fun main() {
         }
         expect(repositoryLinkRejected, "symlink repository directory is rejected")
 
+        val visibleModel = repository.resolve("visible/model.gguf")
+        visibleModel.parentFile.mkdirs()
+        visibleModel.writeText("inside")
+        val externalModelForListing = outside.resolve("hidden.gguf").apply { writeText("outside") }
+        val listingLink = repository.resolve("listing-link")
+        Files.createSymbolicLink(listingLink.toPath(), outside.toPath())
+        val listed = ModelStorageSafety.listRegularFiles(repository, "gguf")
+        expect(listed == listOf(visibleModel.canonicalFile), "model listing does not follow symlink directories")
+        expect(externalModelForListing.exists(), "external model remains present but is not enumerated")
+
+        var symlinkRootListingRejected = false
+        try {
+            ModelStorageSafety.listRegularFiles(root.resolve("repository-link"), "gguf")
+        } catch (_: java.io.IOException) {
+            symlinkRootListingRejected = true
+        }
+        expect(symlinkRootListingRejected, "symlink listing root is rejected")
+
         println("Chat+ model storage safety smoke checks: PASS ($checks assertions)")
     } finally {
         root.deleteRecursively()
