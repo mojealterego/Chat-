@@ -101,6 +101,21 @@ class ModelDownloadRequestPolicyTest {
         )
     }
 
+    @Test
+    fun createsStableCaseInsensitiveRevisionTagsOnlyForPinnedShas() {
+        val expected = "chatplus-revision:${revision}"
+        assertEquals(expected, ModelDownloadRequestPolicy.revisionTag(revision))
+        assertEquals(expected, ModelDownloadRequestPolicy.revisionTag(revision.uppercase()))
+
+        var rejected = false
+        try {
+            ModelDownloadRequestPolicy.revisionTag("main")
+        } catch (_: IllegalArgumentException) {
+            rejected = true
+        }
+        org.junit.Assert.assertTrue(rejected)
+    }
+
     private fun assertNotNull(value: Any?) {
         org.junit.Assert.assertNotNull(value)
     }
