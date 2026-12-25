@@ -45,5 +45,6 @@ No model weights are committed to Git. The `.gguf` and partial-download extensio
 
 - APK stamp-sidecar validation: **10/10** focused Python tests passed against 20 binary sidecar fixtures. The 10 current uploaded files were also read directly and hashed; their Git blob SHA-1 matches the committed raw 32-byte payload.
 - GGUF download policy: Kotlin smoke source compiled with `kotlinc` and executed successfully — **14/14 assertions PASS**.
-- Model file finalizer: a separate Kotlin smoke test is added to the repository verification script; its local execution is recorded after the run.
+- Model file finalizer: Kotlin smoke test compiled and executed — **5/5 assertions PASS**; verified replacement preserves the previous destination on failed installation.
+- Model partial-file handling: Kotlin smoke test compiled and executed — **5/5 assertions PASS**; verified no-follow file operations, exact resume offsets and safe fresh writes.
 - Android Gradle/JUnit and APK assembly remain unverified in this environment because the Android SDK and Gradle are unavailable. These focused checks are not a substitute for full Android module build or WorkManager instrumentation tests.
