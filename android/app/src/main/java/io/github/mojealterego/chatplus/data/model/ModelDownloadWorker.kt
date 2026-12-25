@@ -140,9 +140,9 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
             }
 
             val requiredResponseBytes = expectedResponseBytes
-            val declaredTotalBytes = declaredTotalBytes
+            val declaredTotalBytes = totalBytesFromRange
             val body = response.body ?: throw IOException("Hugging Face returned an empty download.")
-            if (requiredResponseBytes != null && totalBytesFromRange == null && expectedSize <= 0L) {
+            if (requiredResponseBytes != null && declaredTotalBytes == null && expectedSize <= 0L) {
                 if (partial.exists() && !partial.delete()) {
                     throw IOException("Cannot discard an unbounded partial model download.")
                 }
@@ -206,7 +206,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
                         bytesReceivedFromResponse != requiredResponseBytes
                     ) {
                         throw IOException(
-                            "Partial response incomplete: received $bytesReceivedFromResponse of $expectedResponseBytes bytes."
+                            "Partial response incomplete: received $bytesReceivedFromResponse of $requiredResponseBytes bytes."
                         )
                     }
                     if (declaredTotalBytes != null && downloaded != declaredTotalBytes) {
