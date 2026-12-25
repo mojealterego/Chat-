@@ -276,33 +276,39 @@ private fun GgufDownloadCard(repositoryId: String, revision: String, file: GgufF
     val workInfos by WorkManager.getInstance(context)
         .getWorkInfosForUniqueWorkLiveData(workName)
         .observeAsState(initial = emptyList())
-    val work = workInfos.firstOrNull()
+    val selectedRevisionTag = ModelDownloadRequestPolicy.revisionTagOrNull(revision)
+    val work = workInfos.firstOrNull { info ->
+        selectedRevisionTag != null && selectedRevisionTag in info.tags
+    } ?: workInfos.firstOrNull()
     val percent = work?.progress?.getInt(ModelDownloadWorker.KEY_PROGRESS, 0) ?: 0
     val state = work?.state
-    val matchesSelectedRevision = work?.tags
-        ?.contains(ModelDownloadRequestPolicy.revisionTag(revision)) == true
+    val matchesSelectedRevision = selectedRevisionTag != null && work?.tags?.contains(selectedRevisionTag) == true
     val isDownloadActive = state == WorkInfo.State.ENQUEUED || state == WorkInfo.State.RUNNING
     val isInstalledForSelectedRevision = state == WorkInfo.State.SUCCEEDED && matchesSelectedRevision
 
     LaunchedEffect(state, matchesSelectedRevision) {
         if (state == WorkInfo.State.SUCCEEDED) onDownloadQueued()
     }
-    val status = when (state) {
-        WorkInfo.State.ENQUEUED ->
-            if (matchesSelectedRevision) "Queued" else "Another model revision is queued"
-        WorkInfo.State.RUNNING ->
-            if (matchesSelectedRevision) "Downloading · $percent%" else "Downloading another model revision · $percent%"
-        WorkInfo.State.SUCCEEDED ->
-            if (matchesSelectedRevision) "Installed" else "A different revision was installed; download the selected revision"
-        WorkInfo.State.FAILED ->
-            if (matchesSelectedRevision) {
-                work?.outputData?.getString(ModelDownloadWorker.KEY_ERROR) ?: "Download failed"
-            } else {
-                "Previous revision download failed"
-            }
-        WorkInfo.State.CANCELLED ->
-            if (matchesSelectedRevision) "Cancelled" else "Previous revision download cancelled"
-        else -> null
+    val status = if (selectedRevisionTag == null) {
+        "Invalid pinned model revision"
+    } else {
+        when (state) {
+            WorkInfo.State.ENQUEUED ->
+                if (matchesSelectedRevision) "Queued" else "Another model revision is queued"
+            WorkInfo.State.RUNNING ->
+                if (matchesSelectedRevision) "Downloading · $percent%" else "Downloading another model revision · $percent%"
+            WorkInfo.State.SUCCEEDED ->
+                if (matchesSelectedRevision) "Installed" else "A different revision was installed; download the selected revision"
+            WorkInfo.State.FAILED ->
+                if (matchesSelectedRevision) {
+                    work?.outputData?.getString(ModelDownloadWorker.KEY_ERROR) ?: "Download failed"
+                } else {
+                    "Previous revision download failed"
+                }
+            WorkInfo.State.CANCELLED ->
+                if (matchesSelectedRevision) "Cancelled" else "Previous revision download cancelled"
+            else -> null
+        }
     }
 
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
@@ -320,7 +326,7 @@ private fun GgufDownloadCard(repositoryId: String, revision: String, file: GgufF
                 }
             }
             Button(
-                enabled = !isDownloadActive && !isInstalledForSelectedRevision,
+                enabled = selectedRevisionTag != null && !isDownloadActive && !isInstalledForSelectedRevision,
                 onClick = {
                     ModelDownloadWorker.enqueue(context, repositoryId, revision, file)
                     onDownloadQueued()
