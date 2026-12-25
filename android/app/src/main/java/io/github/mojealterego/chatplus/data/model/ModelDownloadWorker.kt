@@ -32,6 +32,8 @@ import java.nio.file.LinkOption
 import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
 
+private class InvalidModelResponseException(message: String) : IOException(message)
+
 class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : CoroutineWorker(appContext, params) {
     private val client = OkHttpClient.Builder()
         .connectTimeout(30, TimeUnit.SECONDS)
@@ -58,6 +60,8 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
             download(repository, revision, path, expectedSize, expectedSha)
         } catch (error: SecurityException) {
             failure(error.message ?: "Model download was denied.")
+        } catch (error: InvalidModelResponseException) {
+            failure(error.message ?: "Hugging Face returned inconsistent model data.")
         } catch (error: IOException) {
             if (runAttemptCount < MAX_RETRIES && !isStopped) Result.retry()
             else failure(error.message ?: "Model download failed.")
@@ -139,7 +143,8 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
             .apply { if (!token.isNullOrBlank()) header("Authorization", "Bearer $token") }
         if (offset > 0L) requestBuilder.header("Range", "bytes=$offset-")
 
-        client.newCall(requestBuilder.get().build()).execute().use { response ->
+        try {
+            client.newCall(requestBuilder.get().build()).execute().use { response ->
             if (response.code == 401 || response.code == 403) {
                 throw SecurityException("Hugging Face denied access. Check the read token or model license acceptance.")
             }
@@ -175,14 +180,14 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
                 throw IOException("Cannot safely finalize a partial response without a known model size.")
             }
             if (declaredTotalBytes != null && expectedSize > 0L && declaredTotalBytes != expectedSize) {
-                throw IOException("Content-Range total does not match the Hugging Face model metadata.")
+                throw InvalidModelResponseException("Content-Range total does not match the Hugging Face model metadata.")
             }
 
             val responseContentLength = body.contentLength()
             if (requiredResponseBytes != null && responseContentLength >= 0L &&
                 responseContentLength != requiredResponseBytes
             ) {
-                throw IOException("HTTP body length does not match the declared Content-Range.")
+                throw InvalidModelResponseException("HTTP body length does not match the declared Content-Range.")
             }
             val total = when {
                 expectedSize > 0L -> expectedSize
@@ -216,7 +221,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
                         if (requiredResponseBytes != null &&
                             count.toLong() > requiredResponseBytes - bytesReceivedFromResponse
                         ) {
-                            throw IOException("HTTP body exceeded the declared Content-Range length.")
+                            throw InvalidModelResponseException("HTTP body exceeded the declared Content-Range length.")
                         }
                         if (!ModelDownloadPolicy.canWriteChunk(
                                 currentBytes = downloaded,
@@ -225,7 +230,16 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
                                 availableBytes = modelDirectory.usableSpace
                             )
                         ) {
-                            throw IOException("Model download chunk exceeds available storage or the declared model size.")
+                            val chunkBytes = count.toLong()
+                            val exceedsDeclaredTotal = total > 0L &&
+                                (downloaded > total || chunkBytes > total - downloaded)
+                            val counterWouldOverflow = downloaded > Long.MAX_VALUE - chunkBytes
+                            if (exceedsDeclaredTotal || counterWouldOverflow) {
+                                throw InvalidModelResponseException(
+                                    "Hugging Face response exceeds the declared model size."
+                                )
+                            }
+                            throw IOException("Not enough free storage to continue the model download.")
                         }
                         output.write(buffer, 0, count)
                         bytesReceivedFromResponse += count
@@ -255,6 +269,12 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
                     }
                 }
             }
+            }
+        } catch (error: InvalidModelResponseException) {
+            if (partial.exists() && !partial.delete()) {
+                throw IOException("Cannot discard an invalid model download partial.")
+            }
+            throw error
         }
 
         val actualSize = ModelPartialFile.sizeOrZero(partial)
