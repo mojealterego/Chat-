@@ -21,6 +21,7 @@ import io.github.mojealterego.chatplus.R
 import io.github.mojealterego.chatplus.data.security.HuggingFaceTokenVault
 import io.github.mojealterego.chatplus.domain.model.GgufFile
 import io.github.mojealterego.chatplus.domain.model.ModelDownloadPolicy
+import io.github.mojealterego.chatplus.domain.model.ModelDownloadRequestPolicy
 import io.github.mojealterego.chatplus.domain.model.ResumeDecision
 import okhttp3.HttpUrl
 import okhttp3.OkHttpClient
@@ -336,6 +337,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
                         .putString(KEY_SHA256, file.sha256)
                         .build()
                 )
+                .addTag(ModelDownloadRequestPolicy.revisionTag(revision))
                 .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
                 .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
                 .build()
