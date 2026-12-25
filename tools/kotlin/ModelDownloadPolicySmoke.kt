@@ -66,6 +66,34 @@ fun main() {
     expect(!ModelDownloadPolicy.isExpectedSize(1024L, 1023L), "wrong file size rejected")
 
     expect(
+        ModelDownloadPolicy.hasReliableCompletionBoundary(1024L, false, false, null, -1L),
+        "Hub expected size is a completion boundary"
+    )
+    expect(
+        ModelDownloadPolicy.hasReliableCompletionBoundary(-1L, true, false, null, -1L),
+        "Hub SHA-256 is a completion boundary"
+    )
+    expect(
+        ModelDownloadPolicy.hasReliableCompletionBoundary(-1L, false, false, null, 1024L),
+        "full response Content-Length is a completion boundary"
+    )
+    expect(
+        ModelDownloadPolicy.hasReliableCompletionBoundary(-1L, false, true, 2048L, 1024L),
+        "partial response requires a known full resource size"
+    )
+    expect(
+        !ModelDownloadPolicy.hasReliableCompletionBoundary(-1L, false, false, null, -1L),
+        "unbounded response without Hub metadata cannot be installed"
+    )
+    expect(
+        !ModelDownloadPolicy.hasReliableCompletionBoundary(-1L, false, true, null, 1024L),
+        "partial response without total cannot be installed"
+    )
+    expect(
+        !ModelDownloadPolicy.hasReliableCompletionBoundary(-1L, false, true, 0L, 1024L),
+        "non-positive partial total is rejected"
+    )
+    expect(
         ModelDownloadPolicy.canWriteChunk(1024L, 512L, 2048L, 512L),
         "chunk is accepted when disk and total size allow it"
     )
