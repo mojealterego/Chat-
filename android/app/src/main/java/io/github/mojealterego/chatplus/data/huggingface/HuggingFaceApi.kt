@@ -42,8 +42,8 @@ class HuggingFaceApi(
         require(HfRepoId.isValid(repositoryId)) {
             "Enter a valid Hugging Face repository ID (owner/repository)."
         }
-        require(revision.matches(REVISION_PATTERN) && !revision.contains("..")) {
-            "The revision contains unsupported characters."
+        require(isValidRevisionSelector(revision)) {
+            "The revision contains unsupported characters or path segments."
         }
 
         val token = tokenProvider()?.trim()?.takeIf(String::isNotEmpty)
@@ -144,6 +144,11 @@ class HuggingFaceApi(
             gated = gated
         )
     }
+
+    private fun isValidRevisionSelector(revision: String): Boolean =
+        revision.matches(REVISION_PATTERN) &&
+            revision.split('/').none { it.isBlank() || it == "." || it == ".." } &&
+            !revision.contains("..")
 
     private fun executeJson(url: HttpUrl, token: String?): JSONObject {
         val response = execute(url, token)
