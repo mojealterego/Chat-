@@ -129,6 +129,34 @@ class HuggingFaceApiTest {
     }
 
     @Test
+    fun rejectsAmbiguousRevisionPathSegmentsBeforeMakingNetworkRequests() {
+        val requests = ArrayList<Request>()
+        val client = fakeClient { request ->
+            requests.add(request)
+            jsonResponse(request, 200, """{"sha":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}""")
+        }
+        val invalidRevisions = listOf(
+            "/main",
+            "main/",
+            "main//branch",
+            "./main",
+            "main/../branch",
+            "main/./branch"
+        )
+
+        invalidRevisions.forEach { revision ->
+            var rejected = false
+            try {
+                HuggingFaceApi({ null }, client).listGgufFiles("owner/model", revision)
+            } catch (_: IllegalArgumentException) {
+                rejected = true
+            }
+            assertTrue("Expected invalid revision to be rejected: $revision", rejected)
+        }
+        assertTrue(requests.isEmpty())
+    }
+
+    @Test
     fun rejectsInvalidResolvedRevisionBeforeRequestingTheTree() {
         val requests = ArrayList<Request>()
         val client = fakeClient { request ->
