@@ -213,3 +213,12 @@ Important limit: this validates sidecar format and consistency only. It does not
 
 - The UI now refreshes the selected model only when the completed WorkManager revision tag equals the currently selected pinned commit SHA.
 - A successful job for an older revision remains visible as an older revision result and cannot trigger the selected revision's success callback.
+
+
+### Symlink-safe installed model enumeration — 2026-12-25
+
+- Replaced recursive File.walkTopDown enumeration with an explicit NIO DirectoryStream traversal.
+- Symlink files and directories are skipped before recursion; the root itself must be a regular non-symlink directory.
+- Every visited directory and returned file is checked against the canonical storage root. Results are sorted deterministically by normalized relative path.
+- Added JUnit and local smoke coverage for an external model hidden behind a symlink directory, plus rejection of a symlink listing root.
+- Local storage safety smoke coverage is now **11/11 assertions**. The JUnit suite remains committed but awaits the Android Gradle/JUnit environment.
