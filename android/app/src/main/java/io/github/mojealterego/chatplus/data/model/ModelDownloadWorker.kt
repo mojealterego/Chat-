@@ -44,12 +44,13 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
         val expectedSize = inputData.getLong(KEY_SIZE, -1L)
         val expectedSha = inputData.getString(KEY_SHA256)?.lowercase()
 
-        if (!HfRepoId.isValid(repository) ||
-            revision.isBlank() || revision.contains("..") ||
-            revision.split('/').any { it.isBlank() || it == "." || it == ".." } ||
-            path.split('/').any { it.isBlank() || it == "." || it == ".." } ||
-            !path.endsWith(".gguf", ignoreCase = true)
-        ) return failure("Unsafe model path.")
+        ModelDownloadRequestPolicy.validationError(
+            repositoryId = repository,
+            resolvedRevision = revision,
+            modelPath = path,
+            expectedSizeBytes = expectedSize,
+            expectedSha256 = expectedSha
+        )?.let { return failure(it) }
 
         return try {
             setForeground(createForegroundInfo("Preparing ${path.substringAfterLast('/')}"))
@@ -77,7 +78,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
         }
         val partial = File(destinationParent, destination.name + ".part")
 
-        if (destination.isFile && (expectedSize <= 0L || destination.length() == expectedSize) &&
+        if (destination.isFile && destination.length() > 0L && (expectedSize <= 0L || destination.length() == expectedSize) &&
             (expectedSha.isNullOrBlank() || sha256(destination).equals(expectedSha, ignoreCase = true))
         ) {
             return Result.success(workDataOf(KEY_RESULT_PATH to destination.absolutePath))
@@ -229,6 +230,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
         }
 
         val actualSize = ModelPartialFile.sizeOrZero(partial)
+        if (actualSize <= 0L) throw IOException("Downloaded GGUF model is empty.")
         if (!ModelDownloadPolicy.isExpectedSize(expectedSize, actualSize)) throw IOException("Model size verification failed.")
         val actualSha = sha256(partial)
         if (!expectedSha.isNullOrBlank() && !actualSha.equals(expectedSha, ignoreCase = true)) {

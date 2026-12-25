@@ -3,7 +3,7 @@
 ## Implemented application flow
 
 1. The user enters a Hugging Face model repository ID, for example `owner/model-GGUF`, and an optional branch/revision.
-2. Chat+ resolves the revision to a commit SHA using the Hugging Face model API.
+2. Chat+ resolves the revision to a commit SHA using the Hugging Face model API. The downloader accepts only the resulting full immutable commit SHA, not a mutable branch name.
 3. It reads the recursive repository tree and filters `.gguf` files. The file list exposes quantization, byte size and LFS SHA-256 when the Hub provides it.
 4. The user selects a file. WorkManager queues one unique download job per repository/file.
 5. The downloader requests the pinned commit path through the Hub `resolve` endpoint. It uses HTTP Range when a partial file exists, keeps the partial file after retryable network failures, and restarts if the server ignores the range. For `206 Partial Content`, it parses the complete `Content-Range` header and records both the declared response length and (when present) the total resource size.

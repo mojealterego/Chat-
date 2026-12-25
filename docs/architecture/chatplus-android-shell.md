@@ -23,7 +23,7 @@ The chat reducer is pure Kotlin and performs no I/O.
 
 `ModelDownloadWorker -> HTTPS resolve/{commit}/{path} -> .part -> size/SHA-256 check -> app-private models directory`
 
-- Repository IDs and model paths are validated before network or filesystem operations.
+- Repository IDs, immutable commit revisions, model paths, size metadata and optional SHA-256 metadata are validated before network or filesystem operations.
 - A model revision is resolved to a commit SHA before file enumeration and download.
 - Pagination links are accepted only from `https://huggingface.co`.
 - Downloads use WorkManager with network constraints, unique work names and exponential retry.

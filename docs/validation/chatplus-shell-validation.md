@@ -19,12 +19,12 @@ All 13 locale bundles were fetched from the current GitHub `main` branch. Each c
 | Locale key parity | 13/13 PASS | 37 unique string keys per bundle |
 | Chat reducer smoke test | 19 assertions PASS (prior shell baseline) | Chat UI state transitions |
 | GGUF model/settings smoke test | 15 assertions PASS | Repository ID validation, GGUF paths, quantization, SHA metadata, size formatting and settings validation |
-| GGUF download policy smoke test | 8 assertions PASS | HTTP Range resume/restart/reject, storage calculation and expected size |
+| GGUF download policy smoke test | 15 assertions PASS | HTTP Range resume/restart/reject, storage calculation and expected size |
 | Android Gradle/JUnit tests | NOT RUN | Gradle and Android SDK are unavailable in this environment |
 | Android APK assembly | NOT RUN | Gradle and Android SDK are unavailable in this environment |
 | Device/emulator download test | NOT RUN | No assembled APK or emulator available |
 
-The new JUnit tests are committed but have not been executed through Gradle. The 15-assertion GGUF domain smoke test and 8-assertion download-policy smoke test were compiled and executed locally with kotlinc. These checks do not prove that the Android application module compiles.
+The new JUnit tests are committed but have not been executed through Gradle. The 15-assertion GGUF domain smoke test and 15-assertion download-policy smoke test were compiled and executed locally with kotlinc. These checks do not prove that the Android application module compiles.
 
 ## Android toolchain
 
@@ -48,3 +48,5 @@ No model weights are committed to Git. The `.gguf` and partial-download extensio
 - Model file finalizer: Kotlin smoke test compiled and executed — **5/5 assertions PASS**; verified replacement preserves the previous destination on failed installation.
 - Model partial-file handling: Kotlin smoke test compiled and executed — **9/9 assertions PASS**; verified no-follow file operations, symlink rejection for read/append/truncate, exact resume offsets and safe fresh writes.
 - Android Gradle/JUnit and APK assembly remain unverified in this environment because the Android SDK and Gradle are unavailable. These focused checks are not a substitute for full Android module build or WorkManager instrumentation tests.
+
+- GGUF download request policy: Kotlin smoke test compiled and executed — **10/10 assertions PASS**; rejects mutable refs, path traversal/encoding ambiguity, invalid size and malformed digest metadata.
