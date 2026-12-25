@@ -8,15 +8,18 @@ fun main() {
     }
 
     expect(
-        ModelDownloadPolicy.decideResume(4096L, 206, "bytes 4096-8191/8192") == ResumeDecision.Append(4096L),
-        "valid range resumes at saved offset"
+        ModelDownloadPolicy.decideResume(4096L, 206, "bytes 4096-8191/8192") ==
+            ResumeDecision.Append(4096L, 4096L, 8192L),
+        "valid range exposes response length and total resource size"
     )
     expect(
-        ModelDownloadPolicy.decideResume(4096L, 206, "bytes 4096-8191/*") == ResumeDecision.Append(4096L),
-        "valid range with unknown total is accepted"
+        ModelDownloadPolicy.decideResume(4096L, 206, "bytes 4096-8191/*") ==
+            ResumeDecision.Append(4096L, 4096L, null),
+        "unknown total is explicitly represented"
     )
     expect(
-        ModelDownloadPolicy.decideResume(4096L, 206, "Bytes 4096-8191/8192") == ResumeDecision.Append(4096L),
+        ModelDownloadPolicy.decideResume(4096L, 206, "Bytes 4096-8191/8192") ==
+            ResumeDecision.Append(4096L, 4096L, 8192L),
         "HTTP range unit is matched case-insensitively"
     )
     expect(
@@ -25,7 +28,7 @@ fun main() {
     )
     expect(
         ModelDownloadPolicy.decideResume(4096L, 206, "bytes 0-8191/8192") is ResumeDecision.Reject,
-        "mismatched range is rejected"
+        "mismatched range start is rejected"
     )
     expect(
         ModelDownloadPolicy.decideResume(4096L, 206, "bytes 4096-8191/8191") is ResumeDecision.Reject,
@@ -38,6 +41,10 @@ fun main() {
     expect(
         ModelDownloadPolicy.decideResume(4096L, 206, "bytes 4096-4095/8192") is ResumeDecision.Reject,
         "descending byte range is rejected"
+    )
+    expect(
+        ModelDownloadPolicy.decideResume(0L, 206, "bytes 0-9223372036854775807/*") is ResumeDecision.Reject,
+        "overflowing range length is rejected"
     )
     expect(
         ModelDownloadPolicy.decideResume(0L, 200, null) == ResumeDecision.Append(0L),
