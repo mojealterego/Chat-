@@ -107,13 +107,7 @@ class ModelDownloadRequestPolicyTest {
         assertEquals(expected, ModelDownloadRequestPolicy.revisionTag(revision))
         assertEquals(expected, ModelDownloadRequestPolicy.revisionTag(revision.uppercase()))
 
-        var rejected = false
-        try {
-            ModelDownloadRequestPolicy.revisionTag("main")
-        } catch (_: IllegalArgumentException) {
-            rejected = true
-        }
-        org.junit.Assert.assertTrue(rejected)
+        assertNull(ModelDownloadRequestPolicy.revisionTagOrNull("main"))
     }
 
     private fun assertNotNull(value: Any?) {
