@@ -4,7 +4,6 @@ import android.content.Context
 import io.github.mojealterego.chatplus.domain.model.HfRepoId
 import java.io.File
 import java.io.IOException
-import java.nio.file.Files
 import java.nio.file.LinkOption
 import java.security.MessageDigest
 
@@ -54,11 +53,5 @@ object ModelStorage {
     }
 
     fun installedFiles(context: Context): List<File> =
-        root(context).walkTopDown()
-            .filter { file ->
-                Files.isRegularFile(file.toPath(), LinkOption.NOFOLLOW_LINKS) &&
-                    file.extension.equals("gguf", ignoreCase = true)
-            }
-            .sortedBy { it.name.lowercase() }
-            .toList()
+        ModelStorageSafety.listRegularFiles(root(context), "gguf")
 }
