@@ -88,6 +88,26 @@ object ModelDownloadPolicy {
     }
 
     /**
+     * Requires at least one trustworthy completion boundary before a stream can be installed.
+     * A 200 response may use Content-Length when Hub metadata is absent; a 206 response
+     * needs a known total because a partial range is not proof of end-of-file.
+     */
+    fun hasReliableCompletionBoundary(
+        expectedSizeBytes: Long,
+        hasExpectedSha256: Boolean,
+        isPartialResponse: Boolean,
+        declaredTotalBytes: Long?,
+        responseContentLength: Long
+    ): Boolean {
+        if (expectedSizeBytes > 0L || hasExpectedSha256) return true
+        return if (isPartialResponse) {
+            declaredTotalBytes != null && declaredTotalBytes > 0L
+        } else {
+            responseContentLength >= 0L
+        }
+    }
+
+    /**
      * Existing models may be reused only when content identity is proven by a Hub SHA-256.
      * Size alone is not a revision identity and must never suppress a requested download.
      */
