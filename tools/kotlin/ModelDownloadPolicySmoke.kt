@@ -12,12 +12,28 @@ fun main() {
         "valid range resumes at saved offset"
     )
     expect(
+        ModelDownloadPolicy.decideResume(4096L, 206, "bytes 4096-8191/*") == ResumeDecision.Append(4096L),
+        "valid range with unknown total is accepted"
+    )
+    expect(
         ModelDownloadPolicy.decideResume(4096L, 200, null) == ResumeDecision.Restart,
         "ignored range triggers safe restart"
     )
     expect(
         ModelDownloadPolicy.decideResume(4096L, 206, "bytes 0-8191/8192") is ResumeDecision.Reject,
         "mismatched range is rejected"
+    )
+    expect(
+        ModelDownloadPolicy.decideResume(4096L, 206, "bytes 4096-8191/8191") is ResumeDecision.Reject,
+        "range beyond declared total is rejected"
+    )
+    expect(
+        ModelDownloadPolicy.decideResume(4096L, 206, "bytes 4096-8191/8192extra") is ResumeDecision.Reject,
+        "trailing range data is rejected"
+    )
+    expect(
+        ModelDownloadPolicy.decideResume(4096L, 206, "bytes 4096-4095/8192") is ResumeDecision.Reject,
+        "descending byte range is rejected"
     )
     expect(
         ModelDownloadPolicy.decideResume(0L, 200, null) == ResumeDecision.Append(0L),
