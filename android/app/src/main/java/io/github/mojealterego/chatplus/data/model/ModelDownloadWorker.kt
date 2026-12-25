@@ -83,7 +83,6 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
         ) {
             return Result.success(workDataOf(KEY_RESULT_PATH to destination.absolutePath))
         }
-        if (destination.exists() && !destination.delete()) throw IOException("Cannot replace an invalid local model.")
         if (expectedSize > 0L && partial.length() > expectedSize && !partial.delete()) {
             throw IOException("Cannot reset an oversized partial download.")
         }
@@ -96,7 +95,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
                 partial.delete()
                 return failure("SHA-256 verification failed. The partial file was discarded.")
             }
-            if (!partial.renameTo(destination)) throw IOException("Cannot finalize the resumed model.")
+            ModelFileFinalizer.replaceVerifiedPartial(partial, destination)
             return Result.success(workDataOf(
                 KEY_RESULT_PATH to destination.absolutePath,
                 KEY_RESULT_SHA256 to actualSha,
@@ -228,8 +227,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
             partial.delete()
             return failure("SHA-256 verification failed. The downloaded file was discarded.")
         }
-        if (destination.exists() && !destination.delete()) throw IOException("Cannot replace existing model file.")
-        if (!partial.renameTo(destination)) throw IOException("Cannot finalize the downloaded model.")
+        ModelFileFinalizer.replaceVerifiedPartial(partial, destination)
         setProgress(workDataOf(KEY_PROGRESS to 100, KEY_DOWNLOADED to actualSize, KEY_SIZE to actualSize))
         return Result.success(
             workDataOf(KEY_RESULT_PATH to destination.absolutePath, KEY_RESULT_SHA256 to actualSha, KEY_RESULT_SIZE to actualSize)

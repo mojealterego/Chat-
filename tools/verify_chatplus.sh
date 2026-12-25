@@ -4,13 +4,13 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-echo "[1/6] Python regression tests"
+echo "[1/7] Python regression tests"
 python3 -m unittest discover -s tests -v
 
-echo "[2/6] Android string contract"
+echo "[2/7] Android string contract"
 python3 tools/validate_android_strings.py android/app/src/main/res
 
-echo "[3/6] XML/SVG well-formedness"
+echo "[3/7] XML/SVG well-formedness"
 python3 - <<'PY'
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -30,14 +30,14 @@ if command -v kotlinc >/dev/null 2>&1 && command -v java >/dev/null 2>&1; then
     TMP_DIR="$(mktemp -d)"
     trap 'rm -rf "$TMP_DIR"' EXIT
 
-    echo "[4/6] Kotlin chat domain smoke test"
+    echo "[4/7] Kotlin chat domain smoke test"
     kotlinc \
       android/app/src/main/java/io/github/mojealterego/chatplus/domain/chat/ChatUiState.kt \
       tools/kotlin/ChatUiStateSmoke.kt \
       -include-runtime -d "$TMP_DIR/chatplus-domain-smoke.jar"
     java -jar "$TMP_DIR/chatplus-domain-smoke.jar"
 
-    echo "[5/6] Kotlin GGUF domain smoke test"
+    echo "[5/7] Kotlin GGUF domain smoke test"
     kotlinc \
       android/app/src/main/java/io/github/mojealterego/chatplus/domain/model/GgufModel.kt \
       android/app/src/main/java/io/github/mojealterego/chatplus/domain/model/ModelRuntimeSettings.kt \
@@ -45,12 +45,19 @@ if command -v kotlinc >/dev/null 2>&1 && command -v java >/dev/null 2>&1; then
       -include-runtime -d "$TMP_DIR/chatplus-gguf-domain-smoke.jar"
     java -jar "$TMP_DIR/chatplus-gguf-domain-smoke.jar"
 
-    echo "[6/6] Kotlin GGUF download policy smoke test"
+    echo "[6/7] Kotlin GGUF download policy smoke test"
     kotlinc \
       android/app/src/main/java/io/github/mojealterego/chatplus/domain/model/ModelDownloadPolicy.kt \
       tools/kotlin/ModelDownloadPolicySmoke.kt \
       -include-runtime -d "$TMP_DIR/chatplus-gguf-download-policy-smoke.jar"
     java -jar "$TMP_DIR/chatplus-gguf-download-policy-smoke.jar"
+
+    echo "[7/7] Kotlin verified model-file replacement smoke test"
+    kotlinc \
+      android/app/src/main/java/io/github/mojealterego/chatplus/data/model/ModelFileFinalizer.kt \
+      tools/kotlin/ModelFileFinalizerSmoke.kt \
+      -include-runtime -d "$TMP_DIR/chatplus-model-file-finalizer-smoke.jar"
+    java -jar "$TMP_DIR/chatplus-model-file-finalizer-smoke.jar"
 else
     echo "SKIP: kotlinc/java unavailable"
 fi

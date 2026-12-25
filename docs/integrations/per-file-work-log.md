@@ -129,3 +129,12 @@ Important limit: this validates sidecar format and consistency only. It does not
 - Binary blobs are stored without UTF-8 conversion. The original source bytes are not normalized or rewritten.
 - Added a machine-readable inventory and a separate audit report. Extended the validator with strict canonical filename checks and an optional expected-count guard.
 - Scope limit: these checks do not prove APK signature validity or signer identity. The files are supplemental and are not counted as APKM MANIFEST.MF payload entries.
+
+
+### GGUF resumable download hardening — 2026-12-25
+
+- Extended `ResumeDecision.Append` with the exact body byte count and declared resource total parsed from `Content-Range`.
+- The Worker checks HTTP body length, bytes received in the response, complete resource size, Hub-reported size and free storage before accepting a model.
+- A partial response with unknown resource total is discarded and restarted when Hub size metadata is also unavailable; it cannot be finalized as a complete model.
+- Introduced `ModelFileFinalizer`: only regular, non-symlink partial files from the same directory can replace a destination. The previous installed file is no longer deleted before a new download succeeds; replacement uses atomic move where supported.
+- Added domain policy tests and a local smoke test for byte-range boundaries and verified file replacement. Android WorkManager instrumentation is still pending.

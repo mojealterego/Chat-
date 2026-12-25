@@ -27,8 +27,8 @@ The chat reducer is pure Kotlin and performs no I/O.
 - A model revision is resolved to a commit SHA before file enumeration and download.
 - Pagination links are accepted only from `https://huggingface.co`.
 - Downloads use WorkManager with network constraints, unique work names and exponential retry.
-- HTTP Range resumes a partial file. If the server ignores Range, the partial is discarded and the download restarts.
-- The final model is not renamed into its installed filename until checks complete.
+- HTTP Range resumes a partial file. A `206` response is accepted only when its byte range is well-formed; the actual response byte count and declared resource total are checked before installation. If the server ignores Range, the partial is discarded and the download restarts.
+- The final model is not renamed into its installed filename until size and available SHA-256 checks complete. Replacement uses a same-directory atomic move where supported and never deletes the previous destination before a verified partial exists.
 - Optional Hugging Face read tokens are encrypted with Android Keystore AES-GCM.
 - No credential is stored in WorkManager input data or application logs.
 

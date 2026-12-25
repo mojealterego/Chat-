@@ -39,3 +39,11 @@ The current code discovers and downloads GGUF files, persists runtime settings a
 Hub LFS SHA-256 is checked when available. If a repository file has no Hub SHA-256 metadata, the downloader verifies the reported size only; this is not equivalent to cryptographic content authentication.
 
 No model weights are committed to Git. The `.gguf` and partial-download extensions are ignored by Git.
+
+
+## Incremental verification — 2026-12-25
+
+- APK stamp-sidecar validation: **10/10** focused Python tests passed against 20 binary sidecar fixtures. The 10 current uploaded files were also read directly and hashed; their Git blob SHA-1 matches the committed raw 32-byte payload.
+- GGUF download policy: Kotlin smoke source compiled with `kotlinc` and executed successfully — **14/14 assertions PASS**.
+- Model file finalizer: a separate Kotlin smoke test is added to the repository verification script; its local execution is recorded after the run.
+- Android Gradle/JUnit and APK assembly remain unverified in this environment because the Android SDK and Gradle are unavailable. These focused checks are not a substitute for full Android module build or WorkManager instrumentation tests.

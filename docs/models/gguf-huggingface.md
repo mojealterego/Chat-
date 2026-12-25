@@ -6,8 +6,8 @@
 2. Chat+ resolves the revision to a commit SHA using the Hugging Face model API.
 3. It reads the recursive repository tree and filters `.gguf` files. The file list exposes quantization, byte size and LFS SHA-256 when the Hub provides it.
 4. The user selects a file. WorkManager queues one unique download job per repository/file.
-5. The downloader requests the pinned commit path through the Hub `resolve` endpoint. It uses HTTP Range when a partial file exists, keeps the partial file after retryable network failures, and restarts if the server ignores the range.
-6. On completion, it validates the expected size and LFS SHA-256 when available. It then atomically renames the partial file into the app-private model directory.
+5. The downloader requests the pinned commit path through the Hub `resolve` endpoint. It uses HTTP Range when a partial file exists, keeps the partial file after retryable network failures, and restarts if the server ignores the range. For `206 Partial Content`, it parses the complete `Content-Range` header and records both the declared response length and (when present) the total resource size.
+6. On completion, it verifies the received body length against the declared range, the assembled file length against the resource total and Hub metadata, and LFS SHA-256 when available. It then replaces the installed model with the verified partial using a same-directory atomic move where supported; the previous destination is retained if validation or replacement fails.
 7. Installed GGUF files are listed in the local model screen.
 
 The application uses Hugging Face Hub APIs rather than scraping HTML. The Hub's recursive tree API exposes file sizes and LFS metadata; the resolved revision is pinned for the subsequent download.
@@ -43,7 +43,7 @@ The UI also provides three validated quick profiles: Low memory (2048 context / 
 - Nested repository paths are preserved to prevent same-name file collisions.
 - The downloader checks available disk space when the Hub reports the model size.
 - Downloads are unique per repository/file, network-constrained and retried with exponential backoff.
-- A `.part` file is retained for resumable retry; completed files are only exposed after size/hash validation.
+- A `.part` file is retained for resumable retry; completed files are only exposed after size/hash validation. A partial response with an unknown total is not finalized when Hub size metadata is also unavailable.
 - Model downloads can be several gigabytes. The user must check free device storage and thermal/battery constraints.
 
 ## Explicit non-goals / remaining work
