@@ -54,7 +54,7 @@ class ModelDownloadRequestPolicyTest {
         assertEquals(
             "Unsafe or unsupported GGUF model path.",
             ModelDownloadRequestPolicy.validationError(
-                repository, revision, "models/bad\u0000.gguf", 1024L, digest
+                repository, revision, "models/bad" + 0.toChar() + ".gguf", 1024L, digest
             )
         )
         assertEquals(
