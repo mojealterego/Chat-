@@ -222,3 +222,14 @@ Important limit: this validates sidecar format and consistency only. It does not
 - Every visited directory and returned file is checked against the canonical storage root. Results are sorted deterministically by normalized relative path.
 - Added JUnit and local smoke coverage for an external model hidden behind a symlink directory, plus rejection of a symlink listing root.
 - Local storage safety smoke coverage is now **11/11 assertions**. The JUnit suite remains committed but awaits the Android Gradle/JUnit environment.
+
+
+### Hugging Face catalogue adapter hardening — 2026-12-25
+
+- Bounded metadata and tree JSON responses to 4 MiB; strict UTF-8 decoder rejects malformed response bytes and the read byte count must equal Content-Length when declared.
+- Disabled OkHttp automatic redirects for the provider adapter. HTTP errors are mapped to safe fixed messages rather than surfacing provider response bodies.
+- Pagination parser now handles quoted commas, accepts only the `next` relation and validates HTTPS host, port, user-info, fragment and the exact tree endpoint path.
+- Repeated page URLs, duplicate next links, overlong Link headers, more than 100 pages or more than 20,000 GGUF files fail closed.
+- Identical file paths are deduplicated only when all parsed metadata agrees; conflicting metadata is treated as an invalid repository response.
+- Added nine local-interceptor JUnit cases: pagination success, foreign origin, loop detection, invalid SHA, oversized/truncated JSON, status mapping, redirect refusal and duplicate conflict handling. The test implementation uses no live network request.
+- Gradle/JUnit execution remains pending because this environment lacks the Android Gradle toolchain.
