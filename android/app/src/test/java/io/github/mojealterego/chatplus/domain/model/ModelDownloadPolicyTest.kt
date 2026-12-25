@@ -65,6 +65,7 @@ class ModelDownloadPolicyTest {
     fun rejectsMismatchedRangeAndUnexpectedStatus() {
         assertTrue(ModelDownloadPolicy.decideResume(4096L, 206, "bytes 0-8191/8192") is ResumeDecision.Reject)
         assertTrue(ModelDownloadPolicy.decideResume(4096L, 500, null) is ResumeDecision.Reject)
+        assertTrue(ModelDownloadPolicy.decideResume(4096L, 416, null) is ResumeDecision.Reject)
         assertTrue(ModelDownloadPolicy.decideResume(-1L, 200, null) is ResumeDecision.Reject)
     }
 
