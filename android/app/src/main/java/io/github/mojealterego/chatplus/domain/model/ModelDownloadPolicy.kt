@@ -7,7 +7,10 @@ sealed interface ResumeDecision {
 }
 
 object ModelDownloadPolicy {
-    private val contentRangePattern = Regex("^bytes ([0-9]+)-([0-9]+)/([0-9]+|\\*)$")
+    private val contentRangePattern = Regex(
+        "^bytes ([0-9]+)-([0-9]+)/([0-9]+|\\*)$",
+        RegexOption.IGNORE_CASE
+    )
 
     fun decideResume(existingBytes: Long, statusCode: Int, contentRange: String?): ResumeDecision {
         if (existingBytes < 0L) return ResumeDecision.Reject("Existing byte count cannot be negative.")
