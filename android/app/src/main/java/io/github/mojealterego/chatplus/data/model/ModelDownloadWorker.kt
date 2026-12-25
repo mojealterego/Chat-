@@ -327,6 +327,8 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
         }
 
         fun enqueue(context: Context, repository: String, revision: String, file: GgufFile) {
+            val revisionTag = ModelDownloadRequestPolicy.revisionTagOrNull(revision)
+                ?: throw IllegalArgumentException("Model download requires a pinned commit SHA.")
             val request = OneTimeWorkRequestBuilder<ModelDownloadWorker>()
                 .setInputData(
                     Data.Builder()
@@ -337,7 +339,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
                         .putString(KEY_SHA256, file.sha256)
                         .build()
                 )
-                .addTag(ModelDownloadRequestPolicy.revisionTag(revision))
+                .addTag(revisionTag)
                 .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
                 .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
                 .build()
