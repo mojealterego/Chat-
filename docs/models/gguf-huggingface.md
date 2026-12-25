@@ -55,3 +55,10 @@ The UI also provides three validated quick profiles: Low memory (2048 context / 
 - The current settings profile is global, not per-model. Per-model overrides and settings export/import remain future work.
 - Model deletion, storage quota policy, pause/resume controls and a full model details view remain future work.
 - A download without a Hub-provided SHA-256 can only be checked against its expected byte size or (when Hub size is absent) a positive Content-Length from a full HTTP 200 response. A partial HTTP 206 response without a known total is never installed. These checks are not cryptographic content authentication. Such a previously installed file is not reused as a cache hit based on size alone; the selected immutable revision is downloaded again.
+
+
+## Hugging Face catalogue response hardening
+
+The catalogue client rejects malformed or oversized JSON (4 MiB maximum), invalid UTF-8, mismatched Content-Length, invalid resolved commit SHA values, pagination cycles and conflicting duplicate GGUF metadata. Next-page links are constrained to the same HTTPS host and exact repository tree path. Automatic HTTP redirects are disabled for catalogue requests. The page and file limits are 100 and 20,000 respectively.
+
+The repository contains deterministic OkHttp-interceptor tests for normal two-page results, quoted commas in Link headers, foreign-origin links, pagination cycles, invalid revisions, oversized/truncated JSON, common authorization/not-found/rate-limit responses, redirect refusal and conflicting duplicate metadata. These tests are committed but not counted as executed until the Android/JVM Gradle test task runs.
