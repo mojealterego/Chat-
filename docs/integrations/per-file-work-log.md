@@ -146,3 +146,13 @@ Important limit: this validates sidecar format and consistency only. It does not
 - Resume append requires the current regular-file size to match the saved offset; missing, symlinked, non-regular or changed files are rejected.
 - The Worker no longer uses `FileOutputStream` on an unchecked path for resumable writes.
 - Added focused JUnit and local Kotlin smoke coverage for symlink rejection, exact append offsets and truncate-on-fresh-download behavior.
+
+
+### GGUF revision identity and cache hardening — 2026-12-25
+
+- Partial-file names are now bounded hashes derived from both the target filename and the immutable Hugging Face commit SHA. Different revisions cannot share resumable bytes even when the Hub path and model filename are identical.
+- The destination-keyed WorkManager unique-work name continues to serialize writers to one installed model path. The screen compares the revision in WorkManager input data with the selected pinned revision; a successful prior revision no longer disables the next revision's Download action.
+- Stale partial cleanup is scoped by a destination hash and runs only after a successful install. It also removes the legacy unscoped filename.part file; it does not delete another model's partial in the same directory.
+- Existing installed files are treated as a cache hit only when a valid Hub SHA-256 is present and the actual file hash matches. Equal size without a Hub hash is not a content identity and cannot suppress a requested download.
+- Added domain smoke coverage for matching/mismatching hashes and invalid metadata, plus partial filename stability, revision separation, name length and cleanup isolation.
+- Local Kotlin smoke results after these changes: download policy 22/22, finalizer 5/5, partial-file handling 15/15, request validation 11/11. Android Gradle/JUnit and WorkManager instrumentation remain unverified without the Android toolchain.
