@@ -16,6 +16,10 @@ class ModelDownloadPolicyTest {
             ResumeDecision.Append(4096L),
             ModelDownloadPolicy.decideResume(4096L, 206, "bytes 4096-8191/*")
         )
+        assertEquals(
+            ResumeDecision.Append(4096L),
+            ModelDownloadPolicy.decideResume(4096L, 206, "Bytes 4096-8191/8192")
+        )
     }
 
     @Test
