@@ -233,3 +233,10 @@ Important limit: this validates sidecar format and consistency only. It does not
 - Identical file paths are deduplicated only when all parsed metadata agrees; conflicting metadata is treated as an invalid repository response.
 - Added nine local-interceptor JUnit cases: pagination success, foreign origin, loop detection, invalid SHA, oversized/truncated JSON, status mapping, redirect refusal and duplicate conflict handling. The test implementation uses no live network request.
 - Gradle/JUnit execution remains pending because this environment lacks the Android Gradle toolchain.
+
+
+### Partial-file type validation — 2026-12-25
+
+- `ModelPartialFile.openForWrite` now requires any existing path to be a regular non-symlink file in both append and truncate modes.
+- Added JUnit and local smoke cases that reject a directory supplied as a partial-download file for both fresh write and resume.
+- The model partial-file smoke suite is extended from 15 to **17 assertions**; the newly added assertions are committed and require a local rerun before the updated count is claimed as executed.
