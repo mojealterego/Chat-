@@ -3,15 +3,27 @@ package io.github.mojealterego.chatplus.data.model
 import android.content.Context
 import io.github.mojealterego.chatplus.domain.model.HfRepoId
 import java.io.File
+import java.io.IOException
+import java.nio.file.Files
+import java.nio.file.LinkOption
 import java.security.MessageDigest
 
 object ModelStorage {
     fun root(context: Context): File {
         val app = context.applicationContext
-        val external = app.getExternalFilesDir("models")
-        if (external != null && (external.isDirectory || external.mkdirs())) return external
-        return File(app.filesDir, "models").apply {
-            if (!exists()) mkdirs()
+        val externalParent = app.getExternalFilesDir(null)
+        val externalModels = app.getExternalFilesDir("models")
+        if (externalParent != null && externalModels != null) {
+            runCatching {
+                ModelStorageSafety.ensureChildDirectory(externalModels, externalParent)
+            }.getOrNull()?.let { return it }
+        }
+
+        val internalParent = app.filesDir
+        return try {
+            ModelStorageSafety.ensureChildDirectory(File(internalParent, "models"), internalParent)
+        } catch (error: IOException) {
+            throw IllegalStateException("No safe app-private model storage directory is available.", error)
         }
     }
 
@@ -22,12 +34,23 @@ object ModelStorage {
             .take(6)
             .joinToString("") { "%02x".format(it) }
         val safeName = repositoryId.replace('/', '_')
-        return File(root(context), "$safeName-$digest")
+        val rootDirectory = root(context)
+        return try {
+            ModelStorageSafety.ensureChildDirectory(
+                File(rootDirectory, "$safeName-$digest"),
+                rootDirectory
+            )
+        } catch (error: IOException) {
+            throw IllegalStateException("The model repository directory is not safe to use.", error)
+        }
     }
 
     fun installedFiles(context: Context): List<File> =
         root(context).walkTopDown()
-            .filter { it.isFile && it.extension.equals("gguf", ignoreCase = true) }
+            .filter { file ->
+                Files.isRegularFile(file.toPath(), LinkOption.NOFOLLOW_LINKS) &&
+                    file.extension.equals("gguf", ignoreCase = true)
+            }
             .sortedBy { it.name.lowercase() }
             .toList()
 }
