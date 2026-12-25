@@ -278,3 +278,11 @@ Important limit: this validates sidecar format and consistency only. It does not
 - Hardened the repository regression validator: the sidecar directory itself must be a non-symlink directory opened with `O_DIRECTORY`/`O_NOFOLLOW` where available; schema/count/size fields require exact integer types; booleans cannot masquerade as integers.
 - Expanded negative tests for missing files, duplicate case-insensitive names, symlink directories and invalid expected counts.
 - This remains a sidecar-format consistency result only. APK signature verification, signer identity and trust remain unverified.
+
+
+### APK sidecar 30-file staging regression run — 2026-12-25
+
+- Rebuilt a local staging inventory from the 10 actual uploaded payloads and 20 earlier sidecar names; all 30 were 32-byte, byte-identical files.
+- Ran nine staging regression cases against the same validation contract: exact 30-file inventory, altered payload, unexpected file, missing indexed file, symlink sidecar, symlink directory, case-insensitive duplicate name, boolean sidecar count and boolean expected count.
+- Result: **9/9 PASS**. This was a staging mirror test; it was not a test run against a local clone of the committed repository.
+- The committed tests/test_apk_stamp_sidecar_index.py now contains the same nine regression cases. Its checkout-bound test remains pending a local clone run.

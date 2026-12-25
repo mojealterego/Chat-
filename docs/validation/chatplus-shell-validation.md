@@ -93,3 +93,11 @@ Testy `HuggingFaceApiTest.kt` (10 przypadków) są zapisane, ale **NOT RUN** —
 - Test regresyjny rozszerzono o ochronę katalogu przed symlinkiem, sprawdzanie typów całkowitych w JSON, brakujące pliki i duplikaty nazw bez rozróżniania wielkości liter.
 - Test checkout-bound wymaga uruchomienia w lokalnym klonie; w tej sesji nie deklaruję jego wyniku jako PASS.
 - Weryfikacja rzeczywistego podpisu APK i tożsamości signera pozostaje poza zakresem walidacji sidecarów.
+
+
+## Trzecia partia — końcowa walidacja sidecarów
+
+- Repozytorium main: 30 plików sidecar; 30/30 mają 32 bajty i jeden wspólny Git blob SHA-1.
+- Indeks: 30 nazw, trzy partie po 10, distinct_payload_values = 1.
+- Lokalne testy staging: **9/9 PASS**. Test checkout-bound nadal wymaga uruchomienia z pełnym lokalnym checkoutem.
+- APKM manifest audit pozostaje bez zmian: **39/40** payloadów, brak base.apk. Sidecary nie są payloadami manifestu i nie potwierdzają podpisu APK.
