@@ -15,7 +15,7 @@ EXPECTED_COUNT = 20
 EXPECTED_DIGEST_HEX = "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
 EXPECTED_PAYLOAD_SHA256 = "1d9c2a02a93816ff5c7ae64f9aad02c23de49dc514620db1a7ad624d2a83679c"
 SIDECAR_NAME = re.compile(
-    r"^split_config\\.[a-z0-9][a-z0-9._-]*-stamp-cert-sha256$",
+    r"^split_config\.[a-z0-9][a-z0-9._-]*-stamp-cert-sha256$",
     re.IGNORECASE,
 )
 SIDECAR_SUFFIX = "-stamp-cert-sha256"
