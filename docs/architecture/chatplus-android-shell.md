@@ -29,6 +29,10 @@ The chat reducer is pure Kotlin and performs no I/O.
 - Downloads use WorkManager with network constraints, unique work names and exponential retry.
 - HTTP Range resumes a partial file. A `206` response is accepted only when its byte range is well-formed; the actual response byte count and declared resource total are checked before installation. If the server ignores Range, the partial is discarded and the download restarts.
 - Partial files are inspected and written through NIO with `NOFOLLOW_LINKS`; resume is allowed only when the on-disk file size still matches the requested offset.
+- Each partial filename is derived from the exact destination and pinned commit SHA. Two revisions cannot append into the same `.part` file. The WorkManager unique-work key remains repository plus destination path, serializing replacement of the final installed filename.
+- After a successful install, stale partials are pruned only for that destination; partials belonging to other model files in the same directory are retained.
+- An installed model is reused only when a valid Hub SHA-256 is available and the actual installed bytes match it. Size alone cannot establish revision identity; without Hub SHA-256, Chat+ downloads the selected pinned revision rather than treating an equal-size file as a cache hit.
+- The model screen compares the revision in WorkManager input data with the selected revision. A completed download for an older revision no longer disables download of the newly selected revision.
 - The final model is not renamed into its installed filename until size and available SHA-256 checks complete. Replacement uses a same-directory atomic move where supported and never deletes the previous destination before a verified partial exists.
 - Optional Hugging Face read tokens are encrypted with Android Keystore AES-GCM.
 - No credential is stored in WorkManager input data or application logs.
