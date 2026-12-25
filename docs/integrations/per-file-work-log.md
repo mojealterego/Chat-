@@ -207,3 +207,9 @@ Important limit: this validates sidecar format and consistency only. It does not
 - The repository-bound test verifies that the exact 20 indexed sidecars exist, each is a regular non-symlink 32-byte file and each carries the audited digest and payload SHA-256.
 - Negative cases cover a changed payload, an extra sidecar and a symlink.
 - A 20-file staging mirror based on the verified common Git blob passed the index/name/size/digest/hash, tamper, extra-file and symlink checks. The checkout-bound unittest has not yet been executed against a local clone.
+
+
+### Revision-aware model screen completion — 2026-12-25
+
+- The UI now refreshes the selected model only when the completed WorkManager revision tag equals the currently selected pinned commit SHA.
+- A successful job for an older revision remains visible as an older revision result and cannot trigger the selected revision's success callback.
