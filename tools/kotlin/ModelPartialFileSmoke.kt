@@ -3,26 +3,32 @@ package io.github.mojealterego.chatplus.data.model
 import java.nio.file.Files
 
 fun main() {
+    var checks = 0
+    fun expect(condition: Boolean, label: String) {
+        check(condition) { label }
+        checks += 1
+    }
+
     val directory = Files.createTempDirectory("chatplus-partial-smoke").toFile()
     try {
         val partial = directory.resolve("model.gguf.part")
-        check(ModelPartialFile.sizeOrZero(partial) == 0L) { "missing partial has zero size" }
+        expect(ModelPartialFile.sizeOrZero(partial) == 0L, "missing partial has zero size")
         ModelPartialFile.openForWrite(partial, append = false, expectedExistingBytes = 0L).use {
             it.write("abc".toByteArray())
         }
-        check(ModelPartialFile.sizeOrZero(partial) == 3L) { "new partial size is inspected" }
+        expect(ModelPartialFile.sizeOrZero(partial) == 3L, "new partial size is inspected")
         ModelPartialFile.openForWrite(partial, append = true, expectedExistingBytes = 3L).use {
             it.write("def".toByteArray())
         }
-        check(partial.readText() == "abcdef") { "valid resume appends bytes" }
+        expect(partial.readText() == "abcdef", "valid resume appends bytes")
 
-        var rejected = false
+        var changedOffsetRejected = false
         try {
             ModelPartialFile.openForWrite(partial, append = true, expectedExistingBytes = 3L)
         } catch (_: java.io.IOException) {
-            rejected = true
+            changedOffsetRejected = true
         }
-        check(rejected) { "changed partial size is rejected" }
+        expect(changedOffsetRejected, "changed partial size is rejected")
 
         val target = directory.resolve("symlink-target").apply { writeText("preserve-this") }
         val link = directory.resolve("symlink-partial")
@@ -34,7 +40,7 @@ fun main() {
         } catch (_: java.io.IOException) {
             symlinkReadRejected = true
         }
-        check(symlinkReadRejected) { "symlink is rejected during size inspection" }
+        expect(symlinkReadRejected, "symlink is rejected during size inspection")
 
         var symlinkAppendRejected = false
         try {
@@ -44,7 +50,7 @@ fun main() {
         } catch (_: java.io.IOException) {
             symlinkAppendRejected = true
         }
-        check(symlinkAppendRejected) { "symlink is rejected during append open" }
+        expect(symlinkAppendRejected, "symlink is rejected during append open")
 
         var symlinkTruncateRejected = false
         try {
@@ -54,8 +60,8 @@ fun main() {
         } catch (_: java.io.IOException) {
             symlinkTruncateRejected = true
         }
-        check(symlinkTruncateRejected) { "symlink is rejected during fresh write open" }
-        check(target.readText() == "preserve-this") { "symlink target remains unchanged" }
+        expect(symlinkTruncateRejected, "symlink is rejected during fresh write open")
+        expect(target.readText() == "preserve-this", "symlink target remains unchanged")
 
         val longDestination = directory.resolve("x".repeat(245) + ".gguf")
         val revisionA = "a".repeat(40)
@@ -63,19 +69,39 @@ fun main() {
         val revisionPartialA = ModelPartialFile.forRevision(longDestination, revisionA)
         val revisionPartialSame = ModelPartialFile.forRevision(longDestination, revisionA.uppercase())
         val revisionPartialB = ModelPartialFile.forRevision(longDestination, revisionB)
-        check(revisionPartialA == revisionPartialSame) { "same immutable revision maps to same partial" }
-        check(revisionPartialA != revisionPartialB) { "different revisions use isolated partials" }
-        check(revisionPartialA.parentFile == longDestination.parentFile) { "partial remains on destination filesystem" }
-        check(revisionPartialA.name.length < 64) { "partial basename remains below filesystem component limit" }
+        expect(revisionPartialA == revisionPartialSame, "same immutable revision maps to same partial")
+        expect(revisionPartialA != revisionPartialB, "different revisions use isolated partials")
+        expect(revisionPartialA.parentFile == longDestination.parentFile, "partial remains on destination filesystem")
+        expect(revisionPartialA.name.length < 64, "partial basename remains bounded")
         var mutableRevisionRejected = false
         try {
             ModelPartialFile.forRevision(longDestination, "main")
         } catch (_: java.io.IOException) {
             mutableRevisionRejected = true
         }
-        check(mutableRevisionRejected) { "mutable revision cannot name a partial file" }
+        expect(mutableRevisionRejected, "mutable revision cannot name a partial file")
 
-        println("Chat+ model partial-file smoke checks: PASS (13 assertions)")
+        val firstDestination = directory.resolve("first.gguf")
+        val secondDestination = directory.resolve("second.gguf")
+        val firstPartial = ModelPartialFile.forRevision(firstDestination, revisionA).apply {
+            writeText("first")
+        }
+        val staleFirstPartial = ModelPartialFile.forRevision(firstDestination, revisionB).apply {
+            writeText("stale-first")
+        }
+        val secondPartial = ModelPartialFile.forRevision(secondDestination, revisionA).apply {
+            writeText("second")
+        }
+        val legacyPartial = directory.resolve("first.gguf.part").apply { writeText("legacy") }
+        ModelPartialFile.deleteStalePartials(firstDestination)
+        expect(
+            !firstPartial.exists() && !staleFirstPartial.exists() &&
+                secondPartial.exists() && secondPartial.readText() == "second",
+            "cleanup removes only stale partials for the completed destination"
+        )
+        expect(!legacyPartial.exists(), "cleanup removes the legacy unscoped partial path")
+
+        println("Chat+ model partial-file smoke checks: PASS ($checks assertions)")
     } finally {
         directory.deleteRecursively()
     }
