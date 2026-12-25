@@ -44,3 +44,8 @@ The validator checks filename shape, regular-file status, exact byte length, saf
 This result proves only sidecar format and cross-split consistency. It does **not** verify the APK signing block, CMS signature, APK signer certificate, signer identity, certificate trust, or correspondence between these sidecars and a cryptographically verified APK. Use Android Build Tools (for example, `apksigner verify --verbose --print-certs`) on the actual APK files for signature verification.
 
 These sidecars are preserved as binary source artifacts. They are not members of the 40 payload entries described by the APKM manifest audit and do not change the 39/40 APKM payload result.
+
+
+## Repository regression protection
+
+The test suite includes `tests/test_apk_stamp_sidecar_index.py`. It checks the full indexed set in a repository checkout and rejects a missing, extra, malformed, tampered, or symlinked sidecar. The test is discovered by `python3 -m unittest discover -s tests -v`.
