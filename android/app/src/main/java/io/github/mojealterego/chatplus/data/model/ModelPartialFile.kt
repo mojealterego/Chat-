@@ -9,11 +9,30 @@ import java.nio.file.NoSuchFileException
 import java.nio.file.OpenOption
 import java.nio.file.Files
 import java.nio.file.StandardOpenOption
+import java.security.MessageDigest
 
 /**
  * Opens and inspects resumable download files without following symbolic links.
  */
 object ModelPartialFile {
+    /**
+     * Keeps resumable bytes isolated by immutable model revision.
+     * The destination remains shared so the final installed filename is stable.
+     */
+    @Throws(IOException::class)
+    fun forRevision(destination: java.io.File, resolvedRevision: String): java.io.File {
+        if (!resolvedRevision.matches(Regex("(?i)^[a-f0-9]{40,64}$"))) {
+            throw IOException("Model partial requires a pinned full commit SHA.")
+        }
+        val parent = destination.parentFile
+            ?: throw IOException("Model destination has no parent directory.")
+        val revisionDigest = MessageDigest.getInstance("SHA-256")
+            .digest(resolvedRevision.lowercase().toByteArray(Charsets.UTF_8))
+            .take(12)
+            .joinToString("") { "%02x".format(it) }
+        return java.io.File(parent, "${destination.name}.$revisionDigest.part")
+    }
+
     @Throws(IOException::class)
     fun sizeOrZero(file: java.io.File): Long {
         val path = file.toPath()
