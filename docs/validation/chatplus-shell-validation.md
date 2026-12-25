@@ -64,3 +64,10 @@ No model weights are committed to Git. The `.gguf` and partial-download extensio
 - The final completion-boundary guard also rejects a zero-length HTTP 200 response as proof of model completion. The GGUF policy smoke suite now includes this case (**38/38 assertions PASS**).
 
 - The committed sidecar index regression module adds four repository-level checks: exact 20-file inventory, corrupted payload rejection, unexpected sidecar rejection and symlink rejection. A 20-file staging mirror generated from the verified common blob passed the same four conditions; the checkout-bound unittest itself remains pending a local repository test run.
+
+
+## Provider adapter test status
+
+- Added `HuggingFaceApiTest.kt` with nine deterministic OkHttp-interceptor tests. All responses are synthesized locally; no test contacts Hugging Face.
+- Covered: successful two-page pagination, quoted commas in Link headers, foreign-origin pagination, page cycles, malformed immutable revisions, oversized and truncated JSON, safe handling of 401/403/404/429, redirect refusal and conflicting duplicate file metadata.
+- These JUnit tests are committed but **NOT RUN** through Gradle. They are not included in the smoke PASS counts. The new `org.json` test dependency supplies a real JSON implementation for JVM tests rather than Android's mocked platform stub.
