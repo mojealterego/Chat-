@@ -65,6 +65,39 @@ fun main() {
     expect(ModelDownloadPolicy.isExpectedSize(1024L, 1024L), "exact file size accepted")
     expect(!ModelDownloadPolicy.isExpectedSize(1024L, 1023L), "wrong file size rejected")
 
+    expect(
+        ModelDownloadPolicy.canWriteChunk(1024L, 512L, 2048L, 512L),
+        "chunk is accepted when disk and total size allow it"
+    )
+    expect(
+        !ModelDownloadPolicy.canWriteChunk(1792L, 512L, 2048L, 4096L),
+        "chunk exceeding declared model size is rejected"
+    )
+    expect(
+        !ModelDownloadPolicy.canWriteChunk(1024L, 512L, 2048L, 511L),
+        "chunk exceeding currently free storage is rejected"
+    )
+    expect(
+        ModelDownloadPolicy.canWriteChunk(1024L, 512L, null, 512L),
+        "unknown total still enforces free storage"
+    )
+    expect(
+        !ModelDownloadPolicy.canWriteChunk(Long.MAX_VALUE, 1L, null, Long.MAX_VALUE),
+        "chunk counter overflow is rejected"
+    )
+    expect(
+        !ModelDownloadPolicy.canWriteChunk(-1L, 1L, null, 10L),
+        "negative current byte count is rejected"
+    )
+    expect(
+        !ModelDownloadPolicy.canWriteChunk(1L, 0L, null, 10L),
+        "empty chunks are rejected"
+    )
+    expect(
+        !ModelDownloadPolicy.canWriteChunk(1L, 1L, 0L, 10L),
+        "non-positive declared totals are rejected"
+    )
+
     val hash = "a".repeat(64)
     expect(
         ModelDownloadPolicy.canReuseInstalledModel(true, 1024L, 1024L, hash, hash),
