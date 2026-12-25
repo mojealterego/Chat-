@@ -50,7 +50,6 @@ No model weights are committed to Git. The `.gguf` and partial-download extensio
 - Android Gradle/JUnit and APK assembly remain unverified in this environment because the Android SDK and Gradle are unavailable. These focused checks are not a substitute for full Android module build or WorkManager instrumentation tests.
 
 - GGUF download request policy: Kotlin smoke test compiled and executed — **14/14 assertions PASS**; rejects mutable refs, path traversal/encoding ambiguity, invalid size, control characters and malformed digest metadata.
-- Model file finalizer: Kotlin smoke test compiled and executed — **5/5 assertions PASS**; atomic replacement preserves the previous destination on failed validation/replacement.
 
 - WorkManager revision-to-UI status uses the supported WorkInfo.tags API; WorkInfo.inputData is not accessed by the Compose screen. The revision tag is derived only from a full commit SHA. The policy smoke test now includes deterministic tag generation and rejects mutable revisions.
 
