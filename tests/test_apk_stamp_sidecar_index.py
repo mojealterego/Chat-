@@ -1,0 +1,185 @@
+"""Regression tests for the exact binary sidecar set shipped with Chat+."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import stat
+import tempfile
+import unittest
+from pathlib import Path
+
+EXPECTED_COUNT = 20
+EXPECTED_DIGEST_HEX = "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+EXPECTED_PAYLOAD_SHA256 = "1d9c2a02a93816ff5c7ae64f9aad02c23de49dc514620db1a7ad624d2a83679c"
+SIDECAR_NAME = re.compile(
+    r"^split_config\\.[a-z0-9][a-z0-9._-]*-stamp-cert-sha256$",
+    re.IGNORECASE,
+)
+SIDECAR_SUFFIX = "-stamp-cert-sha256"
+SIDECAR_BYTES = 32
+
+
+class SidecarIndexError(ValueError):
+    """Raised when the committed sidecar index and files are inconsistent."""
+
+
+def _read_regular_file_no_follow(path: Path, limit: int) -> bytes:
+    try:
+        before = path.lstat()
+    except OSError as error:
+        raise SidecarIndexError(f"Cannot stat {path.name}: {error}") from error
+    if not stat.S_ISREG(before.st_mode):
+        raise SidecarIndexError(f"Not a regular non-symlink file: {path.name}")
+    flags = os.O_RDONLY
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    if hasattr(os, "O_CLOEXEC"):
+        flags |= os.O_CLOEXEC
+    try:
+        descriptor = os.open(path, flags)
+        with os.fdopen(descriptor, "rb") as source:
+            after = os.fstat(source.fileno())
+            if (
+                not stat.S_ISREG(after.st_mode)
+                or (before.st_dev, before.st_ino) != (after.st_dev, after.st_ino)
+            ):
+                raise SidecarIndexError(f"File changed during verification: {path.name}")
+            payload = source.read(limit + 1)
+    except OSError as error:
+        raise SidecarIndexError(f"Cannot read {path.name}: {error}") from error
+    if len(payload) > limit:
+        raise SidecarIndexError(f"File exceeds the permitted size: {path.name}")
+    return payload
+
+
+def validate_sidecar_index(directory: Path) -> dict:
+    index_path = directory / "index.json"
+    try:
+        index_bytes = _read_regular_file_no_follow(index_path, 256 * 1024)
+        index = json.loads(index_bytes.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise SidecarIndexError("Sidecar index is not valid UTF-8 JSON.") from error
+
+    if not isinstance(index, dict) or index.get("schema_version") != 1:
+        raise SidecarIndexError("Unsupported sidecar index schema.")
+    if index.get("sidecar_count") != EXPECTED_COUNT:
+        raise SidecarIndexError(f"Expected an index of exactly {EXPECTED_COUNT} sidecars.")
+    if index.get("sidecar_size_bytes") != SIDECAR_BYTES:
+        raise SidecarIndexError("Index sidecar byte length does not match the binary contract.")
+    if index.get("certificate_digest_hex", "").casefold() != EXPECTED_DIGEST_HEX:
+        raise SidecarIndexError("Index certificate digest differs from the audited source files.")
+    if index.get("sidecar_payload_sha256", "").casefold() != EXPECTED_PAYLOAD_SHA256:
+        raise SidecarIndexError("Index payload SHA-256 differs from the audited source files.")
+    if index.get("all_sidecar_payloads_byte_identical") is not True:
+        raise SidecarIndexError("Index does not assert identical split payloads.")
+
+    indexed_files = index.get("files")
+    if not isinstance(indexed_files, list) or len(indexed_files) != EXPECTED_COUNT:
+        raise SidecarIndexError("Index file list has an invalid shape or count.")
+    if any(not isinstance(name, str) or not SIDECAR_NAME.fullmatch(name) for name in indexed_files):
+        raise SidecarIndexError("Index contains a non-canonical sidecar filename.")
+    if indexed_files != sorted(indexed_files, key=str.casefold):
+        raise SidecarIndexError("Index file list is not deterministically sorted.")
+    if len({name.casefold() for name in indexed_files}) != EXPECTED_COUNT:
+        raise SidecarIndexError("Index contains duplicate sidecar names.")
+
+    actual_files = sorted(
+        (
+            item.name
+            for item in directory.iterdir()
+            if item.name.endswith(SIDECAR_SUFFIX)
+        ),
+        key=str.casefold,
+    )
+    if actual_files != indexed_files:
+        raise SidecarIndexError("Directory contents do not match the indexed sidecar set.")
+
+    for filename in indexed_files:
+        payload = _read_regular_file_no_follow(directory / filename, SIDECAR_BYTES)
+        if len(payload) != SIDECAR_BYTES:
+            raise SidecarIndexError(f"{filename} must contain exactly {SIDECAR_BYTES} bytes.")
+        if payload.hex() != EXPECTED_DIGEST_HEX:
+            raise SidecarIndexError(f"{filename} embeds a different certificate digest.")
+        if hashlib.sha256(payload).hexdigest() != EXPECTED_PAYLOAD_SHA256:
+            raise SidecarIndexError(f"{filename} payload SHA-256 does not match the audit.")
+
+    return {
+        "sidecar_count": len(indexed_files),
+        "sidecar_size_bytes": SIDECAR_BYTES,
+        "certificate_digest_hex": EXPECTED_DIGEST_HEX,
+        "sidecar_payload_sha256": EXPECTED_PAYLOAD_SHA256,
+        "validated": True,
+    }
+
+
+class SidecarIndexTests(unittest.TestCase):
+    def test_committed_sidecar_index_matches_all_binary_files(self):
+        repository_root = Path(__file__).resolve().parents[1]
+        result = validate_sidecar_index(repository_root / "apkm" / "stamp-sidecars")
+        self.assertEqual(result["sidecar_count"], EXPECTED_COUNT)
+        self.assertEqual(result["sidecar_size_bytes"], SIDECAR_BYTES)
+        self.assertTrue(result["validated"])
+
+    def test_rejects_modified_binary_payload(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            payload = bytes.fromhex(EXPECTED_DIGEST_HEX)
+            filename = "split_config.test-stamp-cert-sha256"
+            (directory / filename).write_bytes(payload)
+            (directory / "index.json").write_text(
+                json.dumps({
+                    "schema_version": 1,
+                    "sidecar_count": 1,
+                    "sidecar_size_bytes": SIDECAR_BYTES,
+                    "certificate_digest_hex": EXPECTED_DIGEST_HEX,
+                    "sidecar_payload_sha256": EXPECTED_PAYLOAD_SHA256,
+                    "all_sidecar_payloads_byte_identical": True,
+                    "files": [filename],
+                }),
+                encoding="utf-8",
+            )
+            (directory / filename).write_bytes(b"x" * SIDECAR_BYTES)
+            with self.assertRaises(SidecarIndexError):
+                validate_sidecar_index(directory)
+
+    def test_rejects_extra_sidecar_file(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            filename = "split_config.test-stamp-cert-sha256"
+            (directory / filename).write_bytes(bytes.fromhex(EXPECTED_DIGEST_HEX))
+            (directory / "index.json").write_text(
+                json.dumps({
+                    "schema_version": 1,
+                    "sidecar_count": 1,
+                    "sidecar_size_bytes": SIDECAR_BYTES,
+                    "certificate_digest_hex": EXPECTED_DIGEST_HEX,
+                    "sidecar_payload_sha256": EXPECTED_PAYLOAD_SHA256,
+                    "all_sidecar_payloads_byte_identical": True,
+                    "files": [filename],
+                }),
+                encoding="utf-8",
+            )
+            (directory / "split_config.extra-stamp-cert-sha256").write_bytes(
+                bytes.fromhex(EXPECTED_DIGEST_HEX)
+            )
+            with self.assertRaises(SidecarIndexError):
+                validate_sidecar_index(directory)
+
+    def test_rejects_symlink_sidecar(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            filename = "split_config.test-stamp-cert-sha256"
+            target = directory / "target.bin"
+            target.write_bytes(bytes.fromhex(EXPECTED_DIGEST_HEX))
+            link = directory / filename
+            link.symlink_to(target)
+            (directory / "index.json").write_text("{}", encoding="utf-8")
+            with self.assertRaises(SidecarIndexError):
+                validate_sidecar_index(directory)
+
+
+if __name__ == "__main__":
+    unittest.main()
