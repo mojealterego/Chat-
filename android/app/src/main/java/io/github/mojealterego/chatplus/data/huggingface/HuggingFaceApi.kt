@@ -7,7 +7,6 @@ import okhttp3.HttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
-import okhttp3.toHttpUrl
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
@@ -121,7 +120,7 @@ class HuggingFaceApi(
                         throw IOException("Hugging Face returned conflicting metadata for " + file.path + ".")
                     }
                 }
-                parseNextLink(response.header("Link"), treeUrl.encodedPath)
+                parseNextLink(response.header("Link"), pageUrl, treeUrl.encodedPath)
             } catch (error: IOException) {
                 throw error
             } catch (error: Exception) {
@@ -253,7 +252,7 @@ class HuggingFaceApi(
         return parsed?.takeIf { it >= 0L } ?: UNKNOWN_FILE_SIZE
     }
 
-    private fun parseNextLink(header: String?, expectedPath: String): HttpUrl? {
+    private fun parseNextLink(header: String?, baseUrl: HttpUrl, expectedPath: String): HttpUrl? {
         if (header.isNullOrBlank()) return null
 
         var nextUrl: HttpUrl? = null
@@ -274,7 +273,7 @@ class HuggingFaceApi(
             }
 
             val rawUrl = match.groupValues[1]
-            val parsed = BASE_URL.resolve(rawUrl)
+            val parsed = baseUrl.resolve(rawUrl)
                 ?: throw IOException("Hugging Face returned an invalid pagination URL.")
             if (parsed.scheme != "https" || parsed.host != HUGGING_FACE_HOST ||
                 parsed.port != 443 || parsed.username.isNotEmpty() || parsed.password.isNotEmpty() ||
@@ -352,6 +351,5 @@ class HuggingFaceApi(
         )
         private val LINK_VALUE_PATTERN = Regex("""^\s*<([^>]+)>(.*)$""", RegexOption.DOT_MATCHES_ALL)
         private val RELATION_SEPARATOR = Regex("\\s+")
-        private val BASE_URL = "https://$HUGGING_FACE_HOST/".toHttpUrl()
     }
 }
