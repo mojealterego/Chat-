@@ -56,3 +56,13 @@ Context size, CPU threads, GPU layers, batch size, temperature, top-p, repeat pe
 Do not claim a model is running until the native runtime is integrated and inference tests pass.
 
 - The Compose success refresh is emitted only when the completed WorkManager revision tag matches the currently selected model revision; completion of an older revision cannot refresh the selected model as if it had succeeded.
+
+
+### Hugging Face API trust boundary
+
+- Resolved model revisions are validated as full hexadecimal commit SHA values before tree enumeration.
+- JSON response bodies are capped at 4 MiB, must be valid UTF-8 and must match a declared Content-Length when one is present.
+- The API client disables automatic redirects. Pagination links must remain HTTPS on `huggingface.co`, retain the exact tree endpoint path and contain no user info or fragment.
+- Pagination cycles and multiple next-page links are rejected. Tree traversal is limited to 100 pages and 20,000 GGUF files.
+- Duplicate paths are accepted only when the complete parsed metadata agrees; conflicting metadata fails the listing.
+- Local adapter tests use an OkHttp application interceptor and synthetic responses. They do not call the public Hugging Face service.
