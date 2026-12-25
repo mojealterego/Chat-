@@ -98,6 +98,33 @@ class ModelPartialFileTest {
     }
 
     @Test
+    fun revisionScopedPartialsAreStableDistinctAndFilenameBounded() {
+        val directory = Files.createTempDirectory("chatplus-partial-revisions").toFile()
+        try {
+            val destination = directory.resolve("x".repeat(245) + ".gguf")
+            val revisionA = "a".repeat(40)
+            val revisionB = "b".repeat(40)
+            val first = ModelPartialFile.forRevision(destination, revisionA)
+            val same = ModelPartialFile.forRevision(destination, revisionA.uppercase())
+            val second = ModelPartialFile.forRevision(destination, revisionB)
+
+            assertEquals(first, same)
+            assertFalse(first == second)
+            assertEquals(destination.parentFile, first.parentFile)
+            assertTrue(first.name.length < 64)
+            assertTrue(first.name.endsWith(".part"))
+            try {
+                ModelPartialFile.forRevision(destination, "main")
+                throw AssertionError("Expected mutable revision to be rejected")
+            } catch (_: IOException) {
+                assertTrue(true)
+            }
+        } finally {
+            directory.deleteRecursively()
+        }
+    }
+
+    @Test
     fun freshWriteTruncatesOnlyTheRegularPartial() {
         val directory = Files.createTempDirectory("chatplus-partial").toFile()
         try {
