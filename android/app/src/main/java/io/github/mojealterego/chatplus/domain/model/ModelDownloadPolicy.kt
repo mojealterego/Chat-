@@ -1,7 +1,11 @@
 package io.github.mojealterego.chatplus.domain.model
 
 sealed interface ResumeDecision {
-    data class Append(val offsetBytes: Long) : ResumeDecision
+    data class Append(
+        val offsetBytes: Long,
+        val responseBytes: Long? = null,
+        val totalBytes: Long? = null
+    ) : ResumeDecision
     data object Restart : ResumeDecision
     data class Reject(val reason: String) : ResumeDecision
 }
@@ -43,7 +47,12 @@ object ModelDownloadPolicy {
         if (total != null && (total <= 0L || end >= total)) {
             return ResumeDecision.Reject("Partial response range exceeds the declared resource size.")
         }
-        return ResumeDecision.Append(existingBytes)
+        val responseBytes = try {
+            Math.addExact(Math.subtractExact(end, start), 1L)
+        } catch (_: ArithmeticException) {
+            return ResumeDecision.Reject("Partial response byte range overflows a signed 64-bit length.")
+        }
+        return ResumeDecision.Append(existingBytes, responseBytes, total)
     }
 
     fun hasEnoughStorage(availableBytes: Long, expectedBytes: Long, partialBytes: Long): Boolean {
