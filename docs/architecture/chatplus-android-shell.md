@@ -54,3 +54,5 @@ Context size, CPU threads, GPU layers, batch size, temperature, top-p, repeat pe
 6. Add inference quality and performance benchmarks (tokens/s, first-token latency, p50/p95/p99, memory and thermal throttling).
 
 Do not claim a model is running until the native runtime is integrated and inference tests pass.
+
+- The Compose success refresh is emitted only when the completed WorkManager revision tag matches the currently selected model revision; completion of an older revision cannot refresh the selected model as if it had succeeded.
