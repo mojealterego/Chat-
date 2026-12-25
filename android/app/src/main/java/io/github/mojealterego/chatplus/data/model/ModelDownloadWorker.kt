@@ -124,8 +124,14 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
                 throw SecurityException("Hugging Face denied access. Check the read token or model license acceptance.")
             }
             if (!response.isSuccessful) throw IOException("Hugging Face download failed (HTTP ${response.code}).")
+            var expectedResponseBytes: Long? = null
+            var totalBytesFromRange: Long? = null
             when (val decision = ModelDownloadPolicy.decideResume(offset, response.code, response.header("Content-Range"))) {
-                is ResumeDecision.Append -> offset = decision.offsetBytes
+                is ResumeDecision.Append -> {
+                    offset = decision.offsetBytes
+                    expectedResponseBytes = decision.responseBytes
+                    totalBytesFromRange = decision.totalBytes
+                }
                 ResumeDecision.Restart -> {
                     if (!partial.delete()) throw IOException("Cannot restart the partial model download.")
                     offset = 0L
@@ -134,20 +140,57 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
             }
 
             val body = response.body ?: throw IOException("Hugging Face returned an empty download.")
-            val total = if (expectedSize > 0L) expectedSize else {
-                val remaining = body.contentLength().coerceAtLeast(0L)
-                if (offset > 0L) offset + remaining else remaining
+            if (expectedResponseBytes != null && totalBytesFromRange == null && expectedSize <= 0L) {
+                if (partial.exists() && !partial.delete()) {
+                    throw IOException("Cannot discard an unbounded partial model download.")
+                }
+                throw IOException("Cannot safely finalize a partial response without a known model size.")
+            }
+            if (totalBytesFromRange != null && expectedSize > 0L && totalBytesFromRange != expectedSize) {
+                throw IOException("Content-Range total does not match the Hugging Face model metadata.")
+            }
+
+            val responseContentLength = body.contentLength()
+            if (expectedResponseBytes != null && responseContentLength >= 0L &&
+                responseContentLength != expectedResponseBytes
+            ) {
+                throw IOException("HTTP body length does not match the declared Content-Range.")
+            }
+            val total = when {
+                expectedSize > 0L -> expectedSize
+                totalBytesFromRange != null -> totalBytesFromRange
+                responseContentLength >= 0L -> try {
+                    Math.addExact(offset, responseContentLength)
+                } catch (_: ArithmeticException) {
+                    throw IOException("Model download size exceeds the supported range.")
+                }
+                else -> -1L
+            }
+            if (total > 0L && !ModelDownloadPolicy.hasEnoughStorage(
+                    modelDirectory.usableSpace,
+                    total,
+                    offset
+                )
+            ) {
+                throw IOException("Not enough free storage for the complete GGUF model.")
             }
             body.byteStream().use { input ->
                 FileOutputStream(partial, offset > 0L).buffered(256 * 1024).use { output ->
                     val buffer = ByteArray(256 * 1024)
                     var downloaded = offset
+                    var bytesReceivedFromResponse = 0L
                     var lastProgress = 0L
                     while (true) {
                         if (isStopped) throw IOException("Download was stopped.")
                         val count = input.read(buffer)
                         if (count < 0) break
+                        if (expectedResponseBytes != null &&
+                            count.toLong() > expectedResponseBytes - bytesReceivedFromResponse
+                        ) {
+                            throw IOException("HTTP body exceeded the declared Content-Range length.")
+                        }
                         output.write(buffer, 0, count)
+                        bytesReceivedFromResponse += count
                         downloaded += count
                         if (downloaded - lastProgress >= PROGRESS_INTERVAL_BYTES) {
                             lastProgress = downloaded
@@ -157,6 +200,18 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
                         }
                     }
                     output.flush()
+                    if (expectedResponseBytes != null &&
+                        bytesReceivedFromResponse != expectedResponseBytes
+                    ) {
+                        throw IOException(
+                            "Partial response incomplete: received $bytesReceivedFromResponse of $expectedResponseBytes bytes."
+                        )
+                    }
+                    if (totalBytesFromRange != null && downloaded != totalBytesFromRange) {
+                        throw IOException(
+                            "Download incomplete: received $downloaded of $totalBytesFromRange declared bytes."
+                        )
+                    }
                     if (total > 0L && downloaded != total) {
                         throw IOException("Download incomplete: received $downloaded of $total bytes.")
                     }
