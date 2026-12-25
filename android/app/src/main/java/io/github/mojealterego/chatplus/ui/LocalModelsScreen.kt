@@ -278,14 +278,23 @@ private fun GgufDownloadCard(repositoryId: String, revision: String, file: GgufF
     val work = workInfos.firstOrNull()
     val percent = work?.progress?.getInt(ModelDownloadWorker.KEY_PROGRESS, 0) ?: 0
     val state = work?.state
-    LaunchedEffect(state) {
+    val workRevision = work?.inputData?.getString(ModelDownloadWorker.KEY_REVISION)
+    val matchesSelectedRevision = workRevision == revision
+    val isDownloadActive = state == WorkInfo.State.ENQUEUED || state == WorkInfo.State.RUNNING
+    val isInstalledForSelectedRevision = state == WorkInfo.State.SUCCEEDED && matchesSelectedRevision
+
+    LaunchedEffect(state, workRevision) {
         if (state == WorkInfo.State.SUCCEEDED) onDownloadQueued()
     }
     val status = when (state) {
-        WorkInfo.State.ENQUEUED -> "Queued"
-        WorkInfo.State.RUNNING -> "Downloading · $percent%"
-        WorkInfo.State.SUCCEEDED -> "Installed"
-        WorkInfo.State.FAILED -> work.outputData.getString(ModelDownloadWorker.KEY_ERROR) ?: "Download failed"
+        WorkInfo.State.ENQUEUED ->
+            if (matchesSelectedRevision) "Queued" else "Another model revision is queued"
+        WorkInfo.State.RUNNING ->
+            if (matchesSelectedRevision) "Downloading · $percent%" else "Downloading another model revision · $percent%"
+        WorkInfo.State.SUCCEEDED ->
+            if (matchesSelectedRevision) "Installed" else "A different revision was installed; download the selected revision"
+        WorkInfo.State.FAILED ->
+            work.outputData.getString(ModelDownloadWorker.KEY_ERROR) ?: "Download failed"
         WorkInfo.State.CANCELLED -> "Cancelled"
         else -> null
     }
@@ -305,14 +314,16 @@ private fun GgufDownloadCard(repositoryId: String, revision: String, file: GgufF
                 }
             }
             Button(
-                enabled = state != WorkInfo.State.ENQUEUED && state != WorkInfo.State.RUNNING &&
-                    state != WorkInfo.State.SUCCEEDED,
+                enabled = !isDownloadActive && !isInstalledForSelectedRevision,
                 onClick = {
                     ModelDownloadWorker.enqueue(context, repositoryId, revision, file)
                     onDownloadQueued()
                 }
             ) {
-                Text(if (state == WorkInfo.State.SUCCEEDED) stringResource(R.string.hf_downloaded) else stringResource(R.string.hf_download))
+                Text(
+                    if (isInstalledForSelectedRevision) stringResource(R.string.hf_downloaded)
+                    else stringResource(R.string.hf_download)
+                )
             }
         }
     }
