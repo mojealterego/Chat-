@@ -57,7 +57,25 @@ fun main() {
         check(symlinkTruncateRejected) { "symlink is rejected during fresh write open" }
         check(target.readText() == "preserve-this") { "symlink target remains unchanged" }
 
-        println("Chat+ model partial-file smoke checks: PASS (9 assertions)")
+        val longDestination = directory.resolve("x".repeat(245) + ".gguf")
+        val revisionA = "a".repeat(40)
+        val revisionB = "b".repeat(40)
+        val revisionPartialA = ModelPartialFile.forRevision(longDestination, revisionA)
+        val revisionPartialSame = ModelPartialFile.forRevision(longDestination, revisionA.uppercase())
+        val revisionPartialB = ModelPartialFile.forRevision(longDestination, revisionB)
+        check(revisionPartialA == revisionPartialSame) { "same immutable revision maps to same partial" }
+        check(revisionPartialA != revisionPartialB) { "different revisions use isolated partials" }
+        check(revisionPartialA.parentFile == longDestination.parentFile) { "partial remains on destination filesystem" }
+        check(revisionPartialA.name.length < 64) { "partial basename remains below filesystem component limit" }
+        var mutableRevisionRejected = false
+        try {
+            ModelPartialFile.forRevision(longDestination, "main")
+        } catch (_: java.io.IOException) {
+            mutableRevisionRejected = true
+        }
+        check(mutableRevisionRejected) { "mutable revision cannot name a partial file" }
+
+        println("Chat+ model partial-file smoke checks: PASS (13 assertions)")
     } finally {
         directory.deleteRecursively()
     }
