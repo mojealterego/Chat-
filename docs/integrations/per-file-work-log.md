@@ -240,3 +240,10 @@ Important limit: this validates sidecar format and consistency only. It does not
 - `ModelPartialFile.openForWrite` now requires any existing path to be a regular non-symlink file in both append and truncate modes.
 - Added JUnit and local smoke cases that reject a directory supplied as a partial-download file for both fresh write and resume.
 - The model partial-file smoke suite is extended from 15 to **17 assertions**; the newly added assertions are committed and require a local rerun before the updated count is claimed as executed.
+
+
+### Additional partial-file and provider-adapter validation — 2026-12-25
+
+- `ModelPartialFile.openForWrite` rejects any pre-existing non-regular file in both append and truncate modes; two corresponding JUnit and local-smoke assertions are committed but await a fresh local execution.
+- The Hugging Face JVM tests use exactly one test-scoped `org.json:json:20261213` implementation, avoiding Android's mocked `org.json` stubs in local JVM tests.
+- Provider-adapter tests are committed with deterministic local OkHttp interceptors; they have **not** been executed because the Android Gradle/JUnit toolchain is unavailable.
