@@ -67,6 +67,27 @@ object ModelDownloadPolicy {
         expectedBytes <= 0L || expectedBytes == actualBytes
 
     /**
+     * Checks the next stream chunk before it is written to disk.
+     * A null total means the server did not provide a trustworthy total size.
+     */
+    fun canWriteChunk(
+        currentBytes: Long,
+        chunkBytes: Long,
+        totalBytes: Long?,
+        availableBytes: Long
+    ): Boolean {
+        if (currentBytes < 0L || chunkBytes <= 0L || availableBytes < 0L) return false
+        if (totalBytes != null && totalBytes <= 0L) return false
+        if (availableBytes < chunkBytes) return false
+        val updatedBytes = try {
+            Math.addExact(currentBytes, chunkBytes)
+        } catch (_: ArithmeticException) {
+            return false
+        }
+        return totalBytes == null || updatedBytes <= totalBytes
+    }
+
+    /**
      * Existing models may be reused only when content identity is proven by a Hub SHA-256.
      * Size alone is not a revision identity and must never suppress a requested download.
      */
