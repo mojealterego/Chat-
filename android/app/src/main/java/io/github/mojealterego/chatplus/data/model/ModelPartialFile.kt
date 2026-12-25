@@ -26,12 +26,16 @@ object ModelPartialFile {
         }
         val parent = destination.parentFile
             ?: throw IOException("Model destination has no parent directory.")
+        val destinationScope = MessageDigest.getInstance("SHA-256")
+            .digest(destination.name.toByteArray(Charsets.UTF_8))
+            .take(8)
+            .joinToString("") { "%02x".format(it) }
         val identity = destination.name + "\u0000" + resolvedRevision.lowercase()
         val revisionDigest = MessageDigest.getInstance("SHA-256")
             .digest(identity.toByteArray(Charsets.UTF_8))
-            .take(16)
+            .take(12)
             .joinToString("") { "%02x".format(it) }
-        return java.io.File(parent, ".chatplus-model-$revisionDigest.part")
+        return java.io.File(parent, ".chatplus-$destinationScope-$revisionDigest.part")
     }
 
     /**
@@ -43,9 +47,14 @@ object ModelPartialFile {
         val parent = destination.parentFile ?: return
         val legacyPartial = java.io.File(parent, destination.name + ".part")
         runCatching { Files.deleteIfExists(legacyPartial.toPath()) }
+        val destinationScope = MessageDigest.getInstance("SHA-256")
+            .digest(destination.name.toByteArray(Charsets.UTF_8))
+            .take(8)
+            .joinToString("") { "%02x".format(it) }
+        val partialPrefix = ".chatplus-$destinationScope-"
         parent.listFiles()
             ?.asSequence()
-            ?.filter { it.name.startsWith(".chatplus-model-") && it.name.endsWith(".part") }
+            ?.filter { it.name.startsWith(partialPrefix) && it.name.endsWith(".part") }
             ?.forEach { candidate ->
                 runCatching { Files.deleteIfExists(candidate.toPath()) }
             }
