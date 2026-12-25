@@ -287,7 +287,9 @@ private fun GgufDownloadCard(repositoryId: String, revision: String, file: GgufF
     val isInstalledForSelectedRevision = state == WorkInfo.State.SUCCEEDED && matchesSelectedRevision
 
     LaunchedEffect(state, matchesSelectedRevision) {
-        if (state == WorkInfo.State.SUCCEEDED) onDownloadQueued()
+        if (state == WorkInfo.State.SUCCEEDED && matchesSelectedRevision) {
+            onDownloadQueued()
+        }
     }
     val status = if (selectedRevisionTag == null) {
         "Invalid pinned model revision"
