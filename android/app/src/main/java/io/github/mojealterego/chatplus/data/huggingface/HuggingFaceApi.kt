@@ -33,6 +33,11 @@ class HuggingFaceApi(
         .callTimeout(90, TimeUnit.SECONDS)
         .build()
 ) {
+    private val httpClient = client.newBuilder()
+        .followRedirects(false)
+        .followSslRedirects(false)
+        .build()
+
     fun listGgufFiles(repositoryId: String, revision: String = "main"): HfModelFiles {
         require(HfRepoId.isValid(repositoryId)) {
             "Enter a valid Hugging Face repository ID (owner/repository)."
@@ -161,7 +166,7 @@ class HuggingFaceApi(
             .get()
             .build()
         val response = try {
-            client.newCall(request).execute()
+            httpClient.newCall(request).execute()
         } catch (error: IOException) {
             throw IOException("Hugging Face network request failed: " + (error.message ?: "I/O error") + ".", error)
         }
@@ -252,8 +257,8 @@ class HuggingFaceApi(
                 relationMatch.groupValues[1],
                 relationMatch.groupValues[2],
                 relationMatch.groupValues[3]
-            ).firstOrNull(String::isNotEmpty).orEmpty()
-            val relations = relation.split(RELATION_SEPARATOR).filter(String::isNotEmpty).map(String::lowercase)
+            ).firstOrNull { it.isNotEmpty() }.orEmpty()
+            val relations = relation.split(RELATION_SEPARATOR).filter { it.isNotEmpty() }.map { it.lowercase() }
             if ("next" !in relations) continue
             if (nextUrl != null) {
                 throw IOException("Hugging Face returned more than one next-page link.")
@@ -274,6 +279,9 @@ class HuggingFaceApi(
     }
 
     private fun splitLinkHeader(header: String): List<String> {
+        if (header.length > MAX_LINK_HEADER_CHARS) {
+            throw IOException("Hugging Face pagination Link header exceeds the permitted size.")
+        }
         val values = ArrayList<String>()
         var start = 0
         var inAngleBrackets = false
@@ -323,6 +331,7 @@ class HuggingFaceApi(
         private const val MAX_TREE_PAGES = 100
         private const val MAX_GGUF_FILES = 20_000
         private const val MAX_JSON_BODY_BYTES = 4 * 1024 * 1024
+        private const val MAX_LINK_HEADER_CHARS = 16 * 1024
         private const val INITIAL_BUFFER_BYTES = 8 * 1024
         private const val STREAM_BUFFER_BYTES = 16 * 1024
         private const val UNKNOWN_FILE_SIZE = -1L
