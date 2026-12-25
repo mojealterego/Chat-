@@ -123,6 +123,12 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
             if (response.code == 401 || response.code == 403) {
                 throw SecurityException("Hugging Face denied access. Check the read token or model license acceptance.")
             }
+            if (response.code == 416) {
+                if (partial.exists() && !partial.delete()) {
+                    throw IOException("Cannot discard the model partial rejected by the server.")
+                }
+                throw IOException("The saved model range is no longer valid; partial data was reset.")
+            }
             if (!response.isSuccessful) throw IOException("Hugging Face download failed (HTTP ${response.code}).")
             var expectedResponseBytes: Long? = null
             var totalBytesFromRange: Long? = null
