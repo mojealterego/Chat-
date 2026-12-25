@@ -158,6 +158,30 @@ class HuggingFaceApiTest {
     }
 
     @Test
+    fun refusesRedirectsWithoutRequestingTheRedirectTarget() {
+        val requests = ArrayList<Request>()
+        val client = fakeClient { request ->
+            requests.add(request)
+            Response.Builder()
+                .request(request)
+                .protocol(Protocol.HTTP_1_1)
+                .code(302)
+                .message("Found")
+                .header("Location", "https://attacker.example/collect")
+                .body("redirect".toResponseBody(JSON_MEDIA_TYPE))
+                .build()
+        }
+
+        val error = captureIOException {
+            HuggingFaceApi({ "hf_test_token" }, client).listGgufFiles("owner/model")
+        }
+
+        assertTrue(error.message.orEmpty().contains("HTTP 302"))
+        assertEquals(1, requests.size)
+        assertEquals("huggingface.co", requests.single().url.host)
+    }
+
+    @Test
     fun mapsAuthenticationNotFoundAndRateLimitStatusesToSafeMessages() {
         val expectedMessages = mapOf(
             401 to "access denied",
