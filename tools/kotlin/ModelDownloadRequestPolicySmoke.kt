@@ -35,6 +35,12 @@ fun main() {
         "non-GGUF file rejected"
     )
     expect(
+        ModelDownloadRequestPolicy.validationError(
+            repo, revision, "models/bad" + 0.toChar() + ".gguf", 1024L, digest
+        ) != null,
+        "control characters rejected"
+    )
+    expect(
         ModelDownloadRequestPolicy.validationError(repo, revision, "model.gguf", 0L, digest) != null,
         "empty model metadata rejected"
     )
