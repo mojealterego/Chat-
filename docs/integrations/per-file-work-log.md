@@ -254,3 +254,9 @@ Important limit: this validates sidecar format and consistency only. It does not
 - The provider adapter now validates revision selectors as slash-delimited path segments before URL construction. Valid nested refs such as `refs/pr/12` remain supported; leading/trailing slashes, empty segments, dot and dot-dot segments are rejected.
 - Added a no-network JUnit case that verifies six malformed selectors are rejected before the interceptor receives any request.
 - The provider adapter test set now contains **10 deterministic JUnit methods**. All remain committed but **NOT RUN** because Gradle and the Android SDK are unavailable in this environment.
+
+
+### Final partial-file smoke rerun — 2026-12-25
+
+- Compiled `ModelPartialFile.kt` with the current 17-assertion `ModelPartialFileSmoke.kt` harness using `kotlinc`.
+- Result: **17/17 PASS**, including symlink and directory rejection for both fresh writes and resumed appends, stable revision-specific names and scoped stale-partial cleanup.
