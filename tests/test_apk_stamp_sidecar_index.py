@@ -71,9 +71,11 @@ def validate_sidecar_index(directory: Path, expected_count: int = EXPECTED_COUNT
         raise SidecarIndexError(f"Expected an index of exactly {expected_count} sidecars.")
     if index.get("sidecar_size_bytes") != SIDECAR_BYTES:
         raise SidecarIndexError("Index sidecar byte length does not match the binary contract.")
-    if index.get("certificate_digest_hex", "").casefold() != EXPECTED_DIGEST_HEX:
+    indexed_digest = index.get("certificate_digest_hex")
+    indexed_payload_sha = index.get("sidecar_payload_sha256")
+    if not isinstance(indexed_digest, str) or indexed_digest.casefold() != EXPECTED_DIGEST_HEX:
         raise SidecarIndexError("Index certificate digest differs from the audited source files.")
-    if index.get("sidecar_payload_sha256", "").casefold() != EXPECTED_PAYLOAD_SHA256:
+    if not isinstance(indexed_payload_sha, str) or indexed_payload_sha.casefold() != EXPECTED_PAYLOAD_SHA256:
         raise SidecarIndexError("Index payload SHA-256 differs from the audited source files.")
     if index.get("all_sidecar_payloads_byte_identical") is not True:
         raise SidecarIndexError("Index does not assert identical split payloads.")
@@ -83,8 +85,6 @@ def validate_sidecar_index(directory: Path, expected_count: int = EXPECTED_COUNT
         raise SidecarIndexError("Index file list has an invalid shape or count.")
     if any(not isinstance(name, str) or not SIDECAR_NAME.fullmatch(name) for name in indexed_files):
         raise SidecarIndexError("Index contains a non-canonical sidecar filename.")
-    if indexed_files != sorted(indexed_files, key=str.casefold):
-        raise SidecarIndexError("Index file list is not deterministically sorted.")
     if len({name.casefold() for name in indexed_files}) != expected_count:
         raise SidecarIndexError("Index contains duplicate sidecar names.")
 
@@ -96,7 +96,7 @@ def validate_sidecar_index(directory: Path, expected_count: int = EXPECTED_COUNT
         ),
         key=str.casefold,
     )
-    if actual_files != indexed_files:
+    if actual_files != sorted(indexed_files, key=str.casefold):
         raise SidecarIndexError("Directory contents do not match the indexed sidecar set.")
 
     for filename in indexed_files:
