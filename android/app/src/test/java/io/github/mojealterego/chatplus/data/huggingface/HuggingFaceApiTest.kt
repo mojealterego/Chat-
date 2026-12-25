@@ -182,6 +182,19 @@ class HuggingFaceApiTest {
     }
 
     @Test
+    fun rejectsTruncatedJsonBodyWhenContentLengthDoesNotMatch() {
+        val client = fakeClient { request ->
+            jsonResponse(request, 200, "{}", bodyOverride = truncatedBody())
+        }
+
+        val error = captureIOException {
+            HuggingFaceApi({ null }, client).listGgufFiles("owner/model")
+        }
+
+        assertTrue(error.message.orEmpty().contains("does not match Content-Length"))
+    }
+
+    @Test
     fun mapsAuthenticationNotFoundAndRateLimitStatusesToSafeMessages() {
         val expectedMessages = mapOf(
             401 to "access denied",
@@ -258,6 +271,12 @@ class HuggingFaceApiTest {
     private fun oversizedBody(): ResponseBody = object : ResponseBody() {
         override fun contentType(): MediaType = JSON_MEDIA_TYPE
         override fun contentLength(): Long = (4L * 1024L * 1024L) + 1L
+        override fun source(): BufferedSource = Buffer().writeUtf8("{}")
+    }
+
+    private fun truncatedBody(): ResponseBody = object : ResponseBody() {
+        override fun contentType(): MediaType = JSON_MEDIA_TYPE
+        override fun contentLength(): Long = 10L
         override fun source(): BufferedSource = Buffer().writeUtf8("{}")
     }
 
