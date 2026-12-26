@@ -309,18 +309,189 @@ def _signing_block(data: bytes, cd_offset: int) -> tuple[bool, int | None]:
 
 
 def _parse_elf(data: bytes, abi: str, path: str) -> dict[str, Any]:
-    if len(data) < 20 or data[:4] != b"\x7fELF":
-        raise AuditError(f"{path}: missing or truncated ELF header")
-    elf_class, endian = data[4], data[5]
-    if elf_class not in (1, 2) or endian not in (1, 2):
-        raise AuditError(f"{path}: invalid ELF class or byte order")
-    machine = struct.unpack_from("<H" if endian == 1 else ">H", data, 18)[0]
+    """Parse ELF headers, load/dynamic segments and linker hardening metadata."""
+    if len(data) < 16 or data[:4] != b"\x7fELF":
+        raise AuditError(f"{path}: missing or truncated ELF identification")
+    elf_class, encoding, ident_version = data[4], data[5], data[6]
+    if elf_class not in (1, 2) or encoding not in (1, 2) or ident_version != 1:
+        raise AuditError(f"{path}: invalid ELF class, byte order or identification version")
+    endian = "<" if encoding == 1 else ">"
+    is_64 = elf_class == 2
+    expected_header_size = 64 if is_64 else 52
+    expected_phentsize = 56 if is_64 else 32
+    if len(data) < expected_header_size:
+        raise AuditError(f"{path}: truncated ELF{64 if is_64 else 32} header")
+
+    header_format = endian + ("HHIQQQIHHHHHH" if is_64 else "HHIIIIIHHHHHH")
+    (
+        elf_type, machine, version, _entry, phoff, _shoff, elf_flags,
+        ehsize, phentsize, phnum, _shentsize, _shnum, _shstrndx,
+    ) = struct.unpack_from(header_format, data, 16)
+
+    if elf_type != 3:
+        raise AuditError(f"{path}: native shared library must use ET_DYN, got e_type={elf_type}")
+    if version != 1 or ehsize != expected_header_size:
+        raise AuditError(f"{path}: invalid ELF header version or e_ehsize")
+    if phnum == 0 or phnum == 0xFFFF:
+        raise AuditError(f"{path}: missing or extended program-header count is unsupported")
+    if phentsize != expected_phentsize:
+        raise AuditError(f"{path}: invalid program-header entry size {phentsize}")
+    if phnum > 4096 or phoff > len(data) or phoff + phnum * phentsize > len(data):
+        raise AuditError(f"{path}: program-header table is outside ELF file bounds")
+
     expected = EXPECTED_ELF.get(abi)
     if expected and (elf_class, machine) != expected:
-        raise AuditError(f"{path}: ELF ABI mismatch: got {elf_class}/{machine}, expected {expected}")
-    return {"path": path, "size_bytes": len(data), "elf_class": 32 if elf_class == 1 else 64,
-            "machine": machine, "abi": abi}
+        raise AuditError(
+            f"{path}: ELF ABI mismatch: got {elf_class}/{machine}, expected {expected}"
+        )
 
+    program_headers: list[dict[str, int]] = []
+    for index in range(phnum):
+        offset = phoff + index * phentsize
+        if is_64:
+            p_type, p_flags, p_offset, p_vaddr, _paddr, p_filesz, p_memsz, p_align = struct.unpack_from(
+                endian + "IIQQQQQQ", data, offset
+            )
+        else:
+            p_type, p_offset, p_vaddr, _paddr, p_filesz, p_memsz, p_flags, p_align = struct.unpack_from(
+                endian + "IIIIIIII", data, offset
+            )
+        if p_filesz > p_memsz:
+            raise AuditError(f"{path}: program header {index} has p_filesz greater than p_memsz")
+        if p_offset > len(data) or p_offset + p_filesz > len(data):
+            raise AuditError(f"{path}: program header {index} file range is outside ELF bounds")
+        if p_align not in (0, 1):
+            if p_align & (p_align - 1):
+                raise AuditError(f"{path}: program header {index} alignment is not a power of two")
+            if (p_vaddr - p_offset) % p_align:
+                raise AuditError(f"{path}: program header {index} virtual/file alignment is inconsistent")
+        program_headers.append({
+            "type": p_type, "offset": p_offset, "vaddr": p_vaddr,
+            "filesz": p_filesz, "memsz": p_memsz, "flags": p_flags, "align": p_align,
+        })
+
+    PT_LOAD = 1
+    PT_DYNAMIC = 2
+    PT_INTERP = 3
+    PT_GNU_STACK = 0x6474E551
+    PT_GNU_RELRO = 0x6474E552
+    PF_X, PF_W = 0x1, 0x2
+
+    load_segments = [item for item in program_headers if item["type"] == PT_LOAD]
+    dynamic_segments = [item for item in program_headers if item["type"] == PT_DYNAMIC]
+    stack_segments = [item for item in program_headers if item["type"] == PT_GNU_STACK]
+    relro_segments = [item for item in program_headers if item["type"] == PT_GNU_RELRO]
+    if not load_segments:
+        raise AuditError(f"{path}: ELF has no PT_LOAD segment")
+    if len(dynamic_segments) != 1 or dynamic_segments[0]["filesz"] == 0:
+        raise AuditError(f"{path}: ELF must contain exactly one non-empty PT_DYNAMIC segment")
+    if len(stack_segments) > 1:
+        raise AuditError(f"{path}: ELF has multiple PT_GNU_STACK segments")
+
+    writable_executable = any(
+        item["flags"] & PF_W and item["flags"] & PF_X for item in load_segments
+    )
+
+    dynamic = dynamic_segments[0]
+    dynamic_entry_size = 16 if is_64 else 8
+    if dynamic["filesz"] % dynamic_entry_size:
+        raise AuditError(f"{path}: PT_DYNAMIC size is not a whole number of entries")
+    if dynamic["filesz"] // dynamic_entry_size > 65_536:
+        raise AuditError(f"{path}: PT_DYNAMIC entry count exceeds parser safety limit")
+
+    tags: dict[int, list[int]] = {}
+    null_terminated = False
+    for cursor in range(dynamic["offset"], dynamic["offset"] + dynamic["filesz"], dynamic_entry_size):
+        if is_64:
+            tag, value = struct.unpack_from(endian + "qQ", data, cursor)
+        else:
+            tag, value = struct.unpack_from(endian + "iI", data, cursor)
+        if tag == 0:
+            null_terminated = True
+            break
+        tags.setdefault(tag, []).append(value)
+    if not null_terminated:
+        raise AuditError(f"{path}: PT_DYNAMIC has no DT_NULL terminator")
+
+    def singleton(tag: int, label: str, *, required: bool = False) -> int | None:
+        values = tags.get(tag, [])
+        if len(values) > 1 and len(set(values)) != 1:
+            raise AuditError(f"{path}: conflicting duplicate {label} dynamic tags")
+        if not values:
+            if required:
+                raise AuditError(f"{path}: missing required {label} dynamic tag")
+            return None
+        return values[0]
+
+    strtab_address = singleton(5, "DT_STRTAB", required=True)
+    strtab_size = singleton(10, "DT_STRSZ", required=True)
+    if strtab_address is None or strtab_size is None or strtab_size < 1 or strtab_size > 16 * 1024 * 1024:
+        raise AuditError(f"{path}: invalid DT_STRTAB/DT_STRSZ values")
+
+    strtab_offset = None
+    for segment in load_segments:
+        start, end = segment["vaddr"], segment["vaddr"] + segment["filesz"]
+        if strtab_address >= start and strtab_address + strtab_size <= end:
+            strtab_offset = segment["offset"] + (strtab_address - start)
+            break
+    if strtab_offset is None or strtab_offset + strtab_size > len(data):
+        raise AuditError(f"{path}: dynamic string table is not backed by a PT_LOAD file range")
+    string_table = data[strtab_offset:strtab_offset + strtab_size]
+    if not string_table or string_table[0] != 0:
+        raise AuditError(f"{path}: dynamic string table must start with an empty string")
+
+    def dynamic_string(index: int, label: str) -> str:
+        if index < 0 or index >= len(string_table):
+            raise AuditError(f"{path}: {label} string offset is outside DT_STRTAB")
+        end = string_table.find(b"\x00", index)
+        if end < 0 or end - index > 4096:
+            raise AuditError(f"{path}: {label} string is unterminated or too long")
+        try:
+            return string_table[index:end].decode("utf-8", errors="strict")
+        except UnicodeDecodeError as exc:
+            raise AuditError(f"{path}: {label} is not valid UTF-8") from exc
+
+    needed = [dynamic_string(index, "DT_NEEDED") for index in tags.get(1, [])]
+    soname_index = singleton(14, "DT_SONAME")
+    rpath_index = singleton(15, "DT_RPATH")
+    runpath_index = singleton(29, "DT_RUNPATH")
+    soname = dynamic_string(soname_index, "DT_SONAME") if soname_index is not None else None
+    rpath = dynamic_string(rpath_index, "DT_RPATH") if rpath_index is not None else None
+    runpath = dynamic_string(runpath_index, "DT_RUNPATH") if runpath_index is not None else None
+
+    dt_flags = singleton(30, "DT_FLAGS") or 0
+    dt_flags_1 = singleton(0x6FFFFFFB, "DT_FLAGS_1") or 0
+    bind_now = (
+        24 in tags
+        or bool(dt_flags & 0x8)
+        or bool(dt_flags_1 & 0x1)
+    )
+    text_relocations = 22 in tags or bool(dt_flags & 0x4)
+    non_executable_stack = bool(stack_segments) and not bool(stack_segments[0]["flags"] & PF_X)
+    gnu_relro = any(item["memsz"] > 0 for item in relro_segments)
+
+    return {
+        "path": path,
+        "size_bytes": len(data),
+        "elf_class": 64 if is_64 else 32,
+        "machine": machine,
+        "abi": abi,
+        "elf_type": "ET_DYN",
+        "elf_header_size": ehsize,
+        "program_header_count": phnum,
+        "load_segment_count": len(load_segments),
+        "dynamic_entry_count": sum(len(values) for values in tags.values()),
+        "soname": soname,
+        "needed": needed,
+        "gnu_relro": gnu_relro,
+        "non_executable_stack": non_executable_stack,
+        "bind_now": bind_now,
+        "text_relocations": text_relocations,
+        "writable_executable_load_segment": writable_executable,
+        "rpath": rpath,
+        "runpath": runpath,
+        "has_pt_interp": any(item["type"] == PT_INTERP for item in program_headers),
+    }
 
 def _manifest_summary(data: bytes) -> dict[str, Any]:
     grouped: dict[str, list[dict[str, Any]]] = {}
