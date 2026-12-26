@@ -291,12 +291,33 @@ def audit_resource_apk(path: Path) -> dict[str, Any]:
     return result
 
 def audit_batch(paths: list[Path]) -> dict[str, Any]:
-    files = [audit_resource_apk(path) for path in paths]
+    normalized_paths = [Path(path) for path in paths]
+    if not normalized_paths:
+        return {
+            "schema_version": 1,
+            "summary": {
+                "file_count": 0, "files_pass": 0, "files_warn": 0, "files_error": 0,
+                "packages": [], "version_codes": [], "signing_stamp_count": 0,
+                "locale_splits": [], "density_splits": [], "abi_splits": [],
+                "batch_status": "INCOMPLETE",
+            },
+            "group_findings": [{
+                "level": "ERROR", "code": "empty_apk_batch",
+                "message": "At least one APK path is required for a batch audit.",
+            }],
+            "files": [],
+        }
+    files = [audit_resource_apk(path) for path in normalized_paths]
+    input_names = [path.name.casefold() for path in normalized_paths]
+    group_input_duplicates = len(input_names) != len(set(input_names))
     packages = sorted({f["metadata"].get("package") for f in files if f["metadata"].get("package")})
     versions = sorted({str(f["metadata"].get("version_code")) for f in files if f["metadata"].get("version_code") is not None})
     stamps = sorted({f["metadata"].get("stamp_cert_sha256") for f in files if f["metadata"].get("stamp_cert_sha256")})
     splits = [f["metadata"].get("split") for f in files if f["metadata"].get("split")]
     findings: list[dict[str, str]] = []
+    if group_input_duplicates:
+        findings.append({"level": "ERROR", "code": "duplicate_input_filename",
+                         "message": "The input batch contains duplicate APK basenames."})
     if len(packages) > 1:
         findings.append({"level": "ERROR", "code": "mixed_packages", "message": f"Multiple package IDs: {packages}"})
     if len(versions) > 1:
@@ -336,11 +357,11 @@ def render_markdown(report: dict[str, Any]) -> str:
         "# APK resource split audit", "",
         "Read-only inspection. The supplied signed APKs are not modified.", "",
         f"- Files: {s['file_count']} — {s['files_pass']} PASS, {s['files_warn']} WARN, {s['files_error']} ERROR",
-        f"- Packages: {', '.join(s['packages']) or 'unknown'}",
-        f"- Versions: {', '.join(s['version_codes']) or 'unknown'}",
-        f"- Locale splits: {', '.join(s['locale_splits']) or 'none'}",
-        f"- Density splits: {', '.join(s['density_splits']) or 'none'}",
-        f"- ABI splits: {', '.join(s['abi_splits']) or 'none'}",
+        f"- Packages: {_safe_markdown_cell(', '.join(s['packages']) or 'unknown')}",
+        f"- Versions: {_safe_markdown_cell(', '.join(s['version_codes']) or 'unknown')}",
+        f"- Locale splits: {_safe_markdown_cell(', '.join(s['locale_splits']) or 'none')}",
+        f"- Density splits: {_safe_markdown_cell(', '.join(s['density_splits']) or 'none')}",
+        f"- ABI splits: {_safe_markdown_cell(', '.join(s['abi_splits']) or 'none')}",
         f"- Batch status: **{s['batch_status']}**", "",
         "| File | Split | Type | Size | ZIP entries | Images | Resource table | Status |",
         "|---|---|---|---:|---:|---:|---:|---|",
