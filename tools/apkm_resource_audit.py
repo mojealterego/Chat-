@@ -181,6 +181,8 @@ def audit_resource_apk(path: Path) -> dict[str, Any]:
             per_entry_safe = all(
                 info.file_size >= 0 and info.compress_size >= 0
                 and info.file_size <= MAX_ENTRY_BYTES
+                and (info.compress_size > 0 or info.file_size == 0)
+                and not (info.flag_bits & 0x1)
                 for info in infos
             )
             expansion_safe = total <= MAX_TOTAL_BYTES and per_entry_safe
