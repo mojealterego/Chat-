@@ -343,5 +343,25 @@ class SidecarIndexTests(unittest.TestCase):
 
 
 
+
+    def test_committed_index_passes_hardened_production_validator(self):
+        from tools.apk_stamp_sidecars import validate_indexed_sidecars
+
+        repository_root = Path(__file__).resolve().parents[1]
+        result = validate_indexed_sidecars(
+            repository_root / "apkm" / "stamp-sidecars",
+            expected_count=EXPECTED_COUNT,
+        )
+        self.assertEqual(result["sidecar_count"], EXPECTED_COUNT)
+        self.assertEqual(result["sidecar_size_bytes"], SIDECAR_BYTES)
+        self.assertEqual(result["certificate_digest_hex"], EXPECTED_DIGEST_HEX)
+        self.assertEqual(result["sidecar_payload_sha256"], EXPECTED_PAYLOAD_SHA256)
+        self.assertEqual(result["split_dimension_counts"], {
+            "language_splits": 25,
+            "density_splits": 7,
+            "abi_splits": 4,
+        })
+        self.assertTrue(result["validated"])
+
 if __name__ == "__main__":
     unittest.main()
