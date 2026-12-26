@@ -52,3 +52,15 @@ Ten audyt potwierdza format sidecarów i zgodność między splitami. **Nie potw
 Sidecary są artefaktami uzupełniającymi, nie pozycjami payloadów `MANIFEST.MF`. Nie zmieniają stanu audytu APKM: **39/40** payloadów, brak `base.apk`.
 
 Test checkout-bound i pełny build Androida nie zostały w tej sesji uruchomione. Nie oznaczam ich jako PASS.
+
+
+## Production validator
+
+The production command is:
+
+```bash
+python3 tools/apk_stamp_sidecars.py --index-dir apkm/stamp-sidecars --expected-count 36
+python3 -m unittest tests.test_apk_stamp_sidecars tests.test_apk_stamp_sidecar_index -v
+```
+
+The index validator pins the sidecar directory with a no-follow descriptor, rejects duplicate JSON keys and malformed schemas, validates exact integer types, checks the disjoint batch and split-dimension partitions, compares the actual directory inventory to the index and validates each payload's 32-byte length, embedded digest and SHA-256. Report files are written atomically with mode 0600. A local staging mirror passed the focused suite (29/29); checkout-bound execution remains NOT RUN.
