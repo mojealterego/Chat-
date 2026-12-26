@@ -26,4 +26,4 @@ Current result: 39/40 manifest payloads are present and match their SHA-1 digest
 
 ## Supplemental APK stamp-certificate sidecars
 
-Thirty-six binary split sidecars are preserved unchanged under [stamp-sidecars/](stamp-sidecars/), with a machine-readable [inventory](stamp-sidecars/index.json) and a detailed [verification report](../docs/apkm/stamp-sidecar-audit.md). All 36 files contain the same 32-byte digest payload. This is a format and cross-split consistency result only; it is not APK signature verification and does not change the signed APKM manifest payload count above.
+Thirty-six-six binary split sidecars are preserved unchanged under [stamp-sidecars/](stamp-sidecars/), with a machine-readable [inventory](stamp-sidecars/index.json) and a detailed [verification report](../docs/apkm/stamp-sidecar-audit.md). All 36 files contain the same 32-byte digest payload. This is a format and cross-split consistency result only; it is not APK signature verification and does not change the signed APKM manifest payload count above.
