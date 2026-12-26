@@ -127,8 +127,8 @@ def _parse_string_pool(data: bytes, offset: int, chunk_size: int) -> list[str]:
     chunk_end = offset + chunk_size
     if offset_table_end > chunk_end:
         raise AuditError("AXML: string-pool offset table exceeds chunk")
-    if strings_start < header_size or strings_start > chunk_size:
-        raise AuditError("AXML: string-pool stringsStart is out of bounds")
+    if strings_start < header_size + (string_count + style_count) * 4 or strings_start > chunk_size:
+        raise AuditError("AXML: string-pool stringsStart overlaps its offset table or exceeds chunk")
     if style_count and (styles_start < strings_start or styles_start > chunk_size):
         raise AuditError("AXML: string-pool stylesStart is out of bounds")
     if not style_count and styles_start not in (0, chunk_size):
@@ -200,7 +200,10 @@ def parse_binary_manifest(data: bytes) -> list[tuple[str, dict[str, Any]]]:
             chunk_end = offset + chunk_size
             if header_size < 16 or ext + 20 > chunk_end:
                 raise AuditError("AXML: truncated start-element extension")
+            namespace_index = _u32(data, ext)
             name_index = _u32(data, ext + 4)
+            if namespace_index != 0xFFFFFFFF and namespace_index >= len(strings):
+                raise AuditError("AXML: element namespace index outside string pool")
             if name_index >= len(strings):
                 raise AuditError("AXML: element name index outside string pool")
             attr_start = _u16(data, ext + 8)
@@ -215,13 +218,19 @@ def parse_binary_manifest(data: bytes) -> list[tuple[str, dict[str, Any]]]:
             attrs: dict[str, Any] = {}
             for index in range(attr_count):
                 attr = attr_base + index * attr_size
+                attr_namespace_index = _u32(data, attr)
                 attr_name_index = _u32(data, attr + 4)
                 raw_index = _u32(data, attr + 8)
                 value_size = _u16(data, attr + 12)
+                reserved = data[attr + 14]
                 value_type = data[attr + 15]
+                if attr_namespace_index != 0xFFFFFFFF and attr_namespace_index >= len(strings):
+                    raise AuditError("AXML: attribute namespace index outside string pool")
+                if reserved != 0:
+                    raise AuditError("AXML: attribute typed value reserved byte is non-zero")
                 value_data = _u32(data, attr + 16)
-                if value_size < 8:
-                    raise AuditError("AXML: typed attribute value is too short")
+                if value_size != 8:
+                    raise AuditError("AXML: typed attribute value size must be exactly eight bytes")
                 if attr_name_index >= len(strings):
                     raise AuditError("AXML: attribute name index outside string pool")
                 attribute_name = strings[attr_name_index]
@@ -315,8 +324,8 @@ def _manifest_summary(data: bytes) -> dict[str, Any]:
     grouped: dict[str, list[dict[str, Any]]] = {}
     for name, attrs in parse_binary_manifest(data):
         grouped.setdefault(name, []).append(attrs)
-    if not grouped.get("manifest"):
-        raise AuditError("AndroidManifest.xml has no manifest root element")
+    if len(grouped.get("manifest", [])) != 1:
+        raise AuditError("AndroidManifest.xml must contain exactly one manifest root element")
     root = grouped["manifest"][0]
     sdk, app = (grouped.get("uses-sdk") or [{}])[0], (grouped.get("application") or [{}])[0]
     return {"package": root.get("package"), "split": root.get("split"),
