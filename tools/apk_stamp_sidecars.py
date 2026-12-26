@@ -74,7 +74,7 @@ def _open_directory_chain(path: Path, *, create: bool = False) -> int:
 def _read_regular_at(directory_fd: int, name: str, limit: int) -> bytes:
     if type(limit) is not int or limit < 1:
         raise StampCertificateError("Read limit must be a positive integer.")
-    if not name or name in (".", "..") or "/" in name or "\\\\" in name:
+    if not name or name in (".", "..") or "/" in name or "\\" in name:
         raise StampCertificateError("Expected a single safe filename component.")
     try:
         before = os.stat(name, dir_fd=directory_fd, follow_symlinks=False)
