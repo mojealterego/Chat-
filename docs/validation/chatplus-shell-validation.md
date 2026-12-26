@@ -110,3 +110,11 @@ Testy `HuggingFaceApiTest.kt` (10 przypadków) są zapisane, ale **NOT RUN** —
 - Kanoniczny indeks i oczekiwana liczba testu zwiększone z 30 do 36.
 - Indeks rozróżnia teraz splity językowe (25), gęstości ekranu (7) i ABI (4).
 - Test checkout-bound nadal NOT RUN; nie przypisano mu wyniku PASS.
+
+
+## Sidecar validator hardening — 2026-12-26
+
+- Canonical sidecar index now lists 36 supplemental files, partitioned into 25 language, 7 density and 4 ABI qualifiers.
+- Production validation is exposed by `python3 tools/apk_stamp_sidecars.py --index-dir apkm/stamp-sidecars --expected-count 36` and checks index schema, batch partition, dimension partition, duplicate JSON keys, type exactness, path safety and all binary payload hashes.
+- Local staging mirror checks for the hardened implementation: 29/29 focused tests PASS; `compileall` PASS; CLI index check PASS. The actual checkout-bound test against GitHub `main` is committed but NOT RUN in this environment.
+- APK signature verification and signer trust remain separate checks and are not inferred from sidecar equality.
