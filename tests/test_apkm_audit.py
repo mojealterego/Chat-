@@ -23,7 +23,7 @@ def _short_len8(value: int) -> bytes:
 
 
 def _make_manifest(split: str | None = "config.test") -> bytes:
-    strings = ["manifest", "package", "com.example.chatplus", "split", "config.test", "application"]
+    strings = ["manifest", "package", "com.example.chatplus", "split", "config.test", "versionCode", "application"]
     payload = bytearray()
     offsets = []
     for value in strings:
@@ -43,7 +43,7 @@ def _make_manifest(split: str | None = "config.test") -> bytes:
 
     attribute_start = 20
     attribute_size = 20
-    attribute_count = 2 if split is not None else 1
+    attribute_count = 3 if split is not None else 2
     element_size = 16 + attribute_start + attribute_size * attribute_count
     element = bytearray(struct.pack("<HHIII", 0x0102, 16, element_size, 1, 0xFFFFFFFF))
     element += struct.pack("<IIHHHHHH", 0xFFFFFFFF, 0, attribute_start,
@@ -51,13 +51,14 @@ def _make_manifest(split: str | None = "config.test") -> bytes:
     element += struct.pack("<IIIHBBI", 0xFFFFFFFF, 1, 2, 8, 0, 0x03, 2)
     if split is not None:
         element += struct.pack("<IIIHBBI", 0xFFFFFFFF, 3, 4, 8, 0, 0x03, 4)
+    element += struct.pack("<IIIHBBI", 0xFFFFFFFF, 5, 0xFFFFFFFF, 8, 0, 0x10, 2632129)
 
     application_size = 16 + 20
     application = bytearray(struct.pack(
         "<HHIII", 0x0102, 16, application_size, 1, 0xFFFFFFFF
     ))
     application += struct.pack(
-        "<IIHHHHHH", 0xFFFFFFFF, 5, 20, 20, 0, 0, 0, 0
+        "<IIHHHHHH", 0xFFFFFFFF, 6, 20, 20, 0, 0, 0, 0
     )
 
     document_size = 8 + len(pool) + len(element) + len(application)
