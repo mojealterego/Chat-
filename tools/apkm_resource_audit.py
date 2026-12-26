@@ -31,6 +31,8 @@ MAX_IMAGE_BYTES = 40 * 1024 * 1024
 MAX_IMAGE_PIXELS = 40_000_000
 MAX_COMPRESSION_RATIO = 250.0
 MAX_ZIP_ENTRIES = 25_000
+MAX_MANIFEST_BYTES = 16 * 1024 * 1024
+MAX_BATCH_APKS = 256
 
 
 def _read_apk_file_no_follow(path: Path) -> bytes:
@@ -173,7 +175,20 @@ def audit_resource_apk(path: Path) -> dict[str, Any]:
             extensions: Counter[str] = Counter()
             directories: Counter[str] = Counter()
             payload_hashes: dict[str, list[str]] = defaultdict(list)
-            total = 0
+            total = sum(max(0, info.file_size) for info in infos)
+            per_entry_safe = all(
+                info.file_size >= 0 and info.compress_size >= 0
+                and info.file_size <= MAX_ENTRY_BYTES
+                for info in infos
+            )
+            expansion_safe = total <= MAX_TOTAL_BYTES and per_entry_safe
+            result["zip"]["uncompressed_bytes"] = total
+            if total > MAX_TOTAL_BYTES:
+                finding("ERROR", "archive_expansion_limit",
+                        "Uncompressed archive exceeds safety limit; content decoding skipped.")
+            if not per_entry_safe:
+                finding("ERROR", "entry_size_limit",
+                        "At least one ZIP entry has an invalid or excessive size; content decoding skipped.")
 
             for info in infos:
                 name = info.filename
@@ -196,18 +211,25 @@ def audit_resource_apk(path: Path) -> dict[str, Any]:
                     finding("ERROR", "zip_symlink_entry", f"Symbolic-link ZIP entry is not accepted: {name}")
                 if info.flag_bits & 0x1:
                     finding("ERROR", "encrypted_entry", f"Encrypted ZIP entry: {name}")
+                entry_safe = (
+                    not unsafe and not stat.S_ISLNK(unix_mode)
+                    and not (info.flag_bits & 0x1)
+                    and info.file_size >= 0 and info.compress_size >= 0
+                    and info.file_size <= MAX_ENTRY_BYTES
+                )
                 if info.file_size < 0 or info.compress_size < 0 or info.file_size > MAX_ENTRY_BYTES:
                     finding("ERROR", "entry_size_limit", f"Entry size is invalid or exceeds limit: {name}")
                 if info.compress_size == 0 and info.file_size > 0:
                     finding("ERROR", "invalid_compressed_size", f"Invalid compressed size: {name}")
                 elif info.compress_size > 0 and info.file_size / info.compress_size > MAX_COMPRESSION_RATIO:
                     finding("WARN", "high_compression_ratio", f"Unusual compression ratio: {name}")
-                total += info.file_size
                 suffix = member.suffix.lower() or "[none]"
                 extensions[suffix] += 1
                 if name.startswith("res/") and len(parts) >= 2:
                     directories["/".join(parts[:2])] += 1
-                if suffix in RASTER_EXTENSIONS and info.file_size <= MAX_IMAGE_BYTES:
+                if suffix in RASTER_EXTENSIONS and info.file_size > MAX_IMAGE_BYTES:
+                    finding("ERROR", "image_size_limit", f"Raster entry exceeds size limit: {name}")
+                elif suffix in RASTER_EXTENSIONS and expansion_safe and entry_safe and info.file_size <= MAX_IMAGE_BYTES:
                     image_bytes = archive.read(info)
                     image = image_metadata(name, image_bytes)
                     result["images"].append(image)
@@ -215,17 +237,12 @@ def audit_resource_apk(path: Path) -> dict[str, Any]:
                     if image["validation"] != "decoded":
                         finding("WARN", "image_validation_unavailable",
                                 "Pillow unavailable; raster bytes inventoried but not decoded.")
-                elif suffix in RASTER_EXTENSIONS:
-                    finding("ERROR", "image_size_limit", f"Raster entry exceeds size limit: {name}")
+                elif suffix in RASTER_EXTENSIONS and not expansion_safe:
+                    finding("WARN", "image_decode_skipped_expansion_limit",
+                            f"Image decoding skipped because archive expansion is outside limits: {name}")
 
-            result["zip"]["uncompressed_bytes"] = total
             result["file_extensions"] = dict(sorted(extensions.items()))
             result["resource_directories"] = dict(sorted(directories.items()))
-            expansion_safe = total <= MAX_TOTAL_BYTES and all(
-                info.file_size <= MAX_ENTRY_BYTES for info in infos
-            )
-            if total > MAX_TOTAL_BYTES:
-                finding("ERROR", "archive_expansion_limit", "Uncompressed archive exceeds safety limit.")
             if expansion_safe:
                 bad_entry = archive.testzip()
                 if bad_entry:
@@ -239,6 +256,11 @@ def audit_resource_apk(path: Path) -> dict[str, Any]:
             manifest_info = info_by_name.get("AndroidManifest.xml")
             if manifest_info is None:
                 finding("ERROR", "manifest_missing", "AndroidManifest.xml missing.")
+            elif manifest_info.file_size > MAX_MANIFEST_BYTES:
+                finding("ERROR", "manifest_size_limit", "AndroidManifest.xml exceeds the parsing size limit.")
+            elif not expansion_safe:
+                finding("WARN", "manifest_parse_skipped_expansion_limit",
+                        "Manifest parsing skipped because archive expansion is outside limits.")
             else:
                 meta = manifest_metadata(archive.read(manifest_info))
                 result["metadata"] = meta
@@ -266,12 +288,16 @@ def audit_resource_apk(path: Path) -> dict[str, Any]:
                         "resources.arsc absent from a resource configuration split.")
 
             stamp_info = info_by_name.get("stamp-cert-sha256")
-            stamp = archive.read(stamp_info) if stamp_info is not None else b""
-            if len(stamp) == 32:
-                result["metadata"]["stamp_cert_sha256"] = stamp.hex()
-            else:
+            if stamp_info is None:
+                finding("WARN", "stamp_fingerprint_unavailable", "stamp-cert-sha256 is missing.")
+            elif stamp_info.file_size != 32:
                 finding("WARN", "stamp_fingerprint_unavailable",
-                        "stamp-cert-sha256 missing or not 32 bytes.")
+                        "stamp-cert-sha256 is not exactly 32 bytes; payload was not read.")
+            elif not expansion_safe:
+                finding("WARN", "stamp_read_skipped_expansion_limit",
+                        "Stamp payload read skipped because archive expansion is outside limits.")
+            else:
+                result["metadata"]["stamp_cert_sha256"] = archive.read(stamp_info).hex()
 
             present, block_size = _signing_block(raw, archive.start_dir)
             result["metadata"]["signing_block_present"] = present
@@ -292,7 +318,9 @@ def audit_resource_apk(path: Path) -> dict[str, Any]:
 
 def audit_batch(paths: list[Path]) -> dict[str, Any]:
     normalized_paths = [Path(path) for path in paths]
-    if not normalized_paths:
+    if not normalized_paths or len(normalized_paths) > MAX_BATCH_APKS:
+        reason = "empty_apk_batch" if not normalized_paths else "apk_batch_limit"
+        message = "At least one APK path is required." if not normalized_paths else f"APK batch exceeds the {MAX_BATCH_APKS}-file limit."
         return {
             "schema_version": 1,
             "summary": {
@@ -302,8 +330,8 @@ def audit_batch(paths: list[Path]) -> dict[str, Any]:
                 "batch_status": "INCOMPLETE",
             },
             "group_findings": [{
-                "level": "ERROR", "code": "empty_apk_batch",
-                "message": "At least one APK path is required for a batch audit.",
+                "level": "ERROR", "code": reason,
+                "message": message,
             }],
             "files": [],
         }
