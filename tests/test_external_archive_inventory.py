@@ -80,8 +80,79 @@ class ArchiveInventoryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = self.make_zip(directory, {"a": b"x" * 80, "b": b"y" * 80})
             records = inspect_archive(path, max_total_bytes=100)
-        self.assertEqual(sum(r.status == "REJECTED" for r in records), 1)
-        self.assertIn("archive_total_size_limit_exceeded", records[-1].reasons)
+        self.assertEqual(sum(r.status == "REJECTED" for r in records), 2)
+        self.assertTrue(all("archive_total_size_limit_exceeded" in r.reasons for r in records))
+
+
+    def test_archive_source_symlink_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            archive = self.make_zip(directory, {"safe.txt": b"safe"})
+            link = Path(directory) / "linked.zip"
+            link.symlink_to(archive)
+            with self.assertRaises(ValueError):
+                inspect_archive(str(link))
+
+    def test_archive_parent_symlink_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            actual = root / "actual"
+            actual.mkdir()
+            archive = self.make_zip(str(actual), {"safe.txt": b"safe"})
+            linked = root / "linked"
+            linked.symlink_to(actual, target_is_directory=True)
+            with self.assertRaises(ValueError):
+                inspect_archive(str(linked / Path(archive).name))
+
+    def test_zip_symlink_member_is_rejected_without_hashing_target(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "symlink.zip"
+            with zipfile.ZipFile(path, "w") as archive:
+                info = zipfile.ZipInfo("link")
+                info.create_system = 3
+                info.external_attr = (stat.S_IFLNK | 0o777) << 16
+                archive.writestr(info, "target.txt")
+            records = inspect_archive(str(path))
+        self.assertEqual(records[0].kind, "symlink")
+        self.assertEqual(records[0].status, "REJECTED")
+        self.assertIn("symlink_not_followed", records[0].reasons)
+
+    def test_file_ancestor_conflict_rejects_both_entries(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.make_zip(directory, {"node": b"file", "node/child.txt": b"child"})
+            records = inspect_archive(path)
+        self.assertTrue(all(record.status == "REJECTED" for record in records))
+        self.assertTrue(any("regular_file_conflicts_with_child_path" in r.reasons for r in records))
+        self.assertTrue(any("path_nested_under_regular_file" in r.reasons for r in records))
+
+    def test_child_before_file_ancestor_is_also_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.make_zip(directory, {"node/child.txt": b"child", "node": b"file"})
+            records = inspect_archive(path)
+        self.assertTrue(all(record.status == "REJECTED" for record in records))
+
+    def test_unicode_normalization_collision_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.make_zip(directory, {"caf\u00e9.txt": b"a", "cafe\u0301.txt": b"b"})
+            records = inspect_archive(path)
+        self.assertTrue(any("duplicate_or_casefold_collision" in r.reasons for r in records))
+
+    def test_directory_entry_with_payload_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "bad-dir.zip"
+            with zipfile.ZipFile(path, "w") as archive:
+                archive.writestr("folder/", b"not-empty")
+            records = inspect_archive(str(path))
+        self.assertEqual(records[0].status, "REJECTED")
+        self.assertIn("directory_entry_contains_payload", records[0].reasons)
+
+    def test_resource_limits_reject_boolean_integer_values(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.make_zip(directory, {"ok.txt": b"ok"})
+            with self.assertRaises(ValueError):
+                inspect_archive(path, max_files=True)
+            with self.assertRaises(ValueError):
+                inspect_archive(path, max_total_bytes=True)
+
 
     def test_build_report_keeps_archive_level_results(self):
         with tempfile.TemporaryDirectory() as directory:
