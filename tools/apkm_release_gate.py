@@ -16,8 +16,10 @@ from typing import Any
 
 try:
     from .apkm_audit import audit_batch, render_markdown
+    from .apk_stamp_sidecars import write_report, write_report_text
 except ImportError:
     from apkm_audit import audit_batch, render_markdown
+    from apk_stamp_sidecars import write_report, write_report_text
 
 REQUIRED_SUMMARY_FIELDS = {
     "file_count", "files_pass", "files_warn", "files_error", "batch_status"
@@ -76,14 +78,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--markdown", dest="markdown_path", type=Path, help="Write Markdown audit report")
     args = parser.parse_args(argv)
     report = audit_batch(args.apks)
-    payload = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
+    payload = json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
 
-    if args.json_path:
-        args.json_path.parent.mkdir(parents=True, exist_ok=True)
-        args.json_path.write_text(payload, encoding="utf-8")
-    if args.markdown_path:
-        args.markdown_path.parent.mkdir(parents=True, exist_ok=True)
-        args.markdown_path.write_text(render_markdown(report), encoding="utf-8")
+    try:
+        if args.json_path:
+            write_report(args.json_path, report)
+        if args.markdown_path:
+            write_report_text(args.markdown_path, render_markdown(report))
+    except (OSError, ValueError) as exc:
+        parser.exit(2, f"REPORT WRITE ERROR: {exc}\n")
     if not args.json_path and not args.markdown_path:
         print(payload, end="")
     return release_exit_code(report)
