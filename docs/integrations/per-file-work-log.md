@@ -295,3 +295,13 @@ Important limit: this validates sidecar format and consistency only. It does not
 - Expanded the canonical inventory and checkout-bound expected count from 30 to 36. Added explicit language, density and ABI split classifications to the machine-readable index.
 - The original binary payloads were preserved byte-for-byte. The six names were missing from the prior index and are now included.
 - Full checkout-bound execution remains pending; no PASS is claimed for a test not run against the repository checkout.
+
+
+### APK sidecar inventory validator hardening — 2026-12-26
+
+- Added a production index validator to `tools/apk_stamp_sidecars.py`; it reads the JSON index through a pinned no-follow directory descriptor and rejects duplicate JSON keys, non-standard numeric constants, malformed schemas, boolean-as-integer counts, incomplete/overlapping batches, invalid split-dimension partitions and unsupported signature-verification claims.
+- The validator verifies the exact on-disk sidecar name set, each 32-byte payload, embedded digest and payload SHA-256, then confirms byte identity across the complete inventory.
+- The CLI now supports `--index-dir` to validate an indexed inventory as one operation; the default indexed count is 36 and may be overridden explicitly.
+- Hardened report output uses an exclusive temporary file, private mode 0600, fsync and atomic replacement through a no-follow directory descriptor. Sidecar files themselves remain immutable.
+- Added regression coverage for boolean counts, a single path passed instead of a path collection, symlinked parent directories and symlink-safe report replacement. The checkout-bound production validator test is committed; remote checkout execution remains pending.
+- Independent local staging mirror for the hardened sidecar implementation: 29/29 focused tests PASS, `compileall` PASS, and indexed CLI validation PASS. These are staging results, not a local clone execution of the current GitHub checkout.
