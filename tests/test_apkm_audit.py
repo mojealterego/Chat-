@@ -10,6 +10,7 @@ from tools.apkm_audit import (
     _decode_length16,
     _parse_elf,
     audit_apk,
+    audit_batch,
     parse_binary_manifest,
 )
 
@@ -117,6 +118,67 @@ class ApkContainerTests(unittest.TestCase):
             self.assertIn("unsafe_zip_path", {finding.code for finding in result.findings})
             self.assertEqual(result.status, "ERROR")
 
+
+
+    def _valid_apk(self, path: Path, *, split: str = "config.test") -> None:
+        with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_STORED) as archive:
+            archive.writestr("AndroidManifest.xml", _make_manifest())
+            archive.writestr("resources.arsc", b"resource-table")
+            archive.writestr("stamp-cert-sha256", bytes(range(32)))
+
+    def test_rejects_symlink_source_apk(self):
+        with TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            target = root / "target.apk"
+            self._valid_apk(target)
+            link = root / "split_config.test.apk"
+            link.symlink_to(target)
+            result = audit_apk(link)
+            self.assertEqual(result.status, "ERROR")
+            self.assertIn("apk_open_failed", {finding.code for finding in result.findings})
+
+    def test_rejects_symlink_parent_directory(self):
+        with TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            actual = root / "actual"
+            actual.mkdir()
+            apk = actual / "split_config.test.apk"
+            self._valid_apk(apk)
+            link = root / "linked"
+            link.symlink_to(actual, target_is_directory=True)
+            result = audit_apk(link / apk.name)
+            self.assertEqual(result.status, "ERROR")
+            self.assertIn("apk_open_failed", {finding.code for finding in result.findings})
+
+    def test_rejects_symlink_member_inside_zip(self):
+        import stat
+        with TemporaryDirectory() as temp_dir:
+            apk = Path(temp_dir) / "split_config.test.apk"
+            with zipfile.ZipFile(apk, "w", compression=zipfile.ZIP_STORED) as archive:
+                archive.writestr("AndroidManifest.xml", _make_manifest())
+                link = zipfile.ZipInfo("lib/x86/libbad.so")
+                link.create_system = 3
+                link.external_attr = (stat.S_IFLNK | 0o777) << 16
+                archive.writestr(link, "../outside")
+            result = audit_apk(apk)
+            self.assertIn("zip_symlink_entry", {finding.code for finding in result.findings})
+            self.assertEqual(result.status, "ERROR")
+
+    def test_empty_batch_is_incomplete_not_pass(self):
+        report = audit_batch([])
+        self.assertEqual(report["summary"]["batch_status"], "INCOMPLETE")
+        self.assertEqual(report["group_findings"][0]["code"], "empty_apk_batch")
+
+    def test_duplicate_manifest_split_identity_is_rejected(self):
+        with TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            first, second = root / "first.apk", root / "second.apk"
+            self._valid_apk(first)
+            self._valid_apk(second)
+            report = audit_batch([first, second])
+            self.assertEqual(report["summary"]["batch_status"], "INCOMPLETE")
+            self.assertIn("duplicate_split_identity",
+                          {finding["code"] for finding in report["group_findings"]})
 
 if __name__ == "__main__":
     unittest.main()
