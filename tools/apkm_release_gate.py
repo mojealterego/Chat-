@@ -62,7 +62,9 @@ def release_exit_code(report: dict[str, Any]) -> int:
         status = item.get("status")
         filename = item.get("filename")
         item_findings = item.get("findings")
-        if status not in calculated or not isinstance(filename, str) or not filename:
+        if not isinstance(status, str) or status not in calculated:
+            return 2
+        if not isinstance(filename, str) or not filename:
             return 2
         folded = filename.casefold()
         if folded in seen_names:
@@ -96,7 +98,9 @@ def release_exit_code(report: dict[str, Any]) -> int:
         level = finding.get("level")
         code = finding.get("code")
         message = finding.get("message")
-        if level not in VALID_FINDING_LEVELS or not isinstance(code, str) or not isinstance(message, str):
+        if not isinstance(level, str) or level not in VALID_FINDING_LEVELS:
+            return 2
+        if not isinstance(code, str) or not isinstance(message, str):
             return 2
         group_levels.append(level)
 
