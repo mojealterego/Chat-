@@ -328,8 +328,12 @@ def _manifest_summary(data: bytes) -> dict[str, Any]:
         grouped.setdefault(name, []).append(attrs)
     if len(grouped.get("manifest", [])) != 1:
         raise AuditError("AndroidManifest.xml must contain exactly one manifest root element")
+    if len(grouped.get("application", [])) != 1:
+        raise AuditError("AndroidManifest.xml must contain exactly one application element")
+    if len(grouped.get("uses-sdk", [])) > 1:
+        raise AuditError("AndroidManifest.xml contains duplicate uses-sdk elements")
     root = grouped["manifest"][0]
-    sdk, app = (grouped.get("uses-sdk") or [{}])[0], (grouped.get("application") or [{}])[0]
+    sdk, app = (grouped.get("uses-sdk") or [{}])[0], grouped["application"][0]
     return {"package": root.get("package"), "split": root.get("split"),
             "split_types": root.get("splitTypes"), "version_code": root.get("versionCode"),
             "min_sdk": sdk.get("minSdkVersion"), "has_code": app.get("hasCode")}
@@ -438,9 +442,22 @@ def audit_apk(path: Path) -> ApkResult:
                 meta = _manifest_summary(archive.read(manifest_info))
                 result.package, result.split, result.split_types = meta["package"], meta["split"], meta["split_types"]
                 result.version_code, result.min_sdk, result.has_code = meta["version_code"], meta["min_sdk"], meta["has_code"]
-                if not result.package or not result.split:
-                    result.add("ERROR", "split_manifest_incomplete", "Manifest lacks package or split identity")
+                if path.name == "base.apk":
+                    if result.split:
+                        result.add("ERROR", "base_manifest_has_split_id",
+                                   "base.apk must not declare a split identity")
+                    else:
+                        result.split = "base"
+                if not result.package or result.version_code is None:
+                    result.add("ERROR", "manifest_identity_incomplete",
+                               "Manifest lacks package or versionCode")
+                if path.name != "base.apk" and not result.split:
+                    result.add("ERROR", "split_manifest_incomplete",
+                               "Non-base APK manifest lacks split identity")
             result.resources_arsc_present = "resources.arsc" in info_by_name
+            if "resources.arsc" in duplicate_names or "resources.arsc" in unsafe_entries:
+                result.add("ERROR", "resource_table_ambiguous",
+                           "resources.arsc has duplicate or unsafe ZIP entries")
 
             stamp_info = info_by_name.get("stamp-cert-sha256")
             if stamp_info is None:
@@ -483,7 +500,7 @@ def audit_apk(path: Path) -> ApkResult:
                     result.add("ERROR", "elf_invalid", str(exc))
             if result.has_code is False and any(name.endswith(".dex") for name in names):
                 result.add("WARN", "dex_in_code_free_split", "hasCode=false split contains DEX")
-            if result.split:
+            if result.split and path.name.startswith("split_config."):
                 suffix = path.stem.removeprefix("split_config.")
                 expected_split = f"config.{suffix}"
                 if result.split != expected_split:
@@ -515,8 +532,7 @@ def audit_batch(paths: list[Path]) -> dict[str, Any]:
                 "native_abi_library_sets_match": None,
                 "batch_status": "INCOMPLETE",
             },
-            "group_findings": [asdict(Finding("ERROR", "empty_apk_batch",
-                                               "At least one APK path is required for a batch audit."))],
+            "group_findings": [asdict(Finding("ERROR", reason, message))],
             "files": [],
         }
     results = [audit_apk(path) for path in normalized_paths]
@@ -637,7 +653,16 @@ def main(argv: list[str] | None = None) -> int:
         write_report_text(args.markdown_path, render_markdown(report))
     if not args.json_path and not args.markdown_path:
         print(payload, end="")
-    return 1 if report["summary"]["files_error"] else 0
+    summary = report["summary"]
+    if summary["files_error"] > 0:
+        return 2
+    if summary["batch_status"] == "INCOMPLETE":
+        return 3
+    if summary["batch_status"] == "REVIEW" or summary["files_warn"] > 0:
+        return 1
+    if summary["batch_status"] == "PASS":
+        return 0
+    return 2
 
 
 if __name__ == "__main__":
