@@ -10,7 +10,13 @@ class ReleaseExitCodeTests(unittest.TestCase):
             status = "INCOMPLETE" if "ERROR" in group_levels else (
                 "REVIEW" if files_warn or "WARN" in group_levels else "PASS"
             )
+        file_statuses = (
+            ["ERROR"] * files_error
+            + ["WARN"] * files_warn
+            + ["PASS"] * file_pass
+        )
         return {
+            "schema_version": 1,
             "summary": {
                 "file_count": 4,
                 "files_pass": file_pass,
@@ -21,6 +27,17 @@ class ReleaseExitCodeTests(unittest.TestCase):
             "group_findings": [
                 {"level": level, "code": "fixture", "message": "fixture"}
                 for level in group_levels
+            ],
+            "files": [
+                {
+                    "filename": f"split-{index}.apk",
+                    "status": file_status,
+                    "findings": (
+                        [{"level": file_status, "code": "fixture", "message": "fixture"}]
+                        if file_status in {"WARN", "ERROR"} else []
+                    ),
+                }
+                for index, file_status in enumerate(file_statuses)
             ],
         }
 
@@ -64,6 +81,28 @@ class ReleaseExitCodeTests(unittest.TestCase):
         report["group_findings"] = [{"level": []}]
         self.assertEqual(release_exit_code(report), 2)
 
+
+
+    def test_summary_cannot_claim_pass_when_per_file_records_disagree(self):
+        report = self.report()
+        report["files"][0]["status"] = "ERROR"
+        report["files"][0]["findings"] = [{"level": "ERROR", "code": "bad", "message": "bad"}]
+        self.assertEqual(release_exit_code(report), 2)
+
+    def test_file_record_count_must_match_summary(self):
+        report = self.report()
+        report["files"].pop()
+        self.assertEqual(release_exit_code(report), 2)
+
+    def test_file_findings_must_match_each_file_status(self):
+        report = self.report()
+        report["files"][0]["findings"] = [{"level": "ERROR", "code": "bad", "message": "bad"}]
+        self.assertEqual(release_exit_code(report), 2)
+
+    def test_duplicate_filenames_in_report_are_rejected(self):
+        report = self.report()
+        report["files"][1]["filename"] = report["files"][0]["filename"].upper()
+        self.assertEqual(release_exit_code(report), 2)
 
 if __name__ == "__main__":
     unittest.main()
