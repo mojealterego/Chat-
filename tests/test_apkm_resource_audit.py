@@ -1,6 +1,7 @@
 import struct
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 from pathlib import Path
 
@@ -95,6 +96,33 @@ class ResourceApkTests(unittest.TestCase):
             self.assertEqual(report["summary"]["batch_status"], "INCOMPLETE")
             self.assertEqual(report["group_findings"][0]["code"], "base_apk_missing")
 
+
+
+
+    def test_preflight_skips_manifest_and_image_decoding_over_expansion_budget(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            apk = Path(temp_dir) / "split_config.pl.apk"
+            with zipfile.ZipFile(apk, "w", compression=zipfile.ZIP_STORED) as archive:
+                archive.writestr("AndroidManifest.xml", _manifest())
+                archive.writestr("resources.arsc", b"resource-table-payload")
+                archive.writestr("res/drawable/example.png", b"not-decoded-image")
+                archive.writestr("stamp-cert-sha256", bytes(range(32)))
+            with patch("tools.apkm_resource_audit.MAX_TOTAL_BYTES", 1):
+                result = audit_resource_apk(apk)
+            codes = {item["code"] for item in result["findings"]}
+            self.assertEqual(result["status"], "ERROR")
+            self.assertIn("archive_expansion_limit", codes)
+            self.assertIn("manifest_parse_skipped_expansion_limit", codes)
+            self.assertIn("image_decode_skipped_expansion_limit", codes)
+            self.assertEqual(result["images"], [])
+            self.assertEqual(result["zip"]["crc"], "not_checked_expansion_limit")
+
+    def test_rejects_apk_batch_over_configured_limit(self):
+        from tools.apkm_resource_audit import MAX_BATCH_APKS
+        report = audit_batch([Path(f"missing-{index}.apk") for index in range(MAX_BATCH_APKS + 1)])
+        self.assertEqual(report["summary"]["batch_status"], "INCOMPLETE")
+        self.assertEqual(report["group_findings"][0]["code"], "apk_batch_limit")
+        self.assertEqual(report["files"], [])
 
 
     def _valid_apk(self, path: Path):
