@@ -101,3 +101,12 @@ Testy `HuggingFaceApiTest.kt` (10 przypadków) są zapisane, ale **NOT RUN** —
 - Indeks: 30 nazw, trzy partie po 10, distinct_payload_values = 1.
 - Lokalne testy staging: **9/9 PASS**. Test checkout-bound nadal wymaga uruchomienia z pełnym lokalnym checkoutem.
 - APKM manifest audit pozostaje bez zmian: **39/40** payloadów, brak base.apk. Sidecary nie są payloadami manifestu i nie potwierdzają podpisu APK.
+
+
+## Przyjęcie czwartej partii APK sidecarów — 2026-12-26
+
+- Dodano sześć brakujących nazw widocznych w strukturze APK: `ar`, `arm64_v8a`, `armeabi_v7a`, `de`, `en`, `es`.
+- Każdy nowy plik: 32 bajty, zgodny bajtowo ze wspólnym payloadem sidecarów.
+- Kanoniczny indeks i oczekiwana liczba testu zwiększone z 30 do 36.
+- Indeks rozróżnia teraz splity językowe (25), gęstości ekranu (7) i ABI (4).
+- Test checkout-bound nadal NOT RUN; nie przypisano mu wyniku PASS.

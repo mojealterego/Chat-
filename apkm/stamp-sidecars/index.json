@@ -2,13 +2,19 @@
   "schema_version": 1,
   "artifact_type": "APK split stamp-certificate SHA-256 sidecars",
   "directory": "apkm/stamp-sidecars/",
-  "sidecar_count": 30,
+  "sidecar_count": 36,
   "sidecar_size_bytes": 32,
   "certificate_digest_hex": "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d",
   "sidecar_payload_sha256": "1d9c2a02a93816ff5c7ae64f9aad02c23de49dc514620db1a7ad624d2a83679c",
   "all_sidecar_payloads_byte_identical": true,
   "distinct_payload_values": 1,
   "files": [
+    "split_config.ar-stamp-cert-sha256",
+    "split_config.arm64_v8a-stamp-cert-sha256",
+    "split_config.armeabi_v7a-stamp-cert-sha256",
+    "split_config.de-stamp-cert-sha256",
+    "split_config.en-stamp-cert-sha256",
+    "split_config.es-stamp-cert-sha256",
     "split_config.et-stamp-cert-sha256",
     "split_config.fi-stamp-cert-sha256",
     "split_config.fr-stamp-cert-sha256",
@@ -16,8 +22,8 @@
     "split_config.hi-stamp-cert-sha256",
     "split_config.hu-stamp-cert-sha256",
     "split_config.in-stamp-cert-sha256",
-    "split_config.iw-stamp-cert-sha256",
     "split_config.it-stamp-cert-sha256",
+    "split_config.iw-stamp-cert-sha256",
     "split_config.ja-stamp-cert-sha256",
     "split_config.ko-stamp-cert-sha256",
     "split_config.ldpi-stamp-cert-sha256",
@@ -88,13 +94,69 @@
         "split_config.iw-stamp-cert-sha256",
         "split_config.ja-stamp-cert-sha256"
       ]
+    },
+    {
+      "source": "2026-12-26 upload batch",
+      "file_count": 6,
+      "files": [
+        "split_config.ar-stamp-cert-sha256",
+        "split_config.arm64_v8a-stamp-cert-sha256",
+        "split_config.armeabi_v7a-stamp-cert-sha256",
+        "split_config.de-stamp-cert-sha256",
+        "split_config.en-stamp-cert-sha256",
+        "split_config.es-stamp-cert-sha256"
+      ]
     }
   ],
   "verification": {
     "sidecar_format_and_cross_split_consistency": true,
-    "expected_count": 30,
+    "expected_count": 36,
     "apk_signature_verified": false,
     "signer_identity_verified": false
   },
-  "scope_note": "These files are supplemental artifacts. They are not entries in the APKM MANIFEST.MF payload list and do not establish APK signature validity or signer identity."
+  "scope_note": "These 36 supplemental sidecars cover the observed language, density and ABI split directories. They are not entries in the APKM MANIFEST.MF payload list and do not establish APK signature validity or signer identity.",
+  "split_dimensions": {
+    "language_splits": [
+      "split_config.ar-stamp-cert-sha256",
+      "split_config.de-stamp-cert-sha256",
+      "split_config.en-stamp-cert-sha256",
+      "split_config.es-stamp-cert-sha256",
+      "split_config.et-stamp-cert-sha256",
+      "split_config.fi-stamp-cert-sha256",
+      "split_config.fr-stamp-cert-sha256",
+      "split_config.hi-stamp-cert-sha256",
+      "split_config.hu-stamp-cert-sha256",
+      "split_config.in-stamp-cert-sha256",
+      "split_config.iw-stamp-cert-sha256",
+      "split_config.it-stamp-cert-sha256",
+      "split_config.ja-stamp-cert-sha256",
+      "split_config.ko-stamp-cert-sha256",
+      "split_config.ms-stamp-cert-sha256",
+      "split_config.nl-stamp-cert-sha256",
+      "split_config.pl-stamp-cert-sha256",
+      "split_config.pt-stamp-cert-sha256",
+      "split_config.ru-stamp-cert-sha256",
+      "split_config.sv-stamp-cert-sha256",
+      "split_config.th-stamp-cert-sha256",
+      "split_config.tr-stamp-cert-sha256",
+      "split_config.uk-stamp-cert-sha256",
+      "split_config.vi-stamp-cert-sha256",
+      "split_config.zh-stamp-cert-sha256"
+    ],
+    "density_splits": [
+      "split_config.hdpi-stamp-cert-sha256",
+      "split_config.ldpi-stamp-cert-sha256",
+      "split_config.mdpi-stamp-cert-sha256",
+      "split_config.tvdpi-stamp-cert-sha256",
+      "split_config.xhdpi-stamp-cert-sha256",
+      "split_config.xxhdpi-stamp-cert-sha256",
+      "split_config.xxxhdpi-stamp-cert-sha256"
+    ],
+    "abi_splits": [
+      "split_config.arm64_v8a-stamp-cert-sha256",
+      "split_config.armeabi_v7a-stamp-cert-sha256",
+      "split_config.x86-stamp-cert-sha256",
+      "split_config.x86_64-stamp-cert-sha256"
+    ]
+  }
 }

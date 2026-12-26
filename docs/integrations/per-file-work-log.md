@@ -286,3 +286,12 @@ Important limit: this validates sidecar format and consistency only. It does not
 - Ran nine staging regression cases against the same validation contract: exact 30-file inventory, altered payload, unexpected file, missing indexed file, symlink sidecar, symlink directory, case-insensitive duplicate name, boolean sidecar count and boolean expected count.
 - Result: **9/9 PASS**. This was a staging mirror test; it was not a test run against a local clone of the committed repository.
 - The committed tests/test_apk_stamp_sidecar_index.py now contains the same nine regression cases. Its checkout-bound test remains pending a local clone run.
+
+
+### APK stamp-certificate sidecars — fourth upload batch — 2026-12-26
+
+- Read and hashed all six new uploaded files: `ar`, `arm64_v8a`, `armeabi_v7a`, `de`, `en`, `es`.
+- All six are exactly 32 bytes and byte-identical to the existing 30 sidecars; payload SHA-256 remains `1d9c2a02a93816ff5c7ae64f9aad02c23de49dc514620db1a7ad624d2a83679c`.
+- Expanded the canonical inventory and checkout-bound expected count from 30 to 36. Added explicit language, density and ABI split classifications to the machine-readable index.
+- The original binary payloads were preserved byte-for-byte. The six names were missing from the prior index and are now included.
+- Full checkout-bound execution remains pending; no PASS is claimed for a test not run against the repository checkout.
