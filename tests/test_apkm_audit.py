@@ -9,6 +9,7 @@ from tools.apkm_audit import (
     _decode_length8,
     _decode_length16,
     _parse_elf,
+    _manifest_summary,
     audit_apk,
     audit_batch,
     parse_binary_manifest,
@@ -74,6 +75,42 @@ class BinaryManifestTests(unittest.TestCase):
         self.assertEqual(_decode_length8(bytes([0x81, 0x02]), 0), (258, 2))
         self.assertEqual(_decode_length16(struct.pack("<H", 12), 0), (12, 2))
         self.assertEqual(_decode_length16(struct.pack("<HH", 0x8002, 7), 0), (131079, 4))
+
+
+
+    def test_rejects_declared_document_size_with_trailing_bytes(self):
+        manifest = _make_manifest() + b"x"
+        with self.assertRaises(AuditError):
+            parse_binary_manifest(manifest)
+
+    def test_rejects_duplicate_attribute_names(self):
+        manifest = bytearray(_make_manifest())
+        string_pool_size = struct.unpack_from("<I", manifest, 12)[0]
+        element_offset = 8 + string_pool_size
+        attribute_base = element_offset + 16 + 20
+        first_name = struct.unpack_from("<I", manifest, attribute_base + 4)[0]
+        struct.pack_into("<I", manifest, attribute_base + 20 + 4, first_name)
+        with self.assertRaises(AuditError):
+            parse_binary_manifest(bytes(manifest))
+
+    def test_rejects_nonterminated_utf8_string_pool_item(self):
+        manifest = bytearray(_make_manifest())
+        string_count = struct.unpack_from("<I", manifest, 16)[0]
+        strings_start = struct.unpack_from("<I", manifest, 28)[0]
+        last_relative = struct.unpack_from("<I", manifest, 36 + (string_count - 1) * 4)[0]
+        position = 8 + strings_start + last_relative
+        first_length = manifest[position]
+        second_length = manifest[position + 1]
+        terminator = position + 2 + second_length
+        self.assertEqual(first_length, second_length)
+        manifest[terminator] = 0x7F
+        with self.assertRaises(AuditError):
+            parse_binary_manifest(bytes(manifest))
+
+    def test_rejects_non_unique_manifest_root(self):
+        manifest = _make_manifest()
+        with self.assertRaises(AuditError):
+            _manifest_summary(manifest + manifest[8:])
 
 
 class NativeLibraryTests(unittest.TestCase):
