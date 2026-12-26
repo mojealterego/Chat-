@@ -87,8 +87,8 @@ def manifest_metadata(data: bytes) -> dict[str, Any]:
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for tag, attrs in parse_binary_manifest(data):
         grouped[tag].append(attrs)
-    if not grouped.get("manifest"):
-        raise AuditError("manifest root element missing")
+    if len(grouped.get("manifest", [])) != 1:
+        raise AuditError("AndroidManifest.xml must contain exactly one manifest root element")
     root = grouped["manifest"][0]
     sdk = (grouped.get("uses-sdk") or [{}])[0]
     app = (grouped.get("application") or [{}])[0]
