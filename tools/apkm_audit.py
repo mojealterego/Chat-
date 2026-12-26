@@ -403,10 +403,10 @@ def audit_apk(path: Path) -> ApkResult:
                     result.add("ERROR", "zip_symlink_entry",
                                f"Symbolic-link ZIP entry is not accepted: {name}")
                 if info.flag_bits & 1:
+                    unsafe_entries.add(name)
                     result.add("ERROR", "encrypted_entry", f"Encrypted ZIP entry: {name}")
                 if info.file_size < 0 or info.compress_size < 0 or info.file_size > MAX_ENTRY_BYTES:
                     result.add("ERROR", "entry_too_large", f"Entry size invalid or too large: {name}")
-                total += max(0, info.file_size)
                 if info.compress_size == 0 and info.file_size:
                     result.add("ERROR", "invalid_compression_size", f"Invalid compressed size: {name}")
                 elif info.compress_size > 0 and info.file_size / info.compress_size > MAX_COMPRESSION_RATIO:
@@ -443,14 +443,20 @@ def audit_apk(path: Path) -> ApkResult:
             result.resources_arsc_present = "resources.arsc" in info_by_name
 
             stamp_info = info_by_name.get("stamp-cert-sha256")
-            stamp = archive.read(stamp_info) if stamp_info is not None else None
-            if stamp is None:
+            if stamp_info is None:
                 result.add("WARN", "cert_stamp_missing", "stamp-cert-sha256 is absent")
-            elif len(stamp) != 32:
+            elif "stamp-cert-sha256" in duplicate_names:
+                result.add("ERROR", "cert_stamp_duplicate", "Duplicate stamp-cert-sha256 entries are ambiguous")
+            elif "stamp-cert-sha256" in unsafe_entries:
+                result.add("ERROR", "cert_stamp_unsafe", "stamp-cert-sha256 is unsafe, encrypted or a symlink")
+            elif stamp_info.file_size != 32:
                 result.add("ERROR", "cert_stamp_invalid_length",
-                           f"Certificate stamp length is {len(stamp)}, expected 32")
+                           f"Certificate stamp length is {stamp_info.file_size}, expected 32")
+            elif not expansion_safe:
+                result.add("WARN", "cert_stamp_skipped_expansion_limit",
+                           "Certificate stamp read skipped because archive entry limits failed")
             else:
-                result.cert_stamp_sha256 = stamp.hex()
+                result.cert_stamp_sha256 = archive.read(stamp_info).hex()
 
             native_infos = [
                 info for info in infos
