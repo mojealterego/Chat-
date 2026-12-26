@@ -723,6 +723,12 @@ def audit_batch(paths: list[Path]) -> dict[str, Any]:
                 "certificate_stamp_sha256": [], "split_names": [], "native_abis": [],
                 "x86_x86_64_library_sets_match": None,
                 "native_abi_library_sets_match": None,
+                "native_hardening": {
+                    "libraries_inspected": 0, "gnu_relro_enabled": 0,
+                    "non_executable_stack": 0, "bind_now_enabled": 0,
+                    "writable_executable_segments": 0, "text_relocations": 0,
+                    "soname_present": 0, "libraries_with_rpath_or_runpath": 0,
+                },
                 "batch_status": "INCOMPLETE",
             },
             "group_findings": [asdict(Finding("ERROR", reason, message))],
@@ -815,6 +821,12 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"- Native ABI(s): {_safe_markdown(', '.join(s['native_abis']) or 'none')}",
         f"- x86/x86_64 library filename sets match: **{s['x86_x86_64_library_sets_match']}**",
         f"- Native library filename sets match across supplied ABIs: **{s['native_abi_library_sets_match']}**",
+        f"- ELF hardening: **{s['native_hardening']['libraries_inspected']}** inspected; "
+        f"RELRO {s['native_hardening']['gnu_relro_enabled']}, "
+        f"NX stack {s['native_hardening']['non_executable_stack']}, "
+        f"BIND_NOW {s['native_hardening']['bind_now_enabled']}, "
+        f"W+X {s['native_hardening']['writable_executable_segments']}, "
+        f"TEXTREL {s['native_hardening']['text_relocations']}",
         f"- Batch status: **{s['batch_status']}**", "", "## Cross-file findings", "",
     ]
     for finding in report["group_findings"]:
@@ -831,6 +843,20 @@ def render_markdown(report: dict[str, Any]) -> str:
     for abi, entry in sorted(inventory.items()):
         names = ", ".join(sorted(set(entry["names"])))
         lines.append(f"| {abi} | {entry['class']}-bit | {len(set(entry['names']))} | {_safe_markdown(names)} |")
+    lines += [
+        "", "## ELF linker hardening", "",
+        "| ELF library | ABI | Class | SONAME | Needed | GNU_RELRO | NX stack | BIND_NOW | W+X | TEXTREL |",
+        "|---|---|---:|---|---|---|---|---|---|---|",
+    ]
+    for item in report["files"]:
+        for lib in item["native_libraries"]:
+            lines.append(
+                f"| {_safe_markdown(lib['path'])} | {_safe_markdown(lib['abi'])} | "
+                f"{lib['elf_class']} | {_safe_markdown(lib['soname'] or 'missing')} | "
+                f"{_safe_markdown(', '.join(lib['needed']))} | "
+                f"{lib['gnu_relro']} | {lib['non_executable_stack']} | {lib['bind_now']} | "
+                f"{lib['writable_executable_load_segment']} | {lib['text_relocations']} |"
+            )
     lines += ["", "## Integrity notes", ""]
     for item in report["files"]:
         for finding in item["findings"]:
