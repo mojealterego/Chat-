@@ -368,6 +368,19 @@ def audit(manifest_path: Path, sf_path: Path, rsa_path: Path,
     }
 
 
+def audit_exit_code(result: dict) -> int:
+    if not isinstance(result, dict):
+        return 2
+    status = result.get("status")
+    if status == "PASS":
+        return 0
+    if status == "METADATA_ONLY":
+        return 1
+    if status == "INCOMPLETE":
+        return 3
+    return 2
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
@@ -388,7 +401,7 @@ def main() -> int:
         except (OSError, StampCertificateError) as exc:
             parser.exit(2, f"META-INF REPORT ERROR: {exc}\n")
     print(rendered, end="")
-    return 0
+    return audit_exit_code(result)
 
 
 if __name__ == "__main__":
