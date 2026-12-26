@@ -14,6 +14,7 @@ import sys
 import unicodedata
 import unicodedata
 import zipfile
+import zlib
 from dataclasses import asdict, dataclass
 from typing import Iterable
 
@@ -101,13 +102,23 @@ def safe_member_name(name: str) -> tuple[bool, str]:
 
 
 def hash_member(archive: zipfile.ZipFile, info: zipfile.ZipInfo) -> str:
+    if info.file_size < 0:
+        raise ValueError(f"{info.filename}: negative declared uncompressed size")
     digest = hashlib.sha256()
+    actual_size = 0
     with archive.open(info, "r") as source:
         while True:
             chunk = source.read(CHUNK_SIZE)
             if not chunk:
                 break
+            actual_size += len(chunk)
+            if actual_size > info.file_size:
+                raise ValueError(f"{info.filename}: stream exceeds declared uncompressed size")
             digest.update(chunk)
+    if actual_size != info.file_size:
+        raise ValueError(
+            f"{info.filename}: stream size {actual_size} differs from declared size {info.file_size}"
+        )
     return digest.hexdigest()
 
 
@@ -212,10 +223,6 @@ def inspect_archive(
                         item["reasons"].append("archive_total_size_limit_exceeded")
 
             # Catch file-vs-child conflicts independently of archive entry order.
-            regular_paths = {
-                unicodedata.normalize("NFC", item["name"]).casefold()
-                for item in planned if item["kind"] == "file"
-            }
             for item in planned:
                 if item["kind"] != "file":
                     continue
@@ -255,7 +262,7 @@ def inspect_archive(
                     try:
                         digest = hash_member(archive, info)
                     except (RuntimeError, NotImplementedError, zipfile.BadZipFile,
-                            OSError, EOFError) as exc:
+                            OSError, EOFError, zlib.error, ValueError) as exc:
                         reasons.append(f"read_or_crc_error:{type(exc).__name__}")
 
                 records.append(MemberRecord(
