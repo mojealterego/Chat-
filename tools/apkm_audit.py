@@ -306,6 +306,7 @@ def audit_apk(path: Path) -> ApkResult:
                 result.add("ERROR", "duplicate_zip_entries", f"Duplicate ZIP paths: {duplicates[:5]}")
             info_by_name = {}
             unsafe_entries = set()
+            total = 0
             for info in infos:
                 name = info.filename
                 raw_parts = name.split("/")
@@ -329,15 +330,13 @@ def audit_apk(path: Path) -> ApkResult:
                     result.add("ERROR", "encrypted_entry", f"Encrypted ZIP entry: {name}")
                 if info.file_size < 0 or info.compress_size < 0 or info.file_size > MAX_ENTRY_BYTES:
                     result.add("ERROR", "entry_too_large", f"Entry size invalid or too large: {name}")
-                total = getattr(result, "_total_uncompressed", 0) + max(0, info.file_size)
-                setattr(result, "_total_uncompressed", total)
+                total += max(0, info.file_size)
                 if info.compress_size == 0 and info.file_size:
                     result.add("ERROR", "invalid_compression_size", f"Invalid compressed size: {name}")
                 elif info.compress_size > 0 and info.file_size / info.compress_size > MAX_COMPRESSION_RATIO:
                     result.add("WARN", "high_compression_ratio", f"High compression ratio: {name}")
                 info_by_name.setdefault(name, info)
 
-            total = getattr(result, "_total_uncompressed", 0)
             result.uncompressed_bytes = total
             expansion_safe = total <= MAX_TOTAL_UNCOMPRESSED and all(
                 info.file_size <= MAX_ENTRY_BYTES for info in infos
