@@ -249,27 +249,23 @@ def audit(manifest_path: Path, sf_path: Path, rsa_path: Path,
         rsa_snapshot.write_bytes(rsa_raw)
 
         verified = snapshot_dir / "verified.sf"
+        signer_path = snapshot_dir / "signer.pem"
         verify = _openssl(
             openssl, "cms", "-verify", "-inform", "DER", "-in", str(rsa_snapshot),
-            "-content", str(sf_snapshot), "-noverify", "-out", str(verified)
+            "-content", str(sf_snapshot), "-noverify", "-signer", str(signer_path),
+            "-out", str(verified)
         )
         if verify.returncode != 0 or not verified.is_file() or verified.read_bytes() != sf_raw:
             raise MetaInfAuditError("PKCS#7 signature verification failed: " + verify.stderr.strip())
+        if not signer_path.is_file() or signer_path.stat().st_size <= 0:
+            raise MetaInfAuditError("OpenSSL did not return the actual CMS signer certificate.")
 
-        certs = subprocess.run(
-            [openssl, "pkcs7", "-inform", "DER", "-in", str(rsa_snapshot), "-print_certs"],
-            capture_output=True, text=True, check=False
-        )
-        if certs.returncode != 0 or not certs.stdout.strip():
-            raise MetaInfAuditError("Unable to extract signer certificate")
-        cert_path = Path(temp_dir) / "signer.pem"
-        cert_path.write_text(certs.stdout, encoding="utf-8")
         cert = _openssl(
-            openssl, "x509", "-in", str(cert_path), "-noout", "-subject", "-issuer",
+            openssl, "x509", "-in", str(signer_path), "-noout", "-subject", "-issuer",
             "-serial", "-dates", "-fingerprint", "-sha256"
         )
         if cert.returncode != 0:
-            raise MetaInfAuditError("Unable to inspect signer certificate")
+            raise MetaInfAuditError("Unable to inspect the CMS signer certificate.")
 
     payload_root_fd = None
     if files_dir is not None:
