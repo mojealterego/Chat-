@@ -53,9 +53,11 @@ def _sections(raw: bytes) -> List[bytes]:
         raise MetaInfAuditError("Expected CRLF-framed JAR metadata ending with a blank line")
     if b"\n" in raw.replace(b"\r\n", b"") or b"\r" in raw.replace(b"\r\n", b""):
         raise MetaInfAuditError("Bare CR or LF found; signed metadata must retain CRLF bytes")
-    parts = [part for part in raw[:-4].split(b"\r\n\r\n") if part]
-    if not parts:
-        raise MetaInfAuditError("JAR metadata has no sections.")
+    parts = raw[:-4].split(b"\r\n\r\n")
+    if not parts or any(not part for part in parts):
+        raise MetaInfAuditError("JAR metadata contains an empty or ambiguous section.")
+    if any(len(line) > 72 for part in parts for line in part.split(b"\r\n")):
+        raise MetaInfAuditError("JAR metadata line exceeds the 72-byte specification limit.")
     return [part + b"\r\n\r\n" for part in parts]
 
 def _headers(section: bytes) -> Dict[str, str]:
@@ -177,8 +179,21 @@ def _hash_payload(path: Path) -> Tuple[str, str, int]:
     finally:
         os.close(parent_fd)
 
-def _openssl(openssl: str, *args: str) -> subprocess.CompletedProcess:
-    return subprocess.run([openssl, *args], capture_output=True, text=True, check=False)
+def _openssl(openssl: str, *args: str, timeout_seconds: int = 30) -> subprocess.CompletedProcess:
+    if type(timeout_seconds) is not int or timeout_seconds < 1 or timeout_seconds > 120:
+        raise MetaInfAuditError("OpenSSL timeout must be between 1 and 120 seconds.")
+    try:
+        return subprocess.run(
+            [openssl, *args],
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=timeout_seconds,
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise MetaInfAuditError(f"OpenSSL command exceeded {timeout_seconds}-second timeout.") from exc
+    except OSError as exc:
+        raise MetaInfAuditError(f"Cannot execute OpenSSL: {exc}") from exc
 
 
 def audit(manifest_path: Path, sf_path: Path, rsa_path: Path,
