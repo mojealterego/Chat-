@@ -165,9 +165,11 @@ def audit_resource_apk(path: Path) -> dict[str, Any]:
                         f"ZIP contains {len(infos)} entries; limit is {MAX_ZIP_ENTRIES}.")
                 return result
 
-            duplicates = sorted(name for name, count in Counter(names).items() if count > 1)
-            if duplicates:
-                finding("ERROR", "duplicate_zip_paths", f"Duplicate ZIP paths: {duplicates[:8]}")
+            duplicate_names = {name for name, count in Counter(names).items() if count > 1}
+            if duplicate_names:
+                finding("ERROR", "duplicate_zip_paths",
+                        f"Duplicate ZIP paths: {sorted(duplicate_names)[:8]}")
+            unsafe_names: set[str] = set()
             info_by_name = {}
             for entry in infos:
                 info_by_name.setdefault(entry.filename, entry)
@@ -205,17 +207,22 @@ def audit_resource_apk(path: Path) -> dict[str, Any]:
                     or member.is_absolute()
                 )
                 if unsafe:
+                    unsafe_names.add(name)
                     finding("ERROR", "unsafe_zip_path", f"Unsafe ZIP path: {name}")
                 unix_mode = (info.external_attr >> 16) & 0xFFFF
                 if stat.S_ISLNK(unix_mode):
+                    unsafe_names.add(name)
                     finding("ERROR", "zip_symlink_entry", f"Symbolic-link ZIP entry is not accepted: {name}")
                 if info.flag_bits & 0x1:
+                    unsafe_names.add(name)
                     finding("ERROR", "encrypted_entry", f"Encrypted ZIP entry: {name}")
                 entry_safe = (
                     not unsafe and not stat.S_ISLNK(unix_mode)
                     and not (info.flag_bits & 0x1)
                     and info.file_size >= 0 and info.compress_size >= 0
                     and info.file_size <= MAX_ENTRY_BYTES
+                    and (info.compress_size > 0 or info.file_size == 0)
+                    and name not in duplicate_names
                 )
                 if info.file_size < 0 or info.compress_size < 0 or info.file_size > MAX_ENTRY_BYTES:
                     finding("ERROR", "entry_size_limit", f"Entry size is invalid or exceeds limit: {name}")
@@ -256,6 +263,10 @@ def audit_resource_apk(path: Path) -> dict[str, Any]:
             manifest_info = info_by_name.get("AndroidManifest.xml")
             if manifest_info is None:
                 finding("ERROR", "manifest_missing", "AndroidManifest.xml missing.")
+            elif "AndroidManifest.xml" in duplicate_names:
+                finding("ERROR", "manifest_duplicate", "Duplicate AndroidManifest.xml entries make manifest identity ambiguous.")
+            elif "AndroidManifest.xml" in unsafe_names:
+                finding("ERROR", "manifest_entry_unsafe", "AndroidManifest.xml is not a safe, unencrypted regular ZIP entry.")
             elif manifest_info.file_size > MAX_MANIFEST_BYTES:
                 finding("ERROR", "manifest_size_limit", "AndroidManifest.xml exceeds the parsing size limit.")
             elif not expansion_safe:
@@ -277,7 +288,11 @@ def audit_resource_apk(path: Path) -> dict[str, Any]:
                                 f"Filename implies {expected_split}; manifest contains {meta.get('split')}.")
 
             table = info_by_name.get("resources.arsc")
-            if table is not None:
+            if table is not None and "resources.arsc" in duplicate_names:
+                finding("ERROR", "resource_table_duplicate", "Duplicate resources.arsc entries make resource table metadata ambiguous.")
+            elif table is not None and "resources.arsc" in unsafe_names:
+                finding("ERROR", "resource_table_unsafe", "resources.arsc is not a safe, unencrypted regular ZIP entry.")
+            elif table is not None:
                 result["resource_table"] = {
                     "size_bytes": table.file_size,
                     "compressed_bytes": table.compress_size,
@@ -290,6 +305,10 @@ def audit_resource_apk(path: Path) -> dict[str, Any]:
             stamp_info = info_by_name.get("stamp-cert-sha256")
             if stamp_info is None:
                 finding("WARN", "stamp_fingerprint_unavailable", "stamp-cert-sha256 is missing.")
+            elif "stamp-cert-sha256" in duplicate_names:
+                finding("ERROR", "stamp_entry_duplicate", "Duplicate stamp-cert-sha256 entries are ambiguous.")
+            elif "stamp-cert-sha256" in unsafe_names:
+                finding("ERROR", "stamp_entry_unsafe", "stamp-cert-sha256 is not a safe, unencrypted regular ZIP entry.")
             elif stamp_info.file_size != 32:
                 finding("WARN", "stamp_fingerprint_unavailable",
                         "stamp-cert-sha256 is not exactly 32 bytes; payload was not read.")
