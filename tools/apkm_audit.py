@@ -32,6 +32,8 @@ MAX_ENTRY_BYTES = 100 * 1024 * 1024
 MAX_TOTAL_UNCOMPRESSED = 500 * 1024 * 1024
 MAX_COMPRESSION_RATIO = 250.0
 MAX_ZIP_ENTRIES = 25_000
+MAX_MANIFEST_BYTES = 16 * 1024 * 1024
+MAX_BATCH_APKS = 256
 MAX_AXML_STRINGS = 1_000_000
 MAX_AXML_ELEMENTS = 100_000
 
@@ -359,12 +361,28 @@ def audit_apk(path: Path) -> ApkResult:
                            f"ZIP contains {len(infos)} entries; limit is {MAX_ZIP_ENTRIES}")
                 return result
             names = [entry.filename for entry in infos]
-            duplicates = sorted(name for name, count in Counter(names).items() if count > 1)
-            if duplicates:
-                result.add("ERROR", "duplicate_zip_entries", f"Duplicate ZIP paths: {duplicates[:5]}")
+            duplicate_names = {name for name, count in Counter(names).items() if count > 1}
+            if duplicate_names:
+                result.add("ERROR", "duplicate_zip_entries",
+                           f"Duplicate ZIP paths: {sorted(duplicate_names)[:5]}")
             info_by_name = {}
             unsafe_entries = set()
-            total = 0
+            total = sum(max(0, info.file_size) for info in infos)
+            per_entry_safe = all(
+                info.file_size >= 0 and info.compress_size >= 0
+                and info.file_size <= MAX_ENTRY_BYTES
+                and (info.compress_size > 0 or info.file_size == 0)
+                and not (info.flag_bits & 1)
+                for info in infos
+            )
+            expansion_safe = total <= MAX_TOTAL_UNCOMPRESSED and per_entry_safe
+            result.uncompressed_bytes = total
+            if total > MAX_TOTAL_UNCOMPRESSED:
+                result.add("ERROR", "archive_too_large",
+                           "Uncompressed archive exceeds safety limit; content inspection skipped")
+            if not per_entry_safe:
+                result.add("ERROR", "entry_safety_limit",
+                           "At least one ZIP entry has invalid size, compression metadata or encryption")
             for info in infos:
                 name = info.filename
                 raw_parts = name.split("/")
@@ -395,12 +413,6 @@ def audit_apk(path: Path) -> ApkResult:
                     result.add("WARN", "high_compression_ratio", f"High compression ratio: {name}")
                 info_by_name.setdefault(name, info)
 
-            result.uncompressed_bytes = total
-            expansion_safe = total <= MAX_TOTAL_UNCOMPRESSED and all(
-                info.file_size <= MAX_ENTRY_BYTES for info in infos
-            )
-            if total > MAX_TOTAL_UNCOMPRESSED:
-                result.add("ERROR", "archive_too_large", "Uncompressed archive exceeds safety limit")
             if expansion_safe:
                 bad_entry = archive.testzip()
                 if bad_entry:
@@ -413,6 +425,15 @@ def audit_apk(path: Path) -> ApkResult:
             manifest_info = info_by_name.get("AndroidManifest.xml")
             if manifest_info is None:
                 result.add("ERROR", "manifest_missing", "AndroidManifest.xml is missing")
+            elif "AndroidManifest.xml" in duplicate_names:
+                result.add("ERROR", "manifest_duplicate", "Duplicate AndroidManifest.xml entries are ambiguous")
+            elif "AndroidManifest.xml" in unsafe_entries:
+                result.add("ERROR", "manifest_entry_unsafe", "AndroidManifest.xml is unsafe, encrypted or a symlink")
+            elif manifest_info.file_size > MAX_MANIFEST_BYTES:
+                result.add("ERROR", "manifest_size_limit", "AndroidManifest.xml exceeds the parsing size limit")
+            elif not expansion_safe:
+                result.add("WARN", "manifest_parse_skipped_expansion_limit",
+                           "Manifest parsing skipped because archive entry limits failed")
             else:
                 meta = _manifest_summary(archive.read(manifest_info))
                 result.package, result.split, result.split_types = meta["package"], meta["split"], meta["split_types"]
@@ -443,8 +464,12 @@ def audit_apk(path: Path) -> ApkResult:
             for info in native_infos:
                 name = info.filename
                 parts = name.split("/")
-                if name in unsafe_entries or len(parts) != 3 or parts[0] != "lib":
-                    result.add("ERROR", "native_path_invalid", f"Unexpected or unsafe native path: {name}")
+                if name in unsafe_entries or name in duplicate_names or len(parts) != 3 or parts[0] != "lib":
+                    result.add("ERROR", "native_path_invalid", f"Unexpected, ambiguous or unsafe native path: {name}")
+                    continue
+                if not expansion_safe:
+                    result.add("WARN", "native_parse_skipped_expansion_limit",
+                               f"ELF inspection skipped because archive entry limits failed: {name}")
                     continue
                 try:
                     result.native_libraries.append(_parse_elf(archive.read(info), parts[1], name))
@@ -471,7 +496,9 @@ def audit_apk(path: Path) -> ApkResult:
 
 def audit_batch(paths: list[Path]) -> dict[str, Any]:
     normalized_paths = [Path(path) for path in paths]
-    if not normalized_paths:
+    if not normalized_paths or len(normalized_paths) > MAX_BATCH_APKS:
+        reason = "empty_apk_batch" if not normalized_paths else "apk_batch_limit"
+        message = "At least one APK path is required." if not normalized_paths else f"APK batch exceeds the {MAX_BATCH_APKS}-file limit."
         return {
             "schema_version": 1,
             "summary": {
