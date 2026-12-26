@@ -20,6 +20,10 @@ SIDECAR_NAME = re.compile(
 )
 DIGEST_BYTES = 32
 HEX_256 = re.compile(r"^[0-9a-fA-F]{64}$")
+MAX_INDEX_BYTES = 256 * 1024
+LANGUAGE_SPLITS = frozenset("ar de en es et fi fr hi hu in it iw ja ko ms nl pl pt ru sv th tr uk vi zh".split())
+DENSITY_SPLITS = frozenset("ldpi mdpi hdpi tvdpi xhdpi xxhdpi xxxhdpi".split())
+ABI_SPLITS = frozenset("arm64_v8a armeabi_v7a x86 x86_64".split())
 
 
 class StampCertificateError(ValueError):
@@ -33,6 +37,8 @@ def _require_secure_dir_fd() -> None:
         and hasattr(os, "O_DIRECTORY")
         and os.open in os.supports_dir_fd
         and os.stat in os.supports_dir_fd
+        and os.listdir in os.supports_fd
+        and os.mkdir in os.supports_dir_fd
     )
     if not supported:
         raise StampCertificateError(
@@ -179,6 +185,149 @@ def validate_sidecars(
         "sidecars_modified": False,
     }
 
+def _reject_duplicate_json_keys(pairs: list[tuple[str, object]]) -> dict:
+    result: dict[str, object] = {}
+    for key, value in pairs:
+        if key in result:
+            raise StampCertificateError(f"Duplicate JSON object key: {key}")
+        result[key] = value
+    return result
+
+
+def _reject_json_constant(value: str) -> None:
+    raise StampCertificateError(f"Non-standard JSON numeric constant is not allowed: {value}")
+
+
+def _require_exact_int(value: object, label: str, minimum: int = 0) -> int:
+    if type(value) is not int or value < minimum:
+        raise StampCertificateError(f"{label} must be an integer >= {minimum}.")
+    return value
+
+
+def validate_indexed_sidecars(directory: Path, expected_count: int = 36) -> dict:
+    """Strictly validate the committed index and all payloads through one pinned directory fd."""
+    if type(expected_count) is not int or expected_count < 1:
+        raise StampCertificateError("Expected sidecar count must be a positive integer.")
+    directory = Path(os.path.abspath(os.fspath(directory)))
+    directory_fd = _open_directory_chain(directory)
+    try:
+        try:
+            raw = _read_regular_at(directory_fd, "index.json", MAX_INDEX_BYTES)
+            index = json.loads(raw.decode("utf-8", errors="strict"),
+                               object_pairs_hook=_reject_duplicate_json_keys,
+                               parse_constant=_reject_json_constant)
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise StampCertificateError("Sidecar index is not valid strict UTF-8 JSON.") from exc
+        if not isinstance(index, dict):
+            raise StampCertificateError("Sidecar index root must be an object.")
+        required = {"schema_version", "artifact_type", "directory", "sidecar_count",
+                    "sidecar_size_bytes", "certificate_digest_hex", "sidecar_payload_sha256",
+                    "all_sidecar_payloads_byte_identical", "distinct_payload_values", "files",
+                    "batches", "verification", "scope_note"}
+        if not required.issubset(index) or set(index) - required - {"split_dimensions"}:
+            raise StampCertificateError("Sidecar index has missing or unknown top-level fields.")
+        if _require_exact_int(index["schema_version"], "schema_version", 1) != 1:
+            raise StampCertificateError("Unsupported sidecar index schema.")
+        if index["artifact_type"] != "APK split stamp-certificate SHA-256 sidecars" or index["directory"] != "apkm/stamp-sidecars/":
+            raise StampCertificateError("Unexpected sidecar artifact type or canonical directory.")
+        if _require_exact_int(index["sidecar_count"], "sidecar_count", 1) != expected_count:
+            raise StampCertificateError(f"Expected exactly {expected_count} indexed sidecars.")
+        if _require_exact_int(index["sidecar_size_bytes"], "sidecar_size_bytes", 1) != DIGEST_BYTES:
+            raise StampCertificateError("Index sidecar size does not match the 32-byte contract.")
+        if _require_exact_int(index["distinct_payload_values"], "distinct_payload_values", 1) != 1 or index["all_sidecar_payloads_byte_identical"] is not True:
+            raise StampCertificateError("Index must assert one byte-identical payload.")
+        digest, payload_sha = index["certificate_digest_hex"], index["sidecar_payload_sha256"]
+        if not isinstance(digest, str) or not HEX_256.fullmatch(digest):
+            raise StampCertificateError("Invalid embedded certificate digest in index.")
+        if not isinstance(payload_sha, str) or not HEX_256.fullmatch(payload_sha):
+            raise StampCertificateError("Invalid payload SHA-256 in index.")
+        if not isinstance(index["scope_note"], str) or not index["scope_note"].strip():
+            raise StampCertificateError("Index scope note must not be empty.")
+
+        files = index["files"]
+        if not isinstance(files, list) or len(files) != expected_count or any(
+            not isinstance(name, str) or not SIDECAR_NAME.fullmatch(name) for name in files
+        ):
+            raise StampCertificateError("Index file list has an invalid shape or filename.")
+        if len({name.casefold() for name in files}) != len(files):
+            raise StampCertificateError("Index contains case-insensitive duplicate filenames.")
+        file_set = set(files)
+        batches = index["batches"]
+        if not isinstance(batches, list) or not batches:
+            raise StampCertificateError("Index batches must be a non-empty list.")
+        batch_files = []
+        for number, batch in enumerate(batches, 1):
+            if not isinstance(batch, dict) or set(batch) != {"source", "file_count", "files"}:
+                raise StampCertificateError(f"Batch {number} has an invalid schema.")
+            if not isinstance(batch["source"], str) or not batch["source"].strip():
+                raise StampCertificateError(f"Batch {number} has no source label.")
+            count = _require_exact_int(batch["file_count"], f"batch[{number}].file_count", 1)
+            names = batch["files"]
+            if not isinstance(names, list) or len(names) != count or any(
+                not isinstance(name, str) or name not in file_set for name in names
+            ):
+                raise StampCertificateError(f"Batch {number} has an invalid file inventory.")
+            batch_files.extend(names)
+        if len(batch_files) != expected_count or len(set(batch_files)) != expected_count or set(batch_files) != file_set:
+            raise StampCertificateError("Batches must partition the indexed inventory exactly once.")
+
+        verification = index["verification"]
+        verification_keys = {"sidecar_format_and_cross_split_consistency", "expected_count",
+                             "apk_signature_verified", "signer_identity_verified"}
+        if not isinstance(verification, dict) or set(verification) != verification_keys:
+            raise StampCertificateError("Index verification block has an invalid schema.")
+        if verification["sidecar_format_and_cross_split_consistency"] is not True:
+            raise StampCertificateError("Index does not assert sidecar consistency verification.")
+        if _require_exact_int(verification["expected_count"], "verification.expected_count", 1) != expected_count:
+            raise StampCertificateError("Verification count differs from the inventory.")
+        if verification["apk_signature_verified"] is not False or verification["signer_identity_verified"] is not False:
+            raise StampCertificateError("Sidecar index cannot claim APK signature or signer verification.")
+
+        dimensions = index.get("split_dimensions")
+        if dimensions is not None:
+            keys = {"language_splits", "density_splits", "abi_splits"}
+            if not isinstance(dimensions, dict) or set(dimensions) != keys:
+                raise StampCertificateError("Split dimension block has an invalid schema.")
+            partition = []
+            for key in ("language_splits", "density_splits", "abi_splits"):
+                values = dimensions[key]
+                if not isinstance(values, list) or any(not isinstance(value, str) for value in values):
+                    raise StampCertificateError(f"{key} must be a list of filenames.")
+                if len(values) != len(set(values)) or any(value not in file_set for value in values):
+                    raise StampCertificateError(f"{key} contains duplicates or unknown filenames.")
+                partition.extend(values)
+            if len(partition) != expected_count or len(set(partition)) != expected_count or set(partition) != file_set:
+                raise StampCertificateError("Split dimensions must partition the inventory exactly once.")
+            expected = {
+                "language_splits": {f"split_config.{item}{SIDECAR_SUFFIX}" for item in LANGUAGE_SPLITS},
+                "density_splits": {f"split_config.{item}{SIDECAR_SUFFIX}" for item in DENSITY_SPLITS},
+                "abi_splits": {f"split_config.{item}{SIDECAR_SUFFIX}" for item in ABI_SPLITS},
+            }
+            if any(set(dimensions[key]) != names for key, names in expected.items()):
+                raise StampCertificateError("Split dimensions do not match supported qualifiers.")
+
+        actual = [name for name in os.listdir(directory_fd) if name.casefold().endswith(SIDECAR_SUFFIX)]
+        if len(actual) != len({name.casefold() for name in actual}) or set(actual) != file_set:
+            raise StampCertificateError("On-disk sidecar names do not exactly match the index.")
+        payloads = set()
+        for filename in files:
+            payload = _read_regular_at(directory_fd, filename, DIGEST_BYTES)
+            if len(payload) != DIGEST_BYTES or payload.hex() != digest.casefold():
+                raise StampCertificateError(f"{filename} does not contain the indexed 32-byte digest.")
+            if hashlib.sha256(payload).hexdigest() != payload_sha.casefold():
+                raise StampCertificateError(f"{filename} payload SHA-256 does not match the index.")
+            payloads.add(payload)
+        if len(payloads) != 1:
+            raise StampCertificateError("Sidecar payloads must be byte-identical.")
+        return {"sidecar_count": len(files), "sidecar_size_bytes": DIGEST_BYTES,
+                "certificate_digest_hex": digest.casefold(), "sidecar_payload_sha256": payload_sha.casefold(),
+                "distinct_payload_values": len(payloads), "batch_count": len(batches),
+                "split_dimension_counts": {key: len(value) for key, value in (dimensions or {}).items()},
+                "validated": True}
+    finally:
+        os.close(directory_fd)
+
+
 def _write_all(fd: int, payload: bytes) -> None:
     view = memoryview(payload)
     while view:
@@ -226,7 +375,7 @@ def write_report(path: Path, report: dict) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "sidecars", nargs="+", help="split_config.*-stamp-cert-sha256 files"
+        "sidecars", nargs="*", help="split_config.*-stamp-cert-sha256 files"
     )
     parser.add_argument(
         "--expected-digest",
@@ -238,10 +387,16 @@ def main() -> int:
         help="Require exactly this number of sidecars",
     )
     parser.add_argument("--report", type=Path, help="Write a JSON report")
+    parser.add_argument("--index-dir", type=Path, help="Validate a complete indexed inventory directory")
     args = parser.parse_args()
-    report = validate_sidecars(
-        args.sidecars, args.expected_digest, args.expected_count
-    )
+    if args.index_dir is not None:
+        if args.sidecars:
+            parser.error("Use either positional sidecar paths or --index-dir, not both.")
+        report = validate_indexed_sidecars(args.index_dir, 36 if args.expected_count is None else args.expected_count)
+    else:
+        if not args.sidecars:
+            parser.error("Provide sidecar paths or --index-dir.")
+        report = validate_sidecars(args.sidecars, args.expected_digest, args.expected_count)
     rendered = json.dumps(report, indent=2, ensure_ascii=False)
     if args.report:
         write_report(args.report, report)
