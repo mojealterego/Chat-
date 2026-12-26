@@ -108,9 +108,11 @@ class BinaryManifestTests(unittest.TestCase):
             parse_binary_manifest(bytes(manifest))
 
     def test_rejects_non_unique_manifest_root(self):
-        manifest = _make_manifest()
+        manifest = bytearray(_make_manifest())
+        duplicate = manifest + manifest[8:]
+        struct.pack_into("<I", duplicate, 4, len(duplicate))
         with self.assertRaises(AuditError):
-            _manifest_summary(manifest + manifest[8:])
+            _manifest_summary(bytes(duplicate))
 
 
 class NativeLibraryTests(unittest.TestCase):
