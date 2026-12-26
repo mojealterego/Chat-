@@ -9,6 +9,7 @@ from tools.audit_apk_meta_inf import (
     MetaInfAuditError,
     _headers,
     _hash_payload,
+    _read_limited,
     _sections,
     _sha1_b64,
     _validate_entry_name,
@@ -55,6 +56,46 @@ class MetaInfParserTests(unittest.TestCase):
         self.assertEqual(sha256, hashlib.sha256(data).hexdigest())
         self.assertEqual(size, len(data))
 
+
+    def test_duplicate_header_is_rejected_case_insensitively(self):
+        with self.assertRaises(MetaInfAuditError):
+            _headers(b"Name: first.apk\r\nname: second.apk\r\n\r\n")
+
+    def test_limited_metadata_reader_rejects_symlink_file_and_parent(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            real = root / "real"
+            real.mkdir()
+            target = real / "metadata.bin"
+            target.write_bytes(b"safe")
+            file_link = real / "linked.bin"
+            file_link.symlink_to(target)
+            with self.assertRaises(MetaInfAuditError):
+                _read_limited(file_link, 1024)
+
+            directory_link = root / "linked-dir"
+            directory_link.symlink_to(real, target_is_directory=True)
+            with self.assertRaises(MetaInfAuditError):
+                _read_limited(directory_link / "metadata.bin", 1024)
+
+    def test_payload_hashing_rejects_symlink_file_and_parent(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            real = root / "real"
+            real.mkdir()
+            target = real / "payload.bin"
+            target.write_bytes(b"payload")
+            file_link = real / "file-link.bin"
+            file_link.symlink_to(target)
+            with self.assertRaises(MetaInfAuditError):
+                _hash_payload(file_link)
+
+            parent_link = root / "parent-link"
+            parent_link.symlink_to(real, target_is_directory=True)
+            with self.assertRaises(MetaInfAuditError):
+                _hash_payload(parent_link / "payload.bin")
+
+
     @unittest.skipUnless(shutil.which("openssl"), "OpenSSL is required for CMS verification")
     def test_uploaded_meta_inf_signature_and_section_digests(self):
         fixture = Path("apkm/meta-inf")
@@ -87,6 +128,41 @@ class MetaInfParserTests(unittest.TestCase):
             self.assertEqual(result["payload_files_expected"], 40)
             with self.assertRaises(MetaInfAuditError):
                 audit(root / "MANIFEST.MF", root / "APKMIRRO.SF", root / "APKMIRRO.RSA", payload_dir, True)
+
+
+
+    @unittest.skipUnless(shutil.which("openssl"), "OpenSSL is required for CMS verification")
+    def test_uploaded_payload_rejects_symlink_file(self):
+        fixture = Path("apkm/meta-inf")
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            for name in ("MANIFEST.MF", "APKMIRRO.SF", "APKMIRRO.RSA"):
+                encoded = (fixture / (name + ".base64")).read_text(encoding="ascii").strip()
+                (root / name).write_bytes(base64.b64decode(encoded, validate=True))
+            payload_dir = root / "payload"
+            payload_dir.mkdir()
+            target = payload_dir / "target.bin"
+            target.write_bytes(b"untrusted")
+            (payload_dir / "base.apk").symlink_to(target)
+            with self.assertRaises(MetaInfAuditError):
+                audit(root / "MANIFEST.MF", root / "APKMIRRO.SF",
+                      root / "APKMIRRO.RSA", payload_dir)
+
+    @unittest.skipUnless(shutil.which("openssl"), "OpenSSL is required for CMS verification")
+    def test_uploaded_payload_rejects_symlink_root(self):
+        fixture = Path("apkm/meta-inf")
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            for name in ("MANIFEST.MF", "APKMIRRO.SF", "APKMIRRO.RSA"):
+                encoded = (fixture / (name + ".base64")).read_text(encoding="ascii").strip()
+                (root / name).write_bytes(base64.b64decode(encoded, validate=True))
+            payload_dir = root / "payload-real"
+            payload_dir.mkdir()
+            linked_dir = root / "payload-link"
+            linked_dir.symlink_to(payload_dir, target_is_directory=True)
+            with self.assertRaises(MetaInfAuditError):
+                audit(root / "MANIFEST.MF", root / "APKMIRRO.SF",
+                      root / "APKMIRRO.RSA", linked_dir)
 
 
 if __name__ == "__main__":
