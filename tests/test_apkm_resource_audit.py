@@ -4,7 +4,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from tools.apkm_resource_audit import audit_batch, audit_resource_apk, classify_split, sha256_bytes
+from tools.apkm_resource_audit import audit_batch, audit_resource_apk, classify_split, render_markdown, sha256_bytes
 
 
 def _len8(value):
@@ -95,6 +95,91 @@ class ResourceApkTests(unittest.TestCase):
             self.assertEqual(report["summary"]["batch_status"], "INCOMPLETE")
             self.assertEqual(report["group_findings"][0]["code"], "base_apk_missing")
 
+
+
+    def _valid_apk(self, path: Path):
+        with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_STORED) as archive:
+            archive.writestr("AndroidManifest.xml", _manifest())
+            archive.writestr("resources.arsc", b"table")
+            archive.writestr("stamp-cert-sha256", bytes(range(32)))
+
+    def test_rejects_symlink_source_apk(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            target = root / "target.apk"
+            self._valid_apk(target)
+            link = root / "split_config.pl.apk"
+            link.symlink_to(target)
+            result = audit_resource_apk(link)
+            self.assertEqual(result["status"], "ERROR")
+            self.assertIn("apk_open_failed", {item["code"] for item in result["findings"]})
+
+    def test_rejects_symlink_parent_directory(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            actual = root / "actual"
+            actual.mkdir()
+            apk = actual / "split_config.pl.apk"
+            self._valid_apk(apk)
+            link = root / "linked"
+            link.symlink_to(actual, target_is_directory=True)
+            result = audit_resource_apk(link / apk.name)
+            self.assertEqual(result["status"], "ERROR")
+            self.assertIn("apk_open_failed", {item["code"] for item in result["findings"]})
+
+    def test_rejects_symlink_entry_inside_zip(self):
+        import stat
+        with tempfile.TemporaryDirectory() as temp_dir:
+            apk = Path(temp_dir) / "split_config.pl.apk"
+            with zipfile.ZipFile(apk, "w", compression=zipfile.ZIP_STORED) as archive:
+                archive.writestr("AndroidManifest.xml", _manifest())
+                archive.writestr("resources.arsc", b"table")
+                link = zipfile.ZipInfo("res/config/link")
+                link.create_system = 3
+                link.external_attr = (stat.S_IFLNK | 0o777) << 16
+                archive.writestr(link, "../outside")
+            result = audit_resource_apk(apk)
+            self.assertEqual(result["status"], "ERROR")
+            self.assertIn("zip_symlink_entry", {item["code"] for item in result["findings"]})
+
+    def test_empty_batch_fails_closed(self):
+        report = audit_batch([])
+        self.assertEqual(report["summary"]["batch_status"], "INCOMPLETE")
+        self.assertEqual(report["group_findings"][0]["code"], "empty_apk_batch")
+
+    def test_duplicate_input_basename_fails_closed(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            first_dir, second_dir = root / "one", root / "two"
+            first_dir.mkdir()
+            second_dir.mkdir()
+            first = first_dir / "split_config.pl.apk"
+            second = second_dir / "split_config.pl.apk"
+            self._valid_apk(first)
+            self._valid_apk(second)
+            report = audit_batch([first, second])
+            self.assertEqual(report["summary"]["batch_status"], "INCOMPLETE")
+            self.assertIn("duplicate_input_filename", {item["code"] for item in report["group_findings"]})
+
+    def test_markdown_escapes_untrusted_filename_and_split(self):
+        report = {
+            "summary": {
+                "file_count": 1, "files_pass": 1, "files_warn": 0, "files_error": 0,
+                "packages": ["com.example"], "version_codes": ["1"],
+                "locale_splits": ["pl"], "density_splits": [], "abi_splits": [],
+                "batch_status": "PASS",
+            },
+            "group_findings": [],
+            "files": [{
+                "filename": "odd|name.apk", "metadata": {"split": "config.pl|injected"},
+                "classification": "locale", "size_bytes": 1, "zip": {"entry_count": 1},
+                "images": [], "resource_table": None, "findings": [],
+                "status": "PASS",
+            }],
+        }
+        rendered = render_markdown(report)
+        self.assertIn("odd\\|name.apk", rendered)
+        self.assertIn("config.pl\\|injected", rendered)
 
 if __name__ == "__main__":
     unittest.main()
