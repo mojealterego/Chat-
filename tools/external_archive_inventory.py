@@ -11,11 +11,16 @@ import os
 import re
 import stat
 import sys
-import tempfile
+import unicodedata
 import unicodedata
 import zipfile
 from dataclasses import asdict, dataclass
 from typing import Iterable
+
+try:
+    from .apk_stamp_sidecars import StampCertificateError, _open_directory_chain, write_report
+except ImportError:
+    from apk_stamp_sidecars import StampCertificateError, _open_directory_chain, write_report
 
 DEFAULT_MAX_FILES = 100_000
 DEFAULT_MAX_MEMBER_BYTES = 2 * 1024**3
@@ -35,6 +40,53 @@ class MemberRecord:
     crc32: str | None
     status: str
     reasons: tuple[str, ...]
+
+
+def _open_zip_no_follow(path: str):
+    """Return a binary stream opened through a pinned no-follow parent directory."""
+    from contextlib import contextmanager
+
+    @contextmanager
+    def opened():
+        source_path = os.path.abspath(os.fspath(path))
+        parent, name = os.path.split(source_path)
+        if not name or name in (".", ".."):
+            raise ValueError("Archive path must identify a regular file.")
+        parent_fd = _open_directory_chain(Path(parent))
+        descriptor = None
+        try:
+            descriptor = os.open(
+                name,
+                os.O_RDONLY | os.O_NOFOLLOW | getattr(os, "O_CLOEXEC", 0),
+                dir_fd=parent_fd,
+            )
+            info = os.fstat(descriptor)
+            if not stat.S_ISREG(info.st_mode):
+                raise ValueError("Archive input is not a regular non-symlink file.")
+            with os.fdopen(descriptor, "rb") as stream:
+                descriptor = None
+                yield stream
+        except (OSError, StampCertificateError) as exc:
+            raise ValueError(f"Cannot securely open archive {source_path}: {exc}") from exc
+        finally:
+            if descriptor is not None:
+                os.close(descriptor)
+            os.close(parent_fd)
+    return opened()
+
+
+def _validate_limits(
+    max_files: int, max_member_bytes: int, max_total_bytes: int, max_ratio: float
+) -> None:
+    for label, value in (
+        ("max_files", max_files),
+        ("max_member_bytes", max_member_bytes),
+        ("max_total_bytes", max_total_bytes),
+    ):
+        if type(value) is not int or value < 1:
+            raise ValueError(f"{label} must be a positive integer.")
+    if type(max_ratio) not in (int, float) or not math.isfinite(max_ratio) or max_ratio <= 0:
+        raise ValueError("max_ratio must be a finite positive number.")
 
 
 def safe_member_name(name: str) -> tuple[bool, str]:
@@ -67,81 +119,157 @@ def inspect_archive(
     max_total_bytes: int = DEFAULT_MAX_TOTAL_BYTES,
     max_ratio: float = DEFAULT_MAX_RATIO,
 ) -> list[MemberRecord]:
+    _validate_limits(max_files, max_member_bytes, max_total_bytes, max_ratio)
+    archive_label = os.path.basename(os.fspath(path))
     records: list[MemberRecord] = []
-    seen: set[str] = set()
-    total = 0
 
-    with zipfile.ZipFile(path, "r") as archive:
-        infos = archive.infolist()
-        regular_count = sum(not item.is_dir() for item in infos)
-        if regular_count > max_files:
-            raise ValueError(f"{path}: file count {regular_count} exceeds limit {max_files}")
+    with _open_zip_no_follow(path) as source:
+        try:
+            archive = zipfile.ZipFile(source, "r")
+        except (OSError, zipfile.BadZipFile, ValueError) as exc:
+            raise ValueError(f"{archive_label}: invalid ZIP archive: {exc}") from exc
 
-        for info in infos:
-            name = info.filename
-            is_dir = info.is_dir()
-            mode = (info.external_attr >> 16) & 0o170000
-            reasons: list[str] = []
-            kind = "directory" if is_dir else "file"
-            safe, reason = safe_member_name(name[:-1] if is_dir and name.endswith("/") else name)
-            if not safe:
-                reasons.append(reason)
-            if mode == stat.S_IFLNK:
-                kind = "symlink"
-                reasons.append("symlink_not_followed")
-            elif mode not in (0, stat.S_IFREG, stat.S_IFDIR):
-                kind = "special"
-                reasons.append("unsupported_special_file_type")
-            if info.flag_bits & 0x1:
-                reasons.append("encrypted_member_unsupported")
-            canonical_name = unicodedata.normalize("NFC", name).casefold()
-            if canonical_name in seen:
-                reasons.append("duplicate_or_casefold_collision")
-            seen.add(canonical_name)
+        with archive:
+            infos = archive.infolist()
+            if not infos:
+                raise ValueError(f"{archive_label}: archive contains no entries.")
+            regular_count = sum(not item.is_dir() for item in infos)
+            if regular_count > max_files:
+                raise ValueError(
+                    f"{archive_label}: file count {regular_count} exceeds limit {max_files}"
+                )
 
-            if is_dir:
+            seen: dict[str, tuple[str, bool]] = {}
+            total = 0
+            planned: list[dict] = []
+
+            # Phase 1: complete metadata preflight. No member data is read here.
+            for info in infos:
+                name = info.filename
+                is_dir = info.is_dir()
+                normalized_input = name[:-1] if is_dir and name.endswith("/") else name
+                safe, reason = safe_member_name(normalized_input)
+                mode = (info.external_attr >> 16) & 0o170000
+                reasons: list[str] = []
+                kind = "directory" if is_dir else "file"
+
+                if not safe:
+                    reasons.append(reason)
+                if mode == stat.S_IFLNK:
+                    kind = "symlink"
+                    reasons.append("symlink_not_followed")
+                elif mode not in (0, stat.S_IFREG, stat.S_IFDIR):
+                    kind = "special"
+                    reasons.append("unsupported_special_file_type")
+                if is_dir and mode == stat.S_IFREG:
+                    reasons.append("directory_with_regular_file_mode")
+                if not is_dir and mode == stat.S_IFDIR:
+                    reasons.append("file_with_directory_mode")
+                if info.flag_bits & 0x1:
+                    reasons.append("encrypted_member_unsupported")
+                if info.file_size < 0 or info.compress_size < 0:
+                    reasons.append("negative_member_size")
+                if info.file_size > max_member_bytes:
+                    reasons.append("member_size_limit_exceeded")
+                if info.file_size and info.compress_size == 0:
+                    reasons.append("invalid_compressed_size")
+                ratio = info.file_size / max(info.compress_size, 1)
+                if ratio > max_ratio:
+                    reasons.append("compression_ratio_limit_exceeded")
+                if is_dir and (info.file_size != 0 or info.compress_size != 0):
+                    reasons.append("directory_entry_contains_payload")
+
+                canonical_name = unicodedata.normalize("NFC", normalized_input).casefold()
+                prior = seen.get(canonical_name)
+                if prior is not None:
+                    reasons.append("duplicate_or_casefold_collision")
+                else:
+                    seen[canonical_name] = (normalized_input, is_dir)
+
+                parent = PurePosixPath(normalized_input).parent
+                while str(parent) not in ("", "."):
+                    ancestor = unicodedata.normalize("NFC", str(parent)).casefold()
+                    ancestor_entry = seen.get(ancestor)
+                    if ancestor_entry is not None and not ancestor_entry[1]:
+                        reasons.append("path_nested_under_regular_file")
+                        break
+                    parent = parent.parent
+
+                total += max(0, info.file_size)
+                planned.append({
+                    "info": info,
+                    "name": normalized_input,
+                    "kind": kind,
+                    "reasons": reasons,
+                })
+
+            # A total expansion violation rejects every regular member. No
+            # earlier file may receive PASS merely because it was visited first.
+            total_over_limit = total > max_total_bytes
+            if total_over_limit:
+                for item in planned:
+                    if item["kind"] not in ("directory",):
+                        item["reasons"].append("archive_total_size_limit_exceeded")
+
+            # Catch file-vs-child conflicts independently of archive entry order.
+            regular_paths = {
+                unicodedata.normalize("NFC", item["name"]).casefold()
+                for item in planned if item["kind"] == "file"
+            }
+            for item in planned:
+                if item["kind"] != "file":
+                    continue
+                prefix = unicodedata.normalize("NFC", item["name"]).casefold() + "/"
+                if any(
+                    unicodedata.normalize("NFC", other["name"]).casefold().startswith(prefix)
+                    for other in planned if other is not item
+                ):
+                    item["reasons"].append("regular_file_conflicts_with_child_path")
+                    for other in planned:
+                        other_name = unicodedata.normalize("NFC", other["name"]).casefold()
+                        if other_name.startswith(prefix):
+                            other["reasons"].append("path_nested_under_regular_file")
+
+            # Phase 2: hash only members from a fully preflighted archive.
+            for item in planned:
+                info = item["info"]
+                name = item["name"]
+                kind = item["kind"]
+                reasons = list(dict.fromkeys(item["reasons"]))
+                if kind == "directory":
+                    records.append(MemberRecord(
+                        archive=archive_label,
+                        path=info.filename,
+                        kind=kind,
+                        size_bytes=info.file_size,
+                        compressed_bytes=info.compress_size,
+                        sha256=None,
+                        crc32=f"{info.CRC:08x}",
+                        status="REJECTED" if reasons else "DIRECTORY",
+                        reasons=tuple(reasons),
+                    ))
+                    continue
+
+                digest: str | None = None
+                if not reasons:
+                    try:
+                        digest = hash_member(archive, info)
+                    except (RuntimeError, NotImplementedError, zipfile.BadZipFile,
+                            OSError, EOFError) as exc:
+                        reasons.append(f"read_or_crc_error:{type(exc).__name__}")
+
                 records.append(MemberRecord(
-                    archive=os.path.basename(path),
-                    path=name,
+                    archive=archive_label,
+                    path=info.filename,
                     kind=kind,
-                    size_bytes=0,
-                    compressed_bytes=0,
-                    sha256=None,
-                    crc32=None,
-                    status="REJECTED" if reasons else "DIRECTORY",
+                    size_bytes=info.file_size,
+                    compressed_bytes=info.compress_size,
+                    sha256=digest,
+                    crc32=f"{info.CRC:08x}",
+                    status="REJECTED" if reasons else "PASS",
                     reasons=tuple(reasons),
                 ))
-                continue
-
-            total += info.file_size
-            if info.file_size > max_member_bytes:
-                reasons.append("member_size_limit_exceeded")
-            if total > max_total_bytes:
-                reasons.append("archive_total_size_limit_exceeded")
-            ratio = info.file_size / max(info.compress_size, 1)
-            if ratio > max_ratio:
-                reasons.append("compression_ratio_limit_exceeded")
-
-            digest: str | None = None
-            if not reasons:
-                try:
-                    digest = hash_member(archive, info)
-                except (RuntimeError, zipfile.BadZipFile, OSError) as exc:
-                    reasons.append(f"read_or_crc_error:{type(exc).__name__}")
-
-            records.append(MemberRecord(
-                archive=os.path.basename(path),
-                path=name,
-                kind=kind,
-                size_bytes=info.file_size,
-                compressed_bytes=info.compress_size,
-                sha256=digest,
-                crc32=f"{info.CRC:08x}",
-                status="REJECTED" if reasons else "PASS",
-                reasons=tuple(reasons),
-            ))
     return records
-
 
 def build_report(paths: Iterable[str], **limits: int | float) -> dict:
     all_records: list[MemberRecord] = []
@@ -204,22 +332,10 @@ def main(argv: list[str] | None = None) -> int:
         max_total_bytes=args.max_total_bytes,
         max_ratio=args.max_ratio,
     )
-    output = os.path.abspath(args.output)
-    os.makedirs(os.path.dirname(output), exist_ok=True)
-    fd, temporary = tempfile.mkstemp(prefix=".archive-inventory-", suffix=".tmp", dir=os.path.dirname(output))
     try:
-        with os.fdopen(fd, "w", encoding="utf-8") as target:
-            json.dump(report, target, indent=2, ensure_ascii=False)
-            target.write("\n")
-            target.flush()
-            os.fsync(target.fileno())
-        os.replace(temporary, output)
-    except Exception:
-        try:
-            os.unlink(temporary)
-        except FileNotFoundError:
-            pass
-        raise
+        write_report(Path(args.output), report)
+    except (OSError, StampCertificateError, TypeError, ValueError) as exc:
+        parser.exit(2, f"ARCHIVE INVENTORY REPORT ERROR: {exc}\\n")
 
     print(json.dumps(report["summary"], ensure_ascii=False))
     return 0 if all(item["status"] == "PASS" for item in report["archives"]) and report["summary"]["rejected_entries"] == 0 else 2
