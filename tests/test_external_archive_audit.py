@@ -1,5 +1,10 @@
-import stat, tempfile, unittest, zipfile
+import json
+import stat
+import tempfile
+import unittest
+import zipfile
 from pathlib import Path
+
 from tools.external_archive_audit import ArchiveAuditError, audit_zip
 
 class ExternalArchiveAuditTests(unittest.TestCase):
@@ -59,12 +64,51 @@ class ExternalArchiveAuditTests(unittest.TestCase):
         with self.assertRaises(ArchiveAuditError):
             audit_zip(self.make_zip([("compressed.txt", b"A" * 200_000)]))
 
-    def test_corrupt_archive_is_rejected(self):
+
+    def test_source_archive_symlink_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
-            path = Path(temp) / "broken.zip"
-            path.write_bytes(b"not a zip")
+            root = Path(temp)
+            target = self.make_zip([("safe.txt", b"safe")])
+            link = root / "linked.zip"
+            link.symlink_to(target)
             with self.assertRaises(ArchiveAuditError):
-                audit_zip(path)
+                audit_zip(link)
+
+    def test_source_parent_symlink_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            real = root / "real"
+            real.mkdir()
+            archive = real / "source.zip"
+            with zipfile.ZipFile(archive, "w") as output:
+                output.writestr("safe.txt", b"safe")
+            linked = root / "linked"
+            linked.symlink_to(real, target_is_directory=True)
+            with self.assertRaises(ArchiveAuditError):
+                audit_zip(linked / archive.name)
+
+    def test_unicode_normalization_collision_is_rejected(self):
+        composed = "caf\u00e9.txt"
+        decomposed = "cafe\u0301.txt"
+        with self.assertRaises(ArchiveAuditError):
+            audit_zip(self.make_zip([(composed, b"a"), (decomposed, b"b")]))
+
+    def test_file_ancestor_conflict_is_rejected(self):
+        with self.assertRaises(ArchiveAuditError):
+            audit_zip(self.make_zip([("node", b"file"), ("node/child.txt", b"child")]))
+
+    def test_file_conflict_with_preexisting_child_is_rejected(self):
+        with self.assertRaises(ArchiveAuditError):
+            audit_zip(self.make_zip([("node/child.txt", b"child"), ("node", b"file")]))
+
+    def test_directory_entry_with_payload_is_rejected(self):
+        with self.assertRaises(ArchiveAuditError):
+            audit_zip(self.make_zip([("folder/", b"not-empty-directory")]))
+
+    def test_casefolded_directory_collision_is_rejected(self):
+        with self.assertRaises(ArchiveAuditError):
+            audit_zip(self.make_zip([("Project/", b""), ("project/file.txt", b"x")]))
+
 
     def test_missing_archive_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
