@@ -32,6 +32,8 @@ MAX_ENTRY_BYTES = 100 * 1024 * 1024
 MAX_TOTAL_UNCOMPRESSED = 500 * 1024 * 1024
 MAX_COMPRESSION_RATIO = 250.0
 MAX_ZIP_ENTRIES = 25_000
+MAX_AXML_STRINGS = 1_000_000
+MAX_AXML_ELEMENTS = 100_000
 
 
 class AuditError(ValueError):
@@ -109,78 +111,122 @@ def _decode_length16(data: bytes, offset: int) -> tuple[int, int]:
 
 
 def _parse_string_pool(data: bytes, offset: int, chunk_size: int) -> list[str]:
+    if offset < 0 or chunk_size < 28 or offset + chunk_size > len(data):
+        raise AuditError("AXML: string-pool chunk is outside the document")
     header_size = _u16(data, offset + 2)
-    if header_size < 28 or chunk_size < header_size:
+    if header_size < 28 or header_size > chunk_size:
         raise AuditError("AXML: invalid string-pool header")
-    count, flags = _u32(data, offset + 8), _u32(data, offset + 16)
+    string_count = _u32(data, offset + 8)
+    style_count = _u32(data, offset + 12)
+    flags = _u32(data, offset + 16)
     strings_start = _u32(data, offset + 20)
+    styles_start = _u32(data, offset + 24)
+    if string_count > MAX_AXML_STRINGS or style_count > MAX_AXML_STRINGS:
+        raise AuditError("AXML: string-pool count exceeds parser safety limit")
+    offset_table_end = offset + header_size + (string_count + style_count) * 4
     chunk_end = offset + chunk_size
-    if offset + header_size + count * 4 > chunk_end or not header_size <= strings_start <= chunk_size:
-        raise AuditError("AXML: string-pool offsets out of bounds")
-    result = []
-    for index in range(count):
+    if offset_table_end > chunk_end:
+        raise AuditError("AXML: string-pool offset table exceeds chunk")
+    if strings_start < header_size or strings_start > chunk_size:
+        raise AuditError("AXML: string-pool stringsStart is out of bounds")
+    if style_count and (styles_start < strings_start or styles_start > chunk_size):
+        raise AuditError("AXML: string-pool stylesStart is out of bounds")
+    if not style_count and styles_start not in (0, chunk_size):
+        raise AuditError("AXML: unexpected stylesStart without styles")
+    strings_end = offset + (styles_start if style_count else chunk_size)
+    if strings_end < offset + strings_start:
+        raise AuditError("AXML: string data has invalid bounds")
+
+    result: list[str] = []
+    for index in range(string_count):
         relative = _u32(data, offset + header_size + index * 4)
         position = offset + strings_start + relative
-        if not offset <= position < chunk_end:
-            raise AuditError("AXML: string offset out of bounds")
+        if position < offset + strings_start or position >= strings_end:
+            raise AuditError("AXML: string offset outside string data")
         if flags & 0x100:
-            _, first_size = _decode_length8(data, position)
+            utf16_length, first_size = _decode_length8(data, position)
             position += first_size
             byte_length, second_size = _decode_length8(data, position)
             position += second_size
             end = position + byte_length
-            if end > chunk_end:
-                raise AuditError("AXML: UTF-8 string exceeds chunk")
-            result.append(data[position:end].decode("utf-8", errors="strict"))
+            if end >= strings_end or data[end] != 0:
+                raise AuditError("AXML: UTF-8 string is truncated or lacks terminator")
+            try:
+                value = data[position:end].decode("utf-8", errors="strict")
+            except UnicodeDecodeError as exc:
+                raise AuditError("AXML: invalid UTF-8 string-pool entry") from exc
+            if len(value.encode("utf-16le")) // 2 != utf16_length:
+                raise AuditError("AXML: UTF-8 string character length does not match header")
         else:
             char_length, length_size = _decode_length16(data, position)
             position += length_size
             end = position + char_length * 2
-            if end > chunk_end:
-                raise AuditError("AXML: UTF-16 string exceeds chunk")
-            result.append(data[position:end].decode("utf-16le", errors="strict"))
+            if end + 2 > strings_end or data[end:end + 2] != b"\x00\x00":
+                raise AuditError("AXML: UTF-16 string is truncated or lacks terminator")
+            try:
+                value = data[position:end].decode("utf-16le", errors="strict")
+            except UnicodeDecodeError as exc:
+                raise AuditError("AXML: invalid UTF-16LE string-pool entry") from exc
+        result.append(value)
     return result
 
 
 def parse_binary_manifest(data: bytes) -> list[tuple[str, dict[str, Any]]]:
-    """Parse start-element attributes from Android binary XML."""
+    """Parse Android binary XML start elements with strict bounds and ambiguity checks."""
     if len(data) < 8 or _u16(data, 0) != 0x0003:
         raise AuditError("AndroidManifest.xml is not Android binary XML")
     declared_size = _u32(data, 4)
-    if not 8 <= declared_size <= len(data):
-        raise AuditError("AXML: invalid document size")
-    strings: list[str] = []
-    elements: list[tuple[str, dict[str, Any]]] = []
-    offset = _u16(data, 2)
-    if not 8 <= offset <= declared_size:
+    if declared_size != len(data):
+        raise AuditError("AXML: declared document size does not match exact entry length")
+    document_header_size = _u16(data, 2)
+    if document_header_size < 8 or document_header_size > declared_size:
         raise AuditError("AXML: invalid document header size")
 
+    strings: list[str] = []
+    elements: list[tuple[str, dict[str, Any]]] = []
+    offset = document_header_size
     while offset < declared_size:
         if offset + 8 > declared_size:
             raise AuditError("AXML: truncated chunk header")
-        chunk_type, header_size, chunk_size = _u16(data, offset), _u16(data, offset + 2), _u32(data, offset + 4)
+        chunk_type = _u16(data, offset)
+        header_size = _u16(data, offset + 2)
+        chunk_size = _u32(data, offset + 4)
         if header_size < 8 or chunk_size < header_size or offset + chunk_size > declared_size:
             raise AuditError("AXML: malformed chunk boundaries")
         if chunk_type == 0x0001:
             strings = _parse_string_pool(data, offset, chunk_size)
         elif chunk_type == 0x0102:
             ext = offset + header_size
-            if ext + 20 > offset + chunk_size:
+            chunk_end = offset + chunk_size
+            if header_size < 16 or ext + 20 > chunk_end:
                 raise AuditError("AXML: truncated start-element extension")
             name_index = _u32(data, ext + 4)
             if name_index >= len(strings):
                 raise AuditError("AXML: element name index outside string pool")
-            attr_start, attr_size, attr_count = _u16(data, ext + 8), _u16(data, ext + 10), _u16(data, ext + 12)
+            attr_start = _u16(data, ext + 8)
+            attr_size = _u16(data, ext + 10)
+            attr_count = _u16(data, ext + 12)
+            if attr_start < 20 or attr_size < 20:
+                raise AuditError("AXML: invalid attribute table offsets or record size")
             attr_base = ext + attr_start
-            if attr_size < 20 or attr_base + attr_count * attr_size > offset + chunk_size:
-                raise AuditError("AXML: malformed attribute table")
+            attr_end = attr_base + attr_count * attr_size
+            if attr_base < ext + 20 or attr_end > chunk_end:
+                raise AuditError("AXML: malformed attribute table bounds")
             attrs: dict[str, Any] = {}
             for index in range(attr_count):
                 attr = attr_base + index * attr_size
-                attr_name_index, raw_index = _u32(data, attr + 4), _u32(data, attr + 8)
-                value_type, value_data = data[attr + 15], _u32(data, attr + 16)
+                attr_name_index = _u32(data, attr + 4)
+                raw_index = _u32(data, attr + 8)
+                value_size = _u16(data, attr + 12)
+                value_type = data[attr + 15]
+                value_data = _u32(data, attr + 16)
+                if value_size < 8:
+                    raise AuditError("AXML: typed attribute value is too short")
                 if attr_name_index >= len(strings):
                     raise AuditError("AXML: attribute name index outside string pool")
+                attribute_name = strings[attr_name_index]
+                if not attribute_name or attribute_name in attrs:
+                    raise AuditError(f"AXML: duplicate or empty attribute name: {attribute_name!r}")
                 if raw_index != 0xFFFFFFFF:
                     if raw_index >= len(strings):
                         raise AuditError("AXML: raw value index outside string pool")
@@ -194,16 +240,19 @@ def parse_binary_manifest(data: bytes) -> list[tuple[str, dict[str, Any]]]:
                 elif value_type == 0x11:
                     value = hex(value_data)
                 elif value_type == 0x12:
+                    if value_data not in (0, 1, 0xFFFFFFFF):
+                        raise AuditError("AXML: invalid boolean typed value")
                     value = bool(value_data)
                 else:
                     value = {"type": value_type, "data": value_data}
-                attrs[strings[attr_name_index]] = value
+                attrs[attribute_name] = value
             elements.append((strings[name_index], attrs))
+            if len(elements) > MAX_AXML_ELEMENTS:
+                raise AuditError("AXML: element count exceeds parser safety limit")
         offset += chunk_size
     if offset != declared_size:
         raise AuditError("AXML: chunks do not end at declared document size")
     return elements
-
 
 def _read_apk_file_no_follow(path: Path) -> bytes:
     path = Path(path)
