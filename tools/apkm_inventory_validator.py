@@ -118,7 +118,11 @@ def validate_inventory(root: Path) -> dict[str, Any]:
     if not isinstance(expected_languages, list) or not isinstance(expected_abis, list) or not isinstance(expected_densities, list):
         raise InventoryError("source language/ABI or index density coverage is malformed")
     actual_languages = sorted(item["split"][7:] for item in splits if item["classification"] == "locale")
-    actual_abis = sorted(item["split"][7:] for item in splits if item["classification"] == "abi")
+    abi_name_map = {"arm64_v8a": "arm64-v8a", "armeabi_v7a": "armeabi-v7a"}
+    actual_abis = sorted(
+        abi_name_map.get(item["split"][7:], item["split"][7:])
+        for item in splits if item["classification"] == "abi"
+    )
     actual_densities = sorted(item["split"][7:] for item in splits if item["classification"] == "density")
     if actual_languages != sorted(expected_languages):
         raise InventoryError("locale split set differs from source metadata")
