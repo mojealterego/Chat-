@@ -223,9 +223,13 @@ def validate_indexed_sidecars(directory: Path, expected_count: int = 36) -> dict
         required = {"schema_version", "artifact_type", "directory", "sidecar_count",
                     "sidecar_size_bytes", "certificate_digest_hex", "sidecar_payload_sha256",
                     "all_sidecar_payloads_byte_identical", "distinct_payload_values", "files",
-                    "batches", "verification", "scope_note"}
-        if not required.issubset(index) or set(index) - required - {"split_dimensions"}:
-            raise StampCertificateError("Sidecar index has missing or unknown top-level fields.")
+                    "batches", "verification", "scope_note", "split_dimensions"}
+        if set(index) != required:
+            missing = sorted(required - set(index))
+            extra = sorted(set(index) - required)
+            raise StampCertificateError(
+                f"Sidecar index schema mismatch (missing={missing}, extra={extra})."
+            )
         if _require_exact_int(index["schema_version"], "schema_version", 1) != 1:
             raise StampCertificateError("Unsupported sidecar index schema.")
         if index["artifact_type"] != "APK split stamp-certificate SHA-256 sidecars" or index["directory"] != "apkm/stamp-sidecars/":
@@ -283,28 +287,27 @@ def validate_indexed_sidecars(directory: Path, expected_count: int = 36) -> dict
         if verification["apk_signature_verified"] is not False or verification["signer_identity_verified"] is not False:
             raise StampCertificateError("Sidecar index cannot claim APK signature or signer verification.")
 
-        dimensions = index.get("split_dimensions")
-        if dimensions is not None:
-            keys = {"language_splits", "density_splits", "abi_splits"}
-            if not isinstance(dimensions, dict) or set(dimensions) != keys:
-                raise StampCertificateError("Split dimension block has an invalid schema.")
-            partition = []
-            for key in ("language_splits", "density_splits", "abi_splits"):
-                values = dimensions[key]
-                if not isinstance(values, list) or any(not isinstance(value, str) for value in values):
-                    raise StampCertificateError(f"{key} must be a list of filenames.")
-                if len(values) != len(set(values)) or any(value not in file_set for value in values):
-                    raise StampCertificateError(f"{key} contains duplicates or unknown filenames.")
-                partition.extend(values)
-            if len(partition) != expected_count or len(set(partition)) != expected_count or set(partition) != file_set:
-                raise StampCertificateError("Split dimensions must partition the inventory exactly once.")
-            expected = {
-                "language_splits": {f"split_config.{item}{SIDECAR_SUFFIX}" for item in LANGUAGE_SPLITS},
-                "density_splits": {f"split_config.{item}{SIDECAR_SUFFIX}" for item in DENSITY_SPLITS},
-                "abi_splits": {f"split_config.{item}{SIDECAR_SUFFIX}" for item in ABI_SPLITS},
-            }
-            if any(set(dimensions[key]) != names for key, names in expected.items()):
-                raise StampCertificateError("Split dimensions do not match supported qualifiers.")
+        dimensions = index["split_dimensions"]
+        keys = {"language_splits", "density_splits", "abi_splits"}
+        if not isinstance(dimensions, dict) or set(dimensions) != keys:
+            raise StampCertificateError("Split dimension block has an invalid schema.")
+        partition = []
+        for key in ("language_splits", "density_splits", "abi_splits"):
+            values = dimensions[key]
+            if not isinstance(values, list) or any(not isinstance(value, str) for value in values):
+                raise StampCertificateError(f"{key} must be a list of filenames.")
+            if len(values) != len(set(values)) or any(value not in file_set for value in values):
+                raise StampCertificateError(f"{key} contains duplicates or unknown filenames.")
+            partition.extend(values)
+        if len(partition) != expected_count or len(set(partition)) != expected_count or set(partition) != file_set:
+            raise StampCertificateError("Split dimensions must partition the inventory exactly once.")
+        expected = {
+            "language_splits": {f"split_config.{item}{SIDECAR_SUFFIX}" for item in LANGUAGE_SPLITS},
+            "density_splits": {f"split_config.{item}{SIDECAR_SUFFIX}" for item in DENSITY_SPLITS},
+            "abi_splits": {f"split_config.{item}{SIDECAR_SUFFIX}" for item in ABI_SPLITS},
+        }
+        if any(set(dimensions[key]) != names for key, names in expected.items()):
+            raise StampCertificateError("Split dimensions do not match supported qualifiers.")
 
         actual = [name for name in os.listdir(directory_fd) if name.casefold().endswith(SIDECAR_SUFFIX)]
         if len(actual) != len({name.casefold() for name in actual}) or set(actual) != file_set:
@@ -322,7 +325,7 @@ def validate_indexed_sidecars(directory: Path, expected_count: int = 36) -> dict
         return {"sidecar_count": len(files), "sidecar_size_bytes": DIGEST_BYTES,
                 "certificate_digest_hex": digest.casefold(), "sidecar_payload_sha256": payload_sha.casefold(),
                 "distinct_payload_values": len(payloads), "batch_count": len(batches),
-                "split_dimension_counts": {key: len(value) for key, value in (dimensions or {}).items()},
+                "split_dimension_counts": {key: len(value) for key, value in dimensions.items()},
                 "validated": True}
     finally:
         os.close(directory_fd)
