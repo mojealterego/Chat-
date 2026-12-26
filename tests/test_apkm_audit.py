@@ -153,7 +153,7 @@ def _make_elf(elf_class: int, machine: int, *, stack_flags: int = 6,
     data[strtab_offset:strtab_offset + len(strtab)] = strtab
 
     load_flags = 5 | (2 if writable_executable else 0)
-    phdrs.append((1, dynamic_offset if False else 0, 0, len(data), len(data), load_flags, 0x1000))
+    phdrs.append((1, 0, 0, len(data), len(data), load_flags, 0x1000))
     phdrs.append((2, dynamic_offset, dynamic_offset, len(dynamic_bytes), len(dynamic_bytes), 6, 8 if is_64 else 4))
     phdrs.append((0x6474E551, 0, 0, 0, 0, stack_flags, 16))
     if include_relro:
@@ -246,6 +246,41 @@ class NativeLibraryTests(unittest.TestCase):
 
 
 class ApkContainerTests(unittest.TestCase):
+
+
+    def test_apk_audit_rejects_writable_executable_native_segment(self):
+        with TemporaryDirectory() as temp_dir:
+            apk_path = Path(temp_dir) / "split_config.x86.apk"
+            with zipfile.ZipFile(apk_path, "w", compression=zipfile.ZIP_STORED) as archive:
+                archive.writestr("AndroidManifest.xml", _make_manifest())
+                archive.writestr("resources.arsc", b"resource-table")
+                archive.writestr("stamp-cert-sha256", bytes(range(32)))
+                archive.writestr("lib/x86/libunsafe.so", _make_elf(
+                    1, 3, writable_executable=True
+                ))
+            result = audit_apk(apk_path)
+        self.assertIn("elf_writable_executable_segment",
+                      {finding.code for finding in result.findings})
+        self.assertEqual(result.status, "ERROR")
+        self.assertTrue(result.native_libraries[0]["writable_executable_load_segment"])
+
+    def test_apk_audit_reports_missing_elf_hardening_as_warning(self):
+        with TemporaryDirectory() as temp_dir:
+            apk_path = Path(temp_dir) / "split_config.x86.apk"
+            with zipfile.ZipFile(apk_path, "w", compression=zipfile.ZIP_STORED) as archive:
+                archive.writestr("AndroidManifest.xml", _make_manifest())
+                archive.writestr("resources.arsc", b"resource-table")
+                archive.writestr("stamp-cert-sha256", bytes(range(32)))
+                archive.writestr("lib/x86/libweak.so", _make_elf(
+                    1, 3, include_relro=False, bind_now=False, stack_flags=7
+                ))
+            result = audit_apk(apk_path)
+        codes = {finding.code for finding in result.findings}
+        self.assertIn("elf_gnu_relro_missing", codes)
+        self.assertIn("elf_bind_now_missing", codes)
+        self.assertIn("elf_executable_or_missing_stack_guard", codes)
+        self.assertEqual(result.status, "WARN")
+
 
     def test_base_apk_without_split_attribute_is_accepted(self):
         with TemporaryDirectory() as temp_dir:
