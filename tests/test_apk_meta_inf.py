@@ -3,12 +3,15 @@ import hashlib
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
+from subprocess import TimeoutExpired
 from pathlib import Path
 
 from tools.audit_apk_meta_inf import (
     MetaInfAuditError,
     _headers,
     _hash_payload,
+    _openssl,
     _read_limited,
     _sections,
     _sha1_b64,
@@ -29,6 +32,23 @@ class MetaInfParserTests(unittest.TestCase):
     def test_continuation_lines_are_unfolded(self):
         section = b"Name: a-very-long-\r\n name.apk\r\nSHA1-Digest: abc=\r\n\r\n"
         self.assertEqual(_headers(section)["Name"], "a-very-long-name.apk")
+
+
+    def test_sections_reject_empty_ambiguous_sections(self):
+        with self.assertRaises(MetaInfAuditError):
+            _sections(b"Manifest-Version: 1.0\r\n\r\n\r\n\r\n")
+
+    def test_sections_enforce_manifest_line_length(self):
+        long_line = b"X-Long: " + (b"a" * 80) + b"\r\n\r\n"
+        with self.assertRaises(MetaInfAuditError):
+            _sections(long_line)
+
+    def test_openssl_timeout_is_a_controlled_audit_error(self):
+        with patch("tools.audit_apk_meta_inf.subprocess.run",
+                   side_effect=TimeoutExpired(["openssl"], 1)):
+            with self.assertRaisesRegex(MetaInfAuditError, "timeout"):
+                _openssl("openssl", "version", timeout_seconds=1)
+
 
     def test_sha1_base64_uses_exact_bytes(self):
         self.assertEqual(_sha1_b64(b"abc"), "qZk+NkcGgWq6PiVxeFDCbJzQ2J0=")
