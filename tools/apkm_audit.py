@@ -8,13 +8,21 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
+import os
+import stat
 import struct
 import zipfile
 from collections import Counter
 from dataclasses import asdict, dataclass, field
 from pathlib import Path, PurePosixPath
 from typing import Any
+
+try:
+    from .apk_stamp_sidecars import StampCertificateError, _open_directory_chain, _read_regular_at, write_report, write_report_text
+except ImportError:
+    from apk_stamp_sidecars import StampCertificateError, _open_directory_chain, _read_regular_at, write_report, write_report_text
 
 APK_SIG_MAGIC = b"APK Sig Block 42"
 EXPECTED_ELF = {"x86": (1, 3), "x86_64": (2, 62), "armeabi-v7a": (1, 40),
@@ -23,6 +31,7 @@ MAX_APK_BYTES = 250 * 1024 * 1024
 MAX_ENTRY_BYTES = 100 * 1024 * 1024
 MAX_TOTAL_UNCOMPRESSED = 500 * 1024 * 1024
 MAX_COMPRESSION_RATIO = 250.0
+MAX_ZIP_ENTRIES = 25_000
 
 
 class AuditError(ValueError):
@@ -196,6 +205,27 @@ def parse_binary_manifest(data: bytes) -> list[tuple[str, dict[str, Any]]]:
     return elements
 
 
+def _read_apk_file_no_follow(path: Path) -> bytes:
+    path = Path(path)
+    if not path.name or path.name in (".", ".."):
+        raise AuditError("APK path must identify a regular file.")
+    parent_fd = _open_directory_chain(path.parent)
+    try:
+        try:
+            payload = _read_regular_at(parent_fd, path.name, MAX_APK_BYTES)
+        except StampCertificateError as exc:
+            raise AuditError(str(exc)) from exc
+    finally:
+        os.close(parent_fd)
+    if not payload:
+        raise AuditError("APK file is empty.")
+    return payload
+
+
+def _safe_markdown(value: object) -> str:
+    return str(value).replace("\\", "\\\\").replace("|", "\\|").replace("\r", " ").replace("\n", " ")
+
+
 def _sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -246,75 +276,121 @@ def _manifest_summary(data: bytes) -> dict[str, Any]:
 
 
 def audit_apk(path: Path) -> ApkResult:
-    if not path.is_file():
-        raise AuditError(f"Not a regular file: {path}")
-    size = path.stat().st_size
+    path = Path(path)
+    try:
+        raw = _read_apk_file_no_follow(path)
+    except AuditError as exc:
+        result = ApkResult(path=str(path), filename=path.name, size_bytes=0,
+                           sha256="", status="ERROR")
+        result.add("ERROR", "apk_open_failed", str(exc))
+        return result
+
+    size = len(raw)
     result = ApkResult(path=path.name, filename=path.name, size_bytes=size,
-                       sha256=_sha256_file(path), status="PASS")
+                       sha256=hashlib.sha256(raw).hexdigest(), status="PASS")
     if size > MAX_APK_BYTES:
         result.add("ERROR", "apk_too_large", "APK exceeds size safety limit")
         return result
+
     try:
-        raw = path.read_bytes()
-        with zipfile.ZipFile(path, "r") as archive:
+        with zipfile.ZipFile(io.BytesIO(raw), "r") as archive:
             infos = archive.infolist()
             result.entry_count = len(infos)
+            if len(infos) > MAX_ZIP_ENTRIES:
+                result.add("ERROR", "zip_entry_count_limit",
+                           f"ZIP contains {len(infos)} entries; limit is {MAX_ZIP_ENTRIES}")
+                return result
             names = [entry.filename for entry in infos]
             duplicates = sorted(name for name, count in Counter(names).items() if count > 1)
             if duplicates:
                 result.add("ERROR", "duplicate_zip_entries", f"Duplicate ZIP paths: {duplicates[:5]}")
-            total = 0
+            info_by_name = {}
+            unsafe_entries = set()
             for info in infos:
-                member = PurePosixPath(info.filename)
-                if member.is_absolute() or ".." in member.parts or "\\" in info.filename:
-                    result.add("ERROR", "unsafe_zip_path", f"Unsafe ZIP path: {info.filename}")
+                name = info.filename
+                raw_parts = name.split("/")
+                parts = raw_parts[:-1] if info.is_dir() and raw_parts[-1] == "" else raw_parts
+                member = PurePosixPath(name)
+                unsafe = (
+                    not name or name.startswith("/") or "\\" in name or "\x00" in name
+                    or ":" in (parts[0] if parts else "")
+                    or any(part in ("", ".", "..") for part in parts)
+                    or member.is_absolute()
+                )
+                if unsafe:
+                    unsafe_entries.add(name)
+                    result.add("ERROR", "unsafe_zip_path", f"Unsafe ZIP path: {name}")
+                unix_mode = (info.external_attr >> 16) & 0xFFFF
+                if stat.S_ISLNK(unix_mode):
+                    unsafe_entries.add(name)
+                    result.add("ERROR", "zip_symlink_entry",
+                               f"Symbolic-link ZIP entry is not accepted: {name}")
                 if info.flag_bits & 1:
-                    result.add("ERROR", "encrypted_entry", f"Encrypted ZIP entry: {info.filename}")
-                if info.file_size > MAX_ENTRY_BYTES:
-                    result.add("ERROR", "entry_too_large", f"Entry too large: {info.filename}")
-                total += info.file_size
+                    result.add("ERROR", "encrypted_entry", f"Encrypted ZIP entry: {name}")
+                if info.file_size < 0 or info.compress_size < 0 or info.file_size > MAX_ENTRY_BYTES:
+                    result.add("ERROR", "entry_too_large", f"Entry size invalid or too large: {name}")
+                total = getattr(result, "_total_uncompressed", 0) + max(0, info.file_size)
+                setattr(result, "_total_uncompressed", total)
                 if info.compress_size == 0 and info.file_size:
-                    result.add("ERROR", "invalid_compression_size", f"Invalid compressed size: {info.filename}")
-                elif info.compress_size and info.file_size / info.compress_size > MAX_COMPRESSION_RATIO:
-                    result.add("WARN", "high_compression_ratio", f"High compression ratio: {info.filename}")
+                    result.add("ERROR", "invalid_compression_size", f"Invalid compressed size: {name}")
+                elif info.compress_size > 0 and info.file_size / info.compress_size > MAX_COMPRESSION_RATIO:
+                    result.add("WARN", "high_compression_ratio", f"High compression ratio: {name}")
+                info_by_name.setdefault(name, info)
+
+            total = getattr(result, "_total_uncompressed", 0)
             result.uncompressed_bytes = total
+            expansion_safe = total <= MAX_TOTAL_UNCOMPRESSED and all(
+                info.file_size <= MAX_ENTRY_BYTES for info in infos
+            )
             if total > MAX_TOTAL_UNCOMPRESSED:
                 result.add("ERROR", "archive_too_large", "Uncompressed archive exceeds safety limit")
-            bad_entry = archive.testzip()
-            if bad_entry:
-                result.add("ERROR", "zip_crc_failure", f"CRC failure in {bad_entry}")
+            if expansion_safe:
+                bad_entry = archive.testzip()
+                if bad_entry:
+                    result.add("ERROR", "zip_crc_failure", f"CRC failure in {bad_entry}")
+                else:
+                    result.zip_integrity = "ok"
             else:
-                result.zip_integrity = "ok"
+                result.zip_integrity = "not_checked_expansion_limit"
 
-            file_set = set(names)
-            if "AndroidManifest.xml" not in file_set:
+            manifest_info = info_by_name.get("AndroidManifest.xml")
+            if manifest_info is None:
                 result.add("ERROR", "manifest_missing", "AndroidManifest.xml is missing")
             else:
-                meta = _manifest_summary(archive.read("AndroidManifest.xml"))
+                meta = _manifest_summary(archive.read(manifest_info))
                 result.package, result.split, result.split_types = meta["package"], meta["split"], meta["split_types"]
                 result.version_code, result.min_sdk, result.has_code = meta["version_code"], meta["min_sdk"], meta["has_code"]
                 if not result.package or not result.split:
                     result.add("ERROR", "split_manifest_incomplete", "Manifest lacks package or split identity")
-            result.resources_arsc_present = "resources.arsc" in file_set
+            result.resources_arsc_present = "resources.arsc" in info_by_name
 
-            stamp = archive.read("stamp-cert-sha256") if "stamp-cert-sha256" in file_set else None
+            stamp_info = info_by_name.get("stamp-cert-sha256")
+            stamp = archive.read(stamp_info) if stamp_info is not None else None
             if stamp is None:
                 result.add("WARN", "cert_stamp_missing", "stamp-cert-sha256 is absent")
             elif len(stamp) != 32:
-                result.add("ERROR", "cert_stamp_invalid_length", f"Certificate stamp length is {len(stamp)}, expected 32")
+                result.add("ERROR", "cert_stamp_invalid_length",
+                           f"Certificate stamp length is {len(stamp)}, expected 32")
             else:
                 result.cert_stamp_sha256 = stamp.hex()
 
-            native = [name for name in names if name.startswith("lib/") and name.endswith(".so")]
-            result.native_abis = sorted({name.split("/", 2)[1] for name in native if len(name.split("/")) >= 3})
-            result.native_library_count = len(native)
-            for name in native:
+            native_infos = [
+                info for info in infos
+                if info.filename.startswith("lib/") and info.filename.endswith(".so")
+            ]
+            native_names = [info.filename for info in native_infos]
+            result.native_abis = sorted({
+                name.split("/", 2)[1] for name in native_names if len(name.split("/")) >= 3
+            })
+            result.native_library_count = len(native_infos)
+            for info in native_infos:
+                name = info.filename
                 parts = name.split("/")
-                if len(parts) != 3:
-                    result.add("ERROR", "native_path_invalid", f"Unexpected native path: {name}")
+                if name in unsafe_entries or len(parts) != 3 or parts[0] != "lib":
+                    result.add("ERROR", "native_path_invalid", f"Unexpected or unsafe native path: {name}")
                     continue
                 try:
-                    result.native_libraries.append(_parse_elf(archive.read(name), parts[1], name))
+                    result.native_libraries.append(_parse_elf(archive.read(info), parts[1], name))
                 except AuditError as exc:
                     result.add("ERROR", "elf_invalid", str(exc))
             if result.has_code is False and any(name.endswith(".dex") for name in names):
@@ -323,20 +399,39 @@ def audit_apk(path: Path) -> ApkResult:
                 suffix = path.stem.removeprefix("split_config.")
                 expected_split = f"config.{suffix}"
                 if result.split != expected_split:
-                    result.add("WARN", "filename_split_mismatch", f"Filename implies {expected_split}, manifest says {result.split}")
+                    result.add("WARN", "filename_split_mismatch",
+                               f"Filename implies {expected_split}, manifest says {result.split}")
 
             result.signing_block_present, result.signing_block_bytes = _signing_block(raw, archive.start_dir)
             if not result.signing_block_present:
                 result.add("WARN", "signing_block_missing", "APK v2/v3 signing block was not detected")
             if result.status == "PASS":
                 result.add("INFO", "apk_valid", "ZIP and static APK structure validated")
-    except (zipfile.BadZipFile, OSError, struct.error, UnicodeError, AuditError) as exc:
+    except (zipfile.BadZipFile, OSError, struct.error, UnicodeError, AuditError,
+            RuntimeError, ValueError, StampCertificateError) as exc:
         result.add("ERROR", "apk_parse_error", str(exc))
     return result
 
-
 def audit_batch(paths: list[Path]) -> dict[str, Any]:
-    results = [audit_apk(path) for path in paths]
+    normalized_paths = [Path(path) for path in paths]
+    if not normalized_paths:
+        return {
+            "schema_version": 1,
+            "summary": {
+                "file_count": 0, "files_pass": 0, "files_warn": 0, "files_error": 0,
+                "packages": [], "version_codes": [], "min_sdk_versions": [],
+                "certificate_stamp_sha256": [], "split_names": [], "native_abis": [],
+                "x86_x86_64_library_sets_match": None,
+                "native_abi_library_sets_match": None,
+                "batch_status": "INCOMPLETE",
+            },
+            "group_findings": [asdict(Finding("ERROR", "empty_apk_batch",
+                                               "At least one APK path is required for a batch audit."))],
+            "files": [],
+        }
+    results = [audit_apk(path) for path in normalized_paths]
+    input_names = [path.name.casefold() for path in normalized_paths]
+    duplicate_input_names = len(input_names) != len(set(input_names))
     packages = sorted({r.package for r in results if r.package})
     versions = sorted({str(r.version_code) for r in results if r.version_code is not None})
     sdks = sorted({str(r.min_sdk) for r in results if r.min_sdk is not None})
@@ -355,6 +450,13 @@ def audit_batch(paths: list[Path]) -> dict[str, Any]:
         native_abi_sets_match = len({frozenset(names) for names in libraries.values()}) == 1
 
     group: list[Finding] = []
+    if duplicate_input_names:
+        group.append(Finding("ERROR", "duplicate_input_filename",
+                             "The input batch contains duplicate APK basenames"))
+    split_ids = [r.split for r in results if r.split]
+    if len(split_ids) != len(set(split_ids)):
+        group.append(Finding("ERROR", "duplicate_split_identity",
+                             "Multiple APK files declare the same manifest split identity"))
     if any(r.package for r in results) and not any(r.split == "base" or r.filename == "base.apk" for r in results):
         group.append(Finding("ERROR", "base_apk_missing", "No base.apk was supplied; the split set is not independently installable"))
     if len(packages) > 1:
@@ -396,19 +498,19 @@ def render_markdown(report: dict[str, Any]) -> str:
         "## Summary", "",
         f"- Files: **{s['file_count']}**",
         f"- Individual files: **{s['files_pass']} PASS / {s['files_warn']} WARN / {s['files_error']} ERROR**",
-        f"- Package(s): {', '.join(s['packages']) or 'unknown'}",
-        f"- Version code(s): {', '.join(s['version_codes']) or 'unknown'}",
-        f"- minSdkVersion(s): {', '.join(s['min_sdk_versions']) or 'unknown'}",
-        f"- Native ABI(s): {', '.join(s['native_abis']) or 'none'}",
+        f"- Package(s): {_safe_markdown(', '.join(s['packages']) or 'unknown')}",
+        f"- Version code(s): {_safe_markdown(', '.join(s['version_codes']) or 'unknown')}",
+        f"- minSdkVersion(s): {_safe_markdown(', '.join(s['min_sdk_versions']) or 'unknown')}",
+        f"- Native ABI(s): {_safe_markdown(', '.join(s['native_abis']) or 'none')}",
         f"- x86/x86_64 library filename sets match: **{s['x86_x86_64_library_sets_match']}**",
         f"- Native library filename sets match across supplied ABIs: **{s['native_abi_library_sets_match']}**",
         f"- Batch status: **{s['batch_status']}**", "", "## Cross-file findings", "",
     ]
     for finding in report["group_findings"]:
-        lines.append(f"- **{finding['level']} {finding['code']}** - {finding['message']}")
+        lines.append(f"- **{finding['level']} {finding['code']}** - {_safe_markdown(finding['message'])}")
     lines += ["", "## Per-file results", "", "| File | Size | Status | Split | Libraries | SHA-256 |", "|---|---:|---|---|---:|---|"]
     for item in report["files"]:
-        lines.append(f"| {item['filename']} | {item['size_bytes']:,} B | {item['status']} | {item['split'] or 'unknown'} | {item['native_library_count']} | {item['sha256']} |")
+        lines.append(f"| {_safe_markdown(item['filename'])} | {item['size_bytes']:,} B | {item['status']} | {_safe_markdown(item['split'] or 'unknown')} | {item['native_library_count']} | {item['sha256']} |")
     lines += ["", "## Native library inventory", "", "| ABI | ELF class | Count | Libraries |", "|---|---:|---:|---|"]
     inventory: dict[str, dict[str, Any]] = {}
     for item in report["files"]:
@@ -417,12 +519,12 @@ def render_markdown(report: dict[str, Any]) -> str:
             entry["names"].append(PurePosixPath(lib["path"]).name)
     for abi, entry in sorted(inventory.items()):
         names = ", ".join(sorted(set(entry["names"])))
-        lines.append(f"| {abi} | {entry['class']}-bit | {len(set(entry['names']))} | {names} |")
+        lines.append(f"| {abi} | {entry['class']}-bit | {len(set(entry['names']))} | {_safe_markdown(names)} |")
     lines += ["", "## Integrity notes", ""]
     for item in report["files"]:
         for finding in item["findings"]:
             if finding["level"] != "INFO":
-                lines.append(f"- {item['filename']} - **{finding['level']} {finding['code']}**: {finding['message']}")
+                lines.append(f"- {_safe_markdown(item['filename'])} - **{finding['level']} {finding['code']}**: {_safe_markdown(finding['message'])}")
     lines += [
         "", "## Handling decision", "",
         "Original APK bytes are retained unchanged. These are compiled delivery artifacts, not source projects. Binary changes require rebuilding and signing the complete compatible APK set with an authorized signing identity. The missing base APK prevents assembly and installation validation.", "",
@@ -438,13 +540,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--markdown", dest="markdown_path", type=Path, help="Write Markdown report")
     args = parser.parse_args(argv)
     report = audit_batch(args.apks)
-    payload = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
+    payload = json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     if args.json_path:
-        args.json_path.parent.mkdir(parents=True, exist_ok=True)
-        args.json_path.write_text(payload, encoding="utf-8")
+        write_report(args.json_path, report)
     if args.markdown_path:
-        args.markdown_path.parent.mkdir(parents=True, exist_ok=True)
-        args.markdown_path.write_text(render_markdown(report), encoding="utf-8")
+        write_report_text(args.markdown_path, render_markdown(report))
     if not args.json_path and not args.markdown_path:
         print(payload, end="")
     return 1 if report["summary"]["files_error"] else 0
