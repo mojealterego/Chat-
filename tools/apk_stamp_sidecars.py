@@ -331,46 +331,65 @@ def validate_indexed_sidecars(directory: Path, expected_count: int = 36) -> dict
 def _write_all(fd: int, payload: bytes) -> None:
     view = memoryview(payload)
     while view:
-        count = os.write(fd, view)
-        if count <= 0:
+        written = os.write(fd, view)
+        if written <= 0:
             raise OSError("Short write while writing report.")
-        view = view[count:]
+        view = view[written:]
 
 
-def write_report(path: Path, report: dict) -> None:
-    """Atomically write a private JSON report without following parent symlinks."""
+def atomic_write_bytes(path: Path, payload: bytes) -> None:
+    """Atomically replace a report through a pinned no-follow parent directory."""
+    if not isinstance(payload, bytes):
+        raise StampCertificateError("Report payload must be bytes.")
     absolute = Path(os.path.abspath(os.fspath(path)))
-    if not absolute.name:
+    if not absolute.name or absolute.name in ("", ".", ".."):
         raise StampCertificateError("A report filename is required.")
     parent_fd = _open_directory_chain(absolute.parent, create=True)
-    temporary = f".stamp-report-{secrets.token_hex(12)}.tmp"
+    temporary_name = f".chatplus-report-{secrets.token_hex(16)}.tmp"
     descriptor: int | None = None
     try:
         descriptor = os.open(
-            temporary,
+            temporary_name,
             os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | getattr(os, "O_CLOEXEC", 0),
             0o600,
             dir_fd=parent_fd,
         )
-        rendered = (json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
-        _write_all(descriptor, rendered)
+        _write_all(descriptor, payload)
         os.fsync(descriptor)
         os.close(descriptor)
         descriptor = None
-        os.replace(temporary, absolute.name, src_dir_fd=parent_fd, dst_dir_fd=parent_fd)
+        os.replace(temporary_name, absolute.name, src_dir_fd=parent_fd, dst_dir_fd=parent_fd)
         os.fsync(parent_fd)
-    except (OSError, TypeError, ValueError) as exc:
+    except OSError as exc:
         try:
-            os.unlink(temporary, dir_fd=parent_fd)
+            os.unlink(temporary_name, dir_fd=parent_fd)
         except OSError:
             pass
-        if isinstance(exc, StampCertificateError):
-            raise
         raise StampCertificateError(f"Cannot atomically write report {absolute}: {exc}") from exc
     finally:
         if descriptor is not None:
             os.close(descriptor)
         os.close(parent_fd)
+
+
+def write_report(path: Path, report: dict) -> None:
+    """Atomically write a private JSON report with strict finite-number handling."""
+    try:
+        rendered = (json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+    except (TypeError, ValueError) as exc:
+        raise StampCertificateError(f"Report is not JSON serializable: {exc}") from exc
+    atomic_write_bytes(path, rendered)
+
+
+def write_report_text(path: Path, content: str) -> None:
+    """Atomically write a private UTF-8 text report."""
+    if not isinstance(content, str):
+        raise StampCertificateError("Text report content must be a string.")
+    try:
+        payload = content.encode("utf-8", errors="strict")
+    except UnicodeEncodeError as exc:
+        raise StampCertificateError("Text report contains invalid Unicode.") from exc
+    atomic_write_bytes(path, payload)
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
