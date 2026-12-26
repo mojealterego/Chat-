@@ -110,5 +110,50 @@ class ApkStampSidecarTests(unittest.TestCase):
         self.assertEqual(parsed["certificate_digest_hex"], DIGEST.hex())
 
 
+
+    def test_rejects_boolean_expected_count(self):
+        with tempfile.TemporaryDirectory() as root:
+            paths = self.make_files(root, ["split_config.zh-stamp-cert-sha256"])
+            with self.assertRaises(StampCertificateError):
+                validate_sidecars(paths, expected_count=True)
+
+    def test_rejects_single_path_argument(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = self.make_files(root, ["split_config.zh-stamp-cert-sha256"])[0]
+            with self.assertRaises(StampCertificateError):
+                validate_sidecars(path)
+
+    def test_rejects_symlink_parent_component(self):
+        with tempfile.TemporaryDirectory() as root:
+            actual = Path(root) / "actual"
+            actual.mkdir()
+            path = self.make_files(actual, ["split_config.zh-stamp-cert-sha256"])[0]
+            linked = Path(root) / "linked"
+            linked.symlink_to(actual, target_is_directory=True)
+            with self.assertRaises(StampCertificateError):
+                inspect_sidecar(linked / path.name)
+
+    def test_report_is_private_and_atomically_replaces_symlink(self):
+        import stat
+        with tempfile.TemporaryDirectory() as root:
+            target = Path(root) / "target.json"
+            target.write_text("untouched", encoding="utf-8")
+            output = Path(root) / "report.json"
+            output.symlink_to(target)
+            write_report(output, {"safe": True})
+            self.assertFalse(output.is_symlink())
+            self.assertEqual(target.read_text(encoding="utf-8"), "untouched")
+            self.assertEqual(json.loads(output.read_text(encoding="utf-8")), {"safe": True})
+            self.assertEqual(stat.S_IMODE(output.stat().st_mode), 0o600)
+
+    def test_report_rejects_symlink_parent_directory(self):
+        with tempfile.TemporaryDirectory() as root:
+            actual = Path(root) / "actual"
+            actual.mkdir()
+            linked = Path(root) / "linked"
+            linked.symlink_to(actual, target_is_directory=True)
+            with self.assertRaises(StampCertificateError):
+                write_report(linked / "report.json", {"safe": True})
+
 if __name__ == "__main__":
     unittest.main()
