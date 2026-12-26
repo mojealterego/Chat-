@@ -16,10 +16,10 @@ from typing import Any
 
 try:
     from .apkm_audit import AuditError, parse_binary_manifest, _signing_block
-    from .apk_stamp_sidecars import StampCertificateError, _open_directory_chain, _read_regular_at
+    from .apk_stamp_sidecars import StampCertificateError, _open_directory_chain, _read_regular_at, write_report, write_report_text
 except ImportError:
     from apkm_audit import AuditError, parse_binary_manifest, _signing_block
-    from apk_stamp_sidecars import StampCertificateError, _open_directory_chain, _read_regular_at
+    from apk_stamp_sidecars import StampCertificateError, _open_directory_chain, _read_regular_at, write_report, write_report_text
 
 DENSITIES = {"ldpi", "mdpi", "tvdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"}
 ABIS = {"armeabi-v7a", "arm64-v8a", "x86", "x86_64", "riscv64"}
@@ -396,13 +396,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--markdown", dest="markdown_path", type=Path)
     args = parser.parse_args(argv)
     report = audit_batch(args.apks)
-    payload = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
+    payload = json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     if args.json_path:
-        args.json_path.parent.mkdir(parents=True, exist_ok=True)
-        args.json_path.write_text(payload, encoding="utf-8")
+        write_report(args.json_path, report)
     if args.markdown_path:
-        args.markdown_path.parent.mkdir(parents=True, exist_ok=True)
-        args.markdown_path.write_text(render_markdown(report), encoding="utf-8")
+        write_report_text(args.markdown_path, render_markdown(report))
     if not args.json_path and not args.markdown_path:
         print(payload, end="")
     if report["summary"]["files_error"]:
