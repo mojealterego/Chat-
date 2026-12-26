@@ -666,7 +666,29 @@ def audit_apk(path: Path) -> ApkResult:
                                f"ELF inspection skipped because archive entry limits failed: {name}")
                     continue
                 try:
-                    result.native_libraries.append(_parse_elf(archive.read(info), parts[1], name))
+                    library = _parse_elf(archive.read(info), parts[1], name)
+                    result.native_libraries.append(library)
+                    if library["writable_executable_load_segment"]:
+                        result.add("ERROR", "elf_writable_executable_segment",
+                                   f"{name}: writable and executable PT_LOAD segment detected")
+                    if not library["non_executable_stack"]:
+                        result.add("WARN", "elf_executable_or_missing_stack_guard",
+                                   f"{name}: PT_GNU_STACK is missing or executable")
+                    if not library["gnu_relro"]:
+                        result.add("WARN", "elf_gnu_relro_missing",
+                                   f"{name}: PT_GNU_RELRO is missing or empty")
+                    if not library["bind_now"]:
+                        result.add("WARN", "elf_bind_now_missing",
+                                   f"{name}: immediate symbol binding (BIND_NOW) is not enabled")
+                    if library["text_relocations"]:
+                        result.add("WARN", "elf_text_relocations",
+                                   f"{name}: DT_TEXTREL is present")
+                    if library["rpath"] or library["runpath"]:
+                        result.add("WARN", "elf_dynamic_search_path",
+                                   f"{name}: DT_RPATH/DT_RUNPATH is present")
+                    if not library["soname"]:
+                        result.add("WARN", "elf_soname_missing",
+                                   f"{name}: DT_SONAME is absent")
                 except AuditError as exc:
                     result.add("ERROR", "elf_invalid", str(exc))
             if result.has_code is False and any(name.endswith(".dex") for name in names):
@@ -725,6 +747,17 @@ def audit_batch(paths: list[Path]) -> dict[str, Any]:
     native_abi_sets_match = None
     if len(libraries) > 1:
         native_abi_sets_match = len({frozenset(names) for names in libraries.values()}) == 1
+    all_native = [library for result in results for library in result.native_libraries]
+    native_hardening = {
+        "libraries_inspected": len(all_native),
+        "gnu_relro_enabled": sum(bool(item["gnu_relro"]) for item in all_native),
+        "non_executable_stack": sum(bool(item["non_executable_stack"]) for item in all_native),
+        "bind_now_enabled": sum(bool(item["bind_now"]) for item in all_native),
+        "writable_executable_segments": sum(bool(item["writable_executable_load_segment"]) for item in all_native),
+        "text_relocations": sum(bool(item["text_relocations"]) for item in all_native),
+        "soname_present": sum(bool(item["soname"]) for item in all_native),
+        "libraries_with_rpath_or_runpath": sum(bool(item["rpath"] or item["runpath"]) for item in all_native),
+    }
 
     group: list[Finding] = []
     if duplicate_input_names:
@@ -760,6 +793,7 @@ def audit_batch(paths: list[Path]) -> dict[str, Any]:
             "certificate_stamp_sha256": stamps, "split_names": splits, "native_abis": abis,
             "x86_x86_64_library_sets_match": abi_match,
             "native_abi_library_sets_match": native_abi_sets_match,
+            "native_hardening": native_hardening,
             "batch_status": "INCOMPLETE" if has_group_error else ("PASS" if all_pass else "REVIEW"),
         },
         "group_findings": [asdict(f) for f in group],
