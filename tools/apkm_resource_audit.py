@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
+import os
+import stat
 import struct
 import zipfile
 from collections import Counter, defaultdict
@@ -13,8 +16,10 @@ from typing import Any
 
 try:
     from .apkm_audit import AuditError, parse_binary_manifest, _signing_block
+    from .apk_stamp_sidecars import StampCertificateError, _open_directory_chain, _read_regular_at
 except ImportError:
     from apkm_audit import AuditError, parse_binary_manifest, _signing_block
+    from apk_stamp_sidecars import StampCertificateError, _open_directory_chain, _read_regular_at
 
 DENSITIES = {"ldpi", "mdpi", "tvdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"}
 ABIS = {"armeabi-v7a", "arm64-v8a", "x86", "x86_64", "riscv64"}
@@ -25,6 +30,30 @@ MAX_TOTAL_BYTES = 500 * 1024 * 1024
 MAX_IMAGE_BYTES = 40 * 1024 * 1024
 MAX_IMAGE_PIXELS = 40_000_000
 MAX_COMPRESSION_RATIO = 250.0
+MAX_ZIP_ENTRIES = 25_000
+
+
+def _read_apk_file_no_follow(path: Path) -> bytes:
+    """Read an APK through pinned, no-follow directory descriptors."""
+    path = Path(path)
+    if not path.name or path.name in (".", ".."):
+        raise AuditError("APK path must identify a regular file.")
+    parent_fd = _open_directory_chain(path.parent)
+    try:
+        try:
+            payload = _read_regular_at(parent_fd, path.name, MAX_APK_BYTES)
+        except StampCertificateError as exc:
+            raise AuditError(str(exc)) from exc
+    finally:
+        os.close(parent_fd)
+    if not payload:
+        raise AuditError("APK file is empty.")
+    return payload
+
+
+def _safe_markdown_cell(value: object) -> str:
+    rendered = str(value)
+    return rendered.replace("\\", "\\\\").replace("|", "\\|").replace("\r", " ").replace("\n", " ")
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -95,11 +124,9 @@ def image_metadata(name: str, data: bytes) -> dict[str, Any]:
 
 
 def audit_resource_apk(path: Path) -> dict[str, Any]:
-    if not path.is_file():
-        raise AuditError(f"not a regular file: {path}")
-    size = path.stat().st_size
+    path = Path(path)
     result: dict[str, Any] = {
-        "filename": path.name, "size_bytes": size, "sha256": None, "status": "PASS",
+        "filename": path.name, "size_bytes": 0, "sha256": None, "status": "PASS",
         "metadata": {}, "classification": "unknown", "qualifier": None,
         "zip": {"entry_count": 0, "uncompressed_bytes": 0, "crc": "not_checked"},
         "resource_table": None, "file_extensions": {}, "resource_directories": {},
@@ -113,25 +140,35 @@ def audit_resource_apk(path: Path) -> dict[str, Any]:
         elif level == "WARN" and result["status"] == "PASS":
             result["status"] = "WARN"
 
-    if size <= 0 or size > MAX_APK_BYTES:
-        finding("ERROR", "apk_size_invalid", f"APK size {size} is outside allowed bounds")
+    try:
+        raw = _read_apk_file_no_follow(path)
+    except AuditError as exc:
+        finding("ERROR", "apk_open_failed", str(exc))
         return result
 
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    result["sha256"] = digest.hexdigest()
+    size = len(raw)
+    result["size_bytes"] = size
+    result["sha256"] = sha256_bytes(raw)
+    if size > MAX_APK_BYTES:
+        finding("ERROR", "apk_size_invalid", f"APK size {size} exceeds the allowed bound.")
+        return result
 
     try:
-        raw = path.read_bytes()
-        with zipfile.ZipFile(path, "r") as archive:
+        with zipfile.ZipFile(io.BytesIO(raw), "r") as archive:
             infos = archive.infolist()
             names = [entry.filename for entry in infos]
             result["zip"]["entry_count"] = len(infos)
+            if len(infos) > MAX_ZIP_ENTRIES:
+                finding("ERROR", "zip_entry_count_limit",
+                        f"ZIP contains {len(infos)} entries; limit is {MAX_ZIP_ENTRIES}.")
+                return result
+
             duplicates = sorted(name for name, count in Counter(names).items() if count > 1)
             if duplicates:
                 finding("ERROR", "duplicate_zip_paths", f"Duplicate ZIP paths: {duplicates[:8]}")
+            info_by_name = {}
+            for entry in infos:
+                info_by_name.setdefault(entry.filename, entry)
 
             extensions: Counter[str] = Counter()
             directories: Counter[str] = Counter()
@@ -139,94 +176,119 @@ def audit_resource_apk(path: Path) -> dict[str, Any]:
             total = 0
 
             for info in infos:
-                member = PurePosixPath(info.filename)
-                if member.is_absolute() or ".." in member.parts or "\\" in info.filename:
-                    finding("ERROR", "unsafe_zip_path", f"Unsafe ZIP path: {info.filename}")
+                name = info.filename
+                raw_parts = name.split("/")
+                parts = raw_parts[:-1] if info.is_dir() and raw_parts[-1] == "" else raw_parts
+                member = PurePosixPath(name)
+                unsafe = (
+                    not name
+                    or name.startswith("/")
+                    or "\\" in name
+                    or "\x00" in name
+                    or ":" in (parts[0] if parts else "")
+                    or any(part in ("", ".", "..") for part in parts)
+                    or member.is_absolute()
+                )
+                if unsafe:
+                    finding("ERROR", "unsafe_zip_path", f"Unsafe ZIP path: {name}")
+                unix_mode = (info.external_attr >> 16) & 0xFFFF
+                if stat.S_ISLNK(unix_mode):
+                    finding("ERROR", "zip_symlink_entry", f"Symbolic-link ZIP entry is not accepted: {name}")
                 if info.flag_bits & 0x1:
-                    finding("ERROR", "encrypted_entry", f"Encrypted ZIP entry: {info.filename}")
-                if info.file_size > MAX_ENTRY_BYTES:
-                    finding("ERROR", "entry_size_limit", f"Entry exceeds size limit: {info.filename}")
+                    finding("ERROR", "encrypted_entry", f"Encrypted ZIP entry: {name}")
+                if info.file_size < 0 or info.compress_size < 0 or info.file_size > MAX_ENTRY_BYTES:
+                    finding("ERROR", "entry_size_limit", f"Entry size is invalid or exceeds limit: {name}")
                 if info.compress_size == 0 and info.file_size > 0:
-                    finding("ERROR", "invalid_compressed_size", f"Invalid compressed size: {info.filename}")
-                elif info.compress_size and info.file_size / info.compress_size > MAX_COMPRESSION_RATIO:
-                    finding("WARN", "high_compression_ratio", f"Unusual compression ratio: {info.filename}")
+                    finding("ERROR", "invalid_compressed_size", f"Invalid compressed size: {name}")
+                elif info.compress_size > 0 and info.file_size / info.compress_size > MAX_COMPRESSION_RATIO:
+                    finding("WARN", "high_compression_ratio", f"Unusual compression ratio: {name}")
                 total += info.file_size
                 suffix = member.suffix.lower() or "[none]"
                 extensions[suffix] += 1
-                if info.filename.startswith("res/"):
-                    parts = info.filename.split("/")
-                    if len(parts) >= 2:
-                        directories["/".join(parts[:2])] += 1
+                if name.startswith("res/") and len(parts) >= 2:
+                    directories["/".join(parts[:2])] += 1
                 if suffix in RASTER_EXTENSIONS and info.file_size <= MAX_IMAGE_BYTES:
-                    image = image_metadata(info.filename, archive.read(info.filename))
+                    image_bytes = archive.read(info)
+                    image = image_metadata(name, image_bytes)
                     result["images"].append(image)
-                    payload_hashes[image["sha256"]].append(info.filename)
+                    payload_hashes[image["sha256"]].append(name)
                     if image["validation"] != "decoded":
-                        finding("WARN", "image_validation_unavailable", "Pillow unavailable; raster bytes inventoried but not decoded")
+                        finding("WARN", "image_validation_unavailable",
+                                "Pillow unavailable; raster bytes inventoried but not decoded.")
                 elif suffix in RASTER_EXTENSIONS:
-                    finding("ERROR", "image_size_limit", f"Raster entry exceeds size limit: {info.filename}")
+                    finding("ERROR", "image_size_limit", f"Raster entry exceeds size limit: {name}")
 
             result["zip"]["uncompressed_bytes"] = total
             result["file_extensions"] = dict(sorted(extensions.items()))
             result["resource_directories"] = dict(sorted(directories.items()))
+            expansion_safe = total <= MAX_TOTAL_BYTES and all(
+                info.file_size <= MAX_ENTRY_BYTES for info in infos
+            )
             if total > MAX_TOTAL_BYTES:
-                finding("ERROR", "archive_expansion_limit", "Uncompressed archive exceeds safety limit")
-            bad_entry = archive.testzip()
-            if bad_entry:
-                result["zip"]["crc"] = "failed"
-                finding("ERROR", "zip_crc_failure", f"CRC failure in {bad_entry}")
+                finding("ERROR", "archive_expansion_limit", "Uncompressed archive exceeds safety limit.")
+            if expansion_safe:
+                bad_entry = archive.testzip()
+                if bad_entry:
+                    result["zip"]["crc"] = "failed"
+                    finding("ERROR", "zip_crc_failure", f"CRC failure in {bad_entry}")
+                else:
+                    result["zip"]["crc"] = "ok"
             else:
-                result["zip"]["crc"] = "ok"
+                result["zip"]["crc"] = "not_checked_expansion_limit"
 
-            if "AndroidManifest.xml" not in names:
-                finding("ERROR", "manifest_missing", "AndroidManifest.xml missing")
+            manifest_info = info_by_name.get("AndroidManifest.xml")
+            if manifest_info is None:
+                finding("ERROR", "manifest_missing", "AndroidManifest.xml missing.")
             else:
-                meta = manifest_metadata(archive.read("AndroidManifest.xml"))
+                meta = manifest_metadata(archive.read(manifest_info))
                 result["metadata"] = meta
                 if path.name == "base.apk" and not meta.get("split"):
                     result["classification"], result["qualifier"] = "base", None
                 else:
                     result["classification"], result["qualifier"] = classify_split(meta.get("split"))
                 if not meta.get("package") or meta.get("version_code") is None:
-                    finding("ERROR", "manifest_identity_missing", "Package or versionCode missing")
+                    finding("ERROR", "manifest_identity_missing", "Package or versionCode missing.")
                 if path.name.startswith("split_config."):
-                    expected = f"config.{path.stem.removeprefix('split_config.')}"
-                    if meta.get("split") != expected:
-                        finding("WARN", "split_filename_mismatch", f"Filename implies {expected}; manifest contains {meta.get('split')}")
+                    expected_split = f"config.{path.stem.removeprefix('split_config.')}"
+                    if meta.get("split") != expected_split:
+                        finding("WARN", "split_filename_mismatch",
+                                f"Filename implies {expected_split}; manifest contains {meta.get('split')}.")
 
-            table = next((entry for entry in infos if entry.filename == "resources.arsc"), None)
-            if table:
+            table = info_by_name.get("resources.arsc")
+            if table is not None:
                 result["resource_table"] = {
                     "size_bytes": table.file_size,
                     "compressed_bytes": table.compress_size,
                     "zip_method": "stored" if table.compress_type == zipfile.ZIP_STORED else "compressed",
                 }
             elif result["classification"] not in {"abi", "base"}:
-                finding("WARN", "resource_table_missing", "resources.arsc absent from a resource configuration split")
+                finding("WARN", "resource_table_missing",
+                        "resources.arsc absent from a resource configuration split.")
 
-            stamp = archive.read("stamp-cert-sha256") if "stamp-cert-sha256" in names else b""
+            stamp_info = info_by_name.get("stamp-cert-sha256")
+            stamp = archive.read(stamp_info) if stamp_info is not None else b""
             if len(stamp) == 32:
                 result["metadata"]["stamp_cert_sha256"] = stamp.hex()
             else:
-                finding("WARN", "stamp_fingerprint_unavailable", "stamp-cert-sha256 missing or not 32 bytes")
+                finding("WARN", "stamp_fingerprint_unavailable",
+                        "stamp-cert-sha256 missing or not 32 bytes.")
 
             present, block_size = _signing_block(raw, archive.start_dir)
             result["metadata"]["signing_block_present"] = present
             result["metadata"]["signing_block_bytes"] = block_size
             if not present:
-                finding("WARN", "signing_block_not_detected", "APK signing block not detected")
+                finding("WARN", "signing_block_not_detected", "APK signing block not detected.")
 
             result["duplicate_payload_groups"] = [
                 paths for paths in payload_hashes.values() if len(paths) > 1
             ]
             if result["duplicate_payload_groups"]:
                 finding("INFO", "duplicate_image_payloads",
-                        f"{len(result['duplicate_payload_groups'])} identical raster payload group(s); not removed")
+                        f"{len(result['duplicate_payload_groups'])} identical raster payload group(s); not removed.")
     except (OSError, zipfile.BadZipFile, RuntimeError, ValueError, UnicodeError,
-            IndexError, KeyError, struct.error, AuditError) as exc:
+            IndexError, KeyError, struct.error, AuditError, StampCertificateError) as exc:
         finding("ERROR", "apk_read_error", str(exc))
     return result
-
 
 def audit_batch(paths: list[Path]) -> dict[str, Any]:
     files = [audit_resource_apk(path) for path in paths]
@@ -287,15 +349,15 @@ def render_markdown(report: dict[str, Any]) -> str:
         meta = item["metadata"]
         table = item["resource_table"]["size_bytes"] if item["resource_table"] else 0
         lines.append(
-            f"| {item['filename']} | {meta.get('split', 'unknown')} | {item['classification']} | "
+            f"| {_safe_markdown_cell(item['filename'])} | {_safe_markdown_cell(meta.get('split', 'unknown'))} | {_safe_markdown_cell(item['classification'])} |"
             f"{item['size_bytes']:,} | {item['zip']['entry_count']} | {len(item['images'])} | {table:,} | {item['status']} |"
         )
     lines += ["", "## Findings", ""]
     for item in report["group_findings"]:
-        lines.append(f"- {item['level']} {item['code']}: {item['message']}")
+        lines.append(f"- {_safe_markdown_cell(item['level'])} {_safe_markdown_cell(item['code'])}: {_safe_markdown_cell(item['message'])}")
     for item in report["files"]:
         for finding in item["findings"]:
-            lines.append(f"- {item['filename']} — {finding['level']} {finding['code']}: {finding['message']}")
+            lines.append(f"- {_safe_markdown_cell(item['filename'])} — {_safe_markdown_cell(finding['level'])} {_safe_markdown_cell(finding['code'])}: {_safe_markdown_cell(finding['message'])}")
     lines += [
         "", "## Handling", "",
         "Locale translation completeness requires comparison with the matching base resource table and source string catalogue.",
