@@ -28,6 +28,10 @@ class MetaInfAuditError(RuntimeError):
     """Invalid signed metadata, payload integrity failure or unavailable verifier."""
 
 
+class PayloadMissingError(MetaInfAuditError):
+    """A signed payload path is absent from the supplied directory."""
+
+
 def _read_limited(path: Path, limit: int) -> bytes:
     path = Path(path)
     if type(limit) is not int or limit < 1:
@@ -110,7 +114,10 @@ def _hash_payload_at(root_fd: int, name: str) -> Tuple[str, str, int]:
     descriptor: int | None = None
     try:
         for component in parts[:-1]:
-            child = os.open(component, directory_flags, dir_fd=directory_fd)
+            try:
+                child = os.open(component, directory_flags, dir_fd=directory_fd)
+            except FileNotFoundError as exc:
+                raise PayloadMissingError(f"Payload directory is missing: {component}") from exc
             if not stat.S_ISDIR(os.fstat(child).st_mode):
                 os.close(child)
                 raise MetaInfAuditError(f"Payload path component is not a directory: {component}")
@@ -120,6 +127,8 @@ def _hash_payload_at(root_fd: int, name: str) -> Tuple[str, str, int]:
         filename = parts[-1]
         try:
             before = os.stat(filename, dir_fd=directory_fd, follow_symlinks=False)
+        except FileNotFoundError as exc:
+            raise PayloadMissingError(f"Payload is missing: {name}") from exc
         except OSError as exc:
             raise MetaInfAuditError(f"Cannot stat payload {name}: {exc}") from exc
         if not stat.S_ISREG(before.st_mode):
@@ -200,11 +209,11 @@ def audit(manifest_path: Path, sf_path: Path, rsa_path: Path,
         manifest_entries[name] = (section, attrs)
     for section in sf_sections[1:]:
         attrs = _headers(section)
-        name = attrs.get("Name")
+        name = _get_header(attrs, "Name")
         _validate_entry_name(name or "")
         if name in sf_entries:
             raise MetaInfAuditError(f"Duplicate .SF entry: {name}")
-        if not attrs.get("SHA1-Digest"):
+        if not _get_header(attrs, "SHA1-Digest"):
             raise MetaInfAuditError(f"Missing SHA1-Digest for .SF entry: {name}")
         sf_entries[name] = attrs
 
@@ -273,38 +282,42 @@ def audit(manifest_path: Path, sf_path: Path, rsa_path: Path,
     missing = []
     unchecked = []
     mismatches = []
-    for name, (_, attrs) in sorted(manifest_entries.items()):
-        item = {"name": name, "manifest_sha1": attrs["SHA1-Digest"]}
-        if files_dir is None:
-            unchecked.append(name)
-            item["file_status"] = "NOT_CHECKED"
-        else:
-            try:
-                actual_sha1, actual_sha256, size = _hash_payload_at(payload_root_fd, name)
-            except MetaInfAuditError as exc:
-                if "No such file" in str(exc) or "not found" in str(exc).casefold():
+    try:
+        for name, (_, attrs) in sorted(manifest_entries.items()):
+            item = {"name": name, "manifest_sha1": _get_header(attrs, "SHA1-Digest")}
+            if files_dir is None:
+                unchecked.append(name)
+                item["file_status"] = "NOT_CHECKED"
+            else:
+                try:
+                    actual_sha1, actual_sha256, size = _hash_payload_at(payload_root_fd, name)
+                except PayloadMissingError:
                     missing.append(name)
                     item["file_status"] = "MISSING"
                 else:
-                    raise
-            else:
-                item.update({"actual_sha1": actual_sha1, "sha256": actual_sha256, "size_bytes": size})
-                item["file_status"] = "PASS" if actual_sha1 == item["manifest_sha1"] else "MISMATCH"
-                if actual_sha1 != item["manifest_sha1"]:
-                    mismatches.append(name)
+                    item.update({
+                        "actual_sha1": actual_sha1,
+                        "sha256": actual_sha256,
+                        "size_bytes": size,
+                    })
+                    item["file_status"] = (
+                        "PASS" if actual_sha1 == item["manifest_sha1"] else "MISMATCH"
+                    )
+                    if actual_sha1 != item["manifest_sha1"]:
+                        mismatches.append(name)
+            payload.append(item)
 
-        payload.append(item)
-
-    if mismatches:
-        raise MetaInfAuditError("Payload SHA-1 mismatch: " + ", ".join(mismatches))
-    if require_files and (missing or unchecked):
-        raise MetaInfAuditError(
-            f"Required payload verification incomplete: {len(missing)} missing, {len(unchecked)} unchecked"
-        )
-
-    if payload_root_fd is not None:
-        os.close(payload_root_fd)
-        payload_root_fd = None
+        if mismatches:
+            raise MetaInfAuditError("Payload SHA-1 mismatch: " + ", ".join(mismatches))
+        if require_files and (missing or unchecked):
+            raise MetaInfAuditError(
+                f"Required payload verification incomplete: {len(missing)} missing, "
+                f"{len(unchecked)} unchecked"
+            )
+    finally:
+        if payload_root_fd is not None:
+            os.close(payload_root_fd)
+            payload_root_fd = None
 
     if files_dir is None:
         status = "METADATA_ONLY"
