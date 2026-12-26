@@ -29,47 +29,86 @@ VALID_FINDING_LEVELS = {"INFO", "WARN", "ERROR"}
 
 
 def release_exit_code(report: dict[str, Any]) -> int:
-    """Fail closed when the audit report is malformed or internally inconsistent."""
-    if not isinstance(report, dict):
+    """Fail closed on malformed reports, count drift and contradictory per-file evidence."""
+    if not isinstance(report, dict) or type(report.get("schema_version")) is not int:
+        return 2
+    if report["schema_version"] != 1:
         return 2
 
     summary = report.get("summary")
     findings = report.get("group_findings")
+    files = report.get("files")
     if not isinstance(summary, dict) or not REQUIRED_SUMMARY_FIELDS.issubset(summary):
         return 2
-    if not isinstance(findings, list):
+    if not isinstance(findings, list) or not isinstance(files, list):
         return 2
 
     counts = [summary.get(key) for key in ("file_count", "files_pass", "files_warn", "files_error")]
     if any(type(value) is not int or value < 0 for value in counts):
         return 2
     file_count, files_pass, files_warn, files_error = counts
-    if file_count == 0 or files_pass + files_warn + files_error != file_count:
+    if file_count == 0 or len(files) != file_count:
         return 2
 
     batch_status = summary.get("batch_status")
     if not isinstance(batch_status, str) or batch_status not in VALID_BATCH_STATUSES:
         return 2
 
-    levels = []
+    calculated = {"PASS": 0, "WARN": 0, "ERROR": 0}
+    seen_names: set[str] = set()
+    for item in files:
+        if not isinstance(item, dict):
+            return 2
+        status = item.get("status")
+        filename = item.get("filename")
+        item_findings = item.get("findings")
+        if status not in calculated or not isinstance(filename, str) or not filename:
+            return 2
+        folded = filename.casefold()
+        if folded in seen_names:
+            return 2
+        seen_names.add(folded)
+        if not isinstance(item_findings, list):
+            return 2
+        levels = []
+        for finding in item_findings:
+            if not isinstance(finding, dict):
+                return 2
+            level = finding.get("level")
+            if not isinstance(level, str) or level not in VALID_FINDING_LEVELS:
+                return 2
+            levels.append(level)
+        if "ERROR" in levels and status != "ERROR":
+            return 2
+        if "ERROR" not in levels and "WARN" in levels and status != "WARN":
+            return 2
+        if not any(level in {"ERROR", "WARN"} for level in levels) and status != "PASS":
+            return 2
+        calculated[status] += 1
+
+    if calculated != {"PASS": files_pass, "WARN": files_warn, "ERROR": files_error}:
+        return 2
+
+    group_levels = []
     for finding in findings:
         if not isinstance(finding, dict):
             return 2
         level = finding.get("level")
-        if not isinstance(level, str) or level not in VALID_FINDING_LEVELS:
+        code = finding.get("code")
+        message = finding.get("message")
+        if level not in VALID_FINDING_LEVELS or not isinstance(code, str) or not isinstance(message, str):
             return 2
-        levels.append(level)
+        group_levels.append(level)
 
     if files_error > 0:
         return 2
-    if batch_status == "INCOMPLETE" or "ERROR" in levels:
+    if batch_status == "INCOMPLETE" or "ERROR" in group_levels:
         return 3
-    if batch_status == "REVIEW" or files_warn > 0 or "WARN" in levels:
+    if batch_status == "REVIEW" or files_warn > 0 or "WARN" in group_levels:
         return 1
     if batch_status != "PASS":
         return 2
     return 0
-
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
