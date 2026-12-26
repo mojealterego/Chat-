@@ -370,7 +370,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         meta = item["metadata"]
         table = item["resource_table"]["size_bytes"] if item["resource_table"] else 0
         lines.append(
-            f"| {_safe_markdown_cell(item['filename'])} | {_safe_markdown_cell(meta.get('split', 'unknown'))} | {_safe_markdown_cell(item['classification'])} |"
+            f"| {_safe_markdown_cell(item['filename'])} | {_safe_markdown_cell(meta.get('split', 'unknown'))} | {_safe_markdown_cell(item['classification'])} | "
             f"{item['size_bytes']:,} | {item['zip']['entry_count']} | {len(item['images'])} | {table:,} | {item['status']} |"
         )
     lines += ["", "## Findings", ""]
