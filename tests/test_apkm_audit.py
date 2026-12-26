@@ -22,8 +22,8 @@ def _short_len8(value: int) -> bytes:
     return bytes([value])
 
 
-def _make_manifest() -> bytes:
-    strings = ["manifest", "package", "com.example.chatplus", "split", "config.test"]
+def _make_manifest(split: str | None = "config.test") -> bytes:
+    strings = ["manifest", "package", "com.example.chatplus", "split", "config.test", "application"]
     payload = bytearray()
     offsets = []
     for value in strings:
@@ -43,17 +43,25 @@ def _make_manifest() -> bytes:
 
     attribute_start = 20
     attribute_size = 20
-    attribute_count = 2
+    attribute_count = 2 if split is not None else 1
     element_size = 16 + attribute_start + attribute_size * attribute_count
     element = bytearray(struct.pack("<HHIII", 0x0102, 16, element_size, 1, 0xFFFFFFFF))
     element += struct.pack("<IIHHHHHH", 0xFFFFFFFF, 0, attribute_start,
                            attribute_size, attribute_count, 0, 0, 0)
     element += struct.pack("<IIIHBBI", 0xFFFFFFFF, 1, 2, 8, 0, 0x03, 2)
-    element += struct.pack("<IIIHBBI", 0xFFFFFFFF, 3, 4, 8, 0, 0x03, 4)
+    if split is not None:
+        element += struct.pack("<IIIHBBI", 0xFFFFFFFF, 3, 4, 8, 0, 0x03, 4)
 
-    document_size = 8 + len(pool) + len(element)
-    return struct.pack("<HHI", 0x0003, 8, document_size) + pool + element
+    application_size = 16 + 20
+    application = bytearray(struct.pack(
+        "<HHIII", 0x0102, 16, application_size, 1, 0xFFFFFFFF
+    ))
+    application += struct.pack(
+        "<IIHHHHHH", 0xFFFFFFFF, 5, 20, 20, 0, 0, 0, 0
+    )
 
+    document_size = 8 + len(pool) + len(element) + len(application)
+    return struct.pack("<HHI", 0x0003, 8, document_size) + pool + element + application
 
 class BinaryManifestTests(unittest.TestCase):
     def test_parse_manifest_attributes(self):
@@ -133,6 +141,21 @@ class NativeLibraryTests(unittest.TestCase):
 
 
 class ApkContainerTests(unittest.TestCase):
+
+    def test_base_apk_without_split_attribute_is_accepted(self):
+        with TemporaryDirectory() as temp_dir:
+            apk_path = Path(temp_dir) / "base.apk"
+            with zipfile.ZipFile(apk_path, "w", compression=zipfile.ZIP_STORED) as archive:
+                archive.writestr("AndroidManifest.xml", _make_manifest(split=None))
+                archive.writestr("resources.arsc", b"resource-table")
+                archive.writestr("stamp-cert-sha256", bytes(range(32)))
+            result = audit_apk(apk_path)
+            self.assertEqual(result.status, "WARN")
+            self.assertEqual(result.package, "com.example.chatplus")
+            self.assertEqual(result.split, "base")
+            self.assertIsNotNone(result.version_code)
+
+
     def test_audit_reports_manifest_and_crc_status(self):
         with TemporaryDirectory() as temp_dir:
             apk_path = Path(temp_dir) / "split_config.test.apk"
