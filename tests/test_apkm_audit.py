@@ -125,21 +125,124 @@ class BinaryManifestTests(unittest.TestCase):
             _manifest_summary(bytes(duplicate))
 
 
+def _make_elf(elf_class: int, machine: int, *, stack_flags: int = 6,
+              include_relro: bool = True, bind_now: bool = True,
+              writable_executable: bool = False, dynamic_null: bool = True) -> bytes:
+    is_64 = elf_class == 2
+    header_size = 64 if is_64 else 52
+    phentsize = 56 if is_64 else 32
+    phoff = header_size
+    data = bytearray(0x400 if is_64 else 0x300)
+    data[:7] = b"\x7fELF" + bytes([elf_class, 1, 1])
+    phdrs = []
+
+    strtab = b"\x00libc.so\x00libtest.so\x00"
+    dynamic_values = [(5, 0x240 if is_64 else 0x200),
+                      (10, len(strtab)), (1, 1), (14, 9)]
+    if bind_now:
+        dynamic_values.append((24, 0))
+    if dynamic_null:
+        dynamic_values.append((0, 0))
+    entry_size = 16 if is_64 else 8
+    dynamic_bytes = bytearray()
+    for tag, value in dynamic_values:
+        dynamic_bytes += struct.pack("<qQ" if is_64 else "<iI", tag, value)
+    dynamic_offset = 0x100
+    strtab_offset = 0x240 if is_64 else 0x200
+    data[dynamic_offset:dynamic_offset + len(dynamic_bytes)] = dynamic_bytes
+    data[strtab_offset:strtab_offset + len(strtab)] = strtab
+
+    load_flags = 5 | (2 if writable_executable else 0)
+    phdrs.append((1, dynamic_offset if False else 0, 0, len(data), len(data), load_flags, 0x1000))
+    phdrs.append((2, dynamic_offset, dynamic_offset, len(dynamic_bytes), len(dynamic_bytes), 6, 8 if is_64 else 4))
+    phdrs.append((0x6474E551, 0, 0, 0, 0, stack_flags, 16))
+    if include_relro:
+        phdrs.append((0x6474E552, 0x180, 0x180, 0x20, 0x20, 4, 1))
+    phnum = len(phdrs)
+
+    if is_64:
+        struct.pack_into("<HHIQQQIHHHHHH", data, 16, 3, machine, 1, 0, phoff, 0, 0,
+                         header_size, phentsize, phnum, 0, 0, 0)
+        for index, (ptype, offset, vaddr, filesz, memsz, flags, align) in enumerate(phdrs):
+            struct.pack_into("<IIQQQQQQ", data, phoff + index * phentsize,
+                             ptype, flags, offset, vaddr, vaddr, filesz, memsz, align)
+    else:
+        struct.pack_into("<HHIIIIIHHHHHH", data, 16, 3, machine, 1, 0, phoff, 0, 0,
+                         header_size, phentsize, phnum, 0, 0, 0)
+        for index, (ptype, offset, vaddr, filesz, memsz, flags, align) in enumerate(phdrs):
+            struct.pack_into("<IIIIIIII", data, phoff + index * phentsize,
+                             ptype, offset, vaddr, vaddr, filesz, memsz, flags, align)
+    return bytes(data)
+
+
 class NativeLibraryTests(unittest.TestCase):
     def test_elf_abi_mismatch_is_rejected(self):
-        elf = bytearray(20)
-        elf[:4], elf[4], elf[5] = b"\x7fELF", 1, 1
-        struct.pack_into("<H", elf, 18, 40)
         with self.assertRaises(AuditError):
-            _parse_elf(bytes(elf), "x86", "lib/x86/test.so")
+            _parse_elf(_make_elf(1, 40), "x86", "lib/x86/test.so")
 
-    def test_elf_x86_header_is_accepted(self):
-        elf = bytearray(20)
-        elf[:4], elf[4], elf[5] = b"\x7fELF", 1, 1
-        struct.pack_into("<H", elf, 18, 3)
-        parsed = _parse_elf(bytes(elf), "x86", "lib/x86/test.so")
+    def test_elf_x86_header_and_hardening_are_parsed(self):
+        parsed = _parse_elf(_make_elf(1, 3), "x86", "lib/x86/test.so")
         self.assertEqual(parsed["elf_class"], 32)
         self.assertEqual(parsed["machine"], 3)
+        self.assertEqual(parsed["soname"], "libtest.so")
+        self.assertEqual(parsed["needed"], ["libc.so"])
+        self.assertTrue(parsed["gnu_relro"])
+        self.assertTrue(parsed["non_executable_stack"])
+        self.assertTrue(parsed["bind_now"])
+        self.assertFalse(parsed["writable_executable_load_segment"])
+
+    def test_elf64_x86_64_is_parsed(self):
+        parsed = _parse_elf(_make_elf(2, 62), "x86_64", "lib/x86_64/test.so")
+        self.assertEqual(parsed["elf_class"], 64)
+        self.assertEqual(parsed["machine"], 62)
+        self.assertTrue(parsed["bind_now"])
+
+    def test_elf_arm64_is_parsed(self):
+        parsed = _parse_elf(_make_elf(2, 183), "arm64-v8a", "lib/arm64-v8a/test.so")
+        self.assertEqual(parsed["machine"], 183)
+
+    def test_elf_armv7_is_parsed(self):
+        parsed = _parse_elf(_make_elf(1, 40), "armeabi-v7a", "lib/armeabi-v7a/test.so")
+        self.assertEqual(parsed["machine"], 40)
+
+    def test_rejects_non_shared_elf_type(self):
+        malformed = bytearray(_make_elf(1, 3))
+        struct.pack_into("<H", malformed, 16, 2)
+        with self.assertRaises(AuditError):
+            _parse_elf(bytes(malformed), "x86", "lib/x86/test.so")
+
+    def test_rejects_out_of_bounds_program_header_table(self):
+        malformed = bytearray(_make_elf(1, 3))
+        struct.pack_into("<I", malformed, 28, len(malformed) - 4)
+        with self.assertRaises(AuditError):
+            _parse_elf(bytes(malformed), "x86", "lib/x86/test.so")
+
+    def test_rejects_program_segment_outside_file(self):
+        malformed = bytearray(_make_elf(1, 3))
+        # PT_LOAD p_filesz is the fifth uint32 in the ELF32 program header.
+        phoff = struct.unpack_from("<I", malformed, 28)[0]
+        struct.pack_into("<I", malformed, phoff + 16, len(malformed) + 1)
+        with self.assertRaises(AuditError):
+            _parse_elf(bytes(malformed), "x86", "lib/x86/test.so")
+
+    def test_rejects_missing_dynamic_terminator(self):
+        with self.assertRaises(AuditError):
+            _parse_elf(_make_elf(1, 3, dynamic_null=False), "x86", "lib/x86/test.so")
+
+    def test_reports_missing_linker_hardening(self):
+        parsed = _parse_elf(
+            _make_elf(1, 3, stack_flags=7, include_relro=False, bind_now=False),
+            "x86", "lib/x86/test.so",
+        )
+        self.assertFalse(parsed["non_executable_stack"])
+        self.assertFalse(parsed["gnu_relro"])
+        self.assertFalse(parsed["bind_now"])
+
+    def test_detects_writable_executable_load_segment(self):
+        parsed = _parse_elf(
+            _make_elf(1, 3, writable_executable=True), "x86", "lib/x86/test.so"
+        )
+        self.assertTrue(parsed["writable_executable_load_segment"])
 
 
 class ApkContainerTests(unittest.TestCase):
