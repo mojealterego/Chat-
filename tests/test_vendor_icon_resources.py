@@ -38,7 +38,7 @@ class VendorIconResourceTests(unittest.TestCase):
         self.assertEqual(len(manifest["subagent_icons"]), 43)
         self.assertEqual(
             len(manifest["reaction_icons"]) + len(manifest["onboarding_icons"]) + len(manifest["subagent_icons"]),
-            29,
+            49,
         )
 
 
@@ -125,7 +125,6 @@ class VendorIconResourceTests(unittest.TestCase):
         for key in expected:
             metadata = manifest["subagent_icons"][key]
             self.assertEqual(metadata["logical_size_dp"], [metadata["width_px"] / 4, metadata["height_px"] / 4])
-            self.assertEqual(metadata["source_bytes"], len(metadata["source_bytes"].to_bytes((metadata["source_bytes"].bit_length() + 7) // 8, "big")) if False else metadata["source_bytes"])
             self.assertTrue(metadata["vector_path"].endswith(key + ".xml"))
 
     def test_widget_and_external_names_do_not_collide(self):
