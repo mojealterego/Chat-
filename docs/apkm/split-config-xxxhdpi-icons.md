@@ -12,14 +12,18 @@
 | General UI utility icons | 4 |
 | Health brand/integration icons | 2 |
 | Health zero-state illustrations | 4 |
-| Framework UI assets | 36 |
-| **Total** | **118** |
+| Framework UI assets | 39 |
+| **Total** | **121** |
 
-Batches 002–015 contain source provenance and redesign notes. The catalog separates reusable icons, health illustrations and framework controls. Light/dark, RTL, pressed/idle and density-qualified variants remain independently addressable.
+Batches 002–016 contain source provenance and redesign notes. The catalog separates reusable icons, health illustrations and framework controls. Light/dark, RTL, pressed/idle and density-qualified variants remain independently addressable.
 
 ## Batch 015
 
 Adds a phone action glyph in `drawable-xhdpi-v4` and an RTL-specific spinner in `drawable-ldrtl-xxxhdpi-v17`. The prior generic spinner was not overwritten. The validator now accepts one XML file inside a valid qualified drawable resource directory, while still rejecting nested paths and traversal.
+
+## Batch 016
+
+Adds separate Glance switch ON/OFF thumb vectors and a fingerprint dialog error vector in `drawable-anydpi-v24`. The binary XML sources were decoded for dimensions and geometry; the switch states retain their distinct horizontal positions.
 
 ## Verification
 
