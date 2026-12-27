@@ -15,7 +15,7 @@ EXPECTED_PACKAGE = "com.openai.chatgpt"
 EXPECTED_SPLIT = "config.xxxhdpi"
 EXPECTED_WIDGET_COUNT = 13
 EXPECTED_EXTERNAL_COUNT = 3
-EXPECTED_GROUPS = {"icons": 13, "external_icons": 3, "reaction_icons": 5, "onboarding_icons": 1, "subagent_icons": 50, "utility_icons": 4, "health_icons": 2, "health_illustrations": 4, "framework_ui_icons": 34}
+EXPECTED_GROUPS = {"icons": 13, "external_icons": 3, "reaction_icons": 5, "onboarding_icons": 1, "subagent_icons": 50, "utility_icons": 4, "health_icons": 2, "health_illustrations": 4, "framework_ui_icons": 36}
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 _COLOR = re.compile(r"^#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
 _TOKEN = re.compile(r"[MLCQZ]|[-+]?(?:\d+(?:\.\d*)?|\.\d+)")
@@ -160,7 +160,7 @@ def audit_icon_resources(repository_root: Path) -> dict[str, Any]:
             if not name.startswith(allowed):
                 raise IconAuditError(f"{name}: invalid identity for {group_name}")
             relative = metadata.get("vector_path")
-            if not isinstance(relative, str) or not relative.startswith("android/app/src/main/res/drawable/"):
+            if not isinstance(relative, str) or not re.fullmatch(r"android/app/src/main/res/drawable(?:-[A-Za-z0-9_-]+)?/[A-Za-z0-9_]+\\.xml", relative):
                 raise IconAuditError(f"{name}: vector path is outside the Android drawable directory")
             _validate_vector(_safe_file(root, relative), metadata, name)
             results.append({

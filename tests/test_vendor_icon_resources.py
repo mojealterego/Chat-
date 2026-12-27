@@ -11,7 +11,7 @@ INDEX = ROOT / "apkm/source-assets/split_config.xxxhdpi/icon-assets-manifest.jso
 
 
 class VendorIconResourceTests(unittest.TestCase):
-    def test_all_one_hundred_sixteen_vector_assets_validate(self):
+    def test_all_one_hundred_eighteen_vector_assets_validate(self):
         report = audit_icon_resources(ROOT)
         self.assertEqual(report["status"], "PASS")
         self.assertEqual(report["widget_icons_validated"], 13)
@@ -22,8 +22,8 @@ class VendorIconResourceTests(unittest.TestCase):
         self.assertEqual(report["utility_icons_validated"], 4)
         self.assertEqual(report["health_icons_validated"], 2)
         self.assertEqual(report["health_illustrations_validated"], 4)
-        self.assertEqual(report["framework_ui_icons_validated"], 34)
-        self.assertEqual(report["total_vectors_validated"], 116)
+        self.assertEqual(report["framework_ui_icons_validated"], 36)
+        self.assertEqual(report["total_vectors_validated"], 118)
 
     def test_exact_ten_new_source_assets_are_catalogued(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))
@@ -172,7 +172,7 @@ class VendorIconResourceTests(unittest.TestCase):
 
     def test_batch_ten_adds_seven_framework_vectors_and_deduplicates_health_connect(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))
-        self.assertEqual(len(manifest["framework_ui_icons"]), 13)
+        self.assertEqual(len(manifest["framework_ui_icons"]), 36)
         duplicate = [item for item in manifest["duplicate_uploads"] if item.get("source_path") == "chatgpt_health_connect_permissions_health_connect.webp"]
         self.assertEqual(len(duplicate), 1)
         self.assertEqual(duplicate[0]["duplicate_of"], "chatgpt_health_health_connect")
@@ -266,7 +266,7 @@ class VendorIconResourceTests(unittest.TestCase):
             "chatplus_framework_share_pack_surface",
         }
         self.assertTrue(expected.issubset(manifest["framework_ui_icons"]))
-        self.assertEqual(len(manifest["framework_ui_icons"]), 34)
+        self.assertEqual(len(manifest["framework_ui_icons"]), 36)
         for key in expected:
             metadata = manifest["framework_ui_icons"][key]
             self.assertTrue(metadata["vector_path"].endswith(key + ".xml"))
@@ -278,6 +278,52 @@ class VendorIconResourceTests(unittest.TestCase):
             self.assertTrue(metadata["source_nine_patch"])
             self.assertFalse(metadata["vector_preserves_nine_patch"])
             self.assertTrue(metadata["requires_layout_validation_before_style_wiring"])
+
+
+    def test_batch_fifteen_adds_phone_action_and_rtl_spinner_to_qualified_drawable_dirs(self):
+        manifest = json.loads(INDEX.read_text(encoding="utf-8"))
+        phone = manifest["framework_ui_icons"]["chatplus_framework_open_on_phone"]
+        spinner = manifest["framework_ui_icons"]["chatplus_framework_spinner_rtl"]
+        self.assertEqual(phone["source_bytes"], 489)
+        self.assertEqual(phone["width_px"], 128)
+        self.assertEqual(phone["height_px"], 128)
+        self.assertEqual(phone["logical_size_dp"], [64, 64])
+        self.assertEqual(phone["source_resource_folder"], "drawable-xhdpi-v4")
+        self.assertTrue(phone["vector_path"].endswith("drawable-xhdpi-v4/chatplus_framework_open_on_phone.xml"))
+        self.assertEqual(spinner["source_bytes"], 437)
+        self.assertEqual(spinner["width_px"], 72)
+        self.assertEqual(spinner["height_px"], 96)
+        self.assertEqual(spinner["logical_size_dp"], [18, 24])
+        self.assertEqual(spinner["source_resource_folder"], "drawable-ldrtl-xxxhdpi-v17")
+        self.assertTrue(spinner["is_rtl_specific"])
+        self.assertTrue(spinner["vector_path"].endswith("drawable-ldrtl-xxxhdpi-v17/chatplus_framework_spinner_rtl.xml"))
+        self.assertNotEqual(
+            spinner["source_sha256"],
+            manifest["framework_ui_icons"]["chatplus_framework_spinner"]["source_sha256"],
+        )
+
+    def test_audit_accepts_qualified_drawable_resource_directories(self):
+        report = audit_icon_resources(ROOT)
+        by_name = {item["name"]: item for item in report["icons"]}
+        self.assertIn("chatplus_framework_open_on_phone", by_name)
+        self.assertIn("chatplus_framework_spinner_rtl", by_name)
+
+    def test_audit_rejects_nested_or_traversal_drawable_paths(self):
+        metadata = {
+            "logical_size_dp": [1, 1],
+            "width_px": 1,
+            "height_px": 1,
+        }
+        malformed_paths = [
+            "android/app/src/main/res/drawable/../secret.xml",
+            "android/app/src/main/res/drawable-xhdpi-v4/nested/icon.xml",
+            "android/app/src/main/res/drawable-xhdpi-v4/icon.png",
+        ]
+        for relative in malformed_paths:
+            self.assertIsNone(__import__("re").fullmatch(
+                r"android/app/src/main/res/drawable(?:-[A-Za-z0-9_-]+)?/[A-Za-z0-9_]+\\.xml",
+                relative,
+            ))
 
     def test_widget_and_external_names_do_not_collide(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))

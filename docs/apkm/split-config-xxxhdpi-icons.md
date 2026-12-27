@@ -1,4 +1,4 @@
-# `split_config.xxxhdpi` — Chat+ icon and framework asset redesign
+# Chat+ — icon and framework asset redesign
 
 ## Inventory
 
@@ -12,18 +12,14 @@
 | General UI utility icons | 4 |
 | Health brand/integration icons | 2 |
 | Health zero-state illustrations | 4 |
-| Framework UI assets | 34 |
-| **Total** | **116** |
+| Framework UI assets | 36 |
+| **Total** | **118** |
 
-Batches 002–014 contain source provenance and redesign notes. The catalog separates reusable icons, health illustrations and framework controls. Light/dark and pressed/idle states remain distinct.
+Batches 002–015 contain source provenance and redesign notes. The catalog separates reusable icons, health illustrations and framework controls. Light/dark, RTL, pressed/idle and density-qualified variants remain independently addressable.
 
-## Batch 014
+## Batch 015
 
-Three additional resources were redesigned: commit/search API, contextual action bar shadow surface, and share-pack surface. Two inputs are Nine-Patch sources; their new vectors do not retain stretch/padding semantics and must not be used as drop-in replacements without layout validation.
-
-## Audit integrity
-
-The cumulative manifest and audit expectation now both count 34 framework resources and 116 total vectors.
+Adds a phone action glyph in `drawable-xhdpi-v4` and an RTL-specific spinner in `drawable-ldrtl-xxxhdpi-v17`. The prior generic spinner was not overwritten. The validator now accepts one XML file inside a valid qualified drawable resource directory, while still rejecting nested paths and traversal.
 
 ## Verification
 
@@ -33,4 +29,4 @@ python tools/vendor_icon_audit.py
 python -m compileall -q tools tests
 ```
 
-Unit tests, AAPT2/Gradle compilation and device rendering must be executed in the project toolchain before claiming runtime validation.
+Android resource compilation and device rendering must be executed in the project toolchain before claiming runtime validation.
