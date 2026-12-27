@@ -160,7 +160,7 @@ def audit_icon_resources(repository_root: Path) -> dict[str, Any]:
             if not name.startswith(allowed):
                 raise IconAuditError(f"{name}: invalid identity for {group_name}")
             relative = metadata.get("vector_path")
-            if not isinstance(relative, str) or not re.fullmatch(r"android/app/src/main/res/drawable(?:-[A-Za-z0-9_-]+)?/[A-Za-z0-9_]+\\.xml", relative):
+            if not isinstance(relative, str) or not re.fullmatch(r"android/app/src/main/res/drawable(?:-[A-Za-z0-9_-]+)?/[A-Za-z0-9_]+\.xml", relative):
                 raise IconAuditError(f"{name}: vector path is outside the Android drawable directory")
             _validate_vector(_safe_file(root, relative), metadata, name)
             results.append({

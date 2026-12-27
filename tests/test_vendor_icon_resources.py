@@ -184,7 +184,7 @@ class VendorIconResourceTests(unittest.TestCase):
 
     def test_batch_eleven_adds_six_framework_vectors_and_records_four_duplicates(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))
-        self.assertEqual(len(manifest["framework_ui_icons"]), 13)
+        self.assertEqual(len(manifest["framework_ui_icons"]), 36)
         expected = {
             "chatplus_framework_checkbox_checked_idle",
             "chatplus_framework_checkbox_checked_pressed",
@@ -321,7 +321,7 @@ class VendorIconResourceTests(unittest.TestCase):
         ]
         for relative in malformed_paths:
             self.assertIsNone(__import__("re").fullmatch(
-                r"android/app/src/main/res/drawable(?:-[A-Za-z0-9_-]+)?/[A-Za-z0-9_]+\\.xml",
+                r"android/app/src/main/res/drawable(?:-[A-Za-z0-9_-]+)?/[A-Za-z0-9_]+\.xml",
                 relative,
             ))
 
