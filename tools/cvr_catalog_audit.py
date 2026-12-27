@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Strict, read-only parser and auditor for Compose Multiplatform .cvr string catalogs.
+
+The parser preserves opaque resource keys and decodes Base64 UTF-8 values. It never
+rewrites source catalogs or interprets placeholders as executable content.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import binascii
+import hashlib
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+MAX_FILE_BYTES = 4 * 1024 * 1024
+MAX_LINES = 50_000
+MAX_KEY_BYTES = 512
+MAX_VALUE_BYTES = 64 * 1024
+KEY_RE = re.compile(r"^[A-Za-z0-9_.$-]+$")
+PLACEHOLDER_RE = re.compile(r"%(?:[1-9][0-9]*\$)?[a-zA-Z]")
+
+
+class CatalogError(ValueError):
+    """Raised when a catalog is malformed or exceeds a safety bound."""
+
+
+def parse_catalog(data: bytes) -> dict[str, Any]:
+    if len(data) > MAX_FILE_BYTES:
+        raise CatalogError("catalog exceeds maximum file size")
+    try:
+        text = data.decode("utf-8", errors="strict")
+    except UnicodeDecodeError as exc:
+        raise CatalogError("catalog is not valid UTF-8") from exc
+    if text.startswith("\ufeff"):
+        raise CatalogError("UTF-8 BOM is not accepted")
+    lines = text.splitlines()
+    if not lines or lines[0] != "version:0":
+        raise CatalogError("unsupported or missing catalog version")
+    if len(lines) - 1 > MAX_LINES:
+        raise CatalogError("catalog exceeds maximum line count")
+
+    entries: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for line_number, line in enumerate(lines[1:], start=2):
+        if not line:
+            continue
+        parts = line.split("|")
+        if len(parts) != 3 or parts[0] != "string":
+            raise CatalogError(f"line {line_number}: expected string|key|base64")
+        _, key, encoded = parts
+        try:
+            key_bytes = key.encode("utf-8", errors="strict")
+        except UnicodeEncodeError as exc:
+            raise CatalogError(f"line {line_number}: invalid key encoding") from exc
+        if not key or len(key_bytes) > MAX_KEY_BYTES or not KEY_RE.fullmatch(key):
+            raise CatalogError(f"line {line_number}: invalid resource key")
+        if key in seen:
+            raise CatalogError(f"line {line_number}: duplicate resource key")
+        seen.add(key)
+        try:
+            raw_value = base64.b64decode(encoded, validate=True)
+        except (binascii.Error, ValueError) as exc:
+            raise CatalogError(f"line {line_number}: invalid Base64 value") from exc
+        if len(raw_value) > MAX_VALUE_BYTES:
+            raise CatalogError(f"line {line_number}: decoded value exceeds limit")
+        try:
+            value = raw_value.decode("utf-8", errors="strict")
+        except UnicodeDecodeError as exc:
+            raise CatalogError(f"line {line_number}: value is not valid UTF-8") from exc
+        if "\x00" in value:
+            raise CatalogError(f"line {line_number}: NUL in resource value")
+        placeholders = PLACEHOLDER_RE.findall(value)
+        entries.append({
+            "key": key,
+            "value": value,
+            "value_sha256": hashlib.sha256(raw_value).hexdigest(),
+            "placeholders": placeholders,
+            "line": line_number,
+        })
+
+    if not entries:
+        raise CatalogError("catalog contains no string resources")
+    return {
+        "format": "compose-multiplatform-cvr",
+        "version": 0,
+        "entry_count": len(entries),
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "entries": entries,
+    }
+
+
+def audit_paths(paths: list[Path]) -> dict[str, Any]:
+    if not paths:
+        raise CatalogError("at least one catalog path is required")
+    results = []
+    merged: dict[str, list[dict[str, Any]]] = {}
+    for path in paths:
+        if path.is_symlink() or not path.is_file():
+            raise CatalogError(f"not a regular non-symlink file: {path}")
+        payload = path.read_bytes()
+        parsed = parse_catalog(payload)
+        results.append({"path": path.as_posix(), **parsed})
+        for entry in parsed["entries"]:
+            merged.setdefault(entry["key"], []).append({
+                "path": path.as_posix(),
+                "value": entry["value"],
+                "value_sha256": entry["value_sha256"],
+            })
+    conflicts = [
+        {"key": key, "definitions": definitions}
+        for key, definitions in sorted(merged.items())
+        if len({item["value_sha256"] for item in definitions}) > 1
+    ]
+    return {
+        "schema_version": 1,
+        "catalog_count": len(results),
+        "catalogs": results,
+        "unique_key_count": len(merged),
+        "conflict_count": len(conflicts),
+        "conflicts": conflicts,
+        "status": "ERROR" if conflicts else "PASS",
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("catalog", nargs="+", type=Path)
+    parser.add_argument("--json", dest="json_path", type=Path)
+    args = parser.parse_args()
+    try:
+        report = audit_paths(args.catalog)
+    except (CatalogError, OSError) as exc:
+        parser.exit(2, f"ERROR: {exc}\n")
+    rendered = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+    if args.json_path:
+        args.json_path.write_text(rendered, encoding="utf-8")
+    print(rendered, end="")
+    return 1 if report["status"] == "ERROR" else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
