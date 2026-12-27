@@ -10,3 +10,6 @@ Current catalog:
 - 4 subagent theme/variant icons
 
 The original uploads remain immutable and are not repackaged into the repository. Never patch or re-sign the third-party APK split using these files as replacements.
+
+
+Batch 005 adds nine unique redesigned subagent vectors. One repeated source (`codex_ui_subagent_sprout_wheel_dark.webp`) was identified by matching SHA-256 and recorded as a duplicate without creating another resource.

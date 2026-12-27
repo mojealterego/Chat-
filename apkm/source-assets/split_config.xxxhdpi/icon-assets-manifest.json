@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "source_package": "com.openai.chatgpt",
   "source_split": "config.xxxhdpi",
   "source_version_code": 2632129,
@@ -283,149 +283,125 @@
     }
   },
   "subagent_icons": {
-    "codex_ui_subagent_wisteria_light": {
-      "source_path": "codex_ui_subagent_wisteria_light.webp",
-      "source_bytes": 1696,
-      "source_sha256": "baacd764b727459e9a1737a61678b9549af3adfa28858279b94a3de64b13eab5",
+    "codex_ui_subagent_lilac_mist_weave_light": {
+      "source_path": "codex_ui_subagent_lilac_mist_weave_light.webp",
+      "source_bytes": 1050,
+      "source_sha256": "eb90e2d144bf43a22bf4b84dbb272373b98b48158a7a0de6beb5bc9b0fb3a3d7",
+      "width_px": 64,
+      "height_px": 64,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_lilac_mist_weave_light.xml"
+    },
+    "codex_ui_subagent_seafoam_dark": {
+      "source_path": "codex_ui_subagent_seafoam_dark.webp",
+      "source_bytes": 1748,
+      "source_sha256": "8097c00a2f9c1ffcb0bf064026c7d35d17e92b8c4de8413badfd1fb5b70c3f47",
       "width_px": 96,
       "height_px": 96,
       "logical_size_dp": [
         24,
         24
       ],
-      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_wisteria_light.xml"
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_seafoam_dark.xml"
     },
-    "codex_ui_subagent_wisteria_lattice_light": {
-      "source_path": "codex_ui_subagent_wisteria_lattice_light.webp",
-      "source_bytes": 1584,
-      "source_sha256": "8ad75a09f7ec52a8bee7d31533bdf694cf7a0959f0859d41fe6b16a20725d30a",
-      "width_px": 64,
-      "height_px": 64,
-      "logical_size_dp": [
-        16,
-        16
-      ],
-      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_wisteria_lattice_light.xml"
-    },
-    "codex_ui_subagent_wisteria_lattice_dark": {
-      "source_path": "codex_ui_subagent_wisteria_lattice_dark.webp",
-      "source_bytes": 1442,
-      "source_sha256": "a771ad09c09433c4ac849cee539a8201783001ae3836570d7c01a62b6bef36da",
-      "width_px": 64,
-      "height_px": 64,
-      "logical_size_dp": [
-        16,
-        16
-      ],
-      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_wisteria_lattice_dark.xml"
-    },
-    "codex_ui_subagent_wisteria_dark": {
-      "source_path": "codex_ui_subagent_wisteria_dark.webp",
-      "source_bytes": 2174,
-      "source_sha256": "4f49c1abf39ed1d6c1ed6ba53b0942e9ecd95522ff473006dce3b8f392ccd8ad",
+    "codex_ui_subagent_seafoam_light": {
+      "source_path": "codex_ui_subagent_seafoam_light.webp",
+      "source_bytes": 1472,
+      "source_sha256": "b57de502ac7c42ff986c5cd36c53cfb91da7aee3d32904499532fc1edf72fe5b",
       "width_px": 96,
       "height_px": 96,
       "logical_size_dp": [
         24,
         24
       ],
-      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_wisteria_dark.xml"
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_seafoam_light.xml"
     },
-    "codex_ui_subagent_wisteria_compass_light": {
-      "source_path": "codex_ui_subagent_wisteria_compass_light.webp",
-      "source_bytes": 1504,
-      "source_sha256": "66156337ed875fa04db1a2793393435c5b232b04b5b960ad2546548916134483",
+    "codex_ui_subagent_seafoam_tide_dark": {
+      "source_path": "codex_ui_subagent_seafoam_tide_dark.webp",
+      "source_bytes": 1092,
+      "source_sha256": "867a8caff2bda26bbff710f7c1d8e10986ab5b8849ee328a4dcb1344f5b74c21",
       "width_px": 64,
       "height_px": 64,
       "logical_size_dp": [
         16,
         16
       ],
-      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_wisteria_compass_light.xml"
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_seafoam_tide_dark.xml"
     },
-    "codex_ui_subagent_wisteria_compass_dark": {
-      "source_path": "codex_ui_subagent_wisteria_compass_dark.webp",
-      "source_bytes": 2058,
-      "source_sha256": "252450a774c05a2415f9533752a14d492a9d36cbaa7303f0fad24570ec69d1ba",
+    "codex_ui_subagent_seafoam_tide_light": {
+      "source_path": "codex_ui_subagent_seafoam_tide_light.webp",
+      "source_bytes": 1056,
+      "source_sha256": "e1f24d745fb32fac4b811e79b814d3f411ab9710824b64aac39b0e9e1eb93941",
       "width_px": 64,
       "height_px": 64,
       "logical_size_dp": [
         16,
         16
       ],
-      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_wisteria_compass_dark.xml"
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_seafoam_tide_light.xml"
     },
-    "codex_ui_subagent_sunbeam_rays_light": {
-      "source_path": "codex_ui_subagent_sunbeam_rays_light.webp",
-      "source_bytes": 1724,
-      "source_sha256": "dc5075d078100eae8f014c54d700a8fc3e96c2bc07e4eeb34a38c91b67683726",
+    "codex_ui_subagent_sprout_bud_dark": {
+      "source_path": "codex_ui_subagent_sprout_bud_dark.webp",
+      "source_bytes": 2072,
+      "source_sha256": "fe2bad49fd6960f1806f75808f65f32f30a39b68d5c1d6e7e3cb6f7d70d6653f",
       "width_px": 64,
       "height_px": 64,
       "logical_size_dp": [
         16,
         16
       ],
-      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_sunbeam_rays_light.xml"
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_sprout_bud_dark.xml"
     },
-    "codex_ui_subagent_sunbeam_rays_dark": {
-      "source_path": "codex_ui_subagent_sunbeam_rays_dark.webp",
-      "source_bytes": 1820,
-      "source_sha256": "c5bfd7afe8737cf7b2a597e8bc7add5ca9ca2b380c206981536eaf4d92d07d48",
+    "codex_ui_subagent_sprout_bud_light": {
+      "source_path": "codex_ui_subagent_sprout_bud_light.webp",
+      "source_bytes": 1758,
+      "source_sha256": "2a8e2e8f0ae0fbdc6f3d9f83d0f1631e320928391c957a4bbafbb8374f3c9121",
       "width_px": 64,
       "height_px": 64,
       "logical_size_dp": [
         16,
         16
       ],
-      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_sunbeam_rays_dark.xml"
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_sprout_bud_light.xml"
     },
-    "codex_ui_subagent_sunbeam_light": {
-      "source_path": "codex_ui_subagent_sunbeam_light.webp",
-      "source_bytes": 3340,
-      "source_sha256": "e6e6fc6861d0a410acaca43bedc39e95fa66182914359344d83279c3e5c900a0",
+    "codex_ui_subagent_sprout_dark": {
+      "source_path": "codex_ui_subagent_sprout_dark.webp",
+      "source_bytes": 2524,
+      "source_sha256": "c88c0ed4e040fda4e5b4454afa7eb08072131aa9d1394c64f4c089407047b8bf",
       "width_px": 96,
       "height_px": 96,
       "logical_size_dp": [
         24,
         24
       ],
-      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_sunbeam_light.xml"
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_sprout_dark.xml"
     },
-    "codex_ui_subagent_sunbeam_halo_light": {
-      "source_path": "codex_ui_subagent_sunbeam_halo_light.webp",
-      "source_bytes": 2050,
-      "source_sha256": "13130f5ec54678f36855b7c47ced1822bdc7dbbc6d555e80b1f6521ba542b314",
-      "width_px": 64,
-      "height_px": 64,
-      "logical_size_dp": [
-        16,
-        16
-      ],
-      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_sunbeam_halo_light.xml"
-    },
-    "codex_ui_subagent_sunbeam_halo_dark": {
-      "source_path": "codex_ui_subagent_sunbeam_halo_dark.webp",
-      "source_bytes": 2078,
-      "source_sha256": "4abd57a2db41119645c0e53b47e7bd433516efb32631feba2a1cd28d1aa86b93",
-      "width_px": 64,
-      "height_px": 64,
-      "logical_size_dp": [
-        16,
-        16
-      ],
-      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_sunbeam_halo_dark.xml"
-    },
-    "codex_ui_subagent_sunbeam_dark": {
-      "source_path": "codex_ui_subagent_sunbeam_dark.webp",
-      "source_bytes": 3604,
-      "source_sha256": "40012b9b7419c156ffa2de474f8727654b1a1d91adb18adef554b5009832d513",
+    "codex_ui_subagent_sprout_light": {
+      "source_path": "codex_ui_subagent_sprout_light.webp",
+      "source_bytes": 1600,
+      "source_sha256": "36a050cde0afc967824d86333e5a7c4bf35f47304f69670ce467fa564d3a273c",
       "width_px": 96,
       "height_px": 96,
       "logical_size_dp": [
         24,
         24
       ],
-      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_sunbeam_dark.xml"
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_sprout_light.xml"
+    },
+    "codex_ui_subagent_sprout_wheel_dark": {
+      "source_path": "codex_ui_subagent_sprout_wheel_dark.webp",
+      "source_bytes": 1294,
+      "source_sha256": "6fed9c9157887a54973eb6399310aabe890bd3724e015c6481aa017155c68bef",
+      "width_px": 64,
+      "height_px": 64,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_sprout_wheel_dark.xml"
     },
     "codex_ui_subagent_sprout_wheel_light": {
       "source_path": "codex_ui_subagent_sprout_wheel_light.webp",
@@ -439,17 +415,158 @@
       ],
       "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_sprout_wheel_light.xml"
     },
-    "codex_ui_subagent_sprout_wheel_dark": {
-      "source_path": "codex_ui_subagent_sprout_wheel_dark.webp",
-      "source_bytes": 1294,
-      "source_sha256": "6fed9c9157887a54973eb6399310aabe890bd3724e015c6481aa017155c68bef",
+    "codex_ui_subagent_sunbeam_dark": {
+      "source_path": "codex_ui_subagent_sunbeam_dark.webp",
+      "source_bytes": 3604,
+      "source_sha256": "40012b9b7419c156ffa2de474f8727654b1a1d91adb18adef554b5009832d513",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_sunbeam_dark.xml"
+    },
+    "codex_ui_subagent_sunbeam_halo_dark": {
+      "source_path": "codex_ui_subagent_sunbeam_halo_dark.webp",
+      "source_bytes": 2078,
+      "source_sha256": "4abd57a2db41119645c0e53b47e7bd433516efb32631feba2a1cd28d1aa86b93",
       "width_px": 64,
       "height_px": 64,
       "logical_size_dp": [
         16,
         16
       ],
-      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_sprout_wheel_dark.xml"
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_sunbeam_halo_dark.xml"
+    },
+    "codex_ui_subagent_sunbeam_halo_light": {
+      "source_path": "codex_ui_subagent_sunbeam_halo_light.webp",
+      "source_bytes": 2050,
+      "source_sha256": "13130f5ec54678f36855b7c47ced1822bdc7dbbc6d555e80b1f6521ba542b314",
+      "width_px": 64,
+      "height_px": 64,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_sunbeam_halo_light.xml"
+    },
+    "codex_ui_subagent_sunbeam_light": {
+      "source_path": "codex_ui_subagent_sunbeam_light.webp",
+      "source_bytes": 3340,
+      "source_sha256": "e6e6fc6861d0a410acaca43bedc39e95fa66182914359344d83279c3e5c900a0",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_sunbeam_light.xml"
+    },
+    "codex_ui_subagent_sunbeam_rays_dark": {
+      "source_path": "codex_ui_subagent_sunbeam_rays_dark.webp",
+      "source_bytes": 1820,
+      "source_sha256": "c5bfd7afe8737cf7b2a597e8bc7add5ca9ca2b380c206981536eaf4d92d07d48",
+      "width_px": 64,
+      "height_px": 64,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_sunbeam_rays_dark.xml"
+    },
+    "codex_ui_subagent_sunbeam_rays_light": {
+      "source_path": "codex_ui_subagent_sunbeam_rays_light.webp",
+      "source_bytes": 1724,
+      "source_sha256": "dc5075d078100eae8f014c54d700a8fc3e96c2bc07e4eeb34a38c91b67683726",
+      "width_px": 64,
+      "height_px": 64,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_sunbeam_rays_light.xml"
+    },
+    "codex_ui_subagent_wisteria_compass_dark": {
+      "source_path": "codex_ui_subagent_wisteria_compass_dark.webp",
+      "source_bytes": 2058,
+      "source_sha256": "252450a774c05a2415f9533752a14d492a9d36cbaa7303f0fad24570ec69d1ba",
+      "width_px": 64,
+      "height_px": 64,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_wisteria_compass_dark.xml"
+    },
+    "codex_ui_subagent_wisteria_compass_light": {
+      "source_path": "codex_ui_subagent_wisteria_compass_light.webp",
+      "source_bytes": 1504,
+      "source_sha256": "66156337ed875fa04db1a2793393435c5b232b04b5b960ad2546548916134483",
+      "width_px": 64,
+      "height_px": 64,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_wisteria_compass_light.xml"
+    },
+    "codex_ui_subagent_wisteria_dark": {
+      "source_path": "codex_ui_subagent_wisteria_dark.webp",
+      "source_bytes": 2174,
+      "source_sha256": "4f49c1abf39ed1d6c1ed6ba53b0942e9ecd95522ff473006dce3b8f392ccd8ad",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_wisteria_dark.xml"
+    },
+    "codex_ui_subagent_wisteria_lattice_dark": {
+      "source_path": "codex_ui_subagent_wisteria_lattice_dark.webp",
+      "source_bytes": 1442,
+      "source_sha256": "a771ad09c09433c4ac849cee539a8201783001ae3836570d7c01a62b6bef36da",
+      "width_px": 64,
+      "height_px": 64,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_wisteria_lattice_dark.xml"
+    },
+    "codex_ui_subagent_wisteria_lattice_light": {
+      "source_path": "codex_ui_subagent_wisteria_lattice_light.webp",
+      "source_bytes": 1584,
+      "source_sha256": "8ad75a09f7ec52a8bee7d31533bdf694cf7a0959f0859d41fe6b16a20725d30a",
+      "width_px": 64,
+      "height_px": 64,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_wisteria_lattice_light.xml"
+    },
+    "codex_ui_subagent_wisteria_light": {
+      "source_path": "codex_ui_subagent_wisteria_light.webp",
+      "source_bytes": 1696,
+      "source_sha256": "baacd764b727459e9a1737a61678b9549af3adfa28858279b94a3de64b13eab5",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_wisteria_light.xml"
     }
-  }
+  },
+  "duplicate_uploads": [
+    {
+      "source_path": "codex_ui_subagent_sprout_wheel_dark.webp",
+      "source_bytes": 1294,
+      "source_sha256": "6fed9c9157887a54973eb6399310aabe890bd3724e015c6481aa017155c68bef",
+      "duplicate_of": "codex_ui_subagent_sprout_wheel_dark",
+      "status": "IDENTICAL_TO_PREVIOUS_BATCH_NO_DUPLICATE_RESOURCE"
+    }
+  ]
 }
