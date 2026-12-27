@@ -11,19 +11,19 @@ INDEX = ROOT / "apkm/source-assets/split_config.xxxhdpi/icon-assets-manifest.jso
 
 
 class VendorIconResourceTests(unittest.TestCase):
-    def test_all_eighty_nine_vector_assets_validate(self):
+    def test_all_ninety_five_vector_assets_validate(self):
         report = audit_icon_resources(ROOT)
         self.assertEqual(report["status"], "PASS")
         self.assertEqual(report["widget_icons_validated"], 13)
         self.assertEqual(report["external_icons_validated"], 3)
         self.assertEqual(report["reaction_icons_validated"], 5)
         self.assertEqual(report["onboarding_icons_validated"], 1)
-        self.assertEqual(report["subagent_icons_validated"], 50
+        self.assertEqual(report["subagent_icons_validated"], 50)
         self.assertEqual(report["utility_icons_validated"], 4)
         self.assertEqual(report["health_icons_validated"], 2)
-        self.assertEqual(report["health_illustrations_validated"], 4
-        self.assertEqual(report["framework_ui_icons_validated"], 7)))
-        self.assertEqual(report["total_vectors_validated"], 89)
+        self.assertEqual(report["health_illustrations_validated"], 4)
+        self.assertEqual(report["framework_ui_icons_validated"], 13)
+        self.assertEqual(report["total_vectors_validated"], 95)
 
     def test_exact_ten_new_source_assets_are_catalogued(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))
@@ -172,12 +172,38 @@ class VendorIconResourceTests(unittest.TestCase):
 
     def test_batch_ten_adds_seven_framework_vectors_and_deduplicates_health_connect(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))
-        self.assertEqual(len(manifest["framework_ui_icons"]), 7)
+        self.assertEqual(len(manifest["framework_ui_icons"]), 13)
         duplicate = [item for item in manifest["duplicate_uploads"] if item.get("source_path") == "chatgpt_health_connect_permissions_health_connect.webp"]
         self.assertEqual(len(duplicate), 1)
         self.assertEqual(duplicate[0]["duplicate_of"], "chatgpt_health_health_connect")
         for name, metadata in manifest["framework_ui_icons"].items():
             self.assertTrue(name.startswith("chatplus_framework_"))
+            self.assertTrue(metadata["vector_path"].endswith(name + ".xml"))
+            self.assertEqual(metadata["logical_size_dp"], [metadata["width_px"] / 4, metadata["height_px"] / 4])
+
+
+    def test_batch_eleven_adds_six_framework_vectors_and_records_four_duplicates(self):
+        manifest = json.loads(INDEX.read_text(encoding="utf-8"))
+        self.assertEqual(len(manifest["framework_ui_icons"]), 13)
+        expected = {
+            "chatplus_framework_checkbox_checked_idle",
+            "chatplus_framework_checkbox_checked_pressed",
+            "chatplus_framework_radio_checked_idle",
+            "chatplus_framework_radio_checked_pressed",
+            "chatplus_framework_switch_thumb_on_idle",
+            "chatplus_framework_switch_thumb_on_pressed",
+        }
+        self.assertTrue(expected.issubset(manifest["framework_ui_icons"]))
+        duplicate_sources = {
+            "abc_scrubber_control_to_pressed_mtrl_000.png",
+            "abc_scrubber_control_to_pressed_mtrl_005.png",
+            "abc_spinner_mtrl_am_alpha.9.png",
+            "abc_switch_track_mtrl_alpha.9.png",
+        }
+        recorded = {item["source_path"] for item in manifest["duplicate_uploads"]}
+        self.assertTrue(duplicate_sources.issubset(recorded))
+        for name in expected:
+            metadata = manifest["framework_ui_icons"][name]
             self.assertTrue(metadata["vector_path"].endswith(name + ".xml"))
             self.assertEqual(metadata["logical_size_dp"], [metadata["width_px"] / 4, metadata["height_px"] / 4])
 

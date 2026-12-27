@@ -1,6 +1,6 @@
 # Source asset provenance
 
-The icon manifest records supplied source filenames, byte lengths, SHA-256 digests and pixel dimensions. Derived Chat+ resources are Android VectorDrawable XML files in android/app/src/main/res/drawable/.
+The icon manifest records supplied source filenames, byte lengths, SHA-256 digests and pixel dimensions. Derived Chat+ resources are Android VectorDrawable XML files in `android/app/src/main/res/drawable/`.
 
 ## Current catalog
 
@@ -12,8 +12,8 @@ The icon manifest records supplied source filenames, byte lengths, SHA-256 diges
 - 4 general UI utility icons
 - 2 health brand/integration icons
 - 4 health zero-state illustrations
-- 7 framework UI redesigns
+- 13 framework UI assets
 
-Total: 89 vector resources.
+Total: 95 vector resources.
 
-Batch 010 includes seven new framework UI vectors. A repeated Health Connect source is recorded as a duplicate and does not create another resource. Original uploads and third-party framework assets remain immutable; new resources use the chatplus_framework_ namespace.
+Batch 011 adds six distinct framework resources and records four exact duplicates (two scrubber states, spinner and switch track). Original framework resources remain unchanged. The new vectors use the `chatplus_framework_` namespace and are not yet wired into framework styles.

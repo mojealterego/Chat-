@@ -1,4 +1,4 @@
-# `split_config.xxxhdpi` — Chat+ icon and health asset redesign
+# `split_config.xxxhdpi` — Chat+ icon and framework asset redesign
 
 ## Inventory
 
@@ -12,20 +12,14 @@
 | General UI utility icons | 4 |
 | Health brand/integration icons | 2 |
 | Health zero-state illustrations | 4 |
-| **Total** | **82** |
+| Framework UI assets | 13 |
+| **Total** | **95** |
 
-Batches 002–010 contain source provenance and redesign notes. The catalog separates reusable vector icons from health empty-state illustrations. Light and dark illustrations remain distinct.
+Batches 002–011 contain source provenance and redesign notes. The catalog separates reusable icons, health illustrations and framework controls. Light/dark and pressed/idle states remain distinct.
 
-## Batch 010
+## Batch 011
 
-Seven framework UI assets were redesigned as new Chat+ vector resources; the repeated Health Connect mark was SHA-256 deduplicated. See split-config-xxxhdpi-icons-batch-010.md.
-
-## Batch 009
-
-- Repeated Remote Globe, Machine Cloud and Lightning Bolt source files were SHA-256 deduplicated; no duplicate resources were added.
-- Added a distinct Bolt on Bolt utility symbol.
-- Added two redesigned Health brand/integration marks.
-- Added four theme-specific health zero-state vector illustrations (content/account × light/dark).
+Six new framework vectors: checked checkbox idle/pressed, checked radio idle/pressed, and switch thumb on idle/pressed. Four uploaded assets were exact SHA-256 duplicates of existing scrubber, spinner and switch-track sources and were recorded without creating duplicate resources.
 
 ## Verification
 
@@ -35,4 +29,4 @@ python tools/vendor_icon_audit.py
 python -m compileall -q tools tests
 ```
 
-Unit tests, AAPT2/Gradle compilation and device rendering must be executed in the project toolchain before claiming runtime validation.
+Unit tests, AAPT2/Gradle compilation and device rendering must be executed in the Android project toolchain before claiming runtime validation.
