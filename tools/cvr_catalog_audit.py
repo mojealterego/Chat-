@@ -22,7 +22,7 @@ MAX_LINES = 50_000
 MAX_KEY_BYTES = 512
 MAX_VALUE_BYTES = 64 * 1024
 KEY_RE = re.compile(r"^[A-Za-z0-9_.$-]+$")
-PLACEHOLDER_RE = re.compile(r"%(?:[1-9][0-9]*\\$)?[a-zA-Z]")
+PLACEHOLDER_RE = re.compile(r"%(?:[1-9][0-9]*\$)?[a-zA-Z]")
 
 
 class CatalogError(ValueError):
@@ -36,7 +36,7 @@ def parse_catalog(data: bytes) -> dict[str, Any]:
         text = data.decode("utf-8", errors="strict")
     except UnicodeDecodeError as exc:
         raise CatalogError("catalog is not valid UTF-8") from exc
-    if text.startswith("\\ufeff"):
+    if text.startswith("\ufeff"):
         raise CatalogError("UTF-8 BOM is not accepted")
     lines = text.splitlines()
     if not lines or lines[0] != "version:0":
@@ -69,7 +69,7 @@ def parse_catalog(data: bytes) -> dict[str, Any]:
             value = raw_value.decode("utf-8", errors="strict")
         except UnicodeDecodeError as exc:
             raise CatalogError(f"line {line_number}: value is not valid UTF-8") from exc
-        if "\\x00" in value:
+        if "\x00" in value:
             raise CatalogError(f"line {line_number}: NUL in resource value")
         placeholders = PLACEHOLDER_RE.findall(value)
         entries.append({
@@ -163,11 +163,11 @@ def main() -> int:
     args = parser.parse_args()
     try:
         report = audit_paths(args.catalog)
-        rendered = json.dumps(report, ensure_ascii=False, indent=2) + "\\n"
+        rendered = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
         if args.json_path:
             _write_report(args.json_path, rendered, args.catalog)
     except (CatalogError, OSError) as exc:
-        parser.exit(2, f"ERROR: {exc}\\n")
+        parser.exit(2, f"ERROR: {exc}\n")
     print(rendered, end="")
     return 1 if report["status"] == "ERROR" else 0
 
