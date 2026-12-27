@@ -38,7 +38,7 @@ class VendorIconResourceTests(unittest.TestCase):
         self.assertEqual(len(manifest["subagent_icons"]), 23)
         self.assertEqual(
             len(manifest["reaction_icons"]) + len(manifest["onboarding_icons"]) + len(manifest["subagent_icons"]),
-            20,
+            29,
         )
 
 
