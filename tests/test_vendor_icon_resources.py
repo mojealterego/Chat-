@@ -11,15 +11,15 @@ INDEX = ROOT / "apkm/source-assets/split_config.xxxhdpi/icon-assets-manifest.jso
 
 
 class VendorIconResourceTests(unittest.TestCase):
-    def test_all_twenty_six_vector_assets_validate(self):
+    def test_all_thirty_six_vector_assets_validate(self):
         report = audit_icon_resources(ROOT)
         self.assertEqual(report["status"], "PASS")
         self.assertEqual(report["widget_icons_validated"], 13)
         self.assertEqual(report["external_icons_validated"], 3)
         self.assertEqual(report["reaction_icons_validated"], 5)
         self.assertEqual(report["onboarding_icons_validated"], 1)
-        self.assertEqual(report["subagent_icons_validated"], 4)
-        self.assertEqual(report["total_vectors_validated"], 26)
+        self.assertEqual(report["subagent_icons_validated"], 14)
+        self.assertEqual(report["total_vectors_validated"], 36)
 
     def test_exact_ten_new_source_assets_are_catalogued(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))
@@ -31,14 +31,14 @@ class VendorIconResourceTests(unittest.TestCase):
         self.assertEqual(len(manifest["external_icons"]), 3)
         self.assertEqual(len(added_widgets) + len(manifest["external_icons"]), 10)
 
-    def test_batch_three_has_five_reactions_one_brand_and_four_subagent_variants(self):
+    def test_batch_three_and_four_catalogue_all_reactions_onboarding_and_subagent_variants(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))
         self.assertEqual(len(manifest["reaction_icons"]), 5)
         self.assertEqual(len(manifest["onboarding_icons"]), 1)
-        self.assertEqual(len(manifest["subagent_icons"]), 4)
+        self.assertEqual(len(manifest["subagent_icons"]), 14)
         self.assertEqual(
             len(manifest["reaction_icons"]) + len(manifest["onboarding_icons"]) + len(manifest["subagent_icons"]),
-            10,
+            20,
         )
 
     def test_widget_and_external_names_do_not_collide(self):
