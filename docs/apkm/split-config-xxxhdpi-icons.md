@@ -2,7 +2,7 @@
 
 ## Scope
 
-The source widget family is catalogued as 13 icons in `resources.arsc`. All 13 have individual Chat+ VectorDrawable resources. Additional assets are catalogued separately: three integration/reaction icons from batch 002, five reactions, one onboarding brand mark and four Wisteria subagent variants from batch 003.
+The source widget family is catalogued as 13 icons in `resources.arsc`. All 13 have individual Chat+ VectorDrawable resources. Additional assets are catalogued separately: three integration/reaction icons from batch 002, five reactions, one onboarding brand mark and fourteen subagent variants across batches 003–004.
 
 ## Design policy
 

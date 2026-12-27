@@ -41,6 +41,28 @@ class VendorIconResourceTests(unittest.TestCase):
             20,
         )
 
+
+    def test_batch_four_adds_ten_distinct_subagent_variants(self):
+        manifest = json.loads(INDEX.read_text(encoding="utf-8"))
+        expected = {
+            "codex_ui_subagent_wisteria_compass_light",
+            "codex_ui_subagent_wisteria_compass_dark",
+            "codex_ui_subagent_sunbeam_rays_light",
+            "codex_ui_subagent_sunbeam_rays_dark",
+            "codex_ui_subagent_sunbeam_light",
+            "codex_ui_subagent_sunbeam_dark",
+            "codex_ui_subagent_sunbeam_halo_light",
+            "codex_ui_subagent_sunbeam_halo_dark",
+            "codex_ui_subagent_sprout_wheel_light",
+            "codex_ui_subagent_sprout_wheel_dark",
+        }
+        self.assertTrue(expected.issubset(manifest["subagent_icons"]))
+        self.assertEqual(len(expected), 10)
+        for key in expected:
+            metadata = manifest["subagent_icons"][key]
+            self.assertTrue(metadata["vector_path"].endswith(key + ".xml"))
+            self.assertEqual(metadata["logical_size_dp"], [metadata["width_px"] / 4, metadata["height_px"] / 4])
+
     def test_widget_and_external_names_do_not_collide(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))
         self.assertFalse(set(manifest["icons"]) & set(manifest["external_icons"]))
