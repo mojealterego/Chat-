@@ -17,7 +17,7 @@ Oceniono 10 archiwów dostarczonych w tej partii. Wszystkie 10 przeszło `ZipFil
 | ion-intl-tel-input-master.zip | 61 | 657 356 B | `162dbbb137005190b104186f78db3155653f45af213c223984d8ecd592067aac` | Komponent Ionic 4 / Angular 8, MIT; zbyt stary i niekompatybilny bezpośrednio z Kotlin/Compose. Można wykorzystać wyłącznie koncepcję UX i walidacji E.164, implementując natywny komponent Chat+. |
 | dcache-master.zip | 4 158 | 58 623 013 B | `f37aa98914484a1640cd9f1fb16022d39201db570ab53650c14018468b621ab0` | Rozproszony system storage, AGPL-3.0/LGPL/BSD; pełny serwer Java 21, nie biblioteka Android. Nie integrować kodu do aplikacji; ewentualny zewnętrzny storage connector przez protokół i osobną usługę. |
 
-Łącznie: 10 archiwów, 13 226 plików, 463 507 768 bajtów deklarowanej zawartości rozpakowanej. Wartości są inwentarzem ZIP, nie liczbą plików przeznaczonych do importu do Chat+.
+Łącznie: 10 archiwów, 13 227 plików, 463 507 748 bajtów deklarowanej zawartości rozpakowanej. Wartości są inwentarzem ZIP, nie liczbą plików przeznaczonych do importu do Chat+.
 
 ## Wnioski o spójnej integracji
 
