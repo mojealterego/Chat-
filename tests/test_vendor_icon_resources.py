@@ -11,52 +11,75 @@ INDEX = ROOT / "apkm/source-assets/split_config.xxxhdpi/icon-assets-manifest.jso
 
 
 class VendorIconResourceTests(unittest.TestCase):
-    def test_all_six_vector_ports_validate(self):
+    def test_all_sixteen_vector_assets_validate(self):
         report = audit_icon_resources(ROOT)
         self.assertEqual(report["status"], "PASS")
-        self.assertEqual(report["supplied_and_validated"], 6)
-        self.assertEqual(report["catalog_widget_icon_count"], 13)
-        self.assertEqual(report["not_supplied_in_this_batch"], 7)
+        self.assertEqual(report["widget_icons_validated"], 13)
+        self.assertEqual(report["external_icons_validated"], 3)
+        self.assertEqual(report["total_vectors_validated"], 16)
 
-    def test_manifest_declares_exactly_six_supplied_icons(self):
+    def test_exact_ten_new_source_assets_are_catalogued(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))
-        self.assertEqual(len(manifest["icons"]), 6)
-        self.assertEqual(manifest["source_split"], "config.xxxhdpi")
+        added_widgets = set(manifest["icons"]) - {
+            "widgets_icon_validated", "widgets_icon_tooltip_tail", "widgets_icon_title_dismiss",
+            "widgets_icon_tick", "widgets_icon_section_button", "widgets_icon_question_mark",
+        }
+        self.assertEqual(len(added_widgets), 7)
+        self.assertEqual(len(manifest["external_icons"]), 3)
+        self.assertEqual(len(added_widgets) + len(manifest["external_icons"]), 10)
 
-    def test_wrong_fill_type_is_rejected(self):
-        metadata = json.loads(INDEX.read_text())["icons"]["widgets_icon_tick"]
-        path = ROOT / metadata["vector_path"]
-        data = path.read_bytes().replace(b'evenOdd', b'nonZero')
-        with self.assertRaises(IconAuditError):
-            _validate_vector(data, metadata, "tick")
+    def test_widget_and_external_names_do_not_collide(self):
+        manifest = json.loads(INDEX.read_text(encoding="utf-8"))
+        self.assertFalse(set(manifest["icons"]) & set(manifest["external_icons"]))
 
-    def test_wrong_viewport_is_rejected(self):
-        metadata = json.loads(INDEX.read_text())["icons"]["widgets_icon_tick"]
-        path = ROOT / metadata["vector_path"]
-        data = path.read_bytes().replace(b'viewportWidth="96"', b'viewportWidth="95"')
-        with self.assertRaises(IconAuditError):
-            _validate_vector(data, metadata, "tick")
-
-    def test_malformed_xml_is_rejected(self):
-        metadata = json.loads(INDEX.read_text())["icons"]["widgets_icon_tick"]
-        with self.assertRaises(IconAuditError):
-            _validate_vector(b"<vector", metadata, "tick")
-
-    def test_missing_resource_fails_closed(self):
+    def test_source_sha256_must_be_well_formed(self):
         with tempfile.TemporaryDirectory() as tmp:
             copy = Path(tmp) / "repo"
             shutil.copytree(ROOT, copy)
-            metadata = json.loads((copy / "apkm/source-assets/split_config.xxxhdpi/icon-assets-manifest.json").read_text())
-            (copy / metadata["icons"]["widgets_icon_tick"]["vector_path"]).unlink()
+            path = copy / "apkm/source-assets/split_config.xxxhdpi/icon-assets-manifest.json"
+            manifest = json.loads(path.read_text(encoding="utf-8"))
+            manifest["icons"]["widgets_icon_clear"]["source_sha256"] = "0" * 63
+            path.write_text(json.dumps(manifest), encoding="utf-8")
             with self.assertRaises(IconAuditError):
                 audit_icon_resources(copy)
 
-    def test_symlink_resource_is_rejected(self):
+    def test_modified_viewport_is_rejected(self):
+        manifest = json.loads(INDEX.read_text(encoding="utf-8"))
+        metadata = manifest["icons"]["widgets_icon_clear"]
+        data = (ROOT / metadata["vector_path"]).read_bytes().replace(
+            b'viewportWidth="80"', b'viewportWidth="79"', 1
+        )
+        with self.assertRaises(IconAuditError):
+            _validate_vector(data, metadata, "widgets_icon_clear")
+
+    def test_filled_open_path_is_rejected(self):
+        manifest = json.loads(INDEX.read_text(encoding="utf-8"))
+        metadata = manifest["icons"]["widgets_icon_error"]
+        data = (ROOT / metadata["vector_path"]).read_bytes().replace(b" Z\"", b" \"", 1)
+        with self.assertRaises(IconAuditError):
+            _validate_vector(data, metadata, "widgets_icon_error")
+
+    def test_unsupported_path_command_is_rejected(self):
+        manifest = json.loads(INDEX.read_text(encoding="utf-8"))
+        metadata = manifest["external_icons"]["olympic_connections_building"]
+        data = (ROOT / metadata["vector_path"]).read_bytes().replace(b"M8,76", b"R8,76", 1)
+        with self.assertRaises(IconAuditError):
+            _validate_vector(data, metadata, "building")
+
+    def test_malformed_xml_is_rejected(self):
+        manifest = json.loads(INDEX.read_text(encoding="utf-8"))
+        metadata = manifest["external_icons"]["olympic_connections_apple_health"]
+        with self.assertRaises(IconAuditError):
+            _validate_vector(b"<vector", metadata, "health")
+
+    def test_symlink_vector_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             copy = Path(tmp) / "repo"
             shutil.copytree(ROOT, copy)
-            metadata = json.loads((copy / "apkm/source-assets/split_config.xxxhdpi/icon-assets-manifest.json").read_text())
-            target = copy / metadata["icons"]["widgets_icon_tick"]["vector_path"]
+            path = copy / "apkm/source-assets/split_config.xxxhdpi/icon-assets-manifest.json"
+            manifest = json.loads(path.read_text(encoding="utf-8"))
+            metadata = manifest["icons"]["widgets_icon_dismiss"]
+            target = copy / metadata["vector_path"]
             real = target.with_suffix(".real")
             shutil.copyfile(target, real)
             target.unlink()
@@ -64,14 +87,36 @@ class VendorIconResourceTests(unittest.TestCase):
             with self.assertRaises(IconAuditError):
                 audit_icon_resources(copy)
 
-    def test_altered_source_identity_is_rejected(self):
+    def test_duplicate_vector_mapping_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             copy = Path(tmp) / "repo"
             shutil.copytree(ROOT, copy)
             path = copy / "apkm/source-assets/split_config.xxxhdpi/icon-assets-manifest.json"
-            manifest = json.loads(path.read_text())
+            manifest = json.loads(path.read_text(encoding="utf-8"))
+            manifest["icons"]["widgets_icon_clear"]["vector_path"] = manifest["icons"]["widgets_icon_dismiss"]["vector_path"]
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaises(IconAuditError):
+                audit_icon_resources(copy)
+
+    def test_wrong_source_identity_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "repo"
+            shutil.copytree(ROOT, copy)
+            path = copy / "apkm/source-assets/split_config.xxxhdpi/icon-assets-manifest.json"
+            manifest = json.loads(path.read_text(encoding="utf-8"))
             manifest["source_split"] = "config.hdpi"
-            path.write_text(json.dumps(manifest))
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaises(IconAuditError):
+                audit_icon_resources(copy)
+
+    def test_missing_vector_fails_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "repo"
+            shutil.copytree(ROOT, copy)
+            path = copy / "apkm/source-assets/split_config.xxxhdpi/icon-assets-manifest.json"
+            manifest = json.loads(path.read_text(encoding="utf-8"))
+            missing = copy / manifest["external_icons"]["dots_reaction_thumbs_up"]["vector_path"]
+            missing.unlink()
             with self.assertRaises(IconAuditError):
                 audit_icon_resources(copy)
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only validator for the Chat+ ports of six xxxhdpi widget icons."""
+"""Read-only validation of Chat+ vector redesigns and their source provenance."""
 from __future__ import annotations
 
 import argparse
@@ -13,11 +13,16 @@ from typing import Any
 ANDROID = "{http://schemas.android.com/apk/res/android}"
 EXPECTED_PACKAGE = "com.openai.chatgpt"
 EXPECTED_SPLIT = "config.xxxhdpi"
-EXPECTED_ICON_COUNT = 6
+EXPECTED_WIDGET_COUNT = 13
+EXPECTED_EXTERNAL_COUNT = 3
+_SHA256 = re.compile(r"^[0-9a-f]{64}$")
+_COLOR = re.compile(r"^#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
+_TOKEN = re.compile(r"[MLCQZ]|[-+]?(?:\d+(?:\.\d*)?|\.\d+)")
+_ARITY = {"M": 2, "L": 2, "H": 1, "V": 1, "C": 6, "Q": 4, "Z": 0}
 
 
 class IconAuditError(ValueError):
-    """Raised when icon provenance metadata or a vector resource is invalid."""
+    """Raised when source metadata or a generated vector resource is invalid."""
 
 
 def _safe_file(root: Path, relative: str, limit: int = 128 * 1024) -> bytes:
@@ -41,6 +46,29 @@ def _safe_file(root: Path, relative: str, limit: int = 128 * 1024) -> bytes:
     return data
 
 
+def _validate_path_data(path_data: str, name: str, filled: bool) -> None:
+    tokens = _TOKEN.findall(path_data)
+    residue = _TOKEN.sub("", path_data)
+    if residue.strip(" ,\\t\\r\\n") or not tokens or tokens[0] != "M":
+        raise IconAuditError(f"{name}: malformed path data")
+    index = 0
+    commands: list[str] = []
+    while index < len(tokens):
+        command = tokens[index]
+        if command not in _ARITY:
+            raise IconAuditError(f"{name}: unexpected coordinate or unsupported path command")
+        commands.append(command)
+        index += 1
+        count = _ARITY[command]
+        if index + count > len(tokens):
+            raise IconAuditError(f"{name}: path command lacks coordinates")
+        if any(value in _ARITY for value in tokens[index:index + count]):
+            raise IconAuditError(f"{name}: path command has incomplete coordinates")
+        index += count
+    if filled and commands[-1] != "Z":
+        raise IconAuditError(f"{name}: filled path is not closed")
+
+
 def _validate_vector(data: bytes, metadata: dict[str, Any], name: str) -> None:
     try:
         element = ET.fromstring(data)
@@ -58,37 +86,43 @@ def _validate_vector(data: bytes, metadata: dict[str, Any], name: str) -> None:
     for key, value in expected.items():
         if element.get(ANDROID + key) != value:
             raise IconAuditError(f"{name}: {key} does not match source dimensions")
-    children = list(element)
-    if len(children) != 1 or children[0].tag != "path":
-        raise IconAuditError(f"{name}: expected exactly one compound path")
-    path = children[0]
-    if path.get(ANDROID + "fillType") != "evenOdd":
-        raise IconAuditError(f"{name}: evenOdd fill is required to preserve counters")
-    if path.get(ANDROID + "fillColor") != metadata["vector_fill_color"]:
-        raise IconAuditError(f"{name}: fill color differs from source metadata")
-    path_data = path.get(ANDROID + "pathData", "")
-    tokens = re.findall(r"[MLZ]|[-+]?(?:\d+(?:\.\d*)?|\.\d+)", path_data)
-    residue = re.sub(r"[MLZ]|[-+]?(?:\d+(?:\.\d*)?|\.\d+)|[\s,]", "", path_data)
-    if residue or not tokens or tokens[0] != "M" or not path_data.endswith("Z"):
-        raise IconAuditError(f"{name}: malformed or open path data")
-    index = 0
-    command: str | None = None
-    while index < len(tokens):
-        token = tokens[index]
-        if token in ("M", "L"):
-            if index + 2 >= len(tokens) or tokens[index + 1] in ("M", "L", "Z") or tokens[index + 2] in ("M", "L", "Z"):
-                raise IconAuditError(f"{name}: path command lacks an x/y pair")
-            command = token
-            index += 3
-        elif token == "Z":
-            if command is None:
-                raise IconAuditError(f"{name}: path closes without an open contour")
-            command = None
-            index += 1
-        else:
-            raise IconAuditError(f"{name}: coordinate without path command")
-    if command is not None:
-        raise IconAuditError(f"{name}: final contour is not closed")
+    paths = list(element)
+    if not paths or any(path.tag != "path" for path in paths):
+        raise IconAuditError(f"{name}: expected one or more direct path elements")
+    for path in paths:
+        fill = path.get(ANDROID + "fillColor")
+        stroke = path.get(ANDROID + "strokeColor")
+        if not fill and not stroke:
+            raise IconAuditError(f"{name}: path must declare a fill or stroke color")
+        if fill and not _COLOR.fullmatch(fill):
+            raise IconAuditError(f"{name}: invalid fill color")
+        if stroke:
+            if not _COLOR.fullmatch(stroke):
+                raise IconAuditError(f"{name}: invalid stroke color")
+            try:
+                if float(path.get(ANDROID + "strokeWidth", "0")) <= 0:
+                    raise ValueError
+            except ValueError as exc:
+                raise IconAuditError(f"{name}: stroke width must be positive") from exc
+        path_data = path.get(ANDROID + "pathData", "")
+        filled = bool(fill and not (len(fill) == 9 and fill[-2:].lower() == "00"))
+        _validate_path_data(path_data, name, filled)
+
+
+def _validate_source_metadata(metadata: dict[str, Any], name: str) -> None:
+    if not isinstance(metadata, dict):
+        raise IconAuditError(f"{name}: metadata must be an object")
+    if not isinstance(metadata.get("source_bytes"), int) or metadata["source_bytes"] <= 0:
+        raise IconAuditError(f"{name}: invalid source byte size")
+    if not isinstance(metadata.get("source_sha256"), str) or not _SHA256.fullmatch(metadata["source_sha256"]):
+        raise IconAuditError(f"{name}: invalid source SHA-256")
+    if not isinstance(metadata.get("width_px"), int) or not isinstance(metadata.get("height_px"), int):
+        raise IconAuditError(f"{name}: invalid source dimensions")
+    if metadata["width_px"] <= 0 or metadata["height_px"] <= 0:
+        raise IconAuditError(f"{name}: source dimensions must be positive")
+    size = metadata.get("logical_size_dp")
+    if not isinstance(size, list) or len(size) != 2 or any(not isinstance(v, (int, float)) or v <= 0 for v in size):
+        raise IconAuditError(f"{name}: invalid logical dp size")
 
 
 def audit_icon_resources(repository_root: Path) -> dict[str, Any]:
@@ -100,32 +134,38 @@ def audit_icon_resources(repository_root: Path) -> dict[str, Any]:
         raise IconAuditError("icon asset manifest is not valid UTF-8 JSON") from exc
     if manifest.get("source_package") != EXPECTED_PACKAGE or manifest.get("source_split") != EXPECTED_SPLIT:
         raise IconAuditError("source package or split identity mismatch")
-    icons = manifest.get("icons")
-    if not isinstance(icons, dict) or len(icons) != EXPECTED_ICON_COUNT:
-        raise IconAuditError("exactly six supplied source icons must be catalogued")
-    if manifest.get("catalog_widget_icon_count") != 13:
-        raise IconAuditError("source resource table catalog count must remain 13")
+    if manifest.get("catalog_widget_icon_count") != EXPECTED_WIDGET_COUNT:
+        raise IconAuditError("resource-table widget icon count must remain 13")
+    groups = (("icons", EXPECTED_WIDGET_COUNT), ("external_icons", EXPECTED_EXTERNAL_COUNT))
     results = []
-    for name, metadata in sorted(icons.items()):
-        if not isinstance(name, str) or not name.startswith("widgets_icon_") or not isinstance(metadata, dict):
-            raise IconAuditError("invalid icon identity or metadata")
-        relative = metadata.get("vector_path")
-        if not isinstance(relative, str) or not relative.startswith("android/app/src/main/res/drawable/"):
-            raise IconAuditError(f"{name}: vector path is outside the Android drawable directory")
-        _validate_vector(_safe_file(root, relative), metadata, name)
-        results.append({
-            "name": name,
-            "vector_path": relative,
-            "logical_size_dp": metadata["logical_size_dp"],
-            "vector_status": "PASS",
-        })
+    for group_name, expected_count in groups:
+        items = manifest.get(group_name)
+        if not isinstance(items, dict) or len(items) != expected_count:
+            raise IconAuditError(f"{group_name}: expected exactly {expected_count} entries")
+        for name, metadata in sorted(items.items()):
+            _validate_source_metadata(metadata, name)
+            if group_name == "icons" and not name.startswith("widgets_icon_"):
+                raise IconAuditError(f"{name}: invalid widget icon identity")
+            relative = metadata.get("vector_path")
+            if not isinstance(relative, str) or not relative.startswith("android/app/src/main/res/drawable/"):
+                raise IconAuditError(f"{name}: vector path is outside the Android drawable directory")
+            _validate_vector(_safe_file(root, relative), metadata, name)
+            results.append({
+                "name": name,
+                "vector_path": relative,
+                "logical_size_dp": metadata["logical_size_dp"],
+                "vector_status": "PASS",
+            })
+    paths = [item["vector_path"] for item in results]
+    if len(paths) != len(set(paths)):
+        raise IconAuditError("two assets map to the same vector resource")
     return {
         "status": "PASS",
         "source_package": EXPECTED_PACKAGE,
         "source_split": EXPECTED_SPLIT,
-        "catalog_widget_icon_count": 13,
-        "supplied_and_validated": len(results),
-        "not_supplied_in_this_batch": 13 - len(results),
+        "widget_icons_validated": EXPECTED_WIDGET_COUNT,
+        "external_icons_validated": EXPECTED_EXTERNAL_COUNT,
+        "total_vectors_validated": len(results),
         "icons": results,
     }
 

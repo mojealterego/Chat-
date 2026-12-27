@@ -1,144 +1,209 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "source_package": "com.openai.chatgpt",
   "source_split": "config.xxxhdpi",
   "source_version_code": 2632129,
-  "resource_directory": "res/drawable-xxxhdpi-v4",
-  "inputs": {
-    "AndroidManifest.xml": {
-      "bytes": 1180,
-      "sha256": "7a16064260489fef8bd92c2ee3da67839ca7629d30e8ee8c8406435e15ff73ba"
-    },
-    "resources.arsc": {
-      "bytes": 23300,
-      "sha256": "647e8b7abc443fecf142e990f2fc2ea42898a24d7f553ba408789c15e59a8c9d"
-    }
-  },
+  "source_density_assumption": "xxxhdpi; physical pixel dimensions converted at 4 px per dp unless a legibility increase is explicitly recorded",
+  "catalog_widget_icon_count": 13,
   "icons": {
     "widgets_icon_validated": {
-      "source_path": "res/drawable-xxxhdpi-v4/widgets_icon_validated.webp",
+      "source_path": "widgets_icon_validated.webp",
       "source_bytes": 888,
       "source_sha256": "19b847f925e28529ed68333994264b0e48ad6903903f89574fedc6fff699d376",
-      "format": "WEBP",
       "width_px": 64,
       "height_px": 66,
-      "mode": "RGBA",
       "logical_size_dp": [
         16,
         16.5
       ],
-      "alpha_threshold": 128,
-      "contours": 1,
-      "vector_path": "android/app/src/main/res/drawable/widgets_icon_validated.xml",
-      "vector_fill_color": "#B9C1C7",
-      "vectorization_mask_diff_pixels": 2,
-      "vectorization_mask_diff_percent": 0.32
+      "vector_path": "android/app/src/main/res/drawable/widgets_icon_validated.xml"
     },
     "widgets_icon_tooltip_tail": {
-      "source_path": "res/drawable-xxxhdpi-v4/widgets_icon_tooltip_tail.webp",
+      "source_path": "widgets_icon_tooltip_tail.webp",
       "source_bytes": 2192,
       "source_sha256": "a8e20ef8df9d5e7701f64c2b15f74cae1fb8bed7e3c762f2ee310ff2d4763355",
-      "format": "WEBP",
       "width_px": 80,
       "height_px": 80,
-      "mode": "RGBA",
       "logical_size_dp": [
         20,
         20
       ],
-      "alpha_threshold": 128,
-      "contours": 1,
-      "vector_path": "android/app/src/main/res/drawable/widgets_icon_tooltip_tail.xml",
-      "vector_fill_color": "#FFFFFF",
-      "vectorization_mask_diff_pixels": 0,
-      "vectorization_mask_diff_percent": 0
+      "vector_path": "android/app/src/main/res/drawable/widgets_icon_tooltip_tail.xml"
     },
     "widgets_icon_title_dismiss": {
-      "source_path": "res/drawable-xxxhdpi-v4/widgets_icon_title_dismiss.webp",
+      "source_path": "widgets_icon_title_dismiss.webp",
       "source_bytes": 970,
       "source_sha256": "a2f0bab9a10d61246d1dafb69e6a499958f5f9e456483810b27fb9edc6420fe0",
-      "format": "WEBP",
       "width_px": 72,
       "height_px": 44,
-      "mode": "RGBA",
       "logical_size_dp": [
         18,
         11
       ],
-      "alpha_threshold": 128,
-      "contours": 1,
-      "vector_path": "android/app/src/main/res/drawable/widgets_icon_title_dismiss.xml",
-      "vector_fill_color": "#444C55",
-      "vectorization_mask_diff_pixels": 0,
-      "vectorization_mask_diff_percent": 0
+      "vector_path": "android/app/src/main/res/drawable/widgets_icon_title_dismiss.xml"
     },
     "widgets_icon_tick": {
-      "source_path": "res/drawable-xxxhdpi-v4/widgets_icon_tick.webp",
+      "source_path": "widgets_icon_tick.webp",
       "source_bytes": 368,
       "source_sha256": "3c2786b3ebd4a942e4c73e0abe4c440bf6fc3cae5311ab9b261069417aeb89f4",
-      "format": "WEBP",
       "width_px": 96,
       "height_px": 96,
-      "mode": "RGBA",
       "logical_size_dp": [
         24,
         24
       ],
-      "alpha_threshold": 128,
-      "contours": 1,
-      "vector_path": "android/app/src/main/res/drawable/widgets_icon_tick.xml",
-      "vector_fill_color": "#FFFFFF",
-      "vectorization_mask_diff_pixels": 3,
-      "vectorization_mask_diff_percent": 0.465
+      "vector_path": "android/app/src/main/res/drawable/widgets_icon_tick.xml"
     },
     "widgets_icon_section_button": {
-      "source_path": "res/drawable-xxxhdpi-v4/widgets_icon_section_button.webp",
+      "source_path": "widgets_icon_section_button.webp",
       "source_bytes": 530,
       "source_sha256": "19cd73e84fbcbcafabb751f368793170789dbf93260ed2fe010c964b42569e54",
-      "format": "WEBP",
       "width_px": 64,
       "height_px": 64,
-      "mode": "RGBA",
       "logical_size_dp": [
         16,
         16
       ],
-      "alpha_threshold": 128,
-      "contours": 1,
-      "vector_path": "android/app/src/main/res/drawable/widgets_icon_section_button.xml",
-      "vector_fill_color": "#B9C1C5",
-      "vectorization_mask_diff_pixels": 6,
-      "vectorization_mask_diff_percent": 1.389
+      "vector_path": "android/app/src/main/res/drawable/widgets_icon_section_button.xml"
     },
     "widgets_icon_question_mark": {
-      "source_path": "res/drawable-xxxhdpi-v4/widgets_icon_question_mark.webp",
+      "source_path": "widgets_icon_question_mark.webp",
       "source_bytes": 1158,
       "source_sha256": "0cf952b7bb4a02120ad3ecdf93f8cc11188cb7d224cb94bb04959f9c2089ed41",
-      "format": "WEBP",
       "width_px": 128,
       "height_px": 128,
-      "mode": "RGBA",
       "logical_size_dp": [
         32,
         32
       ],
-      "alpha_threshold": 128,
-      "contours": 3,
-      "vector_path": "android/app/src/main/res/drawable/widgets_icon_question_mark.xml",
-      "vector_fill_color": "#B9C1C7",
-      "vectorization_mask_diff_pixels": 32,
-      "vectorization_mask_diff_percent": 0.651
+      "vector_path": "android/app/src/main/res/drawable/widgets_icon_question_mark.xml"
+    },
+    "widgets_icon_magnifying_glass": {
+      "source_path": "widgets_icon_magnifying_glass.webp",
+      "source_bytes": 1834,
+      "source_sha256": "0d9a9b7262a16ebbc15fc2a0f3f1776de61f2dbfbdc470f5355a8ccccaf44b9f",
+      "width_px": 72,
+      "height_px": 72,
+      "logical_size_dp": [
+        18,
+        18
+      ],
+      "vector_path": "android/app/src/main/res/drawable/widgets_icon_magnifying_glass.xml"
+    },
+    "widgets_icon_magnifying_glass_24": {
+      "source_path": "widgets_icon_magnifying_glass_24.webp",
+      "source_bytes": 1724,
+      "source_sha256": "eda0d1a5825a2580284878f2dc5c5c1c9717da7e73d98bad3bd4619564f352f9",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/widgets_icon_magnifying_glass_24.xml"
+    },
+    "widgets_icon_index_recent": {
+      "source_path": "widgets_icon_index_recent.webp",
+      "source_bytes": 1290,
+      "source_sha256": "e2c1df60ecd43e1cfe4b93478846c3cb6c61d57b5e0b6b3097c905bade2f45d0",
+      "width_px": 40,
+      "height_px": 40,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/widgets_icon_index_recent.xml",
+      "size_adjustment_reason": "increased from inferred 10dp to 16dp for legibility"
+    },
+    "widgets_icon_error": {
+      "source_path": "widgets_icon_error.webp",
+      "source_bytes": 666,
+      "source_sha256": "d4f6cead417d2e48f36dc087607a27e8678f270f2ad4202ca30d53715e66aaa5",
+      "width_px": 64,
+      "height_px": 66,
+      "logical_size_dp": [
+        16,
+        16.5
+      ],
+      "vector_path": "android/app/src/main/res/drawable/widgets_icon_error.xml"
+    },
+    "widgets_icon_ellipsis": {
+      "source_path": "widgets_icon_ellipsis.webp",
+      "source_bytes": 974,
+      "source_sha256": "aa630bdbc06c05b0401e5e66c041a313037b6a12b5639fa3fe02865369e2ff4e",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/widgets_icon_ellipsis.xml"
+    },
+    "widgets_icon_dismiss": {
+      "source_path": "widgets_icon_dismiss.webp",
+      "source_bytes": 792,
+      "source_sha256": "d0c50e4e91cf99735975a435a51a2af01a27940d35b84a6810e72d4ec2677d44",
+      "width_px": 40,
+      "height_px": 40,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/widgets_icon_dismiss.xml",
+      "size_adjustment_reason": "increased from inferred 10dp to 16dp for legibility"
+    },
+    "widgets_icon_clear": {
+      "source_path": "widgets_icon_clear.webp",
+      "source_bytes": 2090,
+      "source_sha256": "2432ed84d6fcc43b11feb01495c2fea0cf431ae8aee3ccd0beb2c34d7afd68ec",
+      "width_px": 80,
+      "height_px": 80,
+      "logical_size_dp": [
+        20,
+        20
+      ],
+      "vector_path": "android/app/src/main/res/drawable/widgets_icon_clear.xml"
     }
   },
-  "scope_note": "Six supplied widgets_icon resources only; the resource table names thirteen icons in this family.",
-  "catalog_widget_icon_count": 13,
-  "missing_from_upload": [
-    "widgets_icon_clear.webp",
-    "widgets_icon_dismiss.webp",
-    "widgets_icon_ellipsis.webp",
-    "widgets_icon_error.webp",
-    "widgets_icon_index_recent.webp",
-    "widgets_icon_magnifying_glass.webp",
-    "widgets_icon_magnifying_glass_24.webp"
-  ]
+  "external_icons": {
+    "olympic_connections_building": {
+      "source_path": "olympic_connections_building.webp",
+      "source_bytes": 488,
+      "source_sha256": "2c497a557b3f744c9df771de5820b153cab13154148a34734b847256ffc6f8c9",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/olympic_connections_building.xml",
+      "semantic_role": "connected-building-service"
+    },
+    "olympic_connections_apple_health": {
+      "source_path": "olympic_connections_apple_health.webp",
+      "source_bytes": 876,
+      "source_sha256": "0ef94f9c4c09974b6dcd97b8c3eac932a561a57b46caa740182c1cad94ccf32c",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/olympic_connections_apple_health.xml",
+      "semantic_role": "health-data-integration"
+    },
+    "dots_reaction_thumbs_up": {
+      "source_path": "dots_reaction_thumbs_up.webp",
+      "source_bytes": 2134,
+      "source_sha256": "841a18259db070f8a3df1f6031cdaf0529bf5f1d32152d4b1164784447b176c0",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/dots_reaction_thumbs_up.xml",
+      "semantic_role": "positive-user-reaction"
+    }
+  }
 }

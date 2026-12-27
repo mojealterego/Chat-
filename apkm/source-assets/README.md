@@ -1,5 +1,5 @@
-# Source provenance
+# Source asset provenance
 
-This directory contains metadata for the user-supplied `split_config.xxxhdpi` assets. The original source files are identified by their exact byte lengths and SHA-256 digests in `split_config.xxxhdpi/icon-assets-manifest.json`; raw third-party APK members are not repackaged into this repository.
+The icon manifest records the ten latest source images by original filename, byte length, SHA-256 and pixel dimensions, plus the six earlier widget sources. The resulting Android set contains 13 separately named widget vectors and three separately named integration/reaction vectors.
 
-Derived Chat+ resources belong in `android/app/src/main/res/`. Do not modify or redistribute the vendor split by treating these derived vectors as a replacement APK. The manifest and compiled resource table are not cryptographic signature verification evidence.
+The original uploads remain immutable and are not repackaged into the repository. Derived Chat+ resources are separate Android `VectorDrawable` files. Never patch or re-sign the third-party APK split using these files as replacements.
