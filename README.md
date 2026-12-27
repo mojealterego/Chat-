@@ -55,6 +55,8 @@ The APKM folder audit is complete for the files received. The package installati
 ## External tool and Agent Skills intake
 
 - [Assessment of all eight supplied archives](docs/integrations/external-tool-assessment.md)
+- [Batch 002 assessment: Antigravity, Open-IOV, Twilio, SMS-MAN, phone input and dCache](docs/integrations/batch-002-architecture-assessment.md)
+- [Batch 002 exact ZIP inventory and SHA-256 provenance](docs/integrations/batch-002-archive-inventory.json)
 - [GameDev Agent Skills routing and integration contract](docs/integrations/gamedev-agent-skills.md)
 - [Machine-readable archive inventory](docs/integrations/external-archive-inventory.json)
 - [Safe ZIP intake auditor](tools/external_archive_audit.py)
