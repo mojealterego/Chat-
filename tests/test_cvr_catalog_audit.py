@@ -110,8 +110,9 @@ class CvrCatalogTests(unittest.TestCase):
             (root / "values-ar" / "nested" / "strings.commonMain.cvr").write_bytes(catalog(("base", "مرحبا")))
             report = audit_paths([root])
             self.assertEqual(report["catalog_count"], 3)
-            self.assertEqual(report["conflict_count"], 1)
-            self.assertEqual(report["status"], "ERROR")
+            self.assertEqual(report["conflict_count"], 0)
+            self.assertEqual(report["status"], "PASS")
+            self.assertEqual({item["locale"] for item in report["catalogs"]}, {"default", "pl", "ar"})
 
     def test_directory_scan_rejects_symlink_catalog(self):
         with tempfile.TemporaryDirectory() as directory:
