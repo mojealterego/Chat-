@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-27-upload-002",
+  "validation": {
+    "archives": 10,
+    "zip_crc": "PASS",
+    "execution_performed": false,
+    "extraction_performed": false
+  },
+  "totals": {
+    "zip_entries": 15528,
+    "regular_files": 13227,
+    "uncompressed_bytes": 463507748,
+    "compressed_bytes": 0
+  },
+  "archives": [
+    {
+      "name": "Rozpakowane_APK.zip",
+      "files": 6332,
+      "entries": 6332,
+      "uncompressed_bytes": 207539494,
+      "sha256": "f54c8ee8ff99ca0a1ded1395594549c6de24c1653470229263f2ee09c6bcfb1b"
+    },
+    {
+      "name": "Antigravity-Android-main.zip",
+      "files": 316,
+      "entries": 533,
+      "uncompressed_bytes": 91290656,
+      "sha256": "1b2371043859807354aa1579aa92e3a9e0701c775a8329c3af13ae8a5b40c934"
+    },
+    {
+      "name": "Antigravity-main.zip",
+      "files": 221,
+      "entries": 291,
+      "uncompressed_bytes": 6891436,
+      "sha256": "c81c5cf2030eae47071849b5e8675756efec0f75975eba1177951e649986bff7"
+    },
+    {
+      "name": "antigravity-sdk-python-main.zip",
+      "files": 178,
+      "entries": 204,
+      "uncompressed_bytes": 2366954,
+      "sha256": "262948b9d97f6614566cfd8ce7ffe763eed617542259a59461c19870b8ac4d90"
+    },
+    {
+      "name": "antigravity-cli-main.zip",
+      "files": 15,
+      "entries": 23,
+      "uncompressed_bytes": 3801176,
+      "sha256": "2e6d3559e57bace42f3d6b728cd8bf13bf2e95e0eccdb5de045f1f7ffdb05895"
+    },
+    {
+      "name": "open-iov-master.zip",
+      "files": 1931,
+      "entries": 2236,
+      "uncompressed_bytes": 92000909,
+      "sha256": "5e7c215efc5481d6f2ca448be0581dedcaa7083e9ff87a89903f514050524d82"
+    },
+    {
+      "name": "twilio-chatgpt-installable-plugin-v1.0.1.zip",
+      "files": 7,
+      "entries": 7,
+      "uncompressed_bytes": 13839,
+      "sha256": "2f69f6dabcaff75dab29be5d32539e5a3d215f46ddea1aac3256c6004ddb77fd"
+    },
+    {
+      "name": "sms-man-virtual-numbers-main.zip",
+      "files": 8,
+      "entries": 12,
+      "uncompressed_bytes": 322915,
+      "sha256": "bd0ce9db18c40d62cf91cdee952cec9e3f7ff3061f39a363cc9c7be1a204e542"
+    },
+    {
+      "name": "ion-intl-tel-input-master.zip",
+      "files": 61,
+      "entries": 80,
+      "uncompressed_bytes": 657356,
+      "sha256": "162dbbb137005190b104186f78db3155653f45af213c223984d8ecd592067aac"
+    },
+    {
+      "name": "dcache-master.zip",
+      "files": 4158,
+      "entries": 5810,
+      "uncompressed_bytes": 58623013,
+      "sha256": "f37aa98914484a1640cd9f1fb16022d39201db570ab53650c14018468b621ab0"
+    }
+  ]
+}
