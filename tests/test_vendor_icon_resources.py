@@ -22,8 +22,8 @@ class VendorIconResourceTests(unittest.TestCase):
         self.assertEqual(report["utility_icons_validated"], 4)
         self.assertEqual(report["health_icons_validated"], 2)
         self.assertEqual(report["health_illustrations_validated"], 4)
-        self.assertEqual(report["framework_ui_icons_validated"], 36)
-        self.assertEqual(report["total_vectors_validated"], 118)
+        self.assertEqual(report["framework_ui_icons_validated"], 39)
+        self.assertEqual(report["total_vectors_validated"], 121)
 
     def test_exact_ten_new_source_assets_are_catalogued(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))
@@ -172,7 +172,7 @@ class VendorIconResourceTests(unittest.TestCase):
 
     def test_batch_ten_adds_seven_framework_vectors_and_deduplicates_health_connect(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))
-        self.assertEqual(len(manifest["framework_ui_icons"]), 36)
+        self.assertEqual(len(manifest["framework_ui_icons"]), 39)
         duplicate = [item for item in manifest["duplicate_uploads"] if item.get("source_path") == "chatgpt_health_connect_permissions_health_connect.webp"]
         self.assertEqual(len(duplicate), 1)
         self.assertEqual(duplicate[0]["duplicate_of"], "chatgpt_health_health_connect")
@@ -184,7 +184,7 @@ class VendorIconResourceTests(unittest.TestCase):
 
     def test_batch_eleven_adds_six_framework_vectors_and_records_four_duplicates(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))
-        self.assertEqual(len(manifest["framework_ui_icons"]), 36)
+        self.assertEqual(len(manifest["framework_ui_icons"]), 39)
         expected = {
             "chatplus_framework_checkbox_checked_idle",
             "chatplus_framework_checkbox_checked_pressed",
@@ -266,7 +266,7 @@ class VendorIconResourceTests(unittest.TestCase):
             "chatplus_framework_share_pack_surface",
         }
         self.assertTrue(expected.issubset(manifest["framework_ui_icons"]))
-        self.assertEqual(len(manifest["framework_ui_icons"]), 36)
+        self.assertEqual(len(manifest["framework_ui_icons"]), 39)
         for key in expected:
             metadata = manifest["framework_ui_icons"][key]
             self.assertTrue(metadata["vector_path"].endswith(key + ".xml"))
@@ -327,6 +327,45 @@ class VendorIconResourceTests(unittest.TestCase):
                 r"android/app/src/main/res/drawable(?:-[A-Za-z0-9_-]+)?/[A-Za-z0-9_]+\.xml",
                 relative,
             ))
+
+
+    def test_batch_sixteen_adds_glance_switch_states_and_fingerprint_error(self):
+        manifest = json.loads(INDEX.read_text(encoding="utf-8"))
+        expected = {
+            "chatplus_framework_glance_switch_thumb_on": (40, 26, [40, 26], 1536),
+            "chatplus_framework_glance_switch_thumb_off": (40, 26, [40, 26], 1548),
+            "chatplus_framework_fingerprint_dialog_error": (24, 24, [24, 24], 2656),
+        }
+        for name, (width, height, logical, source_bytes) in expected.items():
+            metadata = manifest["framework_ui_icons"][name]
+            self.assertEqual((metadata["width_px"], metadata["height_px"]), (width, height))
+            self.assertEqual(metadata["logical_size_dp"], logical)
+            self.assertEqual(metadata["source_bytes"], source_bytes)
+            self.assertEqual(metadata["source_resource_folder"], "drawable-anydpi-v24")
+            self.assertTrue(metadata["vector_path"].endswith(name + ".xml"))
+            self.assertEqual(metadata["source_format"], "Android binary XML (AXML)")
+
+    def test_switch_thumb_states_keep_distinct_positions_and_geometry(self):
+        manifest = json.loads(INDEX.read_text(encoding="utf-8"))
+        on = manifest["framework_ui_icons"]["chatplus_framework_glance_switch_thumb_on"]
+        off = manifest["framework_ui_icons"]["chatplus_framework_glance_switch_thumb_off"]
+        on_xml = (ROOT / on["vector_path"]).read_text(encoding="utf-8")
+        off_xml = (ROOT / off["vector_path"]).read_text(encoding="utf-8")
+        self.assertIn('android:pathData="M27,1', on_xml)
+        self.assertIn('android:pathData="M13,1', off_xml)
+        self.assertNotEqual(on_xml, off_xml)
+
+    def test_batch_sixteen_qualified_anydpi_paths_are_audited(self):
+        report = audit_icon_resources(ROOT)
+        new_names = {
+            "chatplus_framework_glance_switch_thumb_on",
+            "chatplus_framework_glance_switch_thumb_off",
+            "chatplus_framework_fingerprint_dialog_error",
+        }
+        actual = {item["name"] for item in report["icons"]}
+        self.assertTrue(new_names.issubset(actual))
+        self.assertEqual(report["framework_ui_icons_validated"], 39)
+        self.assertEqual(report["total_vectors_validated"], 121)
 
     def test_widget_and_external_names_do_not_collide(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))
