@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "batch": "base.zip",
+  "source_archive_sha256": "ce33d170ba4473c723e7c2a33d678cb670faa1bb01625c0ea8eb3758ae1f4234",
+  "catalog_count": 874,
+  "source_bytes": 737531,
+  "entry_count": 10925,
+  "module_count": 15,
+  "locale_folder_count": 68,
+  "duplicate_key_occurrences": 5226,
+  "status": "WARN",
+  "modules": [
+    {"name": "com.openai.apps.app.base.impl.kmp.resources", "catalog_count": 1, "default_entries": 2},
+    {"name": "com.openai.kmp.platform.appstate.resources", "catalog_count": 67, "default_entries": 1},
+    {"name": "com.openai.kmp.platform.charts.impl.resources", "catalog_count": 67, "default_entries": 21},
+    {"name": "com.openai.kmp.platform.compose.richtext.markdown.resources", "catalog_count": 67, "default_entries": 3},
+    {"name": "com.openai.kmp.platform.compose.utils.resources", "catalog_count": 67, "default_entries": 6},
+    {"name": "com.openai.kmp.platform.composer.layout.impl.resources", "catalog_count": 67, "default_entries": 2},
+    {"name": "com.openai.kmp.platform.datetime.compose.resources", "catalog_count": 67, "default_entries": 3},
+    {"name": "com.openai.kmp.platform.design.resources", "catalog_count": 68, "default_entries": 61},
+    {"name": "com.openai.kmp.platform.dev.notification.impl.resources", "catalog_count": 1, "default_entries": 1},
+    {"name": "com.openai.kmp.platform.image.draw.impl.resources", "catalog_count": 67, "default_entries": 30},
+    {"name": "com.openai.kmp.platform.image.persistence.resources", "catalog_count": 67, "default_entries": 2},
+    {"name": "com.openai.kmp.platform.permissions.resources", "catalog_count": 67, "default_entries": 3},
+    {"name": "com.openai.kmp.platform.rich.text.editor.compose.impl.resources", "catalog_count": 67, "default_entries": 22},
+    {"name": "com.openai.kmp.platform.spreadsheet.impl.resources", "catalog_count": 67, "default_entries": 2},
+    {"name": "com.openai.kmp.platform.syntax.highlighting.resources", "catalog_count": 67, "default_entries": 7}
+  ],
+  "warnings": [
+    {
+      "module": "com.openai.kmp.platform.design.resources",
+      "locale": "pt-rBR",
+      "kind": "entry_count_mismatch",
+      "expected": 61,
+      "actual": 1
+    }
+  ]
+}
