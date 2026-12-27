@@ -11,15 +11,18 @@ INDEX = ROOT / "apkm/source-assets/split_config.xxxhdpi/icon-assets-manifest.jso
 
 
 class VendorIconResourceTests(unittest.TestCase):
-    def test_all_seventy_five_vector_assets_validate(self):
+    def test_all_eighty_two_vector_assets_validate(self):
         report = audit_icon_resources(ROOT)
         self.assertEqual(report["status"], "PASS")
         self.assertEqual(report["widget_icons_validated"], 13)
         self.assertEqual(report["external_icons_validated"], 3)
         self.assertEqual(report["reaction_icons_validated"], 5)
         self.assertEqual(report["onboarding_icons_validated"], 1)
-        self.assertEqual(report["subagent_icons_validated"], 50)
-        self.assertEqual(report["total_vectors_validated"], 75)
+        self.assertEqual(report["subagent_icons_validated"], 50
+        self.assertEqual(report["utility_icons_validated"], 4)
+        self.assertEqual(report["health_icons_validated"], 2)
+        self.assertEqual(report["health_illustrations_validated"], 4))
+        self.assertEqual(report["total_vectors_validated"], 82)
 
     def test_exact_ten_new_source_assets_are_catalogued(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))
@@ -149,6 +152,21 @@ class VendorIconResourceTests(unittest.TestCase):
                 metadata = group[key]
                 self.assertEqual(metadata["logical_size_dp"], [metadata["width_px"] / 4, metadata["height_px"] / 4])
                 self.assertTrue(metadata["vector_path"].endswith(key + ".xml"))
+
+
+    def test_batch_nine_deduplicates_repeated_utilities_and_adds_health_assets(self):
+        manifest = json.loads(INDEX.read_text(encoding="utf-8"))
+        self.assertEqual(len(manifest["utility_icons"]), 4)
+        self.assertEqual(len(manifest["health_icons"]), 2)
+        self.assertEqual(len(manifest["health_illustrations"]), 4)
+        duplicates = [item for item in manifest["duplicate_uploads"] if item.get("source_path") in {
+            "codex_ui_remote_globe.webp", "codex_ui_machine_cloud.webp", "codex_ui_lightning_bolt.webp"
+        }]
+        self.assertEqual(len(duplicates), 3)
+        for group_name in ("utility_icons", "health_icons", "health_illustrations"):
+            for name, metadata in manifest[group_name].items():
+                self.assertTrue(metadata["vector_path"].endswith(name + ".xml"))
+                self.assertEqual(metadata["logical_size_dp"], [metadata["width_px"] / 4, metadata["height_px"] / 4])
 
     def test_widget_and_external_names_do_not_collide(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))

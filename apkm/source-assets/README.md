@@ -1,6 +1,6 @@
 # Source asset provenance
 
-The icon manifest records supplied source filenames, byte lengths, SHA-256 digests and pixel dimensions. Derived Chat+ resources are separate Android VectorDrawable XML files in `android/app/src/main/res/drawable/`.
+The icon manifest records supplied source filenames, byte lengths, SHA-256 digests and pixel dimensions. Derived Chat+ resources are Android VectorDrawable XML files in `android/app/src/main/res/drawable/`.
 
 ## Current catalog
 
@@ -9,10 +9,12 @@ The icon manifest records supplied source filenames, byte lengths, SHA-256 diges
 - 5 reaction icons
 - 1 onboarding brand mark
 - 50 subagent theme variants
-- 3 general UI utility icons
+- 4 general UI utility icons
+- 2 health brand/integration icons
+- 4 health zero-state illustrations
 
-Total: 75 vector resources.
+Total: 82 vector resources.
 
-Original uploads remain immutable and are not repackaged into the repository. Never patch or re-sign the third-party APK split using these files as replacements.
+Batch 009 repeats three previously supplied utility assets (Remote Globe, Machine Cloud, Lightning Bolt). Their exact SHA-256 matches are recorded as duplicates; no duplicate resource files were created. New batch assets are catalogued individually.
 
-Batch records: docs 002–008. Batch 008 contributes seven subagent theme variants and three general UI utility resources (remote globe, machine cloud and lightning bolt).
+Original uploads remain immutable and are not repackaged into the third-party APK split. Never patch or re-sign the vendor split using these files as replacements.

@@ -1,5 +1,5 @@
 {
-  "schema_version": 7,
+  "schema_version": 8,
   "source_package": "com.openai.chatgpt",
   "source_split": "config.xxxhdpi",
   "source_version_code": 2632129,
@@ -891,6 +891,24 @@
       "source_sha256": "6fed9c9157887a54973eb6399310aabe890bd3724e015c6481aa017155c68bef",
       "duplicate_of": "codex_ui_subagent_sprout_wheel_dark",
       "status": "IDENTICAL_TO_PREVIOUS_BATCH_NO_DUPLICATE_RESOURCE"
+    },
+    {
+      "source_path": "codex_ui_remote_globe.webp",
+      "source_sha256": "0ae9bbbeef8ba337ae4a1a98272f426e5408017a0684e222f0fe979403adf7c4",
+      "duplicate_of": "codex_ui_remote_globe",
+      "status": "IDENTICAL_TO_PREVIOUS_BATCH_NO_DUPLICATE_RESOURCE"
+    },
+    {
+      "source_path": "codex_ui_machine_cloud.webp",
+      "source_sha256": "36c55feb126b82a93b06fec7dbbdfc03d2e670b5c477bb308068e31ca1e0aa4a",
+      "duplicate_of": "codex_ui_machine_cloud",
+      "status": "IDENTICAL_TO_PREVIOUS_BATCH_NO_DUPLICATE_RESOURCE"
+    },
+    {
+      "source_path": "codex_ui_lightning_bolt.webp",
+      "source_sha256": "038de7c3f9164557f2bc0b53a2afc46e80e776dfeeddff330f816b05ff30419a",
+      "duplicate_of": "codex_ui_lightning_bolt",
+      "status": "IDENTICAL_TO_PREVIOUS_BATCH_NO_DUPLICATE_RESOURCE"
     }
   ],
   "utility_icons": {
@@ -929,6 +947,94 @@
         18
       ],
       "vector_path": "android/app/src/main/res/drawable/codex_ui_lightning_bolt.xml"
+    },
+    "codex_ui_bolt_on_bolt": {
+      "source_path": "codex_ui_bolt_on_bolt.webp",
+      "source_bytes": 1506,
+      "source_sha256": "fe9c159f6d7f3bf578d51f3643a3210033f80be409a2d8dae672240509827050",
+      "width_px": 72,
+      "height_px": 72,
+      "logical_size_dp": [
+        18,
+        18
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_bolt_on_bolt.xml"
+    }
+  },
+  "health_illustrations": {
+    "chatgpt_health_zero_state_content_light": {
+      "source_path": "chatgpt_health_zero_state_content_light.webp",
+      "source_bytes": 316716,
+      "source_sha256": "e5cf115aced6c89135e14e4db1979be38cd4fee841642f82913643ec71d65806",
+      "width_px": 1360,
+      "height_px": 1472,
+      "logical_size_dp": [
+        340,
+        368
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatgpt_health_zero_state_content_light.xml"
+    },
+    "chatgpt_health_zero_state_content_dark": {
+      "source_path": "chatgpt_health_zero_state_content_dark.webp",
+      "source_bytes": 315336,
+      "source_sha256": "fdd05376e9fe5c02c52f652535dbb791db634bce15dac00feee1fc61b3c801fb",
+      "width_px": 1360,
+      "height_px": 1472,
+      "logical_size_dp": [
+        340,
+        368
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatgpt_health_zero_state_content_dark.xml"
+    },
+    "chatgpt_health_zero_state_accounts_light": {
+      "source_path": "chatgpt_health_zero_state_accounts_light.webp",
+      "source_bytes": 29634,
+      "source_sha256": "d3ddc36de80875209232dd4c2055c5c2e135f0d79b44651ae5956e9b841ca20e",
+      "width_px": 1380,
+      "height_px": 1344,
+      "logical_size_dp": [
+        345,
+        336
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatgpt_health_zero_state_accounts_light.xml"
+    },
+    "chatgpt_health_zero_state_accounts_dark": {
+      "source_path": "chatgpt_health_zero_state_accounts_dark.webp",
+      "source_bytes": 28912,
+      "source_sha256": "571c1b4ed1fccce16f02f9434d69b50044644731c89e77f3a7ceb0d679a27bfb",
+      "width_px": 1380,
+      "height_px": 1344,
+      "logical_size_dp": [
+        345,
+        336
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatgpt_health_zero_state_accounts_dark.xml"
+    }
+  },
+  "health_icons": {
+    "chatgpt_health_health": {
+      "source_path": "chatgpt_health_health.webp",
+      "source_bytes": 2620,
+      "source_sha256": "9936087f1b229727d977f041a6a077f9016ba2c59e4980bc045e558e325657f1",
+      "width_px": 192,
+      "height_px": 192,
+      "logical_size_dp": [
+        48,
+        48
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatgpt_health_health.xml"
+    },
+    "chatgpt_health_health_connect": {
+      "source_path": "chatgpt_health_health_connect.webp",
+      "source_bytes": 7608,
+      "source_sha256": "cc927e767bf83c551b22f4bc90e74b7c740207b4829bfb1ea1a2b76908beb138",
+      "width_px": 256,
+      "height_px": 256,
+      "logical_size_dp": [
+        64,
+        64
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatgpt_health_health_connect.xml"
     }
   }
 }

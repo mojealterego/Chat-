@@ -15,7 +15,7 @@ EXPECTED_PACKAGE = "com.openai.chatgpt"
 EXPECTED_SPLIT = "config.xxxhdpi"
 EXPECTED_WIDGET_COUNT = 13
 EXPECTED_EXTERNAL_COUNT = 3
-EXPECTED_GROUPS = {"icons": 13, "external_icons": 3, "reaction_icons": 5, "onboarding_icons": 1, "subagent_icons": 50, "utility_icons": 3}
+EXPECTED_GROUPS = {"icons": 13, "external_icons": 3, "reaction_icons": 5, "onboarding_icons": 1, "subagent_icons": 50, "utility_icons": 4, "health_icons": 2, "health_illustrations": 4}
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 _COLOR = re.compile(r"^#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
 _TOKEN = re.compile(r"[MLCQZ]|[-+]?(?:\d+(?:\.\d*)?|\.\d+)")
@@ -152,6 +152,8 @@ def audit_icon_resources(repository_root: Path) -> dict[str, Any]:
                 "onboarding_icons": "dots_onboarding_",
                 "subagent_icons": "codex_ui_subagent_",
                 "utility_icons": "codex_ui_",
+                "health_icons": "chatgpt_health_",
+                "health_illustrations": "chatgpt_health_",
             }
             allowed = prefixes[group_name]
             if not name.startswith(allowed):
@@ -178,6 +180,9 @@ def audit_icon_resources(repository_root: Path) -> dict[str, Any]:
         "reaction_icons_validated": EXPECTED_GROUPS["reaction_icons"],
         "onboarding_icons_validated": EXPECTED_GROUPS["onboarding_icons"],
         "subagent_icons_validated": EXPECTED_GROUPS["subagent_icons"],
+        "utility_icons_validated": EXPECTED_GROUPS["utility_icons"],
+        "health_icons_validated": EXPECTED_GROUPS["health_icons"],
+        "health_illustrations_validated": EXPECTED_GROUPS["health_illustrations"],
         "total_vectors_validated": len(results),
         "icons": results,
     }
