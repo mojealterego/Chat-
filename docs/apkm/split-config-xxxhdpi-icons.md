@@ -12,16 +12,16 @@
 | General UI utility icons | 4 |
 | Health brand/integration icons | 2 |
 | Health zero-state illustrations | 4 |
-| Framework UI assets | 22 |
-| **Total** | **104** |
+| Framework UI assets | 31 |
+| **Total** | **113** |
 
-Batches 002–012 contain source provenance and redesign notes. The catalog separates reusable icons, health illustrations and framework controls. Light/dark and pressed/idle states remain distinct.
+Batches 002–013 contain source provenance and redesign notes. The catalog separates reusable icons, health illustrations and framework controls. Light/dark and pressed/idle states remain distinct.
 
-## Batch 012
+## Batch 013
 
-Nine additional assets were redesigned: two generic payment marks, four text-field states, one middle text-selection handle, and two scrubber assets. A folder screenshot was used only to establish context and was not treated as an asset. The generic payment marks are original Chat+ artwork and do not reproduce the Google Pay wordmark.
+Nine framework UI resources were redesigned: scrubber thumb, popup surface, hard-key panel and five list-state variants. One alleged `.9.png` list-divider file was excluded because its payload is WEBP, not PNG, and has no valid Nine-Patch border metadata. Its evidence is recorded in the manifest.
 
-The six source images named `.9.png` were converted into separate vectors only. VectorDrawable does not preserve nine-patch stretch and content-padding metadata; do not wire these replacements into stretch-sensitive framework styles until layout behavior has been verified or proper nine-patch assets have been authored.
+Nine-Patch-derived replacements are separate vectors and do not preserve stretch/padding semantics. Do not wire them into stretch-sensitive styles without runtime layout validation or proper Nine-Patch assets.
 
 ## Verification
 

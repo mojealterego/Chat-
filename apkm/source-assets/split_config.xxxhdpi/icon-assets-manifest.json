@@ -1336,6 +1336,127 @@
         9
       ],
       "vector_path": "android/app/src/main/res/drawable/chatplus_framework_scrubber_primary.xml"
+    },
+    "chatplus_framework_scrubber_off": {
+      "source_path": "abc_scrubber_control_off_mtrl_alpha.png",
+      "source_bytes": 322,
+      "source_sha256": "136d08fab0fe416fc7e0eca9c498e63c68357b2caa4241f444bbc3f26f9a74c9",
+      "width_px": 36,
+      "height_px": 96,
+      "logical_size_dp": [
+        9,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_scrubber_off.xml"
+    },
+    "chatplus_framework_popup_surface": {
+      "source_path": "abc_popup_background_mtrl_mult.9.png",
+      "source_bytes": 2305,
+      "source_sha256": "e1a2b864d0114a8471662f8e30ffcbb2eb9ffd414d36239612def8c7792a450a",
+      "width_px": 192,
+      "height_px": 96,
+      "logical_size_dp": [
+        48,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_popup_surface.xml"
+    },
+    "chatplus_framework_hardkey_panel": {
+      "source_path": "abc_menu_hardkey_panel_mtrl_mult.9.png",
+      "source_bytes": 1779,
+      "source_sha256": "a8252f52638c80df119db031626198a4a8d4b32ee618e96c3a36b9b946e26894",
+      "width_px": 192,
+      "height_px": 72,
+      "logical_size_dp": [
+        48,
+        18
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_hardkey_panel.xml"
+    },
+    "chatplus_framework_list_disabled_light": {
+      "source_path": "abc_list_selector_disabled_holo_light.9.png",
+      "source_bytes": 258,
+      "source_sha256": "4f186547c3fe5796ef49da96d60a4a9a4b347357eaff3794f38e5f2aade3e400",
+      "width_px": 42,
+      "height_px": 126,
+      "logical_size_dp": [
+        10.5,
+        31.5
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_list_disabled_light.xml"
+    },
+    "chatplus_framework_list_disabled_dark": {
+      "source_path": "abc_list_selector_disabled_holo_dark.9.png",
+      "source_bytes": 260,
+      "source_sha256": "94ae2273a335672c1c67988e7af595d42e80526edb7f5654ee130dce06fd40d7",
+      "width_px": 42,
+      "height_px": 126,
+      "logical_size_dp": [
+        10.5,
+        31.5
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_list_disabled_dark.xml"
+    },
+    "chatplus_framework_list_pressed_light": {
+      "source_path": "abc_list_pressed_holo_light.9.png",
+      "source_bytes": 212,
+      "source_sha256": "93b7657184473d5881669b80e3d43fd64e442d1ed71be4ced3518380b6cec69d",
+      "width_px": 18,
+      "height_px": 18,
+      "logical_size_dp": [
+        4.5,
+        4.5
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_list_pressed_light.xml"
+    },
+    "chatplus_framework_list_pressed_dark": {
+      "source_path": "abc_list_pressed_holo_dark.9.png",
+      "source_bytes": 212,
+      "source_sha256": "a77aaa207fd579f64383323b93f048ee9434e345ca8bb641743a77901b4383c2",
+      "width_px": 18,
+      "height_px": 18,
+      "logical_size_dp": [
+        4.5,
+        4.5
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_list_pressed_dark.xml"
+    },
+    "chatplus_framework_list_longpressed": {
+      "source_path": "abc_list_longpressed_holo.9.png",
+      "source_bytes": 221,
+      "source_sha256": "44c29766b2d88b78a71393b3e3a771ca7eef5f552630c6074f33d6291241d0b9",
+      "width_px": 18,
+      "height_px": 18,
+      "logical_size_dp": [
+        4.5,
+        4.5
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_list_longpressed.xml"
+    },
+    "chatplus_framework_list_focused": {
+      "source_path": "abc_list_focused_holo.9.png",
+      "source_bytes": 245,
+      "source_sha256": "8c6846f4105ef1c02107e842142e9ce60b08819296e9510b2d0c12cf4560c5e1",
+      "width_px": 18,
+      "height_px": 18,
+      "logical_size_dp": [
+        4.5,
+        4.5
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_list_focused.xml"
     }
-  }
+  },
+  "rejected_source_assets": [
+    {
+      "source_path": "abc_list_divider_mtrl_alpha.9.png",
+      "source_bytes": 4738,
+      "source_sha256": "860b6e775b33b07ece51532d34b1634424535f4eaf03437b52766596c5f35273",
+      "decoded_format": "WEBP",
+      "decoded_dimensions_px": [
+        1536,
+        1536
+      ],
+      "reason": "File extension claims PNG/Nine-Patch, but payload decodes as WEBP RGB 1536x1536; no valid Nine-Patch border metadata. Excluded from drawable redesign pending correct source."
+    }
+  ]
 }
