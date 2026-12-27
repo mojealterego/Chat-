@@ -205,5 +205,131 @@
       "vector_path": "android/app/src/main/res/drawable/dots_reaction_thumbs_up.xml",
       "semantic_role": "positive-user-reaction"
     }
+  },
+  "reaction_icons": {
+    "dots_reaction_thumbs_down": {
+      "source_path": "dots_reaction_thumbs_down.webp",
+      "source_bytes": 2164,
+      "source_sha256": "c7a2ec404334c4eb73ab7bd5bf9c53bfc6cece59d5ff26bb8482197825e17de9",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/dots_reaction_thumbs_down.xml"
+    },
+    "dots_reaction_laugh": {
+      "source_path": "dots_reaction_laugh.webp",
+      "source_bytes": 4114,
+      "source_sha256": "10f138d5d2f832025e740906e1f7be5871522d02ffbb8ae18cfb033564002bfe",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/dots_reaction_laugh.xml"
+    },
+    "dots_reaction_heart": {
+      "source_path": "dots_reaction_heart.webp",
+      "source_bytes": 2902,
+      "source_sha256": "28f60dc2433b460e528ecd1a4fcb5954372a606c9db435e700266fb5e9f2f9a9",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/dots_reaction_heart.xml"
+    },
+    "dots_reaction_exclamation": {
+      "source_path": "dots_reaction_exclamation.webp",
+      "source_bytes": 1842,
+      "source_sha256": "71e4cb9eee6f9264ffbb0163ec8a77227663c7c194c4bf4bfe03d099fc176125",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/dots_reaction_exclamation.xml"
+    },
+    "dots_reaction_check": {
+      "source_path": "dots_reaction_check.webp",
+      "source_bytes": 2560,
+      "source_sha256": "f3dfa238eb3ff703dd0cfc68e487f54e2c87f0606dee31858508808dbaa9c61e",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/dots_reaction_check.xml"
+    }
+  },
+  "onboarding_icons": {
+    "dots_onboarding_microsoft": {
+      "source_path": "dots_onboarding_microsoft.webp",
+      "source_bytes": 176,
+      "source_sha256": "941e62771e4d697eb59879b6d825b624fb130ef5c7298e1dd7e8fe0fbeaec6c3",
+      "width_px": 144,
+      "height_px": 144,
+      "logical_size_dp": [
+        36,
+        36
+      ],
+      "vector_path": "android/app/src/main/res/drawable/dots_onboarding_microsoft.xml"
+    }
+  },
+  "subagent_icons": {
+    "codex_ui_subagent_wisteria_light": {
+      "source_path": "codex_ui_subagent_wisteria_light.webp",
+      "source_bytes": 1696,
+      "source_sha256": "baacd764b727459e9a1737a61678b9549af3adfa28858279b94a3de64b13eab5",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_wisteria_light.xml"
+    },
+    "codex_ui_subagent_wisteria_lattice_light": {
+      "source_path": "codex_ui_subagent_wisteria_lattice_light.webp",
+      "source_bytes": 1584,
+      "source_sha256": "8ad75a09f7ec52a8bee7d31533bdf694cf7a0959f0859d41fe6b16a20725d30a",
+      "width_px": 64,
+      "height_px": 64,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_wisteria_lattice_light.xml"
+    },
+    "codex_ui_subagent_wisteria_lattice_dark": {
+      "source_path": "codex_ui_subagent_wisteria_lattice_dark.webp",
+      "source_bytes": 1442,
+      "source_sha256": "a771ad09c09433c4ac849cee539a8201783001ae3836570d7c01a62b6bef36da",
+      "width_px": 64,
+      "height_px": 64,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_wisteria_lattice_dark.xml"
+    },
+    "codex_ui_subagent_wisteria_dark": {
+      "source_path": "codex_ui_subagent_wisteria_dark.webp",
+      "source_bytes": 2174,
+      "source_sha256": "4f49c1abf39ed1d6c1ed6ba53b0942e9ecd95522ff473006dce3b8f392ccd8ad",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_wisteria_dark.xml"
+    }
   }
 }

@@ -1,5 +1,12 @@
 # Source asset provenance
 
-The icon manifest records the ten latest source images by original filename, byte length, SHA-256 and pixel dimensions, plus the six earlier widget sources. The resulting Android set contains 13 separately named widget vectors and three separately named integration/reaction vectors.
+The icon manifest records supplied source filenames, byte lengths, SHA-256 digests and pixel dimensions for the three icon batches. Derived Chat+ resources are separate Android VectorDrawable XML files in `android/app/src/main/res/drawable/`.
 
-The original uploads remain immutable and are not repackaged into the repository. Derived Chat+ resources are separate Android `VectorDrawable` files. Never patch or re-sign the third-party APK split using these files as replacements.
+Current catalog:
+- 13 widget icons
+- 3 external integration/reaction icons
+- 5 reaction icons
+- 1 onboarding brand mark
+- 4 subagent theme/variant icons
+
+The original uploads remain immutable and are not repackaged into the repository. Never patch or re-sign the third-party APK split using these files as replacements.

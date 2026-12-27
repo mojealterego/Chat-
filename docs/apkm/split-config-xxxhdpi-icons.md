@@ -2,21 +2,24 @@
 
 ## Scope
 
-The source widget family is catalogued as 13 icons in `resources.arsc`. All 13 now have individual Chat+ VectorDrawable resources. Six icons from the previous intake have been redesigned rather than merely traced; seven additional widget assets are part of the latest ten-image batch. The remaining three images are integration/reaction graphics.
+The source widget family is catalogued as 13 icons in `resources.arsc`. All 13 have individual Chat+ VectorDrawable resources. Additional assets are catalogued separately: three integration/reaction icons from batch 002, five reactions, one onboarding brand mark and four Wisteria subagent variants from batch 003.
 
 ## Design policy
 
-The redesign changes glyph silhouettes, geometry, layering and color treatment while preserving each icon's semantic purpose. Close and clear are deliberately distinct: `widgets_icon_dismiss` is a close X, while `widgets_icon_clear` is a circular clear/reset action. Search variants remain separately optimized. The health integration uses a generic heart-and-pulse tile, not an Apple logo.
+The redesign changes glyph silhouettes, geometry, layering and color treatment while preserving each icon's semantic purpose. Close and clear are deliberately distinct: `widgets_icon_dismiss` is a close X, while `widgets_icon_clear` is a circular clear/reset action. Search variants remain separately optimized. The health integration uses a generic heart-and-pulse tile, not an Apple logo. The four Wisteria theme/variant assets remain individually addressable.
 
 ## Inventory
 
 | Group | Count | Resource directory |
 |---|---:|---|
 | Widget icons | 13 | `android/app/src/main/res/drawable/` |
-| Integration/reaction icons | 3 | `android/app/src/main/res/drawable/` |
-| Total redesigned vectors | 16 | Individual XML drawables |
+| External icons | 3 | `android/app/src/main/res/drawable/` |
+| Reaction icons | 5 | `android/app/src/main/res/drawable/` |
+| Onboarding icons | 1 | `android/app/src/main/res/drawable/` |
+| Subagent icons | 4 | `android/app/src/main/res/drawable/` |
+| **Total** | **26** | Individual XML drawables |
 
-See [batch 002 redesign details](split-config-xxxhdpi-icons-batch-002.md) and [source metadata](../../apkm/source-assets/split_config.xxxhdpi/icon-assets-manifest.json).
+See [batch 002](split-config-xxxhdpi-icons-batch-002.md), [batch 003](split-config-xxxhdpi-icons-batch-003.md) and [source metadata](../../apkm/source-assets/split_config.xxxhdpi/icon-assets-manifest.json).
 
 ## Verification
 
@@ -27,7 +30,7 @@ python -m unittest discover -s tests -p 'test_vendor_icon_resources.py' -v
 python tools/vendor_icon_audit.py
 ```
 
-AAPT2/Gradle compilation and device rendering are separate release checks and remain unrun here. The exact consuming Compose controls and resulting touch targets also require UI integration review.
+The expanded 26-vector validation and tests have **NOT RUN** for batch 003. AAPT2/Gradle compilation and device rendering are separate release checks and remain unrun here. Compose screen wiring and final touch-target review also remain separate.
 
 ## Source integrity
 

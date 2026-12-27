@@ -15,6 +15,7 @@ EXPECTED_PACKAGE = "com.openai.chatgpt"
 EXPECTED_SPLIT = "config.xxxhdpi"
 EXPECTED_WIDGET_COUNT = 13
 EXPECTED_EXTERNAL_COUNT = 3
+EXPECTED_GROUPS = {"icons": 13, "external_icons": 3, "reaction_icons": 5, "onboarding_icons": 1, "subagent_icons": 4}
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 _COLOR = re.compile(r"^#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
 _TOKEN = re.compile(r"[MLCQZ]|[-+]?(?:\d+(?:\.\d*)?|\.\d+)")
@@ -136,7 +137,7 @@ def audit_icon_resources(repository_root: Path) -> dict[str, Any]:
         raise IconAuditError("source package or split identity mismatch")
     if manifest.get("catalog_widget_icon_count") != EXPECTED_WIDGET_COUNT:
         raise IconAuditError("resource-table widget icon count must remain 13")
-    groups = (("icons", EXPECTED_WIDGET_COUNT), ("external_icons", EXPECTED_EXTERNAL_COUNT))
+    groups = tuple(EXPECTED_GROUPS.items())
     results = []
     for group_name, expected_count in groups:
         items = manifest.get(group_name)
@@ -144,8 +145,16 @@ def audit_icon_resources(repository_root: Path) -> dict[str, Any]:
             raise IconAuditError(f"{group_name}: expected exactly {expected_count} entries")
         for name, metadata in sorted(items.items()):
             _validate_source_metadata(metadata, name)
-            if group_name == "icons" and not name.startswith("widgets_icon_"):
-                raise IconAuditError(f"{name}: invalid widget icon identity")
+            prefixes = {
+                "icons": "widgets_icon_",
+                "external_icons": ("olympic_connections_", "dots_reaction_"),
+                "reaction_icons": "dots_reaction_",
+                "onboarding_icons": "dots_onboarding_",
+                "subagent_icons": "codex_ui_subagent_",
+            }
+            allowed = prefixes[group_name]
+            if not name.startswith(allowed):
+                raise IconAuditError(f"{name}: invalid identity for {group_name}")
             relative = metadata.get("vector_path")
             if not isinstance(relative, str) or not relative.startswith("android/app/src/main/res/drawable/"):
                 raise IconAuditError(f"{name}: vector path is outside the Android drawable directory")
@@ -165,6 +174,9 @@ def audit_icon_resources(repository_root: Path) -> dict[str, Any]:
         "source_split": EXPECTED_SPLIT,
         "widget_icons_validated": EXPECTED_WIDGET_COUNT,
         "external_icons_validated": EXPECTED_EXTERNAL_COUNT,
+        "reaction_icons_validated": EXPECTED_GROUPS["reaction_icons"],
+        "onboarding_icons_validated": EXPECTED_GROUPS["onboarding_icons"],
+        "subagent_icons_validated": EXPECTED_GROUPS["subagent_icons"],
         "total_vectors_validated": len(results),
         "icons": results,
     }
