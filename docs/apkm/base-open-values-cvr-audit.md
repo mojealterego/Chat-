@@ -22,15 +22,15 @@ The keys are intentionally retained exactly. They may be generated resource iden
 
 - `tools/cvr_catalog_audit.py` strictly parses version 0 catalogs.
 - Base64 is validated; decoded values must be strict UTF-8.
-- File, line, key and decoded-value sizes are bounded.
+- File, line, key and decoded-value sizes are bounded. File reads are capped at `MAX_FILE_BYTES + 1` and reject non-regular files; `O_NOFOLLOW` is used where the platform supports it.
 - Duplicate keys, malformed records, invalid UTF-8, NUL values and unsupported versions fail closed.
 - The multi-file audit detects conflicting values for the same key while preserving identical duplicate definitions.
-- The tool is read-only and does not rewrite source catalogs.
+- The tool is read-only and does not rewrite source catalogs. JSON report output is rejected when it resolves to an input catalog or is itself a symlink.
 
 Run:
 
 ```bash
-python -m unittest tests.test_cvr_catalog_audit -v
+python -m unittest tests.test_cvr_catalog_audit -v  # 12 test cases
 python tools/cvr_catalog_audit.py apkm/source-assets/base/open/values/strings.commonMain.cvr
 ```
 
