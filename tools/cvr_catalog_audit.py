@@ -152,10 +152,21 @@ def _expand_catalog_inputs(paths: list[Path]) -> list[Path]:
     return expanded
 
 
+def _locale_for_path(path: Path) -> str | None:
+    """Return Android values qualifier for a catalog, or None when no values ancestor exists."""
+    for parent in path.parents:
+        name = parent.name
+        if name == "values":
+            return "default"
+        if name.startswith("values-") and len(name) > len("values-"):
+            return name[len("values-"):]
+    return None
+
+
 def audit_paths(paths: list[Path]) -> dict[str, Any]:
     expanded = _expand_catalog_inputs(paths)
     results = []
-    merged: dict[str, list[dict[str, Any]]] = {}
+    merged: dict[tuple[str | None, str], list[dict[str, Any]]] = {}
     total_bytes = 0
     for path in expanded:
         payload = _read_catalog_file(path)
@@ -163,16 +174,18 @@ def audit_paths(paths: list[Path]) -> dict[str, Any]:
         if total_bytes > MAX_TOTAL_BYTES:
             raise CatalogError("combined catalog input exceeds maximum total size")
         parsed = parse_catalog(payload)
-        results.append({"path": path.as_posix(), **parsed})
+        locale = _locale_for_path(path)
+        results.append({"path": path.as_posix(), "locale": locale, **parsed})
         for entry in parsed["entries"]:
-            merged.setdefault(entry["key"], []).append({
+            merged.setdefault((locale, entry["key"]), []).append({
                 "path": path.as_posix(),
+                "locale": locale,
                 "value": entry["value"],
                 "value_sha256": entry["value_sha256"],
             })
     conflicts = [
-        {"key": key, "definitions": definitions}
-        for key, definitions in sorted(merged.items())
+        {"locale": locale, "key": key, "definitions": definitions}
+        for (locale, key), definitions in sorted(merged.items(), key=lambda item: (item[0][0] or "", item[0][1]))
         if len({item["value_sha256"] for item in definitions}) > 1
     ]
     return {
