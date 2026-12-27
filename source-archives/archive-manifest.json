@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "repository": "mojealterego/Chat-",
+  "directory": "source-archives/",
+  "note": "Manifest of uploaded source ZIPs. ZIP payloads are not yet stored as Git objects; GitHub's connected write interface supports text blobs only. Rozpakowane_APK.zip is 103,315,362 bytes and exceeds GitHub's 100 MB regular Git file limit; use Git LFS or an external release/object store for binary payload upload.",
+  "archives": [
+    {
+      "batch": "001",
+      "name": "base.zip",
+      "bytes": 57133996,
+      "entries": 5080,
+      "files": 5080,
+      "expanded_bytes": 108803392,
+      "sha256": "ce33d170ba4473c723e7c2a33d678cb670faa1bb01625c0ea8eb3758ae1f4234",
+      "crc": "PASS"
+    },
+    {
+      "batch": "002",
+      "name": "Antigravity-Android-main.zip",
+      "bytes": 67580635,
+      "entries": 533,
+      "files": 316,
+      "expanded_bytes": 91290656,
+      "sha256": "1b2371043859807354aa1579aa92e3a9e0701c775a8329c3af13ae8a5b40c934",
+      "crc": "PASS"
+    },
+    {
+      "batch": "002",
+      "name": "Antigravity-main.zip",
+      "bytes": 4520083,
+      "entries": 291,
+      "files": 221,
+      "expanded_bytes": 6891436,
+      "sha256": "c81c5cf2030eae47071849b5e8675756efec0f75975eba1177951e649986bff7",
+      "crc": "PASS"
+    },
+    {
+      "batch": "002",
+      "name": "Rozpakowane_APK.zip",
+      "bytes": 103315362,
+      "entries": 6332,
+      "files": 6332,
+      "expanded_bytes": 207539494,
+      "sha256": "f54c8ee8ff99ca0a1ded1395594549c6de24c1653470229263f2ee09c6bcfb1b",
+      "crc": "PASS",
+      "upload_blocker": "GitHub regular file limit exceeded; requires Git LFS or external object storage"
+    },
+    {
+      "batch": "002",
+      "name": "antigravity-cli-main.zip",
+      "bytes": 3360965,
+      "entries": 23,
+      "files": 15,
+      "expanded_bytes": 3801176,
+      "sha256": "2e6d3559e57bace42f3d6b728cd8bf13bf2e95e0eccdb5de045f1f7ffdb05895",
+      "crc": "PASS"
+    },
+    {
+      "batch": "002",
+      "name": "antigravity-sdk-python-main.zip",
+      "bytes": 659683,
+      "entries": 204,
+      "files": 178,
+      "expanded_bytes": 2366954,
+      "sha256": "262948b9d97f6614566cfd8ce7ffe763eed617542259a59461c19870b8ac4d90",
+      "crc": "PASS"
+    },
+    {
+      "batch": "002",
+      "name": "open-iov-master.zip",
+      "bytes": 40780296,
+      "entries": 2236,
+      "files": 1931,
+      "expanded_bytes": 92000909,
+      "sha256": "5e7c215efc5481d6f2ca448be0581dedcaa7083e9ff87a89903f514050524d82",
+      "crc": "PASS"
+    },
+    {
+      "batch": "002",
+      "name": "twilio-chatgpt-installable-plugin-v1.0.1.zip",
+      "bytes": 7129,
+      "entries": 7,
+      "files": 7,
+      "expanded_bytes": 13839,
+      "sha256": "2f69f6dabcaff75dab29be5d32539e5a3d215f46ddea1aac3256c6004ddb77fd",
+      "crc": "PASS"
+    },
+    {
+      "batch": "002",
+      "name": "sms-man-virtual-numbers-main.zip",
+      "bytes": 261486,
+      "entries": 12,
+      "files": 8,
+      "expanded_bytes": 322915,
+      "sha256": "bd0ce9db18c40d62cf91cdee952cec9e3f7ff3061f39a363cc9c7be1a204e542",
+      "crc": "PASS"
+    },
+    {
+      "batch": "002",
+      "name": "ion-intl-tel-input-master.zip",
+      "bytes": 196838,
+      "entries": 80,
+      "files": 61,
+      "expanded_bytes": 657356,
+      "sha256": "162dbbb137005190b104186f78db3155653f45af213c223984d8ecd592067aac",
+      "crc": "PASS"
+    },
+    {
+      "batch": "002",
+      "name": "dcache-master.zip",
+      "bytes": 20369217,
+      "entries": 5810,
+      "files": 4158,
+      "expanded_bytes": 58623013,
+      "sha256": "f37aa98914484a1640cd9f1fb16022d39201db570ab53650c14018468b621ab0",
+      "crc": "PASS"
+    }
+  ],
+  "totals": {
+    "archives": 11,
+    "entries": 20608,
+    "regular_files": 18307,
+    "compressed_bytes": 298185690,
+    "expanded_bytes": 572311140
+  }
+}
