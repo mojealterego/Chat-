@@ -184,6 +184,30 @@ Chat+ może zostać uznany za gotowy dopiero, gdy:
 - Funkcje czatu/calli są implementowane na natywnych kontraktach Chat+, a nie przez mechaniczne skopiowanie starego Flutter clone.
 - Każda bramka COM ma testy unit/contract/integration/E2E i pomiary wydajności; status PASS dopiero po ich uruchomieniu.
 
+## 12. Batch 004 — mobile control, GameDev agents, network lab i security tools
+
+- [x] 12.1 Zindeksować 10 unikalnych ZIP; CRC 10/10 PASS i preflight bezpieczeństwa ścieżek bez wykrytych traversal, symlinków, szyfrowania, plików specjalnych, kolizji NFC/casefold ani ratio kompresji >500:1.
+- [x] 12.2 Wygenerować SHA-256 dla 1 272 plików regularnych; 1 221 pozostaje PENDING, więc fingerprint nie jest równoznaczny z audytem zawartości.
+- [x] 12.3 Porównać Awesome GameDev Agent 1.0.2 i 1.1.0: 120→133 plików SKILL.md, 31 nowych ścieżek, 8 zmienionych plików wspólnych, zero plików wyłącznie w starej wersji.
+- [x] 12.4 Przejrzeć wybrane dokumenty, manifesty, źródła krytyczne i instalatory; sklasyfikować 35 REVIEWED_NO_CHANGE, 6 PRESERVED i 10 QUARANTINED.
+- [ ] 12.5 Dokończyć per-file review pozostałych 1 221 plików, w tym zależności, licencje, telemetrię, zapis plików, granice procesu i testy; nie deklarować ukończenia na podstawie hashy.
+- [ ] 12.6 Zaprojektować i przetestować ograniczony DeviceAutomationPort inspirowany Mobile MCP; explicit device ID, zgoda użytkownika, allowlist akcji, audit log, brak implicit root i brak zdalnej floty bez opt-in.
+- [ ] 12.7 Opracować oddzielny plan MINI-MOBILE-7 software-only lab; host Linux, Open5GS/UERANSIM, symulacje i testy. Fizyczny RAN/RF pozostaje zablokowany do weryfikacji UKE, urządzeń i USIM.
+- [ ] 12.8 Ocenić OpenHack jako odrębny, izolowany runner wyłącznie dla własnych lub pisemnie autoryzowanych celów; sprawdzić AGPL-3.0, sandbox, egress proxy i human approval.
+- [ ] 12.9 Wybrać bezpieczne wzorce z Chatbot web template do natywnych modułów Compose; bez łączenia Next.js/Vercel jako obowiązkowej bazy Chat+.
+- [ ] 12.10 Trzymać TermuxToNethunter, router-scan rs-module i SearchSploit installer w kwarantannie; rozpatrywać wyłącznie bezpieczne, read-only adaptery danych, bez root/credential lists/uruchamiania exploitów.
+- [ ] 12.11 Po zakończeniu intake utworzyć mapę ekosystemu: warstwy, moduły, granice zaufania, wspólne kontrakty, zależności i kolejność wdrożenia.
+- [ ] 12.12 Rozpocząć budowę zintegrowanego ekosystemu dopiero po jawnym sygnale użytkownika, że przesyłanie źródeł jest zakończone.
+
+### Kryteria akceptacji Batch 004
+
+- Każde archiwum ma SHA-256, CRC, pochodzenie, znaną/nieznaną licencję i decyzję.
+- Żaden niezaufany instalator, root script, proprietary binary, router credential list ani exploit payload nie trafia do Chat+.
+- Device automation ma jawny zakres, consent, device ID, allowlist i testy próby przekroczenia zakresu.
+- Prywatna sieć ma odrębną bramkę sprzętową/prawną; software-only simulator nie jest dowodem fizycznego RAN.
+- OpenHack nie wykonuje testów poza zakresem pisemnej autoryzacji i odizolowanym runnerem.
+- Cały per-file review i testy muszą zostać ukończone przed zmianą statusu PENDING na PASS.
+
 ## Załączniki i rejestry
 
 - [Audyt integracji batch 002](docs/integrations/batch-002-architecture-assessment.md)
