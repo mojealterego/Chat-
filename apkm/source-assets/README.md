@@ -13,3 +13,6 @@ The original uploads remain immutable and are not repackaged into the repository
 
 
 Batch 005 adds nine unique redesigned subagent vectors. One repeated source (`codex_ui_subagent_sprout_wheel_dark.webp`) was identified by matching SHA-256 and recorded as a duplicate without creating another resource.
+
+
+Batch 006 adds ten unique Lilac Mist and Lagoon subagent vector resources. See `docs/apkm/split-config-xxxhdpi-icons-batch-006.md`.

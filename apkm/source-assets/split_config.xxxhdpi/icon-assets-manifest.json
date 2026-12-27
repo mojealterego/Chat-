@@ -1,5 +1,5 @@
 {
-  "schema_version": 4,
+  "schema_version": 5,
   "source_package": "com.openai.chatgpt",
   "source_split": "config.xxxhdpi",
   "source_version_code": 2632129,
@@ -283,6 +283,126 @@
     }
   },
   "subagent_icons": {
+    "codex_ui_subagent_lagoon_cross_tide_light": {
+      "source_path": "codex_ui_subagent_lagoon_cross_tide_light.webp",
+      "source_bytes": 1864,
+      "source_sha256": "baf6b32d91437a842ed39c1f9e0b69143644ec5464ed6f2631957cfc355e0c3c",
+      "width_px": 64,
+      "height_px": 64,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_lagoon_cross_tide_light.xml"
+    },
+    "codex_ui_subagent_lagoon_dark": {
+      "source_path": "codex_ui_subagent_lagoon_dark.webp",
+      "source_bytes": 2240,
+      "source_sha256": "0829e1dd2fe50bb21735512c8b35cdb0d91f57bc42f61e4ce8f3c41d5ee06d57",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_lagoon_dark.xml"
+    },
+    "codex_ui_subagent_lagoon_light": {
+      "source_path": "codex_ui_subagent_lagoon_light.webp",
+      "source_bytes": 2288,
+      "source_sha256": "9cd11e11996ddde88358efdacb4fbed80ec674006cd7603f35d9ca62f6a49e15",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_lagoon_light.xml"
+    },
+    "codex_ui_subagent_lagoon_prism_dark": {
+      "source_path": "codex_ui_subagent_lagoon_prism_dark.webp",
+      "source_bytes": 1304,
+      "source_sha256": "2d582802fa6adf42b6569a08d41bc263dc55d106a0320f97ca2a2d01f6a11457",
+      "width_px": 64,
+      "height_px": 64,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_lagoon_prism_dark.xml"
+    },
+    "codex_ui_subagent_lagoon_prism_light": {
+      "source_path": "codex_ui_subagent_lagoon_prism_light.webp",
+      "source_bytes": 1210,
+      "source_sha256": "d2259a66c1eedb70593f793d1999c267cd18ac7b6a31beba97c3492470e5496d",
+      "width_px": 64,
+      "height_px": 64,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_lagoon_prism_light.xml"
+    },
+    "codex_ui_subagent_lilac_mist_dark": {
+      "source_path": "codex_ui_subagent_lilac_mist_dark.webp",
+      "source_bytes": 2110,
+      "source_sha256": "14ebac743aa4b1d53a625289d67643f0bf5eb466a84861f08a4889ddc4b70f22",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_lilac_mist_dark.xml"
+    },
+    "codex_ui_subagent_lilac_mist_grid_dark": {
+      "source_path": "codex_ui_subagent_lilac_mist_grid_dark.webp",
+      "source_bytes": 1528,
+      "source_sha256": "9e0d9b864ce30753621150fe5fa93912d08660ad65e1a7e475b3199db8dcc086",
+      "width_px": 64,
+      "height_px": 64,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_lilac_mist_grid_dark.xml"
+    },
+    "codex_ui_subagent_lilac_mist_grid_light": {
+      "source_path": "codex_ui_subagent_lilac_mist_grid_light.webp",
+      "source_bytes": 1396,
+      "source_sha256": "19afa40b46198ebda06320cccc62008471ad06a5fa2faebc14e0fad2a4b6e01a",
+      "width_px": 64,
+      "height_px": 64,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_lilac_mist_grid_light.xml"
+    },
+    "codex_ui_subagent_lilac_mist_light": {
+      "source_path": "codex_ui_subagent_lilac_mist_light.webp",
+      "source_bytes": 1692,
+      "source_sha256": "aaf6cf2e23e016bbb1eabaa0555fff7e147d950520d1e6f449ac7765a440e637",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_lilac_mist_light.xml"
+    },
+    "codex_ui_subagent_lilac_mist_weave_dark": {
+      "source_path": "codex_ui_subagent_lilac_mist_weave_dark.webp",
+      "source_bytes": 1198,
+      "source_sha256": "0b4f5c62ef47066632b0fc901fc12d3ada40b25fdf00e13d30d4531b59a5267e",
+      "width_px": 64,
+      "height_px": 64,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_lilac_mist_weave_dark.xml"
+    },
     "codex_ui_subagent_lilac_mist_weave_light": {
       "source_path": "codex_ui_subagent_lilac_mist_weave_light.webp",
       "source_bytes": 1050,
