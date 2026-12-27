@@ -27,4 +27,13 @@ See:
 
 The canonical `source-archives/` folder contains manifests and documentation, not the original ZIP payloads. The available GitHub connector can write text files but does not expose a binary Git/LFS upload or release-asset upload operation, and this runtime has no `git-lfs` executable or authenticated local Git push configuration. Therefore the exact ZIPs are still **not stored** in GitHub. Do not treat manifest entries as uploaded files. Required path: upload originals to Git LFS or an external private/object store after credential review, then verify every SHA-256.
 
-All 19 unique indexed archives (21 upload submissions; 2 exact duplicates) passed ZIP CRC validation. None of their contents were executed during intake.
+All 29 unique indexed archives (31 upload submissions; 2 exact duplicates) passed ZIP CRC validation. None of their contents were executed during intake.
+
+
+## Batch 004 — mobile agents, game-dev, private network and security tooling
+
+Dziesięć kolejnych unikalnych ZIP-ów zostało sprawdzonych pod kątem CRC i bezpieczeństwa metadanych. Łącznie: 1 655 wpisów, 1 272 pliki regularne i 33 740 805 bajtów po rozpakowaniu. Pełna ocena znajduje się w `../docs/integrations/batch-004-ecosystem-assessment.md`, a hashy i decyzje archiwów w `archive-manifest.json`.
+
+Najważniejsze decyzje: Mobile MCP pozostaje kandydatem na kontrolowany adapter urządzeń; MINI-MOBILE-7 jest osobnym laboratorium LTE/5G; GameDev Agent 1.1.0 jest główną wersją referencyjną; OpenHack wymaga osobnego odizolowanego i autoryzowanego runnera. TermuxToNethunter, rs-module i SearchSploit installer pozostają w kwarantannie.
+
+W tej partii nie uruchomiono żadnego kodu i nie rozpakowano payloadów. 1 221 plików nadal wymaga indywidualnego przeglądu. ZIP-y nie są fizycznie przechowywane jako Git blobs; manifest nie oznacza uploadu binariów.
