@@ -12,16 +12,18 @@
 | General UI utility icons | 4 |
 | Health brand/integration icons | 2 |
 | Health zero-state illustrations | 4 |
-| Framework UI assets | 31 |
-| **Total** | **113** |
+| Framework UI assets | 34 |
+| **Total** | **116** |
 
-Batches 002–013 contain source provenance and redesign notes. The catalog separates reusable icons, health illustrations and framework controls. Light/dark and pressed/idle states remain distinct.
+Batches 002–014 contain source provenance and redesign notes. The catalog separates reusable icons, health illustrations and framework controls. Light/dark and pressed/idle states remain distinct.
 
-## Batch 013
+## Batch 014
 
-Nine framework UI resources were redesigned: scrubber thumb, popup surface, hard-key panel and five list-state variants. One alleged `.9.png` list-divider file was excluded because its payload is WEBP, not PNG, and has no valid Nine-Patch border metadata. Its evidence is recorded in the manifest.
+Three additional resources were redesigned: commit/search API, contextual action bar shadow surface, and share-pack surface. Two inputs are Nine-Patch sources; their new vectors do not retain stretch/padding semantics and must not be used as drop-in replacements without layout validation.
 
-Nine-Patch-derived replacements are separate vectors and do not preserve stretch/padding semantics. Do not wire them into stretch-sensitive styles without runtime layout validation or proper Nine-Patch assets.
+## Audit integrity
+
+The cumulative manifest and audit expectation now both count 34 framework resources and 116 total vectors.
 
 ## Verification
 

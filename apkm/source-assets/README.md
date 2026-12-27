@@ -12,8 +12,10 @@ The icon manifest records supplied source filenames, byte lengths, SHA-256 diges
 - 4 general UI utility icons
 - 2 health brand/integration icons
 - 4 health zero-state illustrations
-- 13 framework UI assets
+- 34 framework UI assets
 
-Total: 95 vector resources.
+Total: 116 vector resources.
 
-Batch 011 adds six distinct framework resources and records four exact duplicates (two scrubber states, spinner and switch track). Original framework resources remain unchanged. The new vectors use the `chatplus_framework_` namespace and are not yet wired into framework styles.
+Batch 014 adds commit/search API plus two decorative surfaces. The CAB-top and share-pack sources are Nine-Patch images; derived vectors are not Nine-Patch replacements and require layout validation before integration.
+
+Original uploads and vendor framework resources remain unchanged.

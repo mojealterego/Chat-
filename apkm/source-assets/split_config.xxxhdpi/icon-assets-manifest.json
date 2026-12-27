@@ -1,5 +1,5 @@
 {
-  "schema_version": 9,
+  "schema_version": 10,
   "source_package": "com.openai.chatgpt",
   "source_split": "config.xxxhdpi",
   "source_version_code": 2632129,
@@ -1073,6 +1073,21 @@
     }
   },
   "framework_ui_icons": {
+    "chatplus_framework_cab_top_surface": {
+      "source_path": "abc_cab_background_top_mtrl_alpha.9.png",
+      "source_bytes": 237,
+      "source_sha256": "d68d03967fb222f7e35772a2e0637f73b4dd0d6cbb9ee3f2b4432d2f90c257db",
+      "width_px": 72,
+      "height_px": 72,
+      "logical_size_dp": [
+        18,
+        18
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_cab_top_surface.xml",
+      "source_nine_patch": true,
+      "vector_preserves_nine_patch": false,
+      "requires_layout_validation_before_style_wiring": true
+    },
     "chatplus_framework_checkbox_checked_idle": {
       "source_path": "abc_btn_check_to_on_mtrl_000.png",
       "source_bytes": 275,
@@ -1096,6 +1111,138 @@
         32
       ],
       "vector_path": "android/app/src/main/res/drawable/chatplus_framework_checkbox_checked_pressed.xml"
+    },
+    "chatplus_framework_commit_search_api": {
+      "source_path": "abc_ic_commit_search_api_mtrl_alpha.png",
+      "source_bytes": 224,
+      "source_sha256": "f5f349c1e949f0e66374f83b667fc0d0f477379614f36912ade22a299f2194d5",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_commit_search_api.xml"
+    },
+    "chatplus_framework_hardkey_panel": {
+      "source_path": "abc_menu_hardkey_panel_mtrl_mult.9.png",
+      "source_bytes": 1779,
+      "source_sha256": "a8252f52638c80df119db031626198a4a8d4b32ee618e96c3a36b9b946e26894",
+      "width_px": 192,
+      "height_px": 72,
+      "logical_size_dp": [
+        48,
+        18
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_hardkey_panel.xml"
+    },
+    "chatplus_framework_list_disabled_dark": {
+      "source_path": "abc_list_selector_disabled_holo_dark.9.png",
+      "source_bytes": 260,
+      "source_sha256": "94ae2273a335672c1c67988e7af595d42e80526edb7f5654ee130dce06fd40d7",
+      "width_px": 42,
+      "height_px": 126,
+      "logical_size_dp": [
+        10.5,
+        31.5
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_list_disabled_dark.xml"
+    },
+    "chatplus_framework_list_disabled_light": {
+      "source_path": "abc_list_selector_disabled_holo_light.9.png",
+      "source_bytes": 258,
+      "source_sha256": "4f186547c3fe5796ef49da96d60a4a9a4b347357eaff3794f38e5f2aade3e400",
+      "width_px": 42,
+      "height_px": 126,
+      "logical_size_dp": [
+        10.5,
+        31.5
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_list_disabled_light.xml"
+    },
+    "chatplus_framework_list_focused": {
+      "source_path": "abc_list_focused_holo.9.png",
+      "source_bytes": 245,
+      "source_sha256": "8c6846f4105ef1c02107e842142e9ce60b08819296e9510b2d0c12cf4560c5e1",
+      "width_px": 18,
+      "height_px": 18,
+      "logical_size_dp": [
+        4.5,
+        4.5
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_list_focused.xml"
+    },
+    "chatplus_framework_list_longpressed": {
+      "source_path": "abc_list_longpressed_holo.9.png",
+      "source_bytes": 221,
+      "source_sha256": "44c29766b2d88b78a71393b3e3a771ca7eef5f552630c6074f33d6291241d0b9",
+      "width_px": 18,
+      "height_px": 18,
+      "logical_size_dp": [
+        4.5,
+        4.5
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_list_longpressed.xml"
+    },
+    "chatplus_framework_list_pressed_dark": {
+      "source_path": "abc_list_pressed_holo_dark.9.png",
+      "source_bytes": 212,
+      "source_sha256": "a77aaa207fd579f64383323b93f048ee9434e345ca8bb641743a77901b4383c2",
+      "width_px": 18,
+      "height_px": 18,
+      "logical_size_dp": [
+        4.5,
+        4.5
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_list_pressed_dark.xml"
+    },
+    "chatplus_framework_list_pressed_light": {
+      "source_path": "abc_list_pressed_holo_light.9.png",
+      "source_bytes": 212,
+      "source_sha256": "93b7657184473d5881669b80e3d43fd64e442d1ed71be4ced3518380b6cec69d",
+      "width_px": 18,
+      "height_px": 18,
+      "logical_size_dp": [
+        4.5,
+        4.5
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_list_pressed_light.xml"
+    },
+    "chatplus_framework_pay_mark_dark": {
+      "source_path": "gpay_logo_generic_dark.png",
+      "source_bytes": 2072,
+      "source_sha256": "18ec18af1d64dbaaabb87fbbdd234d905bdb9d6f8fef971745c2f5c76801a760",
+      "width_px": 183,
+      "height_px": 72,
+      "logical_size_dp": [
+        45.75,
+        18
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_pay_mark_dark.xml"
+    },
+    "chatplus_framework_pay_mark_light": {
+      "source_path": "gpay_logo_generic_light.png",
+      "source_bytes": 2324,
+      "source_sha256": "69e320900f6714f2ba773359a5c62376df39fb8796723bd81226182f4926e1ad",
+      "width_px": 181,
+      "height_px": 72,
+      "logical_size_dp": [
+        45.25,
+        18
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_pay_mark_light.xml"
+    },
+    "chatplus_framework_popup_surface": {
+      "source_path": "abc_popup_background_mtrl_mult.9.png",
+      "source_bytes": 2305,
+      "source_sha256": "e1a2b864d0114a8471662f8e30ffcbb2eb9ffd414d36239612def8c7792a450a",
+      "width_px": 192,
+      "height_px": 96,
+      "logical_size_dp": [
+        48,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_popup_surface.xml"
     },
     "chatplus_framework_radio_checked_idle": {
       "source_path": "abc_btn_radio_to_on_mtrl_000.png",
@@ -1121,6 +1268,18 @@
       ],
       "vector_path": "android/app/src/main/res/drawable/chatplus_framework_radio_checked_pressed.xml"
     },
+    "chatplus_framework_scrubber_off": {
+      "source_path": "abc_scrubber_control_off_mtrl_alpha.png",
+      "source_bytes": 322,
+      "source_sha256": "136d08fab0fe416fc7e0eca9c498e63c68357b2caa4241f444bbc3f26f9a74c9",
+      "width_px": 36,
+      "height_px": 96,
+      "logical_size_dp": [
+        9,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_scrubber_off.xml"
+    },
     "chatplus_framework_scrubber_pressed_compact": {
       "source_path": "abc_scrubber_control_to_pressed_mtrl_000.png",
       "source_bytes": 415,
@@ -1144,6 +1303,45 @@
         18
       ],
       "vector_path": "android/app/src/main/res/drawable/chatplus_framework_scrubber_pressed_large.xml"
+    },
+    "chatplus_framework_scrubber_primary": {
+      "source_path": "abc_scrubber_primary_mtrl_alpha.9.png",
+      "source_bytes": 210,
+      "source_sha256": "7656f2f19a84cefc2bf9fafc00760216775d333fc0b08eb85ff1e0006b46fc20",
+      "width_px": 30,
+      "height_px": 36,
+      "logical_size_dp": [
+        7.5,
+        9
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_scrubber_primary.xml"
+    },
+    "chatplus_framework_scrubber_track": {
+      "source_path": "abc_scrubber_track_mtrl_alpha.9.png",
+      "source_bytes": 207,
+      "source_sha256": "c56ab9375b149ba1c5ee268f22b3cf6507bb47986f628391500fba38147dab28",
+      "width_px": 30,
+      "height_px": 36,
+      "logical_size_dp": [
+        7.5,
+        9
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_scrubber_track.xml"
+    },
+    "chatplus_framework_share_pack_surface": {
+      "source_path": "abc_ab_share_pack_mtrl_alpha.9.png",
+      "source_bytes": 286,
+      "source_sha256": "f81412c5131046a83f5d9de1d10e2b4b31f6e2657c4c08743825cd40f605fdd3",
+      "width_px": 48,
+      "height_px": 48,
+      "logical_size_dp": [
+        12,
+        12
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_share_pack_surface.xml",
+      "source_nine_patch": true,
+      "vector_preserves_nine_patch": false,
+      "requires_layout_validation_before_style_wiring": true
     },
     "chatplus_framework_spinner": {
       "source_path": "abc_spinner_mtrl_am_alpha.9.png",
@@ -1217,6 +1415,18 @@
       ],
       "vector_path": "android/app/src/main/res/drawable/chatplus_framework_text_select_handle_left.xml"
     },
+    "chatplus_framework_text_select_handle_middle": {
+      "source_path": "abc_text_select_handle_middle_mtrl.png",
+      "source_bytes": 753,
+      "source_sha256": "24f5db226f1cd56e5e775f82c37f65f3d1eec9091b26b74861629caf0019c3bd",
+      "width_px": 60,
+      "height_px": 72,
+      "logical_size_dp": [
+        15,
+        18
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_text_select_handle_middle.xml"
+    },
     "chatplus_framework_text_select_handle_right": {
       "source_path": "abc_text_select_handle_right_mtrl.png",
       "source_bytes": 513,
@@ -1229,41 +1439,17 @@
       ],
       "vector_path": "android/app/src/main/res/drawable/chatplus_framework_text_select_handle_right.xml"
     },
-    "chatplus_framework_pay_mark_light": {
-      "source_path": "gpay_logo_generic_light.png",
-      "source_bytes": 2324,
-      "source_sha256": "69e320900f6714f2ba773359a5c62376df39fb8796723bd81226182f4926e1ad",
-      "width_px": 181,
-      "height_px": 72,
+    "chatplus_framework_textfield_active": {
+      "source_path": "abc_textfield_activated_mtrl_alpha.9.png",
+      "source_bytes": 199,
+      "source_sha256": "682c466d3e4f39e31f114abc1632d85e734557bd39814e3ba7d7c61eae2d069b",
+      "width_px": 38,
+      "height_px": 33,
       "logical_size_dp": [
-        45.25,
-        18
+        9.5,
+        8.25
       ],
-      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_pay_mark_light.xml"
-    },
-    "chatplus_framework_pay_mark_dark": {
-      "source_path": "gpay_logo_generic_dark.png",
-      "source_bytes": 2072,
-      "source_sha256": "18ec18af1d64dbaaabb87fbbdd234d905bdb9d6f8fef971745c2f5c76801a760",
-      "width_px": 183,
-      "height_px": 72,
-      "logical_size_dp": [
-        45.75,
-        18
-      ],
-      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_pay_mark_dark.xml"
-    },
-    "chatplus_framework_textfield_search_idle": {
-      "source_path": "abc_textfield_search_default_mtrl_alpha.9.png",
-      "source_bytes": 186,
-      "source_sha256": "f232714ccbecca97adc63b0811d62629057c77dcbd0b062c82e26754cb744831",
-      "width_px": 36,
-      "height_px": 10,
-      "logical_size_dp": [
-        9,
-        2.5
-      ],
-      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_textfield_search_idle.xml"
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_textfield_active.xml"
     },
     "chatplus_framework_textfield_idle": {
       "source_path": "abc_textfield_default_mtrl_alpha.9.png",
@@ -1289,161 +1475,17 @@
       ],
       "vector_path": "android/app/src/main/res/drawable/chatplus_framework_textfield_search_active.xml"
     },
-    "chatplus_framework_textfield_active": {
-      "source_path": "abc_textfield_activated_mtrl_alpha.9.png",
-      "source_bytes": 199,
-      "source_sha256": "682c466d3e4f39e31f114abc1632d85e734557bd39814e3ba7d7c61eae2d069b",
-      "width_px": 38,
-      "height_px": 33,
-      "logical_size_dp": [
-        9.5,
-        8.25
-      ],
-      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_textfield_active.xml"
-    },
-    "chatplus_framework_text_select_handle_middle": {
-      "source_path": "abc_text_select_handle_middle_mtrl.png",
-      "source_bytes": 753,
-      "source_sha256": "24f5db226f1cd56e5e775f82c37f65f3d1eec9091b26b74861629caf0019c3bd",
-      "width_px": 60,
-      "height_px": 72,
-      "logical_size_dp": [
-        15,
-        18
-      ],
-      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_text_select_handle_middle.xml"
-    },
-    "chatplus_framework_scrubber_track": {
-      "source_path": "abc_scrubber_track_mtrl_alpha.9.png",
-      "source_bytes": 207,
-      "source_sha256": "c56ab9375b149ba1c5ee268f22b3cf6507bb47986f628391500fba38147dab28",
-      "width_px": 30,
-      "height_px": 36,
-      "logical_size_dp": [
-        7.5,
-        9
-      ],
-      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_scrubber_track.xml"
-    },
-    "chatplus_framework_scrubber_primary": {
-      "source_path": "abc_scrubber_primary_mtrl_alpha.9.png",
-      "source_bytes": 210,
-      "source_sha256": "7656f2f19a84cefc2bf9fafc00760216775d333fc0b08eb85ff1e0006b46fc20",
-      "width_px": 30,
-      "height_px": 36,
-      "logical_size_dp": [
-        7.5,
-        9
-      ],
-      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_scrubber_primary.xml"
-    },
-    "chatplus_framework_scrubber_off": {
-      "source_path": "abc_scrubber_control_off_mtrl_alpha.png",
-      "source_bytes": 322,
-      "source_sha256": "136d08fab0fe416fc7e0eca9c498e63c68357b2caa4241f444bbc3f26f9a74c9",
+    "chatplus_framework_textfield_search_idle": {
+      "source_path": "abc_textfield_search_default_mtrl_alpha.9.png",
+      "source_bytes": 186,
+      "source_sha256": "f232714ccbecca97adc63b0811d62629057c77dcbd0b062c82e26754cb744831",
       "width_px": 36,
-      "height_px": 96,
+      "height_px": 10,
       "logical_size_dp": [
         9,
-        24
+        2.5
       ],
-      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_scrubber_off.xml"
-    },
-    "chatplus_framework_popup_surface": {
-      "source_path": "abc_popup_background_mtrl_mult.9.png",
-      "source_bytes": 2305,
-      "source_sha256": "e1a2b864d0114a8471662f8e30ffcbb2eb9ffd414d36239612def8c7792a450a",
-      "width_px": 192,
-      "height_px": 96,
-      "logical_size_dp": [
-        48,
-        24
-      ],
-      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_popup_surface.xml"
-    },
-    "chatplus_framework_hardkey_panel": {
-      "source_path": "abc_menu_hardkey_panel_mtrl_mult.9.png",
-      "source_bytes": 1779,
-      "source_sha256": "a8252f52638c80df119db031626198a4a8d4b32ee618e96c3a36b9b946e26894",
-      "width_px": 192,
-      "height_px": 72,
-      "logical_size_dp": [
-        48,
-        18
-      ],
-      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_hardkey_panel.xml"
-    },
-    "chatplus_framework_list_disabled_light": {
-      "source_path": "abc_list_selector_disabled_holo_light.9.png",
-      "source_bytes": 258,
-      "source_sha256": "4f186547c3fe5796ef49da96d60a4a9a4b347357eaff3794f38e5f2aade3e400",
-      "width_px": 42,
-      "height_px": 126,
-      "logical_size_dp": [
-        10.5,
-        31.5
-      ],
-      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_list_disabled_light.xml"
-    },
-    "chatplus_framework_list_disabled_dark": {
-      "source_path": "abc_list_selector_disabled_holo_dark.9.png",
-      "source_bytes": 260,
-      "source_sha256": "94ae2273a335672c1c67988e7af595d42e80526edb7f5654ee130dce06fd40d7",
-      "width_px": 42,
-      "height_px": 126,
-      "logical_size_dp": [
-        10.5,
-        31.5
-      ],
-      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_list_disabled_dark.xml"
-    },
-    "chatplus_framework_list_pressed_light": {
-      "source_path": "abc_list_pressed_holo_light.9.png",
-      "source_bytes": 212,
-      "source_sha256": "93b7657184473d5881669b80e3d43fd64e442d1ed71be4ced3518380b6cec69d",
-      "width_px": 18,
-      "height_px": 18,
-      "logical_size_dp": [
-        4.5,
-        4.5
-      ],
-      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_list_pressed_light.xml"
-    },
-    "chatplus_framework_list_pressed_dark": {
-      "source_path": "abc_list_pressed_holo_dark.9.png",
-      "source_bytes": 212,
-      "source_sha256": "a77aaa207fd579f64383323b93f048ee9434e345ca8bb641743a77901b4383c2",
-      "width_px": 18,
-      "height_px": 18,
-      "logical_size_dp": [
-        4.5,
-        4.5
-      ],
-      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_list_pressed_dark.xml"
-    },
-    "chatplus_framework_list_longpressed": {
-      "source_path": "abc_list_longpressed_holo.9.png",
-      "source_bytes": 221,
-      "source_sha256": "44c29766b2d88b78a71393b3e3a771ca7eef5f552630c6074f33d6291241d0b9",
-      "width_px": 18,
-      "height_px": 18,
-      "logical_size_dp": [
-        4.5,
-        4.5
-      ],
-      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_list_longpressed.xml"
-    },
-    "chatplus_framework_list_focused": {
-      "source_path": "abc_list_focused_holo.9.png",
-      "source_bytes": 245,
-      "source_sha256": "8c6846f4105ef1c02107e842142e9ce60b08819296e9510b2d0c12cf4560c5e1",
-      "width_px": 18,
-      "height_px": 18,
-      "logical_size_dp": [
-        4.5,
-        4.5
-      ],
-      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_list_focused.xml"
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_textfield_search_idle.xml"
     }
   },
   "rejected_source_assets": [
