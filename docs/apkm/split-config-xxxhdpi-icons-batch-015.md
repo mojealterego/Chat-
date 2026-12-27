@@ -18,7 +18,7 @@ The spinner source filename matches an earlier non-RTL entry, but the bytes diff
 | Open on phone | `chatplus_framework_open_on_phone.xml` | Dark device chassis, teal screen edge, layered outbound arrow and violet status glint |
 | RTL spinner/dropdown marker | `chatplus_framework_spinner_rtl.xml` | Three-layer teal downward marker with a dark outline and violet accent |
 
-The phone vector is stored in `drawable-xhdpi-v4`; the RTL spinner is stored in `drawable-ldrtl-xxxhdpi-v17`. The app's existing `chatplus_framework_spinner.xml` remains unchanged.
+The phone vector is stored in `drawable-xhdpi-v4`; the RTL spinner is stored in `drawable-ldrtl-xxxhdpi-v17`. The app's existing `chatplus_framework_spinner.xml` remains unchanged. The spinner source is named `.9.png`; its vector is a visual redesign only and does not preserve Nine-Patch stretch regions or content padding. The manifest blocks drop-in style wiring until layout behavior has been validated.
 
 ## Validator changes
 
@@ -31,6 +31,7 @@ The framework UI group is now 36 resources and the total catalog is 118 vectors.
 - Two source assets decoded and hashed: **2/2**.
 - Two independent vector resources created: **2/2**.
 - Source resource qualifiers retained: **2/2**.
+- Nine-Patch source semantics explicitly recorded as not preserved for the RTL spinner: **1/1**.
 - Existing non-RTL spinner retained without overwrite: **PASS by distinct manifest key and digest**.
 - Auditor and tests updated for qualified drawable directories and new cumulative counts.
 - Unit tests, Python compilation, AAPT2/Gradle and device rendering: **NOT RUN** in this GitHub-only edit.

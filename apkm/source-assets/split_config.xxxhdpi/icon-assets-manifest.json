@@ -1383,7 +1383,10 @@
       ],
       "vector_path": "android/app/src/main/res/drawable-ldrtl-xxxhdpi-v17/chatplus_framework_spinner_rtl.xml",
       "is_rtl_specific": true,
-      "mirrors_layout_direction": false
+      "mirrors_layout_direction": false,
+      "source_nine_patch": true,
+      "vector_preserves_nine_patch": false,
+      "requires_layout_validation_before_style_wiring": true
     },
     "chatplus_framework_switch_thumb_on_idle": {
       "source_path": "abc_btn_switch_to_on_mtrl_00001.9.png",

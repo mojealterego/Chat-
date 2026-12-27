@@ -296,6 +296,9 @@ class VendorIconResourceTests(unittest.TestCase):
         self.assertEqual(spinner["logical_size_dp"], [18, 24])
         self.assertEqual(spinner["source_resource_folder"], "drawable-ldrtl-xxxhdpi-v17")
         self.assertTrue(spinner["is_rtl_specific"])
+        self.assertTrue(spinner["source_nine_patch"])
+        self.assertFalse(spinner["vector_preserves_nine_patch"])
+        self.assertTrue(spinner["requires_layout_validation_before_style_wiring"])
         self.assertTrue(spinner["vector_path"].endswith("drawable-ldrtl-xxxhdpi-v17/chatplus_framework_spinner_rtl.xml"))
         self.assertNotEqual(
             spinner["source_sha256"],
