@@ -12,14 +12,16 @@
 | General UI utility icons | 4 |
 | Health brand/integration icons | 2 |
 | Health zero-state illustrations | 4 |
-| Framework UI assets | 13 |
-| **Total** | **95** |
+| Framework UI assets | 22 |
+| **Total** | **104** |
 
-Batches 002–011 contain source provenance and redesign notes. The catalog separates reusable icons, health illustrations and framework controls. Light/dark and pressed/idle states remain distinct.
+Batches 002–012 contain source provenance and redesign notes. The catalog separates reusable icons, health illustrations and framework controls. Light/dark and pressed/idle states remain distinct.
 
-## Batch 011
+## Batch 012
 
-Six new framework vectors: checked checkbox idle/pressed, checked radio idle/pressed, and switch thumb on idle/pressed. Four uploaded assets were exact SHA-256 duplicates of existing scrubber, spinner and switch-track sources and were recorded without creating duplicate resources.
+Nine additional assets were redesigned: two generic payment marks, four text-field states, one middle text-selection handle, and two scrubber assets. A folder screenshot was used only to establish context and was not treated as an asset. The generic payment marks are original Chat+ artwork and do not reproduce the Google Pay wordmark.
+
+The six source images named `.9.png` were converted into separate vectors only. VectorDrawable does not preserve nine-patch stretch and content-padding metadata; do not wire these replacements into stretch-sensitive framework styles until layout behavior has been verified or proper nine-patch assets have been authored.
 
 ## Verification
 
@@ -29,4 +31,4 @@ python tools/vendor_icon_audit.py
 python -m compileall -q tools tests
 ```
 
-Unit tests, AAPT2/Gradle compilation and device rendering must be executed in the Android project toolchain before claiming runtime validation.
+Unit tests, AAPT2/Gradle compilation and device rendering must be executed in the project toolchain before claiming runtime validation.

@@ -11,7 +11,7 @@ INDEX = ROOT / "apkm/source-assets/split_config.xxxhdpi/icon-assets-manifest.jso
 
 
 class VendorIconResourceTests(unittest.TestCase):
-    def test_all_ninety_five_vector_assets_validate(self):
+    def test_all_one_hundred_four_vector_assets_validate(self):
         report = audit_icon_resources(ROOT)
         self.assertEqual(report["status"], "PASS")
         self.assertEqual(report["widget_icons_validated"], 13)
@@ -22,8 +22,8 @@ class VendorIconResourceTests(unittest.TestCase):
         self.assertEqual(report["utility_icons_validated"], 4)
         self.assertEqual(report["health_icons_validated"], 2)
         self.assertEqual(report["health_illustrations_validated"], 4)
-        self.assertEqual(report["framework_ui_icons_validated"], 13)
-        self.assertEqual(report["total_vectors_validated"], 95)
+        self.assertEqual(report["framework_ui_icons_validated"], 22)
+        self.assertEqual(report["total_vectors_validated"], 104)
 
     def test_exact_ten_new_source_assets_are_catalogued(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))
@@ -206,6 +206,29 @@ class VendorIconResourceTests(unittest.TestCase):
             metadata = manifest["framework_ui_icons"][name]
             self.assertTrue(metadata["vector_path"].endswith(name + ".xml"))
             self.assertEqual(metadata["logical_size_dp"], [metadata["width_px"] / 4, metadata["height_px"] / 4])
+
+
+    def test_batch_twelve_adds_nine_rebranded_payment_and_framework_vectors(self):
+        manifest = json.loads(INDEX.read_text(encoding="utf-8"))
+        expected = {
+            "chatplus_framework_pay_mark_light",
+            "chatplus_framework_pay_mark_dark",
+            "chatplus_framework_textfield_search_idle",
+            "chatplus_framework_textfield_idle",
+            "chatplus_framework_textfield_search_active",
+            "chatplus_framework_textfield_active",
+            "chatplus_framework_text_select_handle_middle",
+            "chatplus_framework_scrubber_track",
+            "chatplus_framework_scrubber_primary",
+        }
+        self.assertTrue(expected.issubset(manifest["framework_ui_icons"]))
+        self.assertEqual(len(expected), 9)
+        for key in expected:
+            metadata = manifest["framework_ui_icons"][key]
+            self.assertTrue(metadata["vector_path"].endswith(key + ".xml"))
+            self.assertEqual(metadata["logical_size_dp"], [metadata["width_px"] / 4, metadata["height_px"] / 4])
+            self.assertEqual(len(metadata["source_sha256"]), 64)
+
 
     def test_widget_and_external_names_do_not_collide(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))

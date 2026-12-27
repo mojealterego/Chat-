@@ -1228,6 +1228,114 @@
         22
       ],
       "vector_path": "android/app/src/main/res/drawable/chatplus_framework_text_select_handle_right.xml"
+    },
+    "chatplus_framework_pay_mark_light": {
+      "source_path": "gpay_logo_generic_light.png",
+      "source_bytes": 2324,
+      "source_sha256": "69e320900f6714f2ba773359a5c62376df39fb8796723bd81226182f4926e1ad",
+      "width_px": 181,
+      "height_px": 72,
+      "logical_size_dp": [
+        45.25,
+        18
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_pay_mark_light.xml"
+    },
+    "chatplus_framework_pay_mark_dark": {
+      "source_path": "gpay_logo_generic_dark.png",
+      "source_bytes": 2072,
+      "source_sha256": "18ec18af1d64dbaaabb87fbbdd234d905bdb9d6f8fef971745c2f5c76801a760",
+      "width_px": 183,
+      "height_px": 72,
+      "logical_size_dp": [
+        45.75,
+        18
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_pay_mark_dark.xml"
+    },
+    "chatplus_framework_textfield_search_idle": {
+      "source_path": "abc_textfield_search_default_mtrl_alpha.9.png",
+      "source_bytes": 186,
+      "source_sha256": "f232714ccbecca97adc63b0811d62629057c77dcbd0b062c82e26754cb744831",
+      "width_px": 36,
+      "height_px": 10,
+      "logical_size_dp": [
+        9,
+        2.5
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_textfield_search_idle.xml"
+    },
+    "chatplus_framework_textfield_idle": {
+      "source_path": "abc_textfield_default_mtrl_alpha.9.png",
+      "source_bytes": 200,
+      "source_sha256": "a0d63ec76ec21d40fe96a4b6fb4f4aac5b61a6b63a63472dab055e0d9e9890b1",
+      "width_px": 38,
+      "height_px": 33,
+      "logical_size_dp": [
+        9.5,
+        8.25
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_textfield_idle.xml"
+    },
+    "chatplus_framework_textfield_search_active": {
+      "source_path": "abc_textfield_search_activated_mtrl_alpha.9.png",
+      "source_bytes": 187,
+      "source_sha256": "c8d13e5687a34d5b85018ff7a9f0f22870a297b261ff140b3ed041ce7e7f4b81",
+      "width_px": 36,
+      "height_px": 10,
+      "logical_size_dp": [
+        9,
+        2.5
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_textfield_search_active.xml"
+    },
+    "chatplus_framework_textfield_active": {
+      "source_path": "abc_textfield_activated_mtrl_alpha.9.png",
+      "source_bytes": 199,
+      "source_sha256": "682c466d3e4f39e31f114abc1632d85e734557bd39814e3ba7d7c61eae2d069b",
+      "width_px": 38,
+      "height_px": 33,
+      "logical_size_dp": [
+        9.5,
+        8.25
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_textfield_active.xml"
+    },
+    "chatplus_framework_text_select_handle_middle": {
+      "source_path": "abc_text_select_handle_middle_mtrl.png",
+      "source_bytes": 753,
+      "source_sha256": "24f5db226f1cd56e5e775f82c37f65f3d1eec9091b26b74861629caf0019c3bd",
+      "width_px": 60,
+      "height_px": 72,
+      "logical_size_dp": [
+        15,
+        18
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_text_select_handle_middle.xml"
+    },
+    "chatplus_framework_scrubber_track": {
+      "source_path": "abc_scrubber_track_mtrl_alpha.9.png",
+      "source_bytes": 207,
+      "source_sha256": "c56ab9375b149ba1c5ee268f22b3cf6507bb47986f628391500fba38147dab28",
+      "width_px": 30,
+      "height_px": 36,
+      "logical_size_dp": [
+        7.5,
+        9
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_scrubber_track.xml"
+    },
+    "chatplus_framework_scrubber_primary": {
+      "source_path": "abc_scrubber_primary_mtrl_alpha.9.png",
+      "source_bytes": 210,
+      "source_sha256": "7656f2f19a84cefc2bf9fafc00760216775d333fc0b08eb85ff1e0006b46fc20",
+      "width_px": 30,
+      "height_px": 36,
+      "logical_size_dp": [
+        7.5,
+        9
+      ],
+      "vector_path": "android/app/src/main/res/drawable/chatplus_framework_scrubber_primary.xml"
     }
   }
 }
