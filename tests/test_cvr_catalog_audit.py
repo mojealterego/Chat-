@@ -15,7 +15,7 @@ def catalog(*pairs):
     rows = ["version:0"]
     for key, value in pairs:
         rows.append("string|" + key + "|" + base64.b64encode(value.encode()).decode())
-    return ("\\n".join(rows) + "\\n").encode()
+    return ("\n".join(rows) + "\n").encode()
 
 
 class CvrCatalogTests(unittest.TestCase):
@@ -31,11 +31,11 @@ class CvrCatalogTests(unittest.TestCase):
 
     def test_rejects_wrong_version(self):
         with self.assertRaises(CatalogError):
-            parse_catalog(b"version:1\\nstring|key|SGk=\\n")
+            parse_catalog(b"version:1\nstring|key|SGk=\n")
 
     def test_rejects_invalid_base64(self):
         with self.assertRaises(CatalogError):
-            parse_catalog(b"version:0\\nstring|key|%%%\\n")
+            parse_catalog(b"version:0\nstring|key|%%%\n")
 
     def test_rejects_duplicate_keys(self):
         with self.assertRaises(CatalogError):
@@ -43,21 +43,21 @@ class CvrCatalogTests(unittest.TestCase):
 
     def test_rejects_invalid_utf8_value(self):
         with self.assertRaises(CatalogError):
-            parse_catalog(b"version:0\\nstring|key|/w==\\n")
+            parse_catalog(b"version:0\nstring|key|/w==\n")
 
     def test_rejects_invalid_key_and_extra_delimiters(self):
         with self.assertRaises(CatalogError):
             parse_catalog(catalog(("bad|key", "value")))
         with self.assertRaises(CatalogError):
-            parse_catalog(b"version:0\\nstring|key|SGk=|extra\\n")
+            parse_catalog(b"version:0\nstring|key|SGk=|extra\n")
 
     def test_rejects_empty_catalog(self):
         with self.assertRaises(CatalogError):
-            parse_catalog(b"version:0\\n")
+            parse_catalog(b"version:0\n")
 
     def test_rejects_nul_value(self):
         with self.assertRaises(CatalogError):
-            parse_catalog(b"version:0\\nstring|key|AA==\\n")
+            parse_catalog(b"version:0\nstring|key|AA==\n")
 
     def test_audit_reports_conflicting_definitions(self):
         with tempfile.TemporaryDirectory() as directory:
