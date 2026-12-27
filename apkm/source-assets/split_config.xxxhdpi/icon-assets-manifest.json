@@ -1,5 +1,5 @@
 {
-  "schema_version": 6,
+  "schema_version": 7,
   "source_package": "com.openai.chatgpt",
   "source_split": "config.xxxhdpi",
   "source_version_code": 2632129,
@@ -283,6 +283,90 @@
     }
   },
   "subagent_icons": {
+    "codex_ui_subagent_apricot_dark": {
+      "source_path": "codex_ui_subagent_apricot_dark.webp",
+      "source_bytes": 2286,
+      "source_sha256": "9b5d95ce4673ef79e1598a680fa91cb7e5b200fe6d32a95b8af82c5dac78d576",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_apricot_dark.xml"
+    },
+    "codex_ui_subagent_apricot_light": {
+      "source_path": "codex_ui_subagent_apricot_light.webp",
+      "source_bytes": 2356,
+      "source_sha256": "f12af4f84238ceb35e35121cc1c93a85a42229edfdfc80ce2fafac236f1b2f89",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_apricot_light.xml"
+    },
+    "codex_ui_subagent_apricot_pinwheel_dark": {
+      "source_path": "codex_ui_subagent_apricot_pinwheel_dark.webp",
+      "source_bytes": 1836,
+      "source_sha256": "52cc800ce4479ff472a702220e7888dd31e9abe9895a2f149be96ea7366cbe2f",
+      "width_px": 64,
+      "height_px": 64,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_apricot_pinwheel_dark.xml"
+    },
+    "codex_ui_subagent_apricot_pinwheel_light": {
+      "source_path": "codex_ui_subagent_apricot_pinwheel_light.webp",
+      "source_bytes": 1852,
+      "source_sha256": "12a999ed9f716699a755c89bd2910a11097e7642bae8a17b973fedebb040031d",
+      "width_px": 64,
+      "height_px": 64,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_apricot_pinwheel_light.xml"
+    },
+    "codex_ui_subagent_bloom_dark": {
+      "source_path": "codex_ui_subagent_bloom_dark.webp",
+      "source_bytes": 2752,
+      "source_sha256": "09103c949d70c9e1d3b7d82e4ba389e1d5963987471b97a00066ddbafd5afa58",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_bloom_dark.xml"
+    },
+    "codex_ui_subagent_bloom_light": {
+      "source_path": "codex_ui_subagent_bloom_light.webp",
+      "source_bytes": 2744,
+      "source_sha256": "0bd1d2e3c6fae464147861e5e2f2b62469ae9dd8e462606863fd93503388d8f2",
+      "width_px": 96,
+      "height_px": 96,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_bloom_light.xml"
+    },
+    "codex_ui_subagent_bloom_orbit_dark": {
+      "source_path": "codex_ui_subagent_bloom_orbit_dark.webp",
+      "source_bytes": 1904,
+      "source_sha256": "f03e45c179273b044f07ef7ec94e1a728e497ce9654971dfcd8766beeff64338",
+      "width_px": 64,
+      "height_px": 64,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_subagent_bloom_orbit_dark.xml"
+    },
     "codex_ui_subagent_clear_sky_swell_light": {
       "source_path": "codex_ui_subagent_clear_sky_swell_light.webp",
       "source_bytes": 1772,
@@ -808,5 +892,43 @@
       "duplicate_of": "codex_ui_subagent_sprout_wheel_dark",
       "status": "IDENTICAL_TO_PREVIOUS_BATCH_NO_DUPLICATE_RESOURCE"
     }
-  ]
+  ],
+  "utility_icons": {
+    "codex_ui_remote_globe": {
+      "source_path": "codex_ui_remote_globe.webp",
+      "source_bytes": 1190,
+      "source_sha256": "0ae9bbbeef8ba337ae4a1a98272f426e5408017a0684e222f0fe979403adf7c4",
+      "width_px": 80,
+      "height_px": 80,
+      "logical_size_dp": [
+        20,
+        20
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_remote_globe.xml"
+    },
+    "codex_ui_machine_cloud": {
+      "source_path": "codex_ui_machine_cloud.webp",
+      "source_bytes": 592,
+      "source_sha256": "36c55feb126b82a93b06fec7dbbdfc03d2e670b5c477bb308068e31ca1e0aa4a",
+      "width_px": 64,
+      "height_px": 64,
+      "logical_size_dp": [
+        16,
+        16
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_machine_cloud.xml"
+    },
+    "codex_ui_lightning_bolt": {
+      "source_path": "codex_ui_lightning_bolt.webp",
+      "source_bytes": 2176,
+      "source_sha256": "038de7c3f9164557f2bc0b53a2afc46e80e776dfeeddff330f816b05ff30419a",
+      "width_px": 72,
+      "height_px": 72,
+      "logical_size_dp": [
+        18,
+        18
+      ],
+      "vector_path": "android/app/src/main/res/drawable/codex_ui_lightning_bolt.xml"
+    }
+  }
 }

@@ -2,7 +2,7 @@
 
 ## Scope
 
-The source widget family is catalogued as 13 icons in `resources.arsc`. All 13 have individual Chat+ VectorDrawable resources. Additional assets are catalogued separately: three external integration/reaction icons, five reactions, one onboarding brand mark and 43 subagent variants across batches 003–007.
+The source widget family is catalogued as 13 icons in `resources.arsc`. All 13 have individual Chat+ VectorDrawable resources. Additional assets are catalogued separately: three external integration/reaction icons, five reactions, one onboarding brand mark and 50 subagent variants across batches 003–008.
 
 ## Design policy
 
@@ -17,9 +17,10 @@ The redesign changes glyph silhouettes, geometry, layering and color treatment w
 | Reaction icons | 5 |
 | Onboarding icons | 1 |
 | Subagent icons | 43 |
-| **Total** | **65** |
+| General UI utility icons | 3 |
+| **Total** | **75** |
 
-See batch documents 002–007 and [source metadata](../../apkm/source-assets/split_config.xxxhdpi/icon-assets-manifest.json).
+See batch documents 002–008 and [source metadata](../../apkm/source-assets/split_config.xxxhdpi/icon-assets-manifest.json).
 
 ## Verification
 

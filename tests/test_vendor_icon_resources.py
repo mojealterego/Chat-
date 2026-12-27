@@ -11,15 +11,15 @@ INDEX = ROOT / "apkm/source-assets/split_config.xxxhdpi/icon-assets-manifest.jso
 
 
 class VendorIconResourceTests(unittest.TestCase):
-    def test_all_sixty_five_vector_assets_validate(self):
+    def test_all_seventy_five_vector_assets_validate(self):
         report = audit_icon_resources(ROOT)
         self.assertEqual(report["status"], "PASS")
         self.assertEqual(report["widget_icons_validated"], 13)
         self.assertEqual(report["external_icons_validated"], 3)
         self.assertEqual(report["reaction_icons_validated"], 5)
         self.assertEqual(report["onboarding_icons_validated"], 1)
-        self.assertEqual(report["subagent_icons_validated"], 43)
-        self.assertEqual(report["total_vectors_validated"], 65)
+        self.assertEqual(report["subagent_icons_validated"], 50)
+        self.assertEqual(report["total_vectors_validated"], 75)
 
     def test_exact_ten_new_source_assets_are_catalogued(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))
@@ -35,10 +35,10 @@ class VendorIconResourceTests(unittest.TestCase):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))
         self.assertEqual(len(manifest["reaction_icons"]), 5)
         self.assertEqual(len(manifest["onboarding_icons"]), 1)
-        self.assertEqual(len(manifest["subagent_icons"]), 43)
+        self.assertEqual(len(manifest["subagent_icons"]), 50)
         self.assertEqual(
             len(manifest["reaction_icons"]) + len(manifest["onboarding_icons"]) + len(manifest["subagent_icons"]),
-            49,
+            56,
         )
 
 
@@ -126,6 +126,29 @@ class VendorIconResourceTests(unittest.TestCase):
             metadata = manifest["subagent_icons"][key]
             self.assertEqual(metadata["logical_size_dp"], [metadata["width_px"] / 4, metadata["height_px"] / 4])
             self.assertTrue(metadata["vector_path"].endswith(key + ".xml"))
+
+
+    def test_batch_eight_adds_seven_subagent_and_three_utility_vectors(self):
+        manifest = json.loads(INDEX.read_text(encoding="utf-8"))
+        subagents = {
+            "codex_ui_subagent_bloom_orbit_dark",
+            "codex_ui_subagent_bloom_light",
+            "codex_ui_subagent_bloom_dark",
+            "codex_ui_subagent_apricot_pinwheel_light",
+            "codex_ui_subagent_apricot_pinwheel_dark",
+            "codex_ui_subagent_apricot_light",
+            "codex_ui_subagent_apricot_dark",
+        }
+        utilities = {"codex_ui_remote_globe", "codex_ui_machine_cloud", "codex_ui_lightning_bolt"}
+        self.assertTrue(subagents.issubset(manifest["subagent_icons"]))
+        self.assertTrue(utilities.issubset(manifest["utility_icons"]))
+        self.assertEqual(len(subagents), 7)
+        self.assertEqual(len(utilities), 3)
+        for group, expected in ((manifest["subagent_icons"], subagents), (manifest["utility_icons"], utilities)):
+            for key in expected:
+                metadata = group[key]
+                self.assertEqual(metadata["logical_size_dp"], [metadata["width_px"] / 4, metadata["height_px"] / 4])
+                self.assertTrue(metadata["vector_path"].endswith(key + ".xml"))
 
     def test_widget_and_external_names_do_not_collide(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))
