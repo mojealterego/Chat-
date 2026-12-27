@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Strict, bounded, read-only parser and auditor for Compose Multiplatform .cvr catalogs.
-
-The parser preserves opaque resource keys and decodes Base64 UTF-8 values. It never
-rewrites source catalogs or interprets placeholders as executable content.
-"""
+"""Strict, bounded, read-only parser and auditor for Compose Multiplatform .cvr catalogs."""
 from __future__ import annotations
 
 import argparse
@@ -18,6 +14,8 @@ from pathlib import Path
 from typing import Any
 
 MAX_FILE_BYTES = 4 * 1024 * 1024
+MAX_TOTAL_BYTES = 64 * 1024 * 1024
+MAX_CATALOGS = 5_000
 MAX_LINES = 50_000
 MAX_KEY_BYTES = 512
 MAX_VALUE_BYTES = 64 * 1024
@@ -71,12 +69,11 @@ def parse_catalog(data: bytes) -> dict[str, Any]:
             raise CatalogError(f"line {line_number}: value is not valid UTF-8") from exc
         if "\x00" in value:
             raise CatalogError(f"line {line_number}: NUL in resource value")
-        placeholders = PLACEHOLDER_RE.findall(value)
         entries.append({
             "key": key,
             "value": value,
             "value_sha256": hashlib.sha256(raw_value).hexdigest(),
-            "placeholders": placeholders,
+            "placeholders": PLACEHOLDER_RE.findall(value),
             "line": line_number,
         })
 
@@ -115,13 +112,56 @@ def _read_catalog_file(path: Path) -> bytes:
         os.close(descriptor)
 
 
-def audit_paths(paths: list[Path]) -> dict[str, Any]:
+def _expand_catalog_inputs(paths: list[Path]) -> list[Path]:
     if not paths:
         raise CatalogError("at least one catalog path is required")
+    discovered: dict[str, Path] = {}
+    for supplied in paths:
+        if supplied.is_symlink():
+            raise CatalogError(f"symbolic links are not accepted: {supplied}")
+        if supplied.is_file():
+            candidates = [supplied]
+        elif supplied.is_dir():
+            candidates = []
+            for root, directories, filenames in os.walk(supplied, followlinks=False):
+                root_path = Path(root)
+                directories[:] = sorted(
+                    name for name in directories
+                    if not (root_path / name).is_symlink()
+                )
+                for filename in sorted(filenames):
+                    candidate = root_path / filename
+                    if candidate.suffix.lower() == ".cvr":
+                        if candidate.is_symlink():
+                            raise CatalogError(f"symbolic link catalog is not accepted: {candidate}")
+                        candidates.append(candidate)
+        else:
+            raise CatalogError(f"input does not exist or is not a regular file/directory: {supplied}")
+
+        for candidate in candidates:
+            if candidate.suffix.lower() != ".cvr":
+                raise CatalogError(f"expected a .cvr catalog file: {candidate}")
+            identity = str(candidate.absolute())
+            discovered[identity] = candidate
+            if len(discovered) > MAX_CATALOGS:
+                raise CatalogError(f"catalog count exceeds maximum of {MAX_CATALOGS}")
+
+    expanded = [discovered[key] for key in sorted(discovered)]
+    if not expanded:
+        raise CatalogError("no .cvr catalogs found in supplied paths")
+    return expanded
+
+
+def audit_paths(paths: list[Path]) -> dict[str, Any]:
+    expanded = _expand_catalog_inputs(paths)
     results = []
     merged: dict[str, list[dict[str, Any]]] = {}
-    for path in paths:
+    total_bytes = 0
+    for path in expanded:
         payload = _read_catalog_file(path)
+        total_bytes += len(payload)
+        if total_bytes > MAX_TOTAL_BYTES:
+            raise CatalogError("combined catalog input exceeds maximum total size")
         parsed = parse_catalog(payload)
         results.append({"path": path.as_posix(), **parsed})
         for entry in parsed["entries"]:
@@ -138,6 +178,7 @@ def audit_paths(paths: list[Path]) -> dict[str, Any]:
     return {
         "schema_version": 1,
         "catalog_count": len(results),
+        "total_bytes": total_bytes,
         "catalogs": results,
         "unique_key_count": len(merged),
         "conflict_count": len(conflicts),
@@ -147,7 +188,7 @@ def audit_paths(paths: list[Path]) -> dict[str, Any]:
 
 
 def _write_report(path: Path, rendered: str, inputs: list[Path]) -> None:
-    resolved_inputs = {item.resolve(strict=True) for item in inputs}
+    resolved_inputs = {item.resolve(strict=True) for item in inputs if item.is_file()}
     resolved_output = path.resolve(strict=False)
     if resolved_output in resolved_inputs:
         raise CatalogError("JSON report path must not overwrite an input catalog")
@@ -158,7 +199,7 @@ def _write_report(path: Path, rendered: str, inputs: list[Path]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("catalog", nargs="+", type=Path)
+    parser.add_argument("catalog", nargs="+", type=Path, help="one or more .cvr files or directories to scan recursively")
     parser.add_argument("--json", dest="json_path", type=Path)
     args = parser.parse_args()
     try:
