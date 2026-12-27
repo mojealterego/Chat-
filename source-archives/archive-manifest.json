@@ -256,5 +256,24 @@
       "duplicate_of_batch": "002",
       "duplicate_of_name": "dcache-master.zip"
     }
+  ],
+  "batch_reports": [
+    {
+      "batch": "003",
+      "submitted_archives": 10,
+      "unique_archives": 8,
+      "exact_duplicate_submissions": 2,
+      "zip_crc": "PASS",
+      "path_metadata_preflight": "PASS",
+      "path_traversal_or_absolute_paths": 0,
+      "symlinks": 0,
+      "encrypted_entries": 0,
+      "special_files": 0,
+      "nfc_casefold_collisions": 0,
+      "compression_ratio_over_500_to_1": 0,
+      "code_executed": false,
+      "artifacts_extracted": false,
+      "note": "Archive metadata was inspected in place; payload code was not executed or extracted to a filesystem."
+    }
   ]
 }
