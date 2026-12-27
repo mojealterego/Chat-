@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "mojealterego/Chat-",
   "directory": "source-archives/",
-  "note": "Manifest of uploaded source ZIPs. ZIP payloads are not yet stored as Git objects; GitHub's connected write interface supports text blobs only. Rozpakowane_APK.zip is 103,315,362 bytes and exceeds GitHub's 100 MB regular Git file limit; use Git LFS or an external release/object store for binary payload upload.",
+  "note": "Unique original ZIP submissions are indexed by SHA-256. Exact duplicate uploads are listed separately in duplicate_submissions and do not create duplicate archive records. Binary ZIP payloads are not yet stored as Git blobs; do not claim they are present. Preserve exact originals through Git LFS or a durable object store after public-upload secret review.",
   "archives": [
     {
       "batch": "001",
@@ -114,13 +114,136 @@
       "expanded_bytes": 58623013,
       "sha256": "f37aa98914484a1640cd9f1fb16022d39201db570ab53650c14018468b621ab0",
       "crc": "PASS"
+    },
+    {
+      "batch": "003",
+      "name": "OnlineSimBot-main.zip",
+      "bytes": 7556,
+      "entries": 9,
+      "files": 7,
+      "expanded_bytes": 22956,
+      "compressed_member_bytes": 6164,
+      "sha256": "c740816815751c764a6ad0e72cdebceedf37b7981a1ded58fd7eb9607215203c",
+      "crc": "PASS",
+      "review": "QUARANTINED",
+      "reason": "Implements public virtual numbers and shared inbox retrieval of inbound messages; token-shaped file requires redaction before any public binary retention."
+    },
+    {
+      "batch": "003",
+      "name": "VirtualPhoneNumber-main.zip",
+      "bytes": 4791,
+      "entries": 3,
+      "files": 2,
+      "expanded_bytes": 12408,
+      "compressed_member_bytes": 4271,
+      "sha256": "d88db44f5be66a23d8e6c16c663c95a5af53e995ea1a642f1cfbbb8814b397e2",
+      "crc": "PASS",
+      "review": "REVIEWED_NO_CHANGE",
+      "reason": "Curated links to public SMS inbox websites; Apache-2.0 marker present; no product integration."
+    },
+    {
+      "batch": "003",
+      "name": "High-Delivery-Non-VoIP-Numbers-for-Telegram-WhatsApp-Google-OTP-main.zip",
+      "bytes": 4764,
+      "entries": 3,
+      "files": 2,
+      "expanded_bytes": 8148,
+      "compressed_member_bytes": 3970,
+      "sha256": "f127d1d38117e069c3765bce03e3dc70988e412a0177232ddd05b1573f7e6b82",
+      "crc": "PASS",
+      "review": "QUARANTINED",
+      "reason": "Unlicensed promotional material for OTP/verification numbers; claims are not independently validated."
+    },
+    {
+      "batch": "003",
+      "name": "skypeopensource2-master.zip",
+      "bytes": 36787930,
+      "entries": 1685,
+      "files": 1573,
+      "expanded_bytes": 126697703,
+      "compressed_member_bytes": 36395956,
+      "sha256": "0531aed2cd1cf540b35fcd79b3c15ad88c023ef8b3c571ee720c3c40374ab627",
+      "crc": "PASS",
+      "review": "QUARANTINED",
+      "reason": "No license found; reverse-engineered legacy Skype 5.5 client and bundled executable/native binaries."
+    },
+    {
+      "batch": "003",
+      "name": "Skype-Clone-master.zip",
+      "bytes": 73101126,
+      "entries": 197,
+      "files": 127,
+      "expanded_bytes": 74028003,
+      "compressed_member_bytes": 73061376,
+      "sha256": "4d55d93f266f1cb21f3041527a666ad016f4ae15d4f103f70e827ad7e280c3c2",
+      "crc": "PASS",
+      "review": "REVIEWED_NO_CHANGE",
+      "reason": "MIT Flutter/Firebase/Agora sample; legacy dependency graph and embedded Firebase project configuration/APKs must not be reused."
+    },
+    {
+      "batch": "003",
+      "name": "skype-docs-main.zip",
+      "bytes": 29962183,
+      "entries": 3074,
+      "files": 2861,
+      "expanded_bytes": 47028491,
+      "compressed_member_bytes": 29196717,
+      "sha256": "eab11bc9bf1d9e7824bfae4c24d98775c4f1f1ae35c5e3de807e02f7e17c6593",
+      "crc": "PASS",
+      "review": "PRESERVED",
+      "reason": "Documentation under CC BY 4.0 and code under MIT per repository notices; historical API reference only, retain attribution."
+    },
+    {
+      "batch": "003",
+      "name": "OfficeDocs-SkypeForBusiness-live.zip",
+      "bytes": 9778032,
+      "entries": 649,
+      "files": 640,
+      "expanded_bytes": 12086416,
+      "compressed_member_bytes": 9609166,
+      "sha256": "d49c7d79428dd1d262c2ff1adb4e2175fc87071b8fd63a7c26ed565d88c79583",
+      "crc": "PASS",
+      "review": "PRESERVED",
+      "reason": "Microsoft documentation under CC BY 4.0 and code under MIT per README; historical business communication reference."
+    },
+    {
+      "batch": "003",
+      "name": "Skype4Py-master.zip",
+      "bytes": 200922,
+      "entries": 96,
+      "files": 88,
+      "expanded_bytes": 768307,
+      "compressed_member_bytes": 185164,
+      "sha256": "eeb1203cde8c6d03339a7cfa6674d7e543d2d1f5b0029bba29ebd861993ef417",
+      "crc": "PASS",
+      "review": "REVIEWED_NO_CHANGE",
+      "reason": "BSD-style license but explicitly targets Python 2.x and legacy desktop Skype client IPC; not Android-compatible."
     }
   ],
   "totals": {
-    "archives": 11,
-    "entries": 20608,
-    "regular_files": 18307,
-    "compressed_bytes": 298185690,
-    "expanded_bytes": 572311140
-  }
+    "archives": 19,
+    "submitted_archives": 21,
+    "duplicate_submissions": 2,
+    "entries": 26324,
+    "regular_files": 23607,
+    "archive_bytes": 448032994,
+    "compressed_member_bytes": 148462784,
+    "expanded_bytes": 832963572
+  },
+  "duplicate_submissions": [
+    {
+      "batch": "003",
+      "name": "ion-intl-tel-input-master.zip",
+      "sha256": "162dbbb137005190b104186f78db3155653f45af213c223984d8ecd592067aac",
+      "duplicate_of_batch": "002",
+      "duplicate_of_name": "ion-intl-tel-input-master.zip"
+    },
+    {
+      "batch": "003",
+      "name": "dcache-master.zip",
+      "sha256": "f37aa98914484a1640cd9f1fb16022d39201db570ab53650c14018468b621ab0",
+      "duplicate_of_batch": "002",
+      "duplicate_of_name": "dcache-master.zip"
+    }
+  ]
 }
