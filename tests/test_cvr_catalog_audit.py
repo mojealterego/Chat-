@@ -21,11 +21,11 @@ def catalog(*pairs):
 class CvrCatalogTests(unittest.TestCase):
     def test_decodes_values_and_preserves_opaque_keys(self):
         result = parse_catalog(catalog(
-            ("__________________________", "Haptics available: %1$s"),
+            ("______________________________", "Haptics available: %1$s"),
             ("____________________", "Hello world"),
         ))
         self.assertEqual(result["entry_count"], 2)
-        self.assertEqual(result["entries"][0]["key"], "__________________________")
+        self.assertEqual(result["entries"][0]["key"], "______________________________")
         self.assertEqual(result["entries"][0]["value"], "Haptics available: %1$s")
         self.assertEqual(result["entries"][0]["placeholders"], ["%1$s"])
 
@@ -98,6 +98,48 @@ class CvrCatalogTests(unittest.TestCase):
                 stream.truncate(MAX_FILE_BYTES + 1)
             with self.assertRaises(CatalogError):
                 audit_paths([source])
+
+    def test_directory_scan_finds_nested_locale_catalogs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "values").mkdir()
+            (root / "values-pl").mkdir()
+            (root / "values-ar" / "nested").mkdir(parents=True)
+            (root / "values" / "strings.commonMain.cvr").write_bytes(catalog(("base", "Hello")))
+            (root / "values-pl" / "strings.commonMain.cvr").write_bytes(catalog(("base", "Cześć")))
+            (root / "values-ar" / "nested" / "strings.commonMain.cvr").write_bytes(catalog(("base", "مرحبا")))
+            report = audit_paths([root])
+            self.assertEqual(report["catalog_count"], 3)
+            self.assertEqual(report["conflict_count"], 1)
+            self.assertEqual(report["status"], "ERROR")
+
+    def test_directory_scan_rejects_symlink_catalog(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / "target.cvr"
+            target.write_bytes(catalog(("key", "value")))
+            locale = root / "values-pl"
+            locale.mkdir()
+            try:
+                (locale / "strings.commonMain.cvr").symlink_to(target)
+            except (OSError, NotImplementedError):
+                self.skipTest("symlinks are unavailable on this platform")
+            with self.assertRaises(CatalogError):
+                audit_paths([root])
+
+    def test_directory_scan_rejects_empty_tree(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(CatalogError):
+                audit_paths([Path(directory)])
+
+    def test_directory_scan_ignores_non_cvr_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.txt").write_text("not a catalog", encoding="utf-8")
+            (root / "values").mkdir()
+            (root / "values" / "strings.cvr").write_bytes(catalog(("key", "value")))
+            report = audit_paths([root])
+            self.assertEqual(report["catalog_count"], 1)
 
 
 if __name__ == "__main__":
