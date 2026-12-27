@@ -15,7 +15,7 @@ EXPECTED_PACKAGE = "com.openai.chatgpt"
 EXPECTED_SPLIT = "config.xxxhdpi"
 EXPECTED_WIDGET_COUNT = 13
 EXPECTED_EXTERNAL_COUNT = 3
-EXPECTED_GROUPS = {"icons": 13, "external_icons": 3, "reaction_icons": 5, "onboarding_icons": 1, "subagent_icons": 50, "utility_icons": 4, "health_icons": 2, "health_illustrations": 4, "framework_ui_icons": 39}
+EXPECTED_GROUPS = {"icons": 13, "external_icons": 3, "reaction_icons": 5, "onboarding_icons": 1, "subagent_icons": 50, "utility_icons": 4, "health_icons": 2, "health_illustrations": 4, "framework_ui_icons": 42}
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 _COLOR = re.compile(r"^#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
 _TOKEN = re.compile(r"[MLCQZ]|[-+]?(?:\d+(?:\.\d*)?|\.\d+)")
@@ -87,6 +87,10 @@ def _validate_vector(data: bytes, metadata: dict[str, Any], name: str) -> None:
     for key, value in expected.items():
         if element.get(ANDROID + key) != value:
             raise IconAuditError(f"{name}: {key} does not match source dimensions")
+    if "auto_mirrored" in metadata:
+        expected_mirroring = "true" if metadata["auto_mirrored"] else "false"
+        if element.get(ANDROID + "autoMirrored") != expected_mirroring:
+            raise IconAuditError(f"{name}: autoMirrored does not match source metadata")
     paths = list(element)
     if not paths or any(path.tag != "path" for path in paths):
         raise IconAuditError(f"{name}: expected one or more direct path elements")

@@ -11,7 +11,7 @@ INDEX = ROOT / "apkm/source-assets/split_config.xxxhdpi/icon-assets-manifest.jso
 
 
 class VendorIconResourceTests(unittest.TestCase):
-    def test_all_one_hundred_eighteen_vector_assets_validate(self):
+    def test_all_one_hundred_twenty_four_vector_assets_validate(self):
         report = audit_icon_resources(ROOT)
         self.assertEqual(report["status"], "PASS")
         self.assertEqual(report["widget_icons_validated"], 13)
@@ -22,8 +22,8 @@ class VendorIconResourceTests(unittest.TestCase):
         self.assertEqual(report["utility_icons_validated"], 4)
         self.assertEqual(report["health_icons_validated"], 2)
         self.assertEqual(report["health_illustrations_validated"], 4)
-        self.assertEqual(report["framework_ui_icons_validated"], 39)
-        self.assertEqual(report["total_vectors_validated"], 121)
+        self.assertEqual(report["framework_ui_icons_validated"], 42)
+        self.assertEqual(report["total_vectors_validated"], 124)
 
     def test_exact_ten_new_source_assets_are_catalogued(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))
@@ -172,7 +172,7 @@ class VendorIconResourceTests(unittest.TestCase):
 
     def test_batch_ten_adds_seven_framework_vectors_and_deduplicates_health_connect(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))
-        self.assertEqual(len(manifest["framework_ui_icons"]), 39)
+        self.assertEqual(len(manifest["framework_ui_icons"]), 42)
         duplicate = [item for item in manifest["duplicate_uploads"] if item.get("source_path") == "chatgpt_health_connect_permissions_health_connect.webp"]
         self.assertEqual(len(duplicate), 1)
         self.assertEqual(duplicate[0]["duplicate_of"], "chatgpt_health_health_connect")
@@ -366,6 +366,39 @@ class VendorIconResourceTests(unittest.TestCase):
         self.assertTrue(new_names.issubset(actual))
         self.assertEqual(report["framework_ui_icons_validated"], 39)
         self.assertEqual(report["total_vectors_validated"], 121)
+
+
+    def test_batch_seventeen_adds_three_mirrored_call_controls(self):
+        manifest = json.loads(INDEX.read_text(encoding="utf-8"))
+        names = {
+            "chatplus_framework_ic_call_answer_video",
+            "chatplus_framework_ic_call_answer",
+            "chatplus_framework_ic_call_decline",
+        }
+        self.assertTrue(names.issubset(manifest["framework_ui_icons"]))
+        self.assertEqual(len(manifest["framework_ui_icons"]), 42)
+        for name in names:
+            meta = manifest["framework_ui_icons"][name]
+            self.assertEqual(meta["source_resource_folder"], "drawable-anydpi-v21")
+            self.assertEqual(meta["source_format"], "Android Binary XML (AXML)")
+            self.assertEqual(meta["logical_size_dp"], [24, 24])
+            self.assertEqual((meta["width_px"], meta["height_px"]), (20, 20))
+            self.assertTrue(meta["source_auto_mirrored"])
+            self.assertTrue(meta["auto_mirrored"])
+
+    def test_batch_seventeen_enforces_auto_mirroring(self):
+        manifest = json.loads(INDEX.read_text(encoding="utf-8"))
+        for name in (
+            "chatplus_framework_ic_call_answer_video",
+            "chatplus_framework_ic_call_answer",
+            "chatplus_framework_ic_call_decline",
+        ):
+            meta = manifest["framework_ui_icons"][name]
+            vector = (ROOT / meta["vector_path"]).read_bytes()
+            _validate_vector(vector, meta, name)
+            mutated = vector.replace(b'android:autoMirrored="true"', b'android:autoMirrored="false"', 1)
+            with self.assertRaises(IconAuditError):
+                _validate_vector(mutated, meta, name)
 
     def test_widget_and_external_names_do_not_collide(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))

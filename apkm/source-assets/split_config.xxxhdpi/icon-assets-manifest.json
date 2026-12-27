@@ -1,5 +1,5 @@
 {
-  "schema_version": 12,
+  "schema_version": 13,
   "source_package": "com.openai.chatgpt",
   "source_split": "config.xxxhdpi",
   "source_version_code": 2632129,
@@ -1180,6 +1180,72 @@
         18
       ],
       "vector_path": "android/app/src/main/res/drawable/chatplus_framework_hardkey_panel.xml"
+    },
+    "chatplus_framework_ic_call_answer": {
+      "source_path": "res/drawable-anydpi-v21/ic_call_answer.xml",
+      "source_resource_folder": "drawable-anydpi-v21",
+      "resource_qualifier": "anydpi-v21",
+      "source_format": "Android Binary XML (AXML)",
+      "source_bytes": 1356,
+      "source_sha256": "5f6376dfe199d8a6e40033d3e623989d052c9b2f974d00c824fbb8b76fc6fde8",
+      "source_vector_width_dp": 24,
+      "source_vector_height_dp": 24,
+      "source_viewport_width": 20,
+      "source_viewport_height": 20,
+      "source_auto_mirrored": true,
+      "source_tint_resource_id": "0x01010429",
+      "auto_mirrored": true,
+      "width_px": 20,
+      "height_px": 20,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable-anydpi-v21/chatplus_framework_ic_call_answer.xml"
+    },
+    "chatplus_framework_ic_call_answer_video": {
+      "source_path": "res/drawable-anydpi-v21/ic_call_answer_video.xml",
+      "source_resource_folder": "drawable-anydpi-v21",
+      "resource_qualifier": "anydpi-v21",
+      "source_format": "Android Binary XML (AXML)",
+      "source_bytes": 772,
+      "source_sha256": "5d4cdaae5838ad9442c085f951b766b2808bff13b8c85a14e0bcf8571514492c",
+      "source_vector_width_dp": 24,
+      "source_vector_height_dp": 24,
+      "source_viewport_width": 20,
+      "source_viewport_height": 20,
+      "source_auto_mirrored": true,
+      "source_tint_resource_id": "0x01010429",
+      "auto_mirrored": true,
+      "width_px": 20,
+      "height_px": 20,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable-anydpi-v21/chatplus_framework_ic_call_answer_video.xml"
+    },
+    "chatplus_framework_ic_call_decline": {
+      "source_path": "res/drawable-anydpi-v21/ic_call_decline.xml",
+      "source_resource_folder": "drawable-anydpi-v21",
+      "resource_qualifier": "anydpi-v21",
+      "source_format": "Android Binary XML (AXML)",
+      "source_bytes": 1528,
+      "source_sha256": "2d825b79cce60203492ff09a04826db0ac8d9eb9bc0fb9fb139ae1aa5cde0f67",
+      "source_vector_width_dp": 24,
+      "source_vector_height_dp": 24,
+      "source_viewport_width": 20,
+      "source_viewport_height": 20,
+      "source_auto_mirrored": true,
+      "source_tint_resource_id": "0x01010429",
+      "auto_mirrored": true,
+      "width_px": 20,
+      "height_px": 20,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable-anydpi-v21/chatplus_framework_ic_call_decline.xml"
     },
     "chatplus_framework_list_disabled_dark": {
       "source_path": "abc_list_selector_disabled_holo_dark.9.png",
