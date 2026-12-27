@@ -14,7 +14,11 @@
 | Health zero-state illustrations | 4 |
 | **Total** | **82** |
 
-Batches 002–009 contain source provenance and redesign notes. The catalog separates reusable vector icons from health empty-state illustrations. Light and dark illustrations remain distinct.
+Batches 002–010 contain source provenance and redesign notes. The catalog separates reusable vector icons from health empty-state illustrations. Light and dark illustrations remain distinct.
+
+## Batch 010
+
+Seven framework UI assets were redesigned as new Chat+ vector resources; the repeated Health Connect mark was SHA-256 deduplicated. See split-config-xxxhdpi-icons-batch-010.md.
 
 ## Batch 009
 
