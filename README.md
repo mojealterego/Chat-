@@ -48,7 +48,7 @@ The supplied APK splits belong to package `com.openai.chatgpt`. Their binaries a
 - [Combined split inventory](apkm/all-splits-index.json)
 - [Original release metadata](apkm/source-metadata-2632129.json)
 
-The APKM folder contains 36 verified configuration splits, 3 additional payload assets and 3 META-INF control files. The signed manifest declares 40 payloads; 39/40 are present and match their SHA-1 digests. The only missing payload is `base.apk`. All 36 splits pass individual structural, ZIP, image and ELF checks. The original signed files remain unchanged.
+The APKM folder contains 36 verified configuration splits, 3 additional payload assets and 3 META-INF control files. Compose Multiplatform CVR string catalogs are preserved and audited read-only with `tools/cvr_catalog_audit.py`; see [base/open/values intake](docs/apkm/base-open-values-cvr-audit.md). The signed manifest declares 40 payloads; 39/40 are present and match their SHA-1 digests. The only missing payload is `base.apk`. All 36 splits pass individual structural, ZIP, image and ELF checks. The original signed files remain unchanged.
 
 The APKM folder audit is complete for the files received. The package installation set remains **INCOMPLETE** until `base.apk` is available. The separate `APK` folder is not included in this audit.
 
