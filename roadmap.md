@@ -94,6 +94,14 @@
 - [ ] 5.5 Zbudować natywny Compose PhoneNumberField na bazie standardów E.164 i aktualnych metadanych regionów; nie portować starego Angular/Ionic runtime.
 - [ ] 5.6 SMS-MAN: nie integrować skryptów rotacji numerów i obciążeniowych aktywacji; ewentualny adapter tylko po legalnej specyfikacji i ograniczeniu kosztów.
 - [ ] 5.7 E2E: utworzenie wiadomości → kolejka → provider mock → callback → stan UI; test duplikatów i awarii.
+- [ ] 5.8 Zdefiniować modele domenowe Conversation, Participant, Message, Attachment, MessageReceipt, Presence i CallSession; kontrakty nie mogą zależeć od Firebase/Agora.
+- [ ] 5.9 Zbudować offline-first outbox w Room: idempotency key, serwerowy sequence ID, wersjonowanie/ETag, deduplikacja callbacków i deterministyczne rozwiązywanie konfliktów.
+- [ ] 5.10 Zbudować reducer call-state: Idle, Ringing, Connecting, Active, Reconnecting, Ending, Ended, Failed, Cancelled; odtworzenie bezpiecznego snapshotu po restarcie UI.
+- [ ] 5.11 Rozdzielić CallSignalingProvider od CallMediaProvider; przeprowadzić porównawczy POC WebRTC/RTC, w tym ABI, licencje, jakość, p95 opóźnień, zużycie baterii i fallback. Nie używać starego Agora SDK z archiwum jako produkcyjnej zależności.
+- [ ] 5.12 Zaimplementować natywne Compose UI dla konwersacji, czatu, profilu uczestnika, załączników i rozmowy; Flutter Skype Clone pozostaje wyłącznie referencją UX.
+- [ ] 5.13 Dodać ochronę antyspamową, blokowanie/zgłaszanie, opt-in, rate limits, retencję, export/delete i redakcję numerów/treści w logach.
+- [ ] 5.14 Dopuszczać integrację numerów wyłącznie dla numerów własnych lub legalnie kontrolowanych przez użytkownika; zakazać publicznych współdzielonych inboxów OTP, automatyzacji pozyskiwania jednorazowych numerów i omijania weryfikacji platform.
+- [ ] 5.15 Rozdzielić E.164/PhoneNumberMetadata od PhoneIdentity; sam numer nie jest dowodem tożsamości ani własności konta.
 
 ## 6. Magazyn danych i infrastruktura GPU
 
@@ -150,10 +158,37 @@ Chat+ może zostać uznany za gotowy dopiero, gdy:
 - pełna regresja przechodzi na wspieranych urządzeniach;
 - wydanie i rollback są powtarzalne.
 
+## 11. Batch 003 — komunikacja, numeracja i dodatkowe repozytoria
+
+- [x] 11.1 Zindeksować 10 przesłanych ZIP; wszystkie przeszły CRC. Dwa archiwa są dokładnymi duplikatami Batch 002 (ion-intl-tel-input i dCache), więc nie tworzą kolejnych kopii.
+- [x] 11.2 Dopisać 8 unikalnych archiwów do `source-archives/archive-manifest.json` z SHA-256, rozmiarami, liczbą wpisów, statusem i decyzją per archiwum.
+- [x] 11.3 Przeanalizować OnlineSimBot: identyfikacja publicznych numerów i współdzielonego inboxu, token-shaped artefact, ryzyka prywatności i obchodzenia zabezpieczeń; projekt pozostaje w kwarantannie.
+- [x] 11.4 Przeanalizować VirtualPhoneNumber i High-Delivery Non-VoIP: brak implementacji dostawcy; odrzucić publiczne skrzynki OTP i twierdzenia marketingowe bez weryfikacji.
+- [x] 11.5 Zidentyfikować dodatkowe repozytorium Skype-Clone (Flutter/Firebase/Agora, MIT) i ocenić jego wykorzystanie wyłącznie jako referencji UX; nie przenosić konfiguracji Firebase, APK ani starych zależności.
+- [x] 11.6 Przeanalizować skypeopensource2: reverse-engineered legacy Skype 5.5, brak licencji i binaria; utrzymać w kwarantannie.
+- [x] 11.7 Rozdzielić licencje skype-docs i OfficeDocs (dokumentacja CC BY 4.0, kod MIT zgodnie z README) oraz zachować wymagania atrybucji.
+- [x] 11.8 Ocenić Skype4Py: BSD-style, Python 2.x i legacy desktop IPC; nie używać w Android.
+- [x] 11.9 Zweryfikować status usług Skype w źródłach Microsoft: Skype Consumer wycofany 5 maja 2025 r., Skype Number zakończył subskrypcje w maju 2026 r., Skype for Business Online wycofany 31 lipca 2021 r. Nie projektować interoperacyjności z dawną siecią Skype Consumer.
+- [ ] 11.10 Zrealizować COM-01: kontrakty domenowe Conversation/Message/Receipt/Presence/Call/PhoneIdentity z 100% pokryciem krytycznych reguł.
+- [ ] 11.11 Zrealizować COM-02: offline outbox, idempotency, sequence ID, konflikty i symulacje utraty łączności.
+- [ ] 11.12 Zrealizować COM-03: natywne Compose UI; nie tworzyć drugiego Flutter application shell.
+- [ ] 11.13 Zrealizować COM-04/05: call state machine i porównawczy RTC POC; testy audio focus, Bluetooth routing, permissions, foreground service, reconnect i OOM.
+- [ ] 11.14 Zrealizować COM-06/07/08: SMS adapter dla legalnie kontrolowanych numerów, E.164 metadata, anti-spam, privacy, retention i Blue Team.
+- [ ] 11.15 Dokończyć per-file review nowych archiwów i ustawić status każdego pliku: IMPROVED, PRESERVED, QUARANTINED, REVIEWED_NO_CHANGE lub PENDING. Sama inwentaryzacja ZIP nie zamyka tej bramki.
+
+### Kryteria akceptacji Batch 003
+
+- Każde z 8 unikalnych archiwów ma SHA-256, pochodzenie, licencję/niepewność licencyjną, decyzję i zakres dalszego przeglądu.
+- Żaden token, cudza konfiguracja Firebase, APK ani niezweryfikowane binarium nie trafia do produkcyjnej konfiguracji Chat+.
+- Publiczne współdzielone SMS inboxy/OTP i automatyzacja obchodzenia weryfikacji nie są częścią produktu.
+- Funkcje czatu/calli są implementowane na natywnych kontraktach Chat+, a nie przez mechaniczne skopiowanie starego Flutter clone.
+- Każda bramka COM ma testy unit/contract/integration/E2E i pomiary wydajności; status PASS dopiero po ich uruchomieniu.
+
 ## Załączniki i rejestry
 
 - [Audyt integracji batch 002](docs/integrations/batch-002-architecture-assessment.md)
 - [Inwentarz ZIP batch 002](docs/integrations/batch-002-archive-inventory.json)
+- [Audyt komunikacji i repozytoriów batch 003](docs/integrations/batch-003-communication-assessment.md)
 - [Audyt zewnętrznych narzędzi batch 001](docs/integrations/external-tool-assessment.md)
 - [Rejestr plik-po-pliku](docs/integrations/per-file-work-log.md)
 - [GGUF i Hugging Face](docs/models/gguf-huggingface.md)
