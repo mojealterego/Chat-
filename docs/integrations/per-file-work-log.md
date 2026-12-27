@@ -349,3 +349,44 @@ The following source-defining files were opened and reviewed. This is a targeted
 4. For the Skype Clone sample, derive a clean feature checklist, then implement only approved behavior in existing Chat+ modules. Do not copy Firebase project settings or bundled APK files.
 5. Keep every unlicensed, credential-like, executable, OTP-automation or reverse-engineered legacy payload in quarantine until its status is resolved.
 
+
+
+## Batch 004 — 10 archiwów / 1 272 pliki regularne
+
+### Inwentaryzacja i statusy
+
+- 10/10 archiwów: CRC PASS.
+- 1 655 wpisów ZIP: 1 272 pliki regularne + 383 katalogi.
+- 33 740 805 bajtów po rozpakowaniu; 18 686 216 bajtów archiwów.
+- Preflight: 0 traversal/ścieżek bezwzględnych, 0 symlinków, 0 encrypted entries, 0 plików specjalnych, 0 kolizji NFC/casefold, 0 ratio >500:1.
+- Żaden skrypt, program, binarium ani instalator nie został uruchomiony; nie wykonano ekstrakcji.
+
+Wygenerowano odrębny artefakt `batch-004-file-inventory.json` z SHA-256 każdego z 1 272 plików regularnych. Artefakt jest dołączony do bieżącej sesji, ale nie jest jeszcze plikiem repozytorium. Sam hash nie oznacza pełnego przeglądu.
+
+| Status | Liczba plików | Znaczenie |
+|---|---:|---|
+| REVIEWED_NO_CHANGE | 35 | wybrane dokumenty, manifesty i pliki granic bezpieczeństwa przeczytane; bez zmian w Chat+ |
+| PRESERVED | 6 | LICENSE/NOTICE zachowane jako artefakty prawne |
+| QUARANTINED | 10 | skrypty/binarne payloady lub credential lists odseparowane |
+| PENDING | 1 221 | wymagają indywidualnej analizy |
+
+### Decyzje źródłowe
+
+- **Mobile MCP:** README, LICENSE, manifest, SECURITY i wybrane pliki TypeScript przeczytane. Kandydat na ograniczony adapter urządzeń; deklaracja manifestu wskazuje `darwin`, więc host Android nie jest potwierdzony.
+- **MINI-MOBILE-7:** wybrane dokumenty architektury, infrastruktury i legal gate przeczytane. Brak rozpoznanego LICENSE; fizyczny RF wymaga osobnej bramki prawnej/sprzętowej.
+- **Awesome GameDev Agent 1.1.0:** wybrane pliki plugin/runtime/routing/provider/ledger/testy przeczytane; testów nie uruchamiano. Apache-2.0 + NOTICE.
+- **Awesome GameDev Agent 1.0.2:** zachowany jako porównawcza wersja historyczna; 120 SKILL.md vs 133 w 1.1.0.
+- **Awesome AI Hacking Agents:** tylko README z indeksem WIP; bez źródeł wykonywalnych, brak LICENSE.
+- **OpenHack:** wybrane README, SECURITY, pentest-engine README, pyproject i skrypt budowania kontenerów przeczytane. AGPL-3.0 / engine AGPL-3.0-only; pozostały kod oczekuje na review.
+- **Chatbot:** LICENSE, README i package.json przeczytane. Apache-2.0; szablon Next.js/React/Vercel AI SDK, nie zastępuje natywnej aplikacji Compose.
+- **TermuxToNethunter:** `main.sh` odizolowany. Root, pobieranie przez HTTP, odinstalowywanie aplikacji i operacje destrukcyjne; QUARANTINED.
+- **rs-module:** instalator, deinstalator, opis, binaria i listy uwierzytelniające QUARANTINED; źródło deklaruje proprietary software i możliwą telemetrię.
+- **SearchSploit module:** skrypty instalacji/usuwania QUARANTINED; nieprzypięty clone ExploitDB i nieograniczone usuwanie katalogu/systemowego pakietu.
+
+### Różnice Awesome GameDev Agent
+
+Porównanie ścieżek wewnątrz obu ZIP-ów wykazało 313 plików wspólnych; 8 treści zmienionych; 31 nowych plików w 1.1.0; zero plików występujących wyłącznie w 1.0.2. Liczba plików `SKILL.md` wzrosła z 120 do 133. 1.1.0 pozostaje linią referencyjną; nie uznaje się jej za wdrożoną w Chat+.
+
+### Status
+
+Batch 004 jest wstępnie skatalogowany, ale **nie jest ukończony per-file**. 1 221 plików pozostaje PENDING. Nie przeprowadzono kompilacji, runtime tests, instalacji, testu na fizycznym Samsungu ani wdrożenia prywatnej sieci.
