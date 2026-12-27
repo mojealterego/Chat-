@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Strict, read-only parser and auditor for Compose Multiplatform .cvr string catalogs.
+"""Strict, bounded, read-only parser and auditor for Compose Multiplatform .cvr catalogs.
 
 The parser preserves opaque resource keys and decodes Base64 UTF-8 values. It never
 rewrites source catalogs or interprets placeholders as executable content.
@@ -11,7 +11,9 @@ import base64
 import binascii
 import hashlib
 import json
+import os
 import re
+import stat
 from pathlib import Path
 from typing import Any
 
@@ -20,7 +22,7 @@ MAX_LINES = 50_000
 MAX_KEY_BYTES = 512
 MAX_VALUE_BYTES = 64 * 1024
 KEY_RE = re.compile(r"^[A-Za-z0-9_.$-]+$")
-PLACEHOLDER_RE = re.compile(r"%(?:[1-9][0-9]*\$)?[a-zA-Z]")
+PLACEHOLDER_RE = re.compile(r"%(?:[1-9][0-9]*\\$)?[a-zA-Z]")
 
 
 class CatalogError(ValueError):
@@ -34,7 +36,7 @@ def parse_catalog(data: bytes) -> dict[str, Any]:
         text = data.decode("utf-8", errors="strict")
     except UnicodeDecodeError as exc:
         raise CatalogError("catalog is not valid UTF-8") from exc
-    if text.startswith("\ufeff"):
+    if text.startswith("\\ufeff"):
         raise CatalogError("UTF-8 BOM is not accepted")
     lines = text.splitlines()
     if not lines or lines[0] != "version:0":
@@ -51,10 +53,7 @@ def parse_catalog(data: bytes) -> dict[str, Any]:
         if len(parts) != 3 or parts[0] != "string":
             raise CatalogError(f"line {line_number}: expected string|key|base64")
         _, key, encoded = parts
-        try:
-            key_bytes = key.encode("utf-8", errors="strict")
-        except UnicodeEncodeError as exc:
-            raise CatalogError(f"line {line_number}: invalid key encoding") from exc
+        key_bytes = key.encode("utf-8", errors="strict")
         if not key or len(key_bytes) > MAX_KEY_BYTES or not KEY_RE.fullmatch(key):
             raise CatalogError(f"line {line_number}: invalid resource key")
         if key in seen:
@@ -70,7 +69,7 @@ def parse_catalog(data: bytes) -> dict[str, Any]:
             value = raw_value.decode("utf-8", errors="strict")
         except UnicodeDecodeError as exc:
             raise CatalogError(f"line {line_number}: value is not valid UTF-8") from exc
-        if "\x00" in value:
+        if "\\x00" in value:
             raise CatalogError(f"line {line_number}: NUL in resource value")
         placeholders = PLACEHOLDER_RE.findall(value)
         entries.append({
@@ -92,15 +91,37 @@ def parse_catalog(data: bytes) -> dict[str, Any]:
     }
 
 
+def _read_catalog_file(path: Path) -> bytes:
+    """Open one regular file without following a final-component symlink; enforce bounds while reading."""
+    flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
+    descriptor = os.open(path, flags)
+    try:
+        metadata = os.fstat(descriptor)
+        if not stat.S_ISREG(metadata.st_mode):
+            raise CatalogError(f"not a regular file: {path}")
+        if metadata.st_size > MAX_FILE_BYTES:
+            raise CatalogError(f"catalog exceeds maximum file size: {path}")
+        chunks = bytearray()
+        with os.fdopen(descriptor, "rb", closefd=False) as stream:
+            while len(chunks) <= MAX_FILE_BYTES:
+                chunk = stream.read(min(64 * 1024, MAX_FILE_BYTES + 1 - len(chunks)))
+                if not chunk:
+                    break
+                chunks.extend(chunk)
+        if len(chunks) > MAX_FILE_BYTES:
+            raise CatalogError(f"catalog exceeds maximum file size: {path}")
+        return bytes(chunks)
+    finally:
+        os.close(descriptor)
+
+
 def audit_paths(paths: list[Path]) -> dict[str, Any]:
     if not paths:
         raise CatalogError("at least one catalog path is required")
     results = []
     merged: dict[str, list[dict[str, Any]]] = {}
     for path in paths:
-        if path.is_symlink() or not path.is_file():
-            raise CatalogError(f"not a regular non-symlink file: {path}")
-        payload = path.read_bytes()
+        payload = _read_catalog_file(path)
         parsed = parse_catalog(payload)
         results.append({"path": path.as_posix(), **parsed})
         for entry in parsed["entries"]:
@@ -125,6 +146,16 @@ def audit_paths(paths: list[Path]) -> dict[str, Any]:
     }
 
 
+def _write_report(path: Path, rendered: str, inputs: list[Path]) -> None:
+    resolved_inputs = {item.resolve(strict=True) for item in inputs}
+    resolved_output = path.resolve(strict=False)
+    if resolved_output in resolved_inputs:
+        raise CatalogError("JSON report path must not overwrite an input catalog")
+    if path.is_symlink():
+        raise CatalogError("JSON report path must not be a symlink")
+    path.write_text(rendered, encoding="utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("catalog", nargs="+", type=Path)
@@ -132,11 +163,11 @@ def main() -> int:
     args = parser.parse_args()
     try:
         report = audit_paths(args.catalog)
+        rendered = json.dumps(report, ensure_ascii=False, indent=2) + "\\n"
+        if args.json_path:
+            _write_report(args.json_path, rendered, args.catalog)
     except (CatalogError, OSError) as exc:
-        parser.exit(2, f"ERROR: {exc}\n")
-    rendered = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
-    if args.json_path:
-        args.json_path.write_text(rendered, encoding="utf-8")
+        parser.exit(2, f"ERROR: {exc}\\n")
     print(rendered, end="")
     return 1 if report["status"] == "ERROR" else 0
 
