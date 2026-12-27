@@ -305,3 +305,47 @@ Important limit: this validates sidecar format and consistency only. It does not
 - Hardened report output uses an exclusive temporary file, private mode 0600, fsync and atomic replacement through a no-follow directory descriptor. Sidecar files themselves remain immutable.
 - Added regression coverage for boolean counts, a single path passed instead of a path collection, symlinked parent directories and symlink-safe report replacement. The checkout-bound production validator test is committed; remote checkout execution remains pending.
 - Independent local staging mirror for the hardened sidecar implementation: 29/29 focused tests PASS, `compileall` PASS, and indexed CLI validation PASS. These are staging results, not a local clone execution of the current GitHub checkout.
+
+
+## Batch 003 — communication, Skype and phone-number sources (2026-12-27)
+
+### Archive-level intake
+
+- 10 ZIP uploads passed CRC validation.
+- 8 unique new archives; 2 exact SHA-256 duplicates of Batch 002 (`ion-intl-tel-input-master.zip`, `dcache-master.zip`).
+- 5,716 ZIP entries / 5,300 regular files in the 8 new unique archives.
+- 260,652,432 uncompressed bytes in the 8 new unique archives.
+- No code, APK, EXE, DLL, bot, installer or PoC was executed.
+- Canonical provenance is recorded in `source-archives/archive-manifest.json`; batch folder index: `source-archives/batch-003/README.md`.
+
+### Targeted file-level review actually performed
+
+The following source-defining files were opened and reviewed. This is a targeted review list, not a claim that every file in each archive has been individually reviewed.
+
+| Archive | Files inspected | Findings / status |
+|---|---|---|
+| OnlineSimBot | `README.md`, `main.py`, `src/utils.py`, `src/vneng.py`, `src/token.txt`, `requirements.txt`, `LICENSE` | `QUARANTINED`. Telegram bot distributes public virtual numbers and retrieves shared inbox messages. README describes proxychains/Tor. `src/token.txt` contains a non-empty credential-shaped value and is excluded from public retention until checked/redacted. MIT license does not make the OTP-distribution behavior appropriate for Chat+. |
+| VirtualPhoneNumber | `README.md`, `LICENSE` | `REVIEWED_NO_CHANGE`. Link catalogue only; no provider adapter or API implementation. Apache-2.0 marker present. |
+| High-Delivery Non-VoIP | `README.md`, `AGENTS.md` | `QUARANTINED`. OTP verification marketing, no source implementation or recognized license; claims not independently verified. |
+| Skype Clone | `Readme.md`, `LICENSE`, `pubspec.yaml`, `android/app/build.gradle`, `android/app/google-services.json` | `REVIEWED_NO_CHANGE`. MIT license; Dart SDK <3, Android target 28, legacy Firebase and Agora packages; includes APKs and upstream Firebase configuration. Use UX ideas only. Never copy upstream credentials/configuration or binaries. |
+| skypeopensource2 | `README.md` plus ZIP metadata | `QUARANTINED`. README describes reverse engineering Skype 5.5; no license found; archive includes Windows EXE/DLL/PDB payloads. |
+| skype-docs | `README.md`, `LICENSE`, `LICENSE-CODE` | `PRESERVED`. Documentation CC BY 4.0, code MIT per repository notices; preserve attribution and verify API lifecycle before implementation. |
+| OfficeDocs Skype for Business | `README.md`, `LICENSE`, `LICENSE-CODE` | `PRESERVED`. Documentation CC BY 4.0, code MIT per README; historical business documentation. |
+| Skype4Py | `README.rst`, `LICENSE.txt` | `REVIEWED_NO_CHANGE`. BSD-style terms; Python 2.x and legacy desktop client IPC; not Android-compatible. |
+
+### Decisions
+
+- Chat+ receives new domain contracts and native Jetpack Compose implementation for messaging, presence, receipts, attachments and calls. The old Flutter app is not copied into the product.
+- Call signaling and media are separate ports. WebRTC/RTC choice remains a POC decision; the archived Agora 1.0.8 dependency is not adopted.
+- SMS integrations are restricted to providers and phone numbers legally controlled by the user. Public shared OTP inboxes, bulk disposable-number acquisition and verification bypass are excluded.
+- Skype consumer interoperability is not a target. Microsoft records Skype Consumer retirement on May 5, 2025 and Skype Number subscription termination in May 2026; Skype for Business Online was retired July 31, 2021.
+- The complete 5,300-file manifest-level review and any source-code improvements remain `PENDING`. CRC and metadata inventory are not a substitute for per-file analysis, licensing review, tests or implementation.
+
+### Remaining file work
+
+1. Generate a SHA-256 record for each regular member of all 8 new archives and compare paths against prior batches.
+2. Extract only allowlisted text/source files into a non-executable review workspace; never execute supplied artifacts.
+3. Review all project source files, dependency manifests, lockfiles, build scripts, tests and license/NOTICE files; flag secrets, telemetry, dynamic downloads, shell commands and path handling.
+4. For the Skype Clone sample, derive a clean feature checklist, then implement only approved behavior in existing Chat+ modules. Do not copy Firebase project settings or bundled APK files.
+5. Keep every unlicensed, credential-like, executable, OTP-automation or reverse-engineered legacy payload in quarantine until its status is resolved.
+
