@@ -12,7 +12,8 @@
       "files": 5080,
       "expanded_bytes": 108803392,
       "sha256": "ce33d170ba4473c723e7c2a33d678cb670faa1bb01625c0ea8eb3758ae1f4234",
-      "crc": "PASS"
+      "crc": "PASS",
+      "compressed_member_bytes": 55953816
     },
     {
       "batch": "002",
@@ -22,7 +23,8 @@
       "files": 316,
       "expanded_bytes": 91290656,
       "sha256": "1b2371043859807354aa1579aa92e3a9e0701c775a8329c3af13ae8a5b40c934",
-      "crc": "PASS"
+      "crc": "PASS",
+      "compressed_member_bytes": 67457859
     },
     {
       "batch": "002",
@@ -32,7 +34,8 @@
       "files": 221,
       "expanded_bytes": 6891436,
       "sha256": "c81c5cf2030eae47071849b5e8675756efec0f75975eba1177951e649986bff7",
-      "crc": "PASS"
+      "crc": "PASS",
+      "compressed_member_bytes": 4454821
     },
     {
       "batch": "002",
@@ -43,7 +46,8 @@
       "expanded_bytes": 207539494,
       "sha256": "f54c8ee8ff99ca0a1ded1395594549c6de24c1653470229263f2ee09c6bcfb1b",
       "crc": "PASS",
-      "upload_blocker": "GitHub regular file limit exceeded; requires Git LFS or external object storage"
+      "upload_blocker": "GitHub regular file limit exceeded; requires Git LFS or external object storage",
+      "compressed_member_bytes": 101636864
     },
     {
       "batch": "002",
@@ -53,7 +57,8 @@
       "files": 15,
       "expanded_bytes": 3801176,
       "sha256": "2e6d3559e57bace42f3d6b728cd8bf13bf2e95e0eccdb5de045f1f7ffdb05895",
-      "crc": "PASS"
+      "crc": "PASS",
+      "compressed_member_bytes": 3356545
     },
     {
       "batch": "002",
@@ -63,7 +68,8 @@
       "files": 178,
       "expanded_bytes": 2366954,
       "sha256": "262948b9d97f6614566cfd8ce7ffe763eed617542259a59461c19870b8ac4d90",
-      "crc": "PASS"
+      "crc": "PASS",
+      "compressed_member_bytes": 612385
     },
     {
       "batch": "002",
@@ -73,7 +79,8 @@
       "files": 1931,
       "expanded_bytes": 92000909,
       "sha256": "5e7c215efc5481d6f2ca448be0581dedcaa7083e9ff87a89903f514050524d82",
-      "crc": "PASS"
+      "crc": "PASS",
+      "compressed_member_bytes": 40249906
     },
     {
       "batch": "002",
@@ -83,7 +90,8 @@
       "files": 7,
       "expanded_bytes": 13839,
       "sha256": "2f69f6dabcaff75dab29be5d32539e5a3d215f46ddea1aac3256c6004ddb77fd",
-      "crc": "PASS"
+      "crc": "PASS",
+      "compressed_member_bytes": 6265
     },
     {
       "batch": "002",
@@ -93,7 +101,8 @@
       "files": 8,
       "expanded_bytes": 322915,
       "sha256": "bd0ce9db18c40d62cf91cdee952cec9e3f7ff3061f39a363cc9c7be1a204e542",
-      "crc": "PASS"
+      "crc": "PASS",
+      "compressed_member_bytes": 259274
     },
     {
       "batch": "002",
@@ -103,7 +112,8 @@
       "files": 61,
       "expanded_bytes": 657356,
       "sha256": "162dbbb137005190b104186f78db3155653f45af213c223984d8ecd592067aac",
-      "crc": "PASS"
+      "crc": "PASS",
+      "compressed_member_bytes": 180240
     },
     {
       "batch": "002",
@@ -113,7 +123,8 @@
       "files": 4158,
       "expanded_bytes": 58623013,
       "sha256": "f37aa98914484a1640cd9f1fb16022d39201db570ab53650c14018468b621ab0",
-      "crc": "PASS"
+      "crc": "PASS",
+      "compressed_member_bytes": 18882937
     },
     {
       "batch": "003",
@@ -227,7 +238,7 @@
     "entries": 26324,
     "regular_files": 23607,
     "archive_bytes": 448032994,
-    "compressed_member_bytes": 148462784,
+    "compressed_member_bytes": 441513696,
     "expanded_bytes": 832963572
   },
   "duplicate_submissions": [
