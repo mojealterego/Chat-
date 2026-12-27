@@ -160,7 +160,7 @@ Chat+ może zostać uznany za gotowy dopiero, gdy:
 
 ## 11. Batch 003 — komunikacja, numeracja i dodatkowe repozytoria
 
-- [x] 11.1 Zindeksować 10 przesłanych ZIP; wszystkie przeszły CRC. Dwa archiwa są dokładnymi duplikatami Batch 002 (ion-intl-tel-input i dCache), więc nie tworzą kolejnych kopii.
+- [x] 11.1 Zindeksować 10 przesłanych ZIP; wszystkie przeszły CRC i preflight ścieżek (0 traversal, symlinków, szyfrowania, plików specjalnych, kolizji casefold i podejrzanych ratio kompresji). Dwa archiwa są dokładnymi duplikatami Batch 002 (ion-intl-tel-input i dCache), więc nie tworzą kolejnych kopii.
 - [x] 11.2 Dopisać 8 unikalnych archiwów do `source-archives/archive-manifest.json` z SHA-256, rozmiarami, liczbą wpisów, statusem i decyzją per archiwum.
 - [x] 11.3 Przeanalizować OnlineSimBot: identyfikacja publicznych numerów i współdzielonego inboxu, token-shaped artefact, ryzyka prywatności i obchodzenia zabezpieczeń; projekt pozostaje w kwarantannie.
 - [x] 11.4 Przeanalizować VirtualPhoneNumber i High-Delivery Non-VoIP: brak implementacji dostawcy; odrzucić publiczne skrzynki OTP i twierdzenia marketingowe bez weryfikacji.
