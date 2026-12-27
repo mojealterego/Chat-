@@ -1,5 +1,5 @@
 {
-  "schema_version": 11,
+  "schema_version": 12,
   "source_package": "com.openai.chatgpt",
   "source_split": "config.xxxhdpi",
   "source_version_code": 2632129,
@@ -1123,6 +1123,51 @@
         24
       ],
       "vector_path": "android/app/src/main/res/drawable/chatplus_framework_commit_search_api.xml"
+    },
+    "chatplus_framework_fingerprint_dialog_error": {
+      "source_path": "res/drawable-anydpi-v24/fingerprint_dialog_error.xml",
+      "source_resource_folder": "drawable-anydpi-v24",
+      "resource_qualifier": "anydpi-v24",
+      "source_format": "Android binary XML (AXML)",
+      "source_bytes": 2656,
+      "source_sha256": "c2e2ce9acec72e910b0f4523714af2cffffdfc116c351f246e3639fbcde51c9f",
+      "width_px": 24,
+      "height_px": 24,
+      "logical_size_dp": [
+        24,
+        24
+      ],
+      "vector_path": "android/app/src/main/res/drawable-anydpi-v24/chatplus_framework_fingerprint_dialog_error.xml"
+    },
+    "chatplus_framework_glance_switch_thumb_off": {
+      "source_path": "res/drawable-anydpi-v24/glance_switch_thumb_off.xml",
+      "source_resource_folder": "drawable-anydpi-v24",
+      "resource_qualifier": "anydpi-v24",
+      "source_format": "Android binary XML (AXML)",
+      "source_bytes": 1548,
+      "source_sha256": "c768cc5dde63b5d6601dd9a158152473807298f6280da918747944d20a767450",
+      "width_px": 40,
+      "height_px": 26,
+      "logical_size_dp": [
+        40,
+        26
+      ],
+      "vector_path": "android/app/src/main/res/drawable-anydpi-v24/chatplus_framework_glance_switch_thumb_off.xml"
+    },
+    "chatplus_framework_glance_switch_thumb_on": {
+      "source_path": "res/drawable-anydpi-v24/glance_switch_thumb_on.xml",
+      "source_resource_folder": "drawable-anydpi-v24",
+      "resource_qualifier": "anydpi-v24",
+      "source_format": "Android binary XML (AXML)",
+      "source_bytes": 1536,
+      "source_sha256": "75d93af382f9ebe807da4886f83e30583263b9cd0cc59f6241eb2f86d91b423a",
+      "width_px": 40,
+      "height_px": 26,
+      "logical_size_dp": [
+        40,
+        26
+      ],
+      "vector_path": "android/app/src/main/res/drawable-anydpi-v24/chatplus_framework_glance_switch_thumb_on.xml"
     },
     "chatplus_framework_hardkey_panel": {
       "source_path": "abc_menu_hardkey_panel_mtrl_mult.9.png",
