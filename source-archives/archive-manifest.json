@@ -595,6 +595,126 @@
       "crc": "PASS",
       "compressed_member_bytes": 1130050,
       "assessment": "Study notes/cheatsheets; no root license found; preserve attribution and verify content rights"
+    },
+    {
+      "batch": "007",
+      "name": "senacula-shapestudio-main.zip",
+      "bytes": 2819949,
+      "entries": 182,
+      "files": 160,
+      "expanded_bytes": 3297066,
+      "sha256": "040f0315ce4f3bba69225be176273537d702adb2baddea498801c37918104259",
+      "crc": "PASS",
+      "compressed_member_bytes": 2782183,
+      "assessment": "Apache-2.0; local image-to-3D desktop/web/CLI/MCP; third-party TripoSR MIT and Diffusers/DINO Apache; trademark restrictions"
+    },
+    {
+      "batch": "007",
+      "name": "chat-ui-main.zip",
+      "bytes": 5794701,
+      "entries": 1417,
+      "files": 1199,
+      "expanded_bytes": 12090410,
+      "sha256": "e1902a7eec1e0248b5aa915fa2e092920629f36edbf970e389833bec775f56d1",
+      "crc": "PASS",
+      "compressed_member_bytes": 5521535,
+      "assessment": "Hugging Face Chat UI SvelteKit; private package; license file not found at inspected root; broad agent/MCP/Slack/Hub integrations"
+    },
+    {
+      "batch": "007",
+      "name": "docs-main.zip",
+      "bytes": 16062852,
+      "entries": 363,
+      "files": 285,
+      "expanded_bytes": 18450282,
+      "sha256": "ed57f0fb311ecae61a82a0bba111b588aa14d947fbc98eb4bcc6cd802f75d73f",
+      "crc": "PASS",
+      "compressed_member_bytes": 15995710,
+      "assessment": "Liquid AI official docs/notebooks; CC BY-SA 4.0 documentation; includes LFM inference/training examples and Modal GPU notebook runner"
+    },
+    {
+      "batch": "007",
+      "name": "lnnrs-master.zip",
+      "bytes": 127917,
+      "entries": 41,
+      "files": 32,
+      "expanded_bytes": 436602,
+      "sha256": "e60698fedb0423ecc9e5a926a27b7065410d287bd04375879a455be4c80bdc95",
+      "crc": "PASS",
+      "compressed_member_bytes": 121827,
+      "assessment": "Rust LNN/LTC/CfC; Cargo declares MIT but root LICENSE is GPL-3.0; license conflict blocks integration"
+    },
+    {
+      "batch": "007",
+      "name": "CfC-main.zip",
+      "bytes": 22986466,
+      "entries": 23,
+      "files": 21,
+      "expanded_bytes": 23162888,
+      "sha256": "270be6cb850b083e59b17f4bc8b017bd153bff78640baa0070b315434a8b3490",
+      "crc": "PASS",
+      "compressed_member_bytes": 22982890,
+      "assessment": "Closed-form continuous-time neural network reference; Apache-2.0; TensorFlow/PyTorch legacy research implementation"
+    },
+    {
+      "batch": "007",
+      "name": "ncps-master.zip",
+      "bytes": 6054285,
+      "entries": 113,
+      "files": 91,
+      "expanded_bytes": 6346078,
+      "sha256": "0c031e14fc5814aae08898a9da403750b4aa56b0c56c44bcc067f48bed690c5a",
+      "crc": "PASS",
+      "compressed_member_bytes": 6036333,
+      "assessment": "Neural Circuit Policies for PyTorch/TensorFlow; Apache-2.0; LTC/CfC structured wiring; includes legacy TF1 reproducibility code"
+    },
+    {
+      "batch": "007",
+      "name": "nvidia-gpu-setup-quickstart-examples-main.zip",
+      "bytes": 6071,
+      "entries": 10,
+      "files": 8,
+      "expanded_bytes": 8325,
+      "sha256": "f4acec3365bdd8f873220a5a9b57a6ee352f9d5ad99c06850a6ad917768a14d0",
+      "crc": "PASS",
+      "compressed_member_bytes": 3927,
+      "assessment": "MIT; GPU checks, PyTorch compute, vLLM inference and CUDA vector-add examples"
+    },
+    {
+      "batch": "007",
+      "name": "serverless-gaming-agent-main.zip",
+      "bytes": 54483,
+      "entries": 21,
+      "files": 15,
+      "expanded_bytes": 218370,
+      "sha256": "b5171653c45d7d0a54346edc89986953de38515b38b7b83ebd7c7d5ba3154953",
+      "crc": "PASS",
+      "compressed_member_bytes": 50619,
+      "assessment": "Spin/WASI HTTP gaming agent with Ollama-compatible LLM and dice/coin tools; ISC package manifest, no tests defined"
+    },
+    {
+      "batch": "007",
+      "name": "kuberay-gpu-llm-quickstart-main.zip",
+      "bytes": 78171253,
+      "entries": 22,
+      "files": 19,
+      "expanded_bytes": 82952474,
+      "sha256": "ffbc4b704fb391d98ee365024ddddea2c9858a425e8c1a7cded96b0b0b207346",
+      "crc": "PASS",
+      "compressed_member_bytes": 78166631,
+      "assessment": "KubeRay/Kubernetes deployment of Qwen3-Coder-30B-A3B on Akamai GPU nodes; license not confirmed in selected root files"
+    },
+    {
+      "batch": "007",
+      "name": "speculative-decoding-example-vllm-blackwell-main.zip",
+      "bytes": 27629,
+      "entries": 26,
+      "files": 21,
+      "expanded_bytes": 55992,
+      "sha256": "505b2bb158d83af18a5bb6352b58c341657ae493ffb72c09a867633b1cb9c883",
+      "crc": "PASS",
+      "compressed_member_bytes": 21681,
+      "assessment": "MIT; Terraform/cloud-init vLLM baseline vs speculative decoding demo with Prometheus/Grafana/Streamlit"
     }
   ],
   "totals": {
@@ -707,6 +827,27 @@
       "execution": "NONE",
       "extraction": "NONE",
       "review": "Selected README, license and package metadata inspected; all regular members fingerprinted. Fingerprints are not per-file review."
+    },
+    {
+      "batch": "007",
+      "unique_archives": 10,
+      "crc": "PASS",
+      "metadata_preflight": "PASS",
+      "entries": 2218,
+      "regular_files": 1851,
+      "archive_bytes": 132105606,
+      "compressed_member_bytes": 131683336,
+      "expanded_bytes": 147018487,
+      "symlinks": 0,
+      "traversal_paths": 0,
+      "absolute_paths": 0,
+      "encrypted_entries": 0,
+      "special_files": 0,
+      "nfc_casefold_collisions": 0,
+      "max_compression_ratio": 18.89,
+      "execution": "NONE",
+      "extraction": "NONE",
+      "review": "Selected README, LICENSE, NOTICE and package metadata inspected; all regular members fingerprinted. Fingerprints are not per-file review."
     }
   ]
 }
