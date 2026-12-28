@@ -43,3 +43,17 @@ Applied to a clean temporary extraction of the production package:
 ## Integration decision
 
 PAULA X remains an isolated optional subsystem. The Android app must call it only through explicit, authenticated domain ports. Do not execute arbitrary model-generated commands, scripts, shell tools, or external effects. Zenoh is not bundled by this patch.
+
+
+## Second review patch — authenticated expiry and dead-letter state
+
+`patches/v1.0.0/0002-authenticated-expired-envelope-deadletter.patch` follows patch 0001 and adds:
+- a recovery-only decoder that verifies canonical structure, tenant, payload and HMAC before identifying an expired envelope;
+- an immutable `expired` journal state with an HMAC audit event;
+- rejection of journal expiry when the message ID or exact wire digest does not match;
+- recovery behavior that never calls the handler for an expired envelope;
+- tests proving forged expired envelopes are not dead-lettered and expired records cannot be committed.
+
+Patch SHA-256: `fa5f378a5853f5be07f8e21e3ba3d23e253efd3c87804c9f7cefb4bacac24165`.
+
+Both patches applied in order to a clean extraction of the original production ZIP. Combined selected suites: 50/50 PASS; compileall PASS. This remains a patch against an isolated source package, not an Android runtime integration.
