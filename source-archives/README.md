@@ -53,3 +53,10 @@ Detailed assessment: `../docs/integrations/batch-005-ecosystem-assessment.md`. O
 Eight unique archives indexed: Universal Brain Model (Meta), a separate Aevov analysis repository, Atomic Chat, Episodic Memory, Heretic, Pentest Labs, PocketPentester and HTB CPTS study notes. CRC 8/8 PASS; 7,751 entries; 6,966 regular files; 330,820,630 expanded bytes. Metadata preflight found no traversal paths, absolute paths, symlinks, encrypted entries, special files or NFC/casefold collisions. No code was extracted or executed.
 
 See `../docs/integrations/batch-006-ecosystem-assessment.md`.
+
+
+## Batch 007 — chat UI, liquid neural networks, Blackwell and gaming
+
+Ten nowych archiwów: Senacula Shape Studio, Chat UI, Liquid AI docs, LNNrs, CfC, NCPS, NVIDIA GPU quickstart, serverless gaming agent, KubeRay GPU LLM quickstart i vLLM speculative decoding Blackwell. CRC 10/10 PASS; 2,218 wpisów; 1,851 plików regularnych; 147,018,487 B po rozpakowaniu. Preflight bez traversal, symlinków, szyfrowania, plików specjalnych i kolizji nazw. Kod nie był uruchamiany.
+
+Zob. `../docs/integrations/batch-007-ecosystem-assessment.md`.
