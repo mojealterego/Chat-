@@ -1,0 +1,328 @@
+--- a/paula_x/voice.py
++++ b/paula_x/voice.py
+@@ -8,7 +8,9 @@
+ from dataclasses import dataclass
+ import hashlib
+ import json
++import os
+ from pathlib import Path
++import stat
+ import subprocess
+ import shutil
+ import tempfile
+@@ -56,6 +58,58 @@
+         return path
+ 
+ 
++def _stage_wav_output(output: Path, *, protected_source: Path | None = None) -> tuple[Path, Path]:
++    """Reserve a private temporary WAV in the destination directory.
++
++    The final path is deliberately not created here: publication uses an
++    atomic no-overwrite hard link so an existing file or symlink is never
++    followed or replaced. The destination directory must be trusted.
++    """
++    requested = Path(output)
++    if requested.suffix.lower() != '.wav' or not requested.parent.is_dir():
++        raise ValueError('Output must be a WAV in an existing directory')
++    parent = requested.parent.resolve(strict=True)
++    destination = parent / requested.name
++    if not destination.name or destination.name in ('.', '..'):
++        raise ValueError('Invalid WAV destination')
++    if protected_source is not None:
++        source = Path(protected_source).resolve(strict=True)
++        if destination.resolve(strict=False) == source:
++            raise ValueError('Cannot overwrite the protected source audio')
++    if destination.is_symlink() or destination.exists():
++        raise FileExistsError('Refusing to overwrite an existing WAV or symlink')
++    fd, temporary_name = tempfile.mkstemp(prefix='.paula-voice-', suffix='.wav', dir=str(parent))
++    os.close(fd)
++    return destination, Path(temporary_name)
++
++
++def _publish_wav(staged: Path, destination: Path) -> Path:
++    """Validate staged RIFF/WAVE output and publish atomically without overwrite."""
++    try:
++        info = os.lstat(staged)
++    except FileNotFoundError as exc:
++        raise RuntimeError('Speech synthesis produced no WAV file') from exc
++    if not stat.S_ISREG(info.st_mode) or info.st_size < 44:
++        raise RuntimeError('Speech synthesis produced no valid regular WAV file')
++    with staged.open('rb') as audio:
++        header = audio.read(12)
++    if len(header) != 12 or header[:4] != b'RIFF' or header[8:12] != b'WAVE':
++        raise RuntimeError('Speech synthesis output is not a RIFF/WAVE file')
++    try:
++        os.link(staged, destination, follow_symlinks=False)
++    except FileExistsError as exc:
++        raise FileExistsError('Refusing to overwrite an existing WAV or symlink') from exc
++    staged.unlink()
++    return destination
++
++
++def _remove_staged_wav(staged: Path) -> None:
++    try:
++        staged.unlink(missing_ok=True)
++    except OSError:
++        pass
++
++
+ class VoiceBackend(Protocol):
+     def synthesize(self, *, text: str, reference: Path, output: Path) -> Path: ...
+ 
+@@ -88,19 +142,21 @@
+         # Using explicit local files avoids silent model download.
+         engine = TTS(model_path=str(self.model_path), config_path=str(self.config_path), gpu=False)
+         # Convert supplied MP3 to a standard WAV and pass a temporary reference.
+-        # The original recording remains unchanged and is never overwritten.
+-        with tempfile.TemporaryDirectory(prefix='paula_ref_') as temp:
+-            wav = Path(temp) / 'speaker.wav'
+-            if reference.suffix.lower() == '.wav':
+-                wav = reference
+-            else:
+-                subprocess.run(['ffmpeg','-v','error','-nostdin','-y', '-i',str(reference),
+-                                '-ac','1','-ar','24000',str(wav)],
+-                               check=True, timeout=120)
+-            engine.tts_to_file(text=text, speaker_wav=str(wav), language='pl', file_path=str(output))
+-        if not output.is_file() or output.stat().st_size < 44:
+-            raise RuntimeError('Speech synthesis produced no valid WAV')
+-        return output
++        # The original recording and any existing output are never overwritten.
++        destination, staged = _stage_wav_output(output, protected_source=reference)
++        try:
++            with tempfile.TemporaryDirectory(prefix='paula_ref_') as temp:
++                wav = Path(temp) / 'speaker.wav'
++                if reference.suffix.lower() == '.wav':
++                    wav = reference
++                else:
++                    subprocess.run(['ffmpeg','-v','error','-nostdin','-y', '-i',str(reference),
++                                    '-ac','1','-ar','24000',str(wav)],
++                                   check=True, timeout=120)
++                engine.tts_to_file(text=text, speaker_wav=str(wav), language='pl', file_path=str(staged))
++            return _publish_wav(staged, destination)
++        finally:
++            _remove_staged_wav(staged)
+ 
+ 
+ class PaulaVoice:
+@@ -117,22 +173,28 @@
+             raise ValueError('Invalid spoken text')
+         if self.backend is None:
+             raise RuntimeError('No explicitly configured offline voice synthesizer')
+-        destination = Path(output)
+-        if destination.suffix.lower() != '.wav' or not destination.parent.is_dir():
+-            raise ValueError('Output must be a WAV in an existing directory')
+-        return self.backend.synthesize(text=text, reference=self.reference.conditioning_reference(), output=destination)
++        reference = self.reference.conditioning_reference()
++        destination, staged = _stage_wav_output(output, protected_source=self.reference.audio_path)
++        try:
++            rendered = self.backend.synthesize(text=text, reference=reference, output=staged)
++            if Path(rendered) != staged:
++                raise RuntimeError('Voice backend returned a different output path')
++            return _publish_wav(staged, destination)
++        finally:
++            _remove_staged_wav(staged)
+ 
+     def convert_reference_to_wav(self, output: Path, *, consent: bool) -> Path:
+         if not consent:
+             raise PermissionError('Explicit voice preprocessing permission required')
+         if not self.reference.validate_sha256():
+             raise ValueError('Reference audio hash mismatch')
+-        destination = Path(output)
+-        if destination.suffix.lower() != '.wav' or not destination.parent.is_dir():
+-            raise ValueError('Output must be WAV in an existing directory')
+-        subprocess.run(['ffmpeg','-v','error','-nostdin','-y', '-i',str(self.reference.audio_path),
+-                        '-ac','1','-ar','24000',str(destination)],check=True,timeout=120)
+-        return destination
++        destination, staged = _stage_wav_output(output, protected_source=self.reference.audio_path)
++        try:
++            subprocess.run(['ffmpeg','-v','error','-nostdin','-y', '-i',str(self.reference.audio_path),
++                            '-ac','1','-ar','24000',str(staged)],check=True,timeout=120)
++            return _publish_wav(staged, destination)
++        finally:
++            _remove_staged_wav(staged)
+ 
+ 
+ class VoicePreprocessor:
+@@ -151,11 +213,7 @@
+             raise ValueError('Reference segment must be 5-20 seconds')
+         if not self.reference.validate_sha256():
+             raise ValueError('Reference audio integrity mismatch')
+-        destination=Path(output)
+-        if destination.suffix.lower()!='.wav' or not destination.parent.is_dir():
+-            raise ValueError('Output must be an existing-directory WAV path')
+-        if destination.resolve()==self.reference.audio_path.resolve():
+-            raise ValueError('Cannot overwrite original reference')
+         import numpy as np
+         import wave
+         if shutil.which('ffmpeg') is None:
+@@ -180,11 +238,14 @@
+         clipping=np.convolve(clip_fraction,np.ones(window,dtype=float)/window,mode='valid')
+         scores=scores-10*clipping
+         start=int(np.argmax(scores))*.5
++        destination, staged = _stage_wav_output(output, protected_source=self.reference.audio_path)
+         try:
+-            subprocess.run(['ffmpeg','-v','error','-nostdin','-y','-ss',str(start),
+-                            '-i',str(self.reference.audio_path),'-t',str(seconds),
+-                            '-ac','1','-ar','24000','-c:a','pcm_s16le',str(destination)],
++            subprocess.run(['ffmpeg','-v','error','-nostdin','-y','-ss',str(start),
++                            '-i',str(self.reference.audio_path),'-t',str(seconds),
++                            '-ac','1','-ar','24000','-c:a','pcm_s16le',str(staged)],
+                            capture_output=True,timeout=120,check=True)
+-            with wave.open(str(destination),'rb') as wav:
++            with wave.open(str(staged),'rb') as wav:
+                 if wav.getnchannels()!=1 or wav.getframerate()!=24000 or wav.getnframes()<24000*seconds*.9:
+                     raise RuntimeError('Prepared reference WAV failed validation')
+-            return destination
++            return _publish_wav(staged, destination)
++        finally:
++            _remove_staged_wav(staged)
+--- a/tests/test_paula_integration.py
++++ b/tests/test_paula_integration.py
+@@ -112,12 +112,22 @@
+         ref = VoiceReference.from_package(ROOT)
+         with tempfile.TemporaryDirectory() as temp:
+             backend = Mock(spec=VoiceBackend)
+-            backend.synthesize.return_value = Path(temp) / 'speech.wav'
++            def synthesize(*, text, reference, output):
++                import wave
++                with wave.open(str(output), 'wb') as wav:
++                    wav.setnchannels(1)
++                    wav.setsampwidth(2)
++                    wav.setframerate(24000)
++                    wav.writeframes(b'\x00\x00' * 240)
++                return Path(output)
++            backend.synthesize.side_effect = synthesize
+             voice = PaulaVoice(ref, backend=backend)
+             with self.assertRaises(PermissionError):
+                 voice.speak('Witaj', Path(temp) / 'speech.wav', consent=False)
+             backend.synthesize.assert_not_called()
+-            voice.speak('Witaj', Path(temp) / 'speech.wav', consent=True)
++            result = voice.speak('Witaj', Path(temp) / 'speech.wav', consent=True)
++            self.assertTrue(result.is_file())
++            self.assertEqual(result.read_bytes()[:4], b'RIFF')
+             backend.synthesize.assert_called_once()
+ 
+ 
+--- /dev/null
++++ b/tests/test_paula_voice_output_safety_v1.py
+@@ -0,0 +1,120 @@
++import os
++import stat
++import tempfile
++import unittest
++import wave
++from pathlib import Path
++from unittest.mock import Mock, patch
++
++from paula_x.voice import (
++    PaulaVoice,
++    VoiceBackend,
++    VoiceReference,
++    _publish_wav,
++    _remove_staged_wav,
++    _stage_wav_output,
++)
++
++
++def write_wav(path: Path) -> None:
++    with wave.open(str(path), 'wb') as wav:
++        wav.setnchannels(1)
++        wav.setsampwidth(2)
++        wav.setframerate(24000)
++        wav.writeframes(b'\x00\x00' * 240)
++
++
++class VoiceOutputSafetyTests(unittest.TestCase):
++    def test_existing_destination_is_never_overwritten(self):
++        with tempfile.TemporaryDirectory() as td:
++            destination = Path(td) / 'speech.wav'
++            destination.write_bytes(b'keep-existing-content')
++            with self.assertRaises(FileExistsError):
++                _stage_wav_output(destination)
++            self.assertEqual(destination.read_bytes(), b'keep-existing-content')
++
++    def test_symlink_destination_is_rejected_without_touching_target(self):
++        if not hasattr(os, 'symlink'):
++            self.skipTest('symlinks are unavailable')
++        with tempfile.TemporaryDirectory() as td:
++            root = Path(td)
++            target = root / 'target.bin'
++            target.write_bytes(b'protected')
++            destination = root / 'voice.wav'
++            try:
++                destination.symlink_to(target)
++            except OSError as exc:
++                self.skipTest(f'symlink creation unavailable: {exc}')
++            with self.assertRaises(FileExistsError):
++                _stage_wav_output(destination)
++            self.assertEqual(target.read_bytes(), b'protected')
++            self.assertTrue(destination.is_symlink())
++
++    def test_protected_source_alias_is_rejected(self):
++        with tempfile.TemporaryDirectory() as td:
++            source = Path(td) / 'source.wav'
++            write_wav(source)
++            alias = Path(td) / '.' / 'source.wav'
++            with self.assertRaises(ValueError):
++                _stage_wav_output(alias, protected_source=source)
++
++    def test_publish_is_atomic_owner_only_and_no_overwrite(self):
++        with tempfile.TemporaryDirectory() as td:
++            destination, staged = _stage_wav_output(Path(td) / 'speech.wav')
++            try:
++                write_wav(staged)
++                published = _publish_wav(staged, destination)
++                self.assertEqual(published, destination)
++                self.assertTrue(destination.is_file())
++                self.assertEqual(destination.read_bytes()[:4], b'RIFF')
++                if os.name == 'posix':
++                    self.assertEqual(stat.S_IMODE(destination.stat().st_mode), 0o600)
++                replacement, replacement_stage = _stage_wav_output(Path(td) / 'other.wav')
++                write_wav(replacement_stage)
++                try:
++                    with self.assertRaises(FileExistsError):
++                        _publish_wav(replacement_stage, destination)
++                    self.assertEqual(destination.read_bytes()[:4], b'RIFF')
++                finally:
++                    _remove_staged_wav(replacement_stage)
++            finally:
++                _remove_staged_wav(staged)
++
++    def test_publish_rejects_non_wav_or_symlink_staging(self):
++        with tempfile.TemporaryDirectory() as td:
++            destination, staged = _stage_wav_output(Path(td) / 'speech.wav')
++            try:
++                staged.write_bytes(b'not a wav file with enough bytes to pass size check')
++                with self.assertRaises(RuntimeError):
++                    _publish_wav(staged, destination)
++                self.assertFalse(destination.exists())
++            finally:
++                _remove_staged_wav(staged)
++
++    def test_voice_backend_only_receives_staging_path_and_no_consent_is_denied(self):
++        with tempfile.TemporaryDirectory() as td:
++            source = Path(td) / 'reference.mp3'
++            source.write_bytes(b'voice-reference-fixture')
++            import hashlib
++            reference = VoiceReference(source, {'voice_name': 'Test'}, hashlib.sha256(source.read_bytes()).hexdigest())
++            backend = Mock(spec=VoiceBackend)
++            def render(*, text, reference, output):
++                write_wav(Path(output))
++                return Path(output)
++            backend.synthesize.side_effect = render
++            voice = PaulaVoice(reference, backend)
++            destination = Path(td) / 'speech.wav'
++            with self.assertRaises(PermissionError):
++                voice.speak('hello', destination, consent=False)
++            backend.synthesize.assert_not_called()
++            with patch.object(VoiceReference, 'conditioning_reference', return_value=source):
++                result = voice.speak('hello', destination, consent=True)
++            self.assertEqual(result, destination)
++            self.assertTrue(destination.is_file())
++            self.assertEqual(destination.read_bytes()[:4], b'RIFF')
++            self.assertEqual(source.read_bytes(), b'voice-reference-fixture')
++            self.assertNotEqual(backend.synthesize.call_args.kwargs['output'], destination)
++
++
++if __name__ == '__main__':
++    unittest.main()
