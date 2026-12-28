@@ -72,3 +72,15 @@ The APKM folder audit is complete for the files received. The package installati
 All eight source archives passed ZIP CRC validation. No supplied executable, APK, native library, exploit PoC or installer was executed. High-risk and license-restricted projects are kept out of the Android app until a separate integration and licensing review is complete.
 
 - [OpenHack findings import boundary](tools/security/finding_import.py)
+
+
+## Batch 008 technical implementation review
+
+- [Batch 008 assessment](docs/integrations/batch-008-ecosystem-assessment.md)
+- [Batch 008 technical review and hardening results](docs/integrations/batch-008-technical-review.md)
+- [PAULA X isolated integration boundary](integrations/paula-x/README.md)
+- [Zenoh integration assessment](integrations/zenoh/README.md)
+- [Transport-neutral Kotlin domain port](android/app/src/main/java/io/github/mojealterego/chatplus/domain/transport/TransportContract.kt)
+- [Transport contract tests](android/app/src/test/java/io/github/mojealterego/chatplus/domain/transport/TransportContractTest.kt)
+
+PAULA hardening is supplied as a patch against the isolated source package; it is not merged into the Android runtime. Zenoh remains an optional future adapter because the published Kotlin binding's Android minSdk and session-close lifecycle must pass compatibility and device gates first.
