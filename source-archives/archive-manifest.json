@@ -973,9 +973,20 @@
           "path": "integrations/paula-x/patches/v1.0.0/0001-assurance-sqlite-hardening.patch",
           "sha256": "806f188da67c87c979333bbcda308976638e02e10b5f6f9fa73b4f3665fcf2a5",
           "validation": "APPLIED_TO_TEMPORARY_EXTRACTION_ONLY",
-          "selected_tests": "46/46 PASS",
+          "selected_tests": "50/50 PASS (combined patches 0001+0002)",
           "compileall": "PASS",
-          "full_suite": "TIMEOUT_IN_test_java_swift_v45.TestNewBackends.test_java_compilation_and_semantic_parity"
+          "full_suite": "TIMEOUT_IN_test_java_swift_v45.TestNewBackends.test_java_compilation_and_semantic_parity",
+          "expiry_deadletter_patch": {
+            "path": "integrations/paula-x/patches/v1.0.0/0002-authenticated-expired-envelope-deadletter.patch",
+            "sha256": "fa5f378a5853f5be07f8e21e3ba3d23e253efd3c87804c9f7cefb4bacac24165",
+            "combined_selected_tests": "50/50 PASS",
+            "compileall": "PASS",
+            "applied_order": [
+              "0001-assurance-sqlite-hardening.patch",
+              "0002-authenticated-expired-envelope-deadletter.patch"
+            ],
+            "behavior": "Authenticated expired envelopes move to audited expired state and are never sent to handler; invalid HMAC remains pending and raises ProtocolError."
+          }
         },
         "transport_contract": {
           "source": "android/app/src/main/java/io/github/mojealterego/chatplus/domain/transport/TransportContract.kt",
