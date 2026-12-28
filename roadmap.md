@@ -208,6 +208,28 @@ Chat+ może zostać uznany za gotowy dopiero, gdy:
 - OpenHack nie wykonuje testów poza zakresem pisemnej autoryzacji i odizolowanym runnerem.
 - Cały per-file review i testy muszą zostać ukończone przed zmianą statusu PENDING na PASS.
 
+## 13. Batch 005 — DGX/OMEGA-X, game-development systems, MCP and security research
+
+- [x] 13.1 Zindeksować 10 ZIP; CRC 10/10 PASS, 65 492 wpisy, 55 709 plików regularnych, 956 182 605 bajtów po rozpakowaniu.
+- [x] 13.2 Wygenerować SHA-256 dla każdego z 55 709 plików; fingerprint nie zastępuje przeglądu źródła.
+- [x] 13.3 Wykonać preflight: brak traversal/ścieżek bezwzględnych, encrypted/special entries, kolizji NFC/casefold i ratio >500:1; wykryć 11 symlinków.
+- [x] 13.4 Odczytać selektywnie README, licencje, roadmapy i granice bezpieczeństwa; zaklasyfikować archiwa.
+- [ ] 13.5 Dokończyć przegląd per-file dla 55 709 plików, zależności, assetów, skryptów, prompt injection, sekretów i licencji.
+- [ ] 13.6 Rozstrzygnąć symlinki Walker (1) i WASD-Engine (10) przed bezpieczną inspekcją; bez generic extraction.
+- [ ] 13.7 Zmapować 15 tomów DGX/OMEGA-X na istniejące repozytoria, dokładne piny, implementacje, testy i dowody; oddzielić SIMULATED od HARDWARE_VERIFIED.
+- [ ] 13.8 Porównać GameFactory-3A, OpenGame, Walker, Everything Game Dev Code, Awesome GameDev Skills i poprzednie pakiety; wybrać kontrakty i unikać dublowania runtime.
+- [ ] 13.9 Potwierdzić prawa do AETHER-FORGE (proprietary/all rights reserved) przed kopiowaniem lub redystrybucją.
+- [ ] 13.10 Zachować CVE-2022-27255 i StrykerOSS jako materiały defensywne; bez wykonywania exploitów, aktywnych skanów i włączania ofensywnych narzędzi do agenta.
+- [ ] 13.11 Opracować wspólną mapę modułów i granic zaufania po zakończeniu intake wszystkich partii.
+
+### Kryteria akceptacji Batch 005
+
+- Wszystkie 55 709 plików ma stabilny SHA-256 i ścieżkę źródłową.
+- Symlinki są rozwiązywane bez podążania poza korzeń archiwum.
+- Licencje copyleft/proprietary i third-party assets mają oddzielne decyzje prawne.
+- Żaden exploit, root installer ani model-generated command runner nie trafia do Chat+ bez osobnego sandboxa i jawnej autoryzacji.
+- DGX B200 i OMEGA-X nie są oznaczane jako wdrożone bez dowodów z fizycznego sprzętu i dokładnych checkpoint digests.
+
 ## Załączniki i rejestry
 
 - [Audyt integracji batch 002](docs/integrations/batch-002-architecture-assessment.md)
