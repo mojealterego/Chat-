@@ -27,7 +27,7 @@ See:
 
 The canonical `source-archives/` folder contains manifests and documentation, not the original ZIP payloads. The available GitHub connector can write text files but does not expose a binary Git/LFS upload or release-asset upload operation, and this runtime has no `git-lfs` executable or authenticated local Git push configuration. Therefore the exact ZIPs are still **not stored** in GitHub. Do not treat manifest entries as uploaded files. Required path: upload originals to Git LFS or an external private/object store after credential review, then verify every SHA-256.
 
-All 29 unique indexed archives (31 upload submissions; 2 exact duplicates) passed ZIP CRC validation. None of their contents were executed during intake.
+All 39 unique indexed archives (41 upload submissions; 2 exact duplicates) passed ZIP CRC validation. None of their contents were executed during intake.
 
 
 ## Batch 004 — mobile agents, game-dev, private network and security tooling
@@ -37,3 +37,12 @@ Dziesięć kolejnych unikalnych ZIP-ów zostało sprawdzonych pod kątem CRC i b
 Najważniejsze decyzje: Mobile MCP pozostaje kandydatem na kontrolowany adapter urządzeń; MINI-MOBILE-7 jest osobnym laboratorium LTE/5G; GameDev Agent 1.1.0 jest główną wersją referencyjną; OpenHack wymaga osobnego odizolowanego i autoryzowanego runnera. TermuxToNethunter, rs-module i SearchSploit installer pozostają w kwarantannie.
 
 W tej partii nie uruchomiono żadnego kodu i nie rozpakowano payloadów. 1 221 plików nadal wymaga indywidualnego przeglądu. ZIP-y nie są fizycznie przechowywane jako Git blobs; manifest nie oznacza uploadu binariów.
+
+
+## Batch 005 — DGX/OMEGA-X, game development, MCP and security research
+
+10 new ZIPs; CRC 10/10 PASS. 65,492 entries, 55,709 regular files, 956,182,605 expanded bytes. SHA-256 was generated for every regular member and is attached to the session as `batch-005-file-inventory.json` (not yet a repository file).
+
+11 symlinks were found: one in Walker and ten in WASD-Engine. Both archives are quarantined from generic extraction. CVE-2022-27255 research and StrykerOSS remain defensive references only; no exploit or pentest execution. WASD is GPL-3.0-only developer preview with broad execution capabilities. AETHER-FORGE declares proprietary/all rights reserved and needs rights confirmation. DGX/OMEGA-X V2 is engineering documentation, not proof of physical DGX deployment or verified weights.
+
+Detailed assessment: `../docs/integrations/batch-005-ecosystem-assessment.md`. Original ZIP binaries are not stored in Git by this index.
