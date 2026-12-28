@@ -418,3 +418,13 @@ Batch 004 jest wstępnie skatalogowany, ale **nie jest ukończony per-file**. 1 
 ### Status
 
 Wygenerowano hash każdego pliku, ale nie ukończono pełnego source review. Nie zainstalowano ani nie scalono żadnego pakietu z Chat+; nie wykonano exploitów ani testów na DGX B200.
+
+
+## Batch 006 — osiem nowych archiwów
+
+- 8 ZIP, 8/8 CRC PASS; 7 751 wpisów; 6 966 plików regularnych.
+- Wszystkie pliki regularne otrzymały fingerprint SHA-256; nie oznacza to ręcznego review każdego pliku.
+- Wybrane README, LICENSE i manifesty pakietów odczytano selektywnie.
+- 0 traversal, 0 ścieżek absolutnych, 0 symlinków, 0 wpisów szyfrowanych, 0 plików specjalnych, 0 kolizji NFC/casefold.
+- Nie rozpakowano i nie uruchomiono kodu. Pełny review per-file: PENDING.
+- Kandydaci: Atomic Chat (lokalna inferencja), Episodic Memory (pamięć/MCP), Pentest Labs (sandbox edukacyjny). PocketPentester: kwarantanna ofensywnego runtime.
