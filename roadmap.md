@@ -295,3 +295,26 @@ Raport: `docs/integrations/batch-007-ecosystem-assessment.md`.
 - [ ] 16.11 Integracja dopiero po sygnale „to już wszystko”.
 
 Raport: docs/integrations/batch-008-ecosystem-assessment.md.
+
+
+## 17. Batch 008 — PAULA X and transport hardening
+
+- [x] 17.1 PAULA source subtree and production package compared: 387 common paths, 381 byte-identical, six changed, one source-only, 101 production-only.
+- [x] 17.2 Production package SHA manifest verified: 487/487 payload files match.
+- [x] 17.3 Identified archive-provenance mismatch between source_provenance.json and the supplied PAULA.zip SHA-256.
+- [x] 17.4 Reproduced and patched SQLite constructor cleanup failure masking.
+- [x] 17.5 Reproduced and patched overly broad SQLite WAL/SHM permissions; require owner-only 0600 on POSIX.
+- [x] 17.6 Aligned exported PAULA version with pyproject metadata (4.9.0a1).
+- [x] 17.7 Selected PAULA tests and release checks: 46/46 PASS on patched temporary extraction; compileall PASS.
+- [ ] 17.8 Full PAULA test suite; previous full discovery exceeded execution window in Java/Swift backend compilation.
+- [ ] 17.9 Add authenticated Expired/DeadLetter state and audited reconciliation; never execute expired envelopes.
+- [ ] 17.10 Resolve PAULA archive provenance mismatch and separate audio/voice/model asset rights.
+- [x] 17.11 Added transport-neutral Kotlin domain port: bounded payload, tenant and topic validation, TTL, retry class, delivery receipts and close result.
+- [x] 17.12 Added deterministic fake transport tests: 8/8 pass under kotlinc 1.9.0/JDK 21 using local JUnit API shim.
+- [x] 17.13 Reviewed Zenoh minSdk and upstream close lifecycle issue; documented release and configuration gates.
+- [ ] 17.14 Add actual Zenoh adapter only after a release including the close fix and an explicit minSdk 26/30 strategy.
+- [ ] 17.15 Android Gradle/JUnit and instrumentation tests on real devices, including Wi-Fi/hotspot transitions and native close timeout.
+- [ ] 17.16 Full review per-file across all 1,688 new unique source files.
+- [ ] 17.17 Product integration after all user source batches are supplied.
+
+Report: `docs/integrations/batch-008-technical-review.md`.
