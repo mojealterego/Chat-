@@ -971,7 +971,7 @@
         },
         "paula_patch": {
           "path": "integrations/paula-x/patches/v1.0.0/0001-assurance-sqlite-hardening.patch",
-          "sha256": "806f188da67c87c979333bbcda308976638e02e10b5f6f9fa73b4f3665fcf2a5",
+          "sha256": "a76352536dd8f73aa6d4b1f2f3b1fd8266113b602a4d3babf8039d4ebaf1c95a",
           "validation": "APPLIED_TO_TEMPORARY_EXTRACTION_ONLY",
           "selected_tests": "50/50 PASS (combined patches 0001+0002)",
           "compileall": "PASS",
