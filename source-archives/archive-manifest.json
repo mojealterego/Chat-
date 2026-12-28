@@ -369,17 +369,147 @@
       "review": "QUARANTINED",
       "license": "No license file found",
       "reason": "Tiny installer clones ExploitDB without a pinned revision; delete script removes system git and unconditionally deletes /exploitdb. No install or exploit execution; only a future read-only, pinned vulnerability-reference adapter may be considered."
+    },
+    {
+      "batch": "005",
+      "name": "cve-2022-27255-stryker-main.zip",
+      "bytes": 29694940,
+      "entries": 27,
+      "files": 21,
+      "expanded_bytes": 30987924,
+      "compressed_member_bytes": 29689044,
+      "sha256": "94f600f9ab6f29f25975baa2a9010e12278675304da227c5a2c2c22aa547ea74",
+      "crc": "PASS",
+      "review": "QUARANTINED",
+      "reason": "Contains CVE-2022-27255 firmware analysis, PoC and device-specific exploit code. Keep as a defensive research reference only; do not run PoCs or integrate exploit execution."
+    },
+    {
+      "batch": "005",
+      "name": "strykerapp-main.zip",
+      "bytes": 31211780,
+      "entries": 1568,
+      "files": 1296,
+      "expanded_bytes": 100752719,
+      "compressed_member_bytes": 30857678,
+      "sha256": "4d0506c77a4fcc8cae66b7123eb0e451c60609233eed2dc38d4692b0057649ea",
+      "crc": "PASS",
+      "review": "QUARANTINED",
+      "reason": "Android rooted pentest suite GPL-3.0 with active wireless, HID, exploit and credential-testing capabilities; no production Chat+ integration. Defensive inventory only, full source review pending."
+    },
+    {
+      "batch": "005",
+      "name": "DGX_B200_OMEGAX_PAKIET_WIELOTOMOWY_V2.zip",
+      "bytes": 1418406,
+      "entries": 67,
+      "files": 67,
+      "expanded_bytes": 2019916,
+      "compressed_member_bytes": 1404006,
+      "sha256": "a54bf8a38751adf0b611e35040a88b11ebba54ec16f8e7d063b4395d6560d41f",
+      "crc": "PASS",
+      "review": "PENDING",
+      "reason": "15-volume engineering documentation, 15 execution annexes, V1 reference and code archive. Documentation explicitly distinguishes proposals/simulation from deployed and hardware-verified facts; physical DGX and checkpoint not verified."
+    },
+    {
+      "batch": "005",
+      "name": "walker-main.zip",
+      "bytes": 236224,
+      "entries": 118,
+      "files": 100,
+      "expanded_bytes": 428497,
+      "compressed_member_bytes": 217386,
+      "sha256": "e4c0a3185319232943ecf13ad7535d89b1e9b8449976b6183f78f9beea40b2ea",
+      "crc": "PASS",
+      "review": "QUARANTINED",
+      "reason": "Contains symlink CLAUDE.md; do not extract with generic tooling. Framework publishes instructions to separate game directories and supports Godot C#, Bevy Rust and Babylon.js; selective README reviewed."
+    },
+    {
+      "batch": "005",
+      "name": "everything-game-dev-code-main.zip",
+      "bytes": 103059751,
+      "entries": 1665,
+      "files": 1358,
+      "expanded_bytes": 148698792,
+      "compressed_member_bytes": 102682361,
+      "sha256": "e5636554d61fa8c94ef0ef347734c9a938f6152d4ce27ba715df372563fe9814",
+      "crc": "PASS",
+      "review": "PENDING",
+      "reason": "Large agent/game-development instruction and skill collection with multiple agent-specific directories. Requires full provenance, license, prompt-injection, scripts and overlap review before reuse."
+    },
+    {
+      "batch": "005",
+      "name": "awesome-gamedev-agent-skills-main.zip",
+      "bytes": 6315097,
+      "entries": 584,
+      "files": 355,
+      "expanded_bytes": 8169465,
+      "compressed_member_bytes": 6171025,
+      "sha256": "95d4f43b7ea6c08a63bfb1bfd1efe34c1396d37584ab6f0d2996c161e8668496",
+      "crc": "PASS",
+      "review": "PENDING",
+      "reason": "README describes 82 skills across 12 engines and a router/Game Loop. LICENSE and NOTICE included; assess duplication against existing GameDev Agent 1.1.0 and previous skill packs before selecting."
+    },
+    {
+      "batch": "005",
+      "name": "GameFactory-3A-main.zip",
+      "bytes": 3361754,
+      "entries": 1723,
+      "files": 1274,
+      "expanded_bytes": 9705354,
+      "compressed_member_bytes": 2940776,
+      "sha256": "8e8f1266567270b8264c27a1ecd13960b6f5d3e842714180fa55577cdd4be7c2",
+      "crc": "PASS",
+      "review": "PENDING",
+      "reason": "Apache-2.0 framework for agentic game asset/code production across UE5, Blender, Unity, Godot and three.js. Asset generation, QA, harness and adapters are relevant; full dependency/provider and per-file review pending."
+    },
+    {
+      "batch": "005",
+      "name": "opengame-main.zip",
+      "bytes": 218899989,
+      "entries": 27907,
+      "files": 23447,
+      "expanded_bytes": 404803784,
+      "compressed_member_bytes": 212273753,
+      "sha256": "55db54afda07150d589c683da21a415e415bb978de2d2045b0b625b2b3836940",
+      "crc": "PASS",
+      "review": "PENDING",
+      "reason": "Large Apache-2.0 OpenGame/OpenMotion agentic game and video studio. README advertises hosted services, 25 game templates, 22 agents and multi-platform publishing; verify local/cloud boundary, bundled assets, provider dependencies and third-party licenses."
+    },
+    {
+      "batch": "005",
+      "name": "WASD-Engine-main.zip",
+      "bytes": 112511897,
+      "entries": 31814,
+      "files": 27778,
+      "expanded_bytes": 250522314,
+      "compressed_member_bytes": 104894671,
+      "sha256": "c0d02424f307e7e7a10496df45d521dcc3a0a7593017a544f1ddb47270c5b856",
+      "crc": "PASS",
+      "review": "QUARANTINED",
+      "reason": "Contains 10 symlinks; do not generic-extract. README identifies DeepSeek Harness developer preview; GPL-3.0-only fork plus retained upstream MIT notices. SAFETY.md warns code execution, plugins, network, processes and credentials can affect host; isolated review only."
+    },
+    {
+      "batch": "005",
+      "name": "AETHER-FORGE-MCP-Core-v0.1.0.zip",
+      "bytes": 40127,
+      "entries": 19,
+      "files": 13,
+      "expanded_bytes": 93840,
+      "compressed_member_bytes": 35973,
+      "sha256": "56245157437646e4ba661421c8a36462f5645bb85a2118372bfe06e92596f5fc",
+      "crc": "PASS",
+      "review": "PENDING",
+      "reason": "Small Python 3.11 stdlib MCP/JSON-RPC core with tool allowlist and deterministic domain validators. pyproject declares proprietary/all-rights-reserved; no redistribution or source merge until rights are confirmed. AEF-001 marked complete by package, not independently verified here."
     }
   ],
   "totals": {
-    "archives": 29,
-    "submitted_archives": 31,
+    "archives": 39,
+    "submitted_archives": 41,
     "duplicate_submissions": 2,
-    "entries": 27979,
-    "regular_files": 24879,
-    "archive_bytes": 466719210,
-    "compressed_member_bytes": 459861066,
-    "expanded_bytes": 866704377
+    "entries": 93471,
+    "regular_files": 80588,
+    "archive_bytes": 973469175,
+    "compressed_member_bytes": 951027739,
+    "expanded_bytes": 1822886982
   },
   "duplicate_submissions": [
     {
@@ -436,6 +566,30 @@
       "quarantined": 10,
       "pending": 1221,
       "note": "Full per-member SHA-256 inventory generated as batch-004-file-inventory.json session artifact; full file-by-file source review remains open."
+    },
+    {
+      "batch": "005",
+      "submitted_archives": 10,
+      "unique_archives": 10,
+      "exact_duplicate_submissions": 0,
+      "zip_crc": "PASS",
+      "path_metadata_preflight": "PARTIAL_PASS",
+      "path_traversal_or_absolute_paths": 0,
+      "symlinks": 11,
+      "encrypted_entries": 0,
+      "special_files": 0,
+      "nfc_casefold_collisions": 0,
+      "compression_ratio_over_500_to_1": 0,
+      "code_executed": false,
+      "artifacts_extracted": false,
+      "regular_files": 55709,
+      "symlink_archives": [
+        "walker-main.zip",
+        "WASD-Engine-main.zip"
+      ],
+      "quarantined_archives": 4,
+      "pending_archives": 6,
+      "note": "11 symlink entries found (1 in Walker, 10 in WASD-Engine). ZIP members were streamed for SHA-256 inventory without filesystem extraction or code execution. Symlink-bearing archives quarantined from generic extraction."
     }
   ]
 }
