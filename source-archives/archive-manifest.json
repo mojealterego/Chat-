@@ -499,6 +499,102 @@
       "crc": "PASS",
       "review": "PENDING",
       "reason": "Small Python 3.11 stdlib MCP/JSON-RPC core with tool allowlist and deterministic domain validators. pyproject declares proprietary/all-rights-reserved; no redistribution or source merge until rights are confirmed. AEF-001 marked complete by package, not independently verified here."
+    },
+    {
+      "batch": "006",
+      "name": "universal-brain-main.zip",
+      "bytes": 7423126,
+      "entries": 51,
+      "files": 42,
+      "expanded_bytes": 7951102,
+      "sha256": "63c5a7bd96549ae72c3e07f8a57849d3eb501e0c5322fc43587211f9eb04e6bd",
+      "crc": "PASS",
+      "compressed_member_bytes": null,
+      "assessment": "MIT code; weights CC BY-NC 4.0; neuroscience foundation model"
+    },
+    {
+      "batch": "006",
+      "name": "universal-brain-model-main.zip",
+      "bytes": 1247110,
+      "entries": 12,
+      "files": 9,
+      "expanded_bytes": 1362139,
+      "sha256": "acddc61478153336f08be4e2b44b0ac6b9bc4c57a4b3db1f61a3ef8fef87e1be",
+      "crc": "PASS",
+      "compressed_member_bytes": null,
+      "assessment": "Aevov analysis/documentation; separate document/code license; not Meta implementation"
+    },
+    {
+      "batch": "006",
+      "name": "Atomic-Chat-main.zip",
+      "bytes": 244997244,
+      "entries": 6730,
+      "files": 6150,
+      "expanded_bytes": 297857144,
+      "sha256": "e23a3292e3fbad8d8a9857d01d636878a64300da0f330c7e10039507977f036a",
+      "crc": "PASS",
+      "compressed_member_bytes": null,
+      "assessment": "Apache-2.0; local AI Tauri app; multiple inference/RAG extensions"
+    },
+    {
+      "batch": "006",
+      "name": "episodic-memory-main.zip",
+      "bytes": 1234648,
+      "entries": 185,
+      "files": 166,
+      "expanded_bytes": 4702348,
+      "sha256": "07105de65d37fe5363a7d11fa3be83668fcba9d095b1e642501517db0e8f17c0",
+      "crc": "PASS",
+      "compressed_member_bytes": null,
+      "assessment": "MIT; Claude Code/Codex episodic memory, semantic search, SQLite, MCP"
+    },
+    {
+      "batch": "006",
+      "name": "heretic-master.zip",
+      "bytes": 426220,
+      "entries": 124,
+      "files": 105,
+      "expanded_bytes": 1310883,
+      "sha256": "f58532af9dcaf9076f46479533348e47ad2a14cc1575c0748ceb72df86b4f040",
+      "crc": "PASS",
+      "compressed_member_bytes": null,
+      "assessment": "AGPL-3.0-or-later; training-free model modification; separate safety/license review"
+    },
+    {
+      "batch": "006",
+      "name": "pentest-labs-master.zip",
+      "bytes": 255251,
+      "entries": 226,
+      "files": 147,
+      "expanded_bytes": 785348,
+      "sha256": "52aac4bc97c5662c49bfff29be1f6de5eaa56d08362ccaef2550aa7a7cde2f64",
+      "crc": "PASS",
+      "compressed_member_bytes": null,
+      "assessment": "MIT; isolated Docker/Kubernetes training labs; AI coach and terminal"
+    },
+    {
+      "batch": "006",
+      "name": "PocketPentester-main.zip",
+      "bytes": 12273734,
+      "entries": 278,
+      "files": 218,
+      "expanded_bytes": 13856578,
+      "sha256": "fd94c42678b77a67749505e929024b61ac47c96bc9a4e53ac5777a9732892fdd",
+      "crc": "PASS",
+      "compressed_member_bytes": null,
+      "assessment": "No root Android offensive toolkit; README lists exploit/brute-force/auto-pwn modules; license file not present in inspected root"
+    },
+    {
+      "batch": "006",
+      "name": "HTB-Certified-Penetration-Testing-Specialist-main.zip",
+      "bytes": 1171062,
+      "entries": 145,
+      "files": 129,
+      "expanded_bytes": 2995088,
+      "sha256": "0f2b45fbe9eb35274a7943efade675d82cfc398e54bbb7b3a45f2186a280a10",
+      "crc": "PASS",
+      "compressed_member_bytes": null,
+      "assessment": "Study notes/cheatsheets; no root license found; preserve attribution and verify content rights"
     }
   ],
   "totals": {
@@ -590,6 +686,27 @@
       "quarantined_archives": 4,
       "pending_archives": 6,
       "note": "11 symlink entries found (1 in Walker, 10 in WASD-Engine). ZIP members were streamed for SHA-256 inventory without filesystem extraction or code execution. Symlink-bearing archives quarantined from generic extraction."
+    },
+    {
+      "batch": "006",
+      "unique_archives": 8,
+      "crc": "PASS",
+      "metadata_preflight": "PASS",
+      "entries": 7751,
+      "regular_files": 6966,
+      "archive_bytes": 269028395,
+      "compressed_member_bytes": 267231257,
+      "expanded_bytes": 330820630,
+      "symlinks": 0,
+      "traversal_paths": 0,
+      "absolute_paths": 0,
+      "encrypted_entries": 0,
+      "special_files": 0,
+      "nfc_casefold_collisions": 0,
+      "max_compression_ratio": 104.372,
+      "execution": "NONE",
+      "extraction": "NONE",
+      "review": "Selected README, license and package metadata inspected; all regular members fingerprinted. Fingerprints are not per-file review."
     }
   ]
 }
