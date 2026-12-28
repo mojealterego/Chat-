@@ -461,3 +461,13 @@ Wygenerowano hash każdego pliku, ale nie ukończono pełnego source review. Nie
 - Added Kotlin transport domain port and fake tests: 8/8 pass using kotlinc 1.9.0/JDK 21 with local JUnit API shim. Android Gradle test run not performed.
 - Zenoh: source symlinks not followed; official Android binding minSdk 30 conflicts with Chat+ minSdk 26. Close-path upstream fix merged to main but not present in reported latest release 1.10.2. No live Zenoh test.
 - Full per-file review of all 1,688 new unique files remains PENDING.
+
+
+## Batch 008 — second PAULA hardening patch
+
+- Patch 0002 dodaje recovery-only decode, który weryfikuje HMAC i strukturę nawet po TTL, ale nie pozwala uruchomić handlera.
+- Dziennik otrzymuje nieodwracalny status `expired` oraz wpis HMAC audit chain.
+- Gateway dead-letteruje tylko zgodny message ID i identyczny digest wire; błędny HMAC pozostawia rekord pending i zgłasza błąd.
+- Testy obejmują expired/dead-letter, brak handler execution, audit chain, mismatch wire i forged HMAC.
+- Łączny wynik selektywnych suite po patchach 0001+0002: 50/50 PASS; compileall PASS.
+- Patch 0002 jest przechowywany jako oddzielna poprawka; oryginalny ZIP nie został zmieniony.
