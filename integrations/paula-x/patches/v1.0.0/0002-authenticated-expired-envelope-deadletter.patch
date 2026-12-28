@@ -1,0 +1,166 @@
+--- a/paula_x/assurance/protocol.py
++++ b/paula_x/assurance/protocol.py
+@@ -112,6 +112,19 @@
+         return wire
+ 
+     def decode(self, wire: bytes, *, now_ns: int) -> Envelope:
++        """Decode an envelope only while it is inside its validity window."""
++        return self._decode(wire, now_ns=now_ns, allow_expired=False)
++
++    def decode_for_recovery(self, wire: bytes, *, now_ns: int) -> Envelope | None:
++        """Authenticate a pending envelope; return it only when its TTL has expired.
++
++        This method never authorizes handler execution. It exists solely to move a
++        stale, authenticated journal entry to an explicit dead-letter state.
++        """
++        envelope = self._decode(wire, now_ns=now_ns, allow_expired=True)
++        return envelope if now_ns > envelope.expires_ns else None
++
++    def _decode(self, wire: bytes, *, now_ns: int, allow_expired: bool) -> Envelope:
+         if not isinstance(wire, bytes) or not 1 <= len(wire) <= _MAX_BYTES:
+             raise ProtocolError('Invalid envelope bytes or size')
+         if type(now_ns) is not int or not 0 <= now_ns < 2**63:
+@@ -129,7 +142,7 @@
+                 or not isinstance(obj['message_id'], str) or not _ID.fullmatch(obj['message_id'])):
+             raise ProtocolError('Version, tenant or message ID mismatch')
+         _check_clock(obj['issued_ns'], obj['expires_ns'])
+-        if not obj['issued_ns'] <= now_ns <= obj['expires_ns']:
++        if obj['issued_ns'] > now_ns or (now_ns > obj['expires_ns'] and not allow_expired):
+             raise ProtocolError('Envelope outside validity window')
+         signature = obj['signature']
+         if not isinstance(signature, str) or not _SIGNATURE.fullmatch(signature):
+--- a/paula_x/assurance/journal.py
++++ b/paula_x/assurance/journal.py
+@@ -177,6 +177,33 @@
+             self._append('committed',message_id,_sha(result),now_ns)
+             return True
+ 
++    def expire_pending(self, message_id: str, wire: bytes, *, now_ns: int) -> bool:
++        """Move one matching pending envelope to an immutable expired state."""
++        _validate_id(message_id)
++        _validate_now(now_ns)
++        if not isinstance(wire, bytes) or not 1 <= len(wire) <= _MAX_DATA:
++            raise JournalError('Invalid signed envelope size')
++        digest = _sha(wire)
++        with self._txn():
++            row = self._db.execute(
++                'SELECT digest,status FROM messages WHERE tenant=? AND message_id=?',
++                (self.tenant, message_id)
++            ).fetchone()
++            if row is None:
++                raise JournalError('Unknown message ID')
++            if not hmac.compare_digest(row[0], digest):
++                raise JournalError('Expired envelope does not match the journal entry')
++            if row[1] == 'expired':
++                return False
++            if row[1] != 'pending':
++                raise JournalError('Only pending messages can expire')
++            self._db.execute(
++                'UPDATE messages SET status=? WHERE tenant=? AND message_id=?',
++                ('expired', self.tenant, message_id)
++            )
++            self._append('expired', message_id, digest, now_ns)
++            return True
++
+     def get(self, message_id: str) -> tuple[str,bytes | None] | None:
+         _validate_id(message_id)
+         with self._lock:
+@@ -207,6 +234,8 @@
+                     states[mid] = ('pending',digest,None)
+                 elif event == 'committed' and mid in states and states[mid][0] == 'pending':
+                     states[mid] = ('committed',states[mid][1],digest)
++                elif event == 'expired' and mid in states and states[mid][0] == 'pending':
++                    states[mid] = ('expired',states[mid][1],None)
+                 else:
+                     return False
+                 prev = tag
+@@ -220,7 +249,7 @@
+                 if (expected is None or digest != _sha(wire)
+                         or (status,digest) != expected[:2]
+                         or (status == 'committed' and (result is None or _sha(result) != expected[2]))
+-                        or (status == 'pending' and result is not None)):
++                        or (status in ('pending', 'expired') and result is not None)):
+                     return False
+             return True
+ 
+--- a/paula_x/assurance/gateway.py
++++ b/paula_x/assurance/gateway.py
+@@ -70,6 +70,12 @@
+                 raise GatewayError('Gateway closed')
+             results = []
+             for mid,wire in self.journal.pending():
++                expired = self.codec.decode_for_recovery(wire, now_ns=now_ns)
++                if expired is not None:
++                    if expired.message_id != mid:
++                        raise GatewayError('Expired envelope ID does not match its journal key')
++                    self.journal.expire_pending(mid, wire, now_ns=now_ns)
++                    continue
+                 results.append((mid,self.process(wire,now_ns=now_ns,handler=handler)))
+             return results
+ 
+--- a/tests/test_assurance_v1.py
++++ b/tests/test_assurance_v1.py
+@@ -113,6 +113,23 @@
+         self.assertTrue(self.j.commit('b'*32, b'ok', now_ns=1400))
+         self.assertTrue(self.j.verify_chain())
+ 
++    def test_expired_state_is_audited_and_cannot_be_committed(self):
++        self.j.register('b'*32, self.wire, now_ns=1200)
++        self.assertTrue(self.j.expire_pending('b'*32, self.wire, now_ns=12000))
++        self.assertFalse(self.j.expire_pending('b'*32, self.wire, now_ns=12001))
++        self.assertEqual(self.j.get('b'*32), ('expired', None))
++        self.assertEqual(self.j.pending(), [])
++        with self.assertRaises(JournalError):
++            self.j.commit('b'*32, b'too-late', now_ns=12002)
++        self.assertTrue(self.j.verify_chain())
++
++    def test_expire_rejects_wire_mismatch_without_state_change(self):
++        self.j.register('b'*32, self.wire, now_ns=1200)
++        with self.assertRaises(JournalError):
++            self.j.expire_pending('b'*32, b'other-wire', now_ns=12000)
++        self.assertEqual(self.j.get('b'*32), ('pending', None))
++        self.assertTrue(self.j.verify_chain())
++
+     def test_cross_tenant_isolation(self):
+         self.j.register('b'*32, self.wire, now_ns=1200)
+         with DurableJournal(self.path, tenant='beta', key=b'B'*32) as other:
+--- a/tests/test_assurance_gateway_v1.py
++++ b/tests/test_assurance_gateway_v1.py
+@@ -3,6 +3,7 @@
+ from pathlib import Path
+ import tempfile
+ import unittest
++import json
+ from paula_x.assurance.gateway import AuthenticatedGateway, GatewayError
+ from paula_x.assurance.protocol import EnvelopeCodec, ProtocolError
+ from paula_x.assurance.journal import DurableJournal
+@@ -61,6 +62,31 @@
+         self.assertEqual(self.journal.get('a'*32),('committed',b'recovered'))
+         self.assertEqual(attempts,['failed'])
+ 
++    def test_expired_pending_envelope_moves_to_dead_letter_without_execution(self):
++        calls = []
++        with self.assertRaises(GatewayError):
++            self.gateway.process(self.wire, now_ns=150, handler=lambda _: (_ for _ in ()).throw(RuntimeError('crash')))
++        recovered = self.gateway.recover_pending(
++            now_ns=1200,
++            handler=lambda data: calls.append(data) or b'should-not-run'
++        )
++        self.assertEqual(recovered, [])
++        self.assertEqual(calls, [])
++        self.assertEqual(self.journal.get('a'*32), ('expired', None))
++        self.assertEqual(self.journal.pending(), [])
++        self.assertTrue(self.journal.verify_chain())
++
++    def test_expired_forged_pending_envelope_is_not_dead_lettered(self):
++        obj = json.loads(self.wire)
++        first = '0' if obj['signature'][0] != '0' else '1'
++        obj['signature'] = first + obj['signature'][1:]
++        forged = json.dumps(obj, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()
++        self.journal.register('a'*32, forged, now_ns=150)
++        with self.assertRaises(ProtocolError):
++            self.gateway.recover_pending(now_ns=1200, handler=lambda _: b'never')
++        self.assertEqual(self.journal.get('a'*32), ('pending', None))
++        self.assertTrue(self.journal.verify_chain())
++
+     def test_graceful_shutdown_blocks_new_admissions(self):
