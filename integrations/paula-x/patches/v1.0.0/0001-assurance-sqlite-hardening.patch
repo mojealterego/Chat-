@@ -1,0 +1,103 @@
+--- a/paula_x/assurance/journal.py
++++ b/paula_x/assurance/journal.py
+@@ -13,6 +13,7 @@
+ from pathlib import Path
+ import re
+ import sqlite3
++import stat
+ import threading
+ 
+ _ID = re.compile(r'[0-9a-f]{32}\Z', re.ASCII)
+@@ -56,8 +57,14 @@
+         try:
+             self._db = sqlite3.connect(str(db_path), isolation_level=None,
+                                        timeout=10, check_same_thread=False)
++            if os.name == 'posix':
++                self._secure_file_permissions(db_path)
+             self._db.execute('PRAGMA busy_timeout=10000')
+             self._db.execute('PRAGMA journal_mode=WAL')
++            if os.name == 'posix':
++                self._secure_file_permissions(db_path)
++                self._secure_file_permissions(Path(str(db_path) + '-wal'), allow_missing=True)
++                self._secure_file_permissions(Path(str(db_path) + '-shm'), allow_missing=True)
+             self._db.execute('PRAGMA synchronous=FULL')
+             self._db.execute('''CREATE TABLE IF NOT EXISTS journal_meta (
+                 tenant TEXT PRIMARY KEY, key_check TEXT NOT NULL)''')
+@@ -76,13 +83,29 @@
+                     self._db.execute('INSERT INTO journal_meta VALUES(?,?)', (tenant,check))
+                 elif not hmac.compare_digest(row[0],check):
+                     raise JournalError('Journal tenant key mismatch')
+-            if os.name == 'posix':
+-                os.chmod(db_path, 0o600)
+             if not self.verify_chain():
+                 raise JournalError('Existing journal audit integrity failure')
+         except BaseException:
+-            self._db.close()
++            db = getattr(self, '_db', None)
++            if db is not None:
++                try:
++                    db.close()
++                except sqlite3.Error:
++                    pass
++            self._closed = True
++            raise
++
++    @staticmethod
++    def _secure_file_permissions(path: Path, *, allow_missing: bool = False) -> None:
++        try:
++            mode = os.lstat(path).st_mode
++        except FileNotFoundError:
++            if allow_missing:
++                return
++            raise
++        if not stat.S_ISREG(mode):
++            raise JournalError('Journal database and sidecars must be regular files')
++        os.chmod(path, 0o600, follow_symlinks=False)
+ 
+     @contextmanager
+     def _txn(self):
+--- a/paula_x/__init__.py
++++ b/paula_x/__init__.py
+@@ -1,4 +1,4 @@
+ """PAULA X Mind Engine: unified neuro-symbolic runtime with optional local generative models."""
+ from .engine import PaulaXMindEngine
+ __all__ = ['PaulaXMindEngine']
+-__version__ = '4.3.0a1'
++__version__ = '4.9.0a1'
+--- /dev/null
++++ b/tests/test_assurance_hardening_review_v1.py
+@@ -0,0 +1,38 @@
++import os
++import stat
++import tempfile
++import unittest
++from pathlib import Path
++from unittest.mock import patch
++
++from paula_x import __version__
++from paula_x.assurance.journal import DurableJournal
++
++
++class AssuranceHardeningReview(unittest.TestCase):
++    def test_sqlite_connect_failure_is_not_masked(self):
++        path = Path(tempfile.mkdtemp()) / 'journal.sqlite3'
++        with patch('paula_x.assurance.journal.sqlite3.connect', side_effect=OSError('injected-connect-failure')):
++            with self.assertRaisesRegex(OSError, 'injected-connect-failure'):
++                DurableJournal(path, tenant='review', key=b'k' * 32)
++
++    @unittest.skipUnless(os.name == 'posix', 'POSIX permission semantics required')
++    def test_database_wal_and_shm_are_owner_only(self):
++        with tempfile.TemporaryDirectory() as td:
++            path = Path(td) / 'journal.sqlite3'
++            journal = DurableJournal(path, tenant='review', key=b'k' * 32)
++            try:
++                journal.register('a' * 32, b'wire', now_ns=1)
++                for file_path in (path, Path(str(path) + '-wal'), Path(str(path) + '-shm')):
++                    self.assertTrue(file_path.exists(), str(file_path))
++                    self.assertTrue(stat.S_ISREG(os.lstat(file_path).st_mode), str(file_path))
++                    self.assertEqual(stat.S_IMODE(file_path.stat().st_mode), 0o600, str(file_path))
++            finally:
++                journal.close()
++
++    def test_exported_version_matches_release_metadata(self):
++        self.assertEqual(__version__, '4.9.0a1')
