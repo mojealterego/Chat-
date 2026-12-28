@@ -240,3 +240,21 @@ Chat+ może zostać uznany za gotowy dopiero, gdy:
 - [GGUF i Hugging Face](docs/models/gguf-huggingface.md)
 - [Audyt zasobów CVR](docs/apkm/base-open-values-cvr-audit.md)
 
+
+
+## 14. Batch 006 — local AI, episodic memory, neuro-models and security labs
+
+- [x] 14.1 Przyjęto 8 archiwów; CRC 8/8 PASS.
+- [x] 14.2 Preflight ZIP: brak traversal, ścieżek absolutnych, symlinków, szyfrowania, plików specjalnych i kolizji NFC/casefold.
+- [x] 14.3 Utworzono fingerprint SHA-256 dla 6 966 plików regularnych.
+- [x] 14.4 Selektywnie odczytano README, licencje i manifesty pakietów; sporządzono klasyfikację ryzyka.
+- [ ] 14.5 Pełny przegląd 6 966 plików per-file.
+- [ ] 14.6 Atomic Chat: audyt pobierania binariów, pluginów, silników inferencji, RAG i SBOM.
+- [ ] 14.7 Episodic Memory: audyt hooków, MCP, transkryptów, retencji, redakcji sekretów i usuwania danych.
+- [ ] 14.8 Pentest Labs: testy izolacji, egress, TTL, limitów zasobów i sprzątania kontenerów.
+- [ ] 14.9 Heretic: ocena AGPL, benchmarków i regresji bezpieczeństwa.
+- [ ] 14.10 PocketPentester/CPTS: weryfikacja praw i izolacja; brak integracji ofensywnego runtime.
+- [ ] 14.11 Universal Brain: osobna ocena domeny neurodanych; wagi CC BY-NC nie są zatwierdzone do komercyjnego użycia.
+- [ ] 14.12 Integracja źródeł dopiero po sygnale „to już wszystko”.
+
+Raport: `docs/integrations/batch-006-ecosystem-assessment.md`.
