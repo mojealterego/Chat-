@@ -950,7 +950,57 @@
       "max_compression_ratio": 28.3,
       "execution": "NONE",
       "extraction": "NONE",
-      "review": "Selected PAULA and Zenoh documents/licenses inspected; 3,307 file fingerprints generated across 9 accessible uploads. Six are exact duplicate archives. Fingerprints are not per-file review."
+      "review": "Selected PAULA and Zenoh documents/licenses inspected; 3,307 file fingerprints generated across 9 accessible uploads. Six are exact duplicate archives. Fingerprints are not per-file review.",
+      "follow_up_review": {
+        "status": "PARTIAL_REVIEW_WITH_LOCAL_PATCHES",
+        "paula_comparison": {
+          "source_subtree_files": 388,
+          "production_root_files": 488,
+          "common_paths": 387,
+          "byte_identical_common": 381,
+          "changed_common": 6,
+          "source_only": 1,
+          "production_only": 101,
+          "production_manifest_payload_files": 487,
+          "manifest_missing": 0,
+          "manifest_extra": 0,
+          "manifest_mismatched": 0,
+          "provenance_sha256_claim": "db2d2f1b17e8f2021ce86aca876fbf014a0485b924378021f76662bb311ab424",
+          "supplied_paula_zip_sha256": "75560283fe0366521eb3f0f63e7e6b64e3a183a7ea4118b2527d734951093503",
+          "provenance_status": "MISMATCH_UNRESOLVED"
+        },
+        "paula_patch": {
+          "path": "integrations/paula-x/patches/v1.0.0/0001-assurance-sqlite-hardening.patch",
+          "sha256": "806f188da67c87c979333bbcda308976638e02e10b5f6f9fa73b4f3665fcf2a5",
+          "validation": "APPLIED_TO_TEMPORARY_EXTRACTION_ONLY",
+          "selected_tests": "46/46 PASS",
+          "compileall": "PASS",
+          "full_suite": "TIMEOUT_IN_test_java_swift_v45.TestNewBackends.test_java_compilation_and_semantic_parity"
+        },
+        "transport_contract": {
+          "source": "android/app/src/main/java/io/github/mojealterego/chatplus/domain/transport/TransportContract.kt",
+          "tests": "android/app/src/test/java/io/github/mojealterego/chatplus/domain/transport/TransportContractTest.kt",
+          "tests_passed": "8/8",
+          "test_method": "kotlinc 1.9.0/JDK 21 with local JUnit API shim; Android Gradle test not run"
+        },
+        "zenoh": {
+          "min_sdk_binding": 30,
+          "chatplus_min_sdk": 26,
+          "latest_release_checked": "1.10.2",
+          "close_path_fix_pr": 2897,
+          "close_path_fix_merged": "2026-10-29",
+          "fix_in_latest_release": "NOT_CONFIRMED_PRESENT",
+          "runtime_test": "NOT_RUN",
+          "decision": "NO_SDK_DEPENDENCY_ADDED"
+        },
+        "unresolved": [
+          "Expired signed envelopes may remain pending after recovery decode rejects TTL; add authenticated Expired/DeadLetter state before automatic recovery.",
+          "PAULA production source provenance mismatch.",
+          "Voice/audio/model asset rights require separate verification.",
+          "Full per-file review of 1,688 unique files remains pending.",
+          "Real Zenoh adapter and Android device validation remain pending."
+        ]
+      }
     }
   ]
 }
