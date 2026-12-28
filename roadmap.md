@@ -278,3 +278,20 @@ Raport: `docs/integrations/batch-006-ecosystem-assessment.md`.
 - [ ] 15.14 Integracja źródeł dopiero po sygnale „to już wszystko”.
 
 Raport: `docs/integrations/batch-007-ecosystem-assessment.md`.
+
+
+## 16. Batch 008 — PAULA X and Zenoh
+
+- [x] 16.1 Zarejestrowano 10 zgłoszeń; 9 ZIP dostępnych; CRC 9/9 PASS.
+- [x] 16.2 Rozpoznano 3 nowe unikalne źródła i 6 dokładnych duplikatów Batch 007.
+- [x] 16.3 Fingerprint SHA-256 dla 3 307 plików regularnych z dostępnych ZIP.
+- [x] 16.4 Selektywnie przeanalizowano dokumentację, licencje i deklaracje testów PAULA oraz Zenoh.
+- [ ] 16.5 Pełny review per-file 1 688 plików nowych archiwów.
+- [ ] 16.6 Porównać PAULA.zip z PAULA_X_PRODUCTION_PACKAGE_v1.0.0 plik po pliku i potwierdzić manifesty.
+- [ ] 16.7 Niezależnie uruchomić testy PAULA offline; sprawdzić HMAC, SQLite recovery, concurrency, tenant isolation i fuzz.
+- [ ] 16.8 Zweryfikować prawa do aktywów głosowych, publikacji, wag i opcjonalnych extras.
+- [ ] 16.9 Zenoh: kontrolowana obsługa symlinków, public API, TLS/auth/ACL, reconnect, offline queue i backpressure.
+- [ ] 16.10 Pozyskać brakujący speculative-decoding ZIP lub wyłączyć z zakresu tej partii.
+- [ ] 16.11 Integracja dopiero po sygnale „to już wszystko”.
+
+Raport: docs/integrations/batch-008-ecosystem-assessment.md.
