@@ -60,3 +60,8 @@ See `../docs/integrations/batch-006-ecosystem-assessment.md`.
 Ten nowych archiwów: Senacula Shape Studio, Chat UI, Liquid AI docs, LNNrs, CfC, NCPS, NVIDIA GPU quickstart, serverless gaming agent, KubeRay GPU LLM quickstart i vLLM speculative decoding Blackwell. CRC 10/10 PASS; 2,218 wpisów; 1,851 plików regularnych; 147,018,487 B po rozpakowaniu. Preflight bez traversal, symlinków, szyfrowania, plików specjalnych i kolizji nazw. Kod nie był uruchamiany.
 
 Zob. `../docs/integrations/batch-007-ecosystem-assessment.md`.
+
+
+## Batch 008 — PAULA X and Zenoh
+
+10 pozycji zgłoszonych; 9 ZIP dostępnych. Trzy nowe unikalne archiwa (PAULA, PAULA_X_PRODUCTION_PACKAGE_v1.0.0, Zenoh) i sześć exact duplicates z Batch 007. Jedna pozycja speculative-decoding nie była dostępna pod podaną ścieżką. CRC 9/9 PASS; dwa symlinki w Zenoh powodują status WARN dla preflight metadanych. Raport: ../docs/integrations/batch-008-ecosystem-assessment.md.
