@@ -104,3 +104,15 @@ Local verification with Kotlin compiler 1.9.0/JDK 21 and a local JUnit API shim:
 ## 6. Security posture
 
 Nothing in this review executes shell commands from PAULA, remote tools, model-generated code or Zenoh configuration. No credentials were committed. The Kotlin module is a domain port and a test fake, not a network client. The PAULA patch is preserved as a reproducible text patch, not represented as a production deployment.
+
+
+## Follow-up patch 0002 — expired envelope recovery
+
+A second review patch was produced and applied after 0001 to a fresh copy of the original production ZIP. It adds a recovery-only HMAC-authenticating decode path, a journal `expired` state, a signed audit event, strict wire digest/message ID matching, and gateway recovery that dead-letters expired envelopes without executing their handler.
+
+Patch path: `integrations/paula-x/patches/v1.0.0/0002-authenticated-expired-envelope-deadletter.patch`  
+Patch SHA-256: `fa5f378a5853f5be07f8e21e3ba3d23e253efd3c87804c9f7cefb4bacac24165`.
+
+The patch includes regression tests for successful dead-lettering, no handler execution, journal audit verification, rejection of mismatched wire bytes, and refusal to dead-letter a forged HMAC. Combined selected suites after 0001 + 0002: **50 tests, 5.276 seconds, OK**. `compileall`: PASS.
+
+This resolves the identified expiry/recovery bug in the patched temporary source package. It does not claim that the original ZIP or a deployed PAULA runtime has been modified.
