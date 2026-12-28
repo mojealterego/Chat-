@@ -258,3 +258,23 @@ Chat+ może zostać uznany za gotowy dopiero, gdy:
 - [ ] 14.12 Integracja źródeł dopiero po sygnale „to już wszystko”.
 
 Raport: `docs/integrations/batch-006-ecosystem-assessment.md`.
+
+
+## 15. Batch 007 — chat UI, liquid neural networks, Blackwell and gaming
+
+- [x] 15.1 Przyjęto 10 archiwów; CRC 10/10 PASS.
+- [x] 15.2 Preflight ZIP: brak traversal, ścieżek absolutnych, symlinków, szyfrowania, plików specjalnych i kolizji NFC/casefold.
+- [x] 15.3 Fingerprint SHA-256 dla 1 851 plików regularnych.
+- [x] 15.4 Selektywny przegląd README, LICENSE, NOTICE i metadanych pakietów.
+- [ ] 15.5 Pełny review 1 851 plików per-file.
+- [ ] 15.6 Senacula: audyt MCP stdio, kolejki zadań, pobierania modeli, hash pinning i praw do third-party assets.
+- [ ] 15.7 Chat UI: ustalić prawa/licencję, audyt ML Intern, Slack, MCP, sesji i sandboxów; nie kopiować hurtowo.
+- [ ] 15.8 Liquid AI docs: selekcja notebooków i atrybucja CC BY-SA 4.0; sandbox runnerów GPU.
+- [ ] 15.9 LNNrs: wyjaśnić MIT/GPL-3.0 conflict przed jakimkolwiek użyciem.
+- [ ] 15.10 CfC/NCPS: benchmark numeryczny, temporalny i runtime; oddzielić legacy TF1.
+- [ ] 15.11 KubeRay/Terraform: audyt RBAC, sekretów, egress, kosztów, cloud-init i infrastruktury.
+- [ ] 15.12 Speculative decoding: powtarzalny benchmark baseline/draft-target z TTFT/TPOT/E2E/acceptance/throughput.
+- [ ] 15.13 Serverless Gaming Agent: walidacja, auth, limity, timeouty i pełne testy.
+- [ ] 15.14 Integracja źródeł dopiero po sygnale „to już wszystko”.
+
+Raport: `docs/integrations/batch-007-ecosystem-assessment.md`.
