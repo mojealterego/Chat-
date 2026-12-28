@@ -428,3 +428,13 @@ Wygenerowano hash każdego pliku, ale nie ukończono pełnego source review. Nie
 - 0 traversal, 0 ścieżek absolutnych, 0 symlinków, 0 wpisów szyfrowanych, 0 plików specjalnych, 0 kolizji NFC/casefold.
 - Nie rozpakowano i nie uruchomiono kodu. Pełny review per-file: PENDING.
 - Kandydaci: Atomic Chat (lokalna inferencja), Episodic Memory (pamięć/MCP), Pentest Labs (sandbox edukacyjny). PocketPentester: kwarantanna ofensywnego runtime.
+
+
+## Batch 007 — dziesięć nowych archiwów
+
+- 10 ZIP, 10/10 CRC PASS; 2 218 wpisów; 1 851 plików regularnych.
+- Wszystkie pliki regularne otrzymały fingerprint SHA-256; fingerprint nie oznacza review każdego pliku.
+- Selektywnie odczytano README, LICENSE, NOTICE i package metadata.
+- 0 traversal, 0 ścieżek absolutnych, 0 symlinków, 0 szyfrowanych wpisów, 0 plików specjalnych, 0 kolizji NFC/casefold.
+- Nie rozpakowano i nie uruchomiono kodu. Pełny review per-file: PENDING.
+- Krytyczne: LNNrs deklaruje MIT w Cargo.toml, ale dostarcza GPL-3.0 LICENSE — kwarantanna licencyjna. Chat UI package jest private; brak potwierdzonej licencji root w selektywnie sprawdzonych plikach.
