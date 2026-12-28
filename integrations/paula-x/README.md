@@ -54,6 +54,6 @@ PAULA X remains an isolated optional subsystem. The Android app must call it onl
 - recovery behavior that never calls the handler for an expired envelope;
 - tests proving forged expired envelopes are not dead-lettered and expired records cannot be committed.
 
-Patch SHA-256: `097d6b23b710448c292073b6f9fc9e918900ae6edae68a860c596c80d2f40de6`.
+Patch SHA-256: `fa5f378a5853f5be07f8e21e3ba3d23e253efd3c87804c9f7cefb4bacac24165`.
 
 Both patches applied in order to a clean extraction of the original production ZIP. Combined selected suites: 50/50 PASS; compileall PASS. This remains a patch against an isolated source package, not an Android runtime integration.
