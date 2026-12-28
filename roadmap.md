@@ -287,8 +287,8 @@ Raport: `docs/integrations/batch-007-ecosystem-assessment.md`.
 - [x] 16.3 Fingerprint SHA-256 dla 3 307 plików regularnych z dostępnych ZIP.
 - [x] 16.4 Selektywnie przeanalizowano dokumentację, licencje i deklaracje testów PAULA oraz Zenoh.
 - [ ] 16.5 Pełny review per-file 1 688 plików nowych archiwów.
-- [ ] 16.6 Porównać PAULA.zip z PAULA_X_PRODUCTION_PACKAGE_v1.0.0 plik po pliku i potwierdzić manifesty.
-- [ ] 16.7 Niezależnie uruchomić testy PAULA offline; sprawdzić HMAC, SQLite recovery, concurrency, tenant isolation i fuzz.
+- [x] 16.6 Porównano PAULA.zip z pakietem produkcyjnym: 387 wspólnych ścieżek, 381 identycznych plików, 6 zmian; manifest SHA pakietu 487/487 PASS. Provenance SHA nadal niezgodne.
+- [x] 16.7 Uruchomiono wybrane suite Assurance, fuzz, matrix, tools, hardening, manifest i release gate; wynik po poprawkach 0001+0002: 50/50 PASS. Pełny test discovery nadal nieukończony — timeout w teście Java/Swift.
 - [ ] 16.8 Zweryfikować prawa do aktywów głosowych, publikacji, wag i opcjonalnych extras.
 - [ ] 16.9 Zenoh: kontrolowana obsługa symlinków, public API, TLS/auth/ACL, reconnect, offline queue i backpressure.
 - [ ] 16.10 Pozyskać brakujący speculative-decoding ZIP lub wyłączyć z zakresu tej partii.
@@ -305,9 +305,9 @@ Raport: docs/integrations/batch-008-ecosystem-assessment.md.
 - [x] 17.4 Reproduced and patched SQLite constructor cleanup failure masking.
 - [x] 17.5 Reproduced and patched overly broad SQLite WAL/SHM permissions; require owner-only 0600 on POSIX.
 - [x] 17.6 Aligned exported PAULA version with pyproject metadata (4.9.0a1).
-- [x] 17.7 Selected PAULA tests and release checks: 46/46 PASS on patched temporary extraction; compileall PASS.
+- [x] 17.7 Selected PAULA tests and release checks after patches 0001+0002: 50/50 PASS on clean temporary extraction; compileall PASS.
 - [ ] 17.8 Full PAULA test suite; previous full discovery exceeded execution window in Java/Swift backend compilation.
-- [ ] 17.9 Add authenticated Expired/DeadLetter state and audited reconciliation; never execute expired envelopes.
+- [x] 17.9 Added authenticated expired-envelope dead-letter patch with audit event; expired envelopes are never sent to the handler. Patch tested on temporary package; upstream deployment remains separate.
 - [ ] 17.10 Resolve PAULA archive provenance mismatch and separate audio/voice/model asset rights.
 - [x] 17.11 Added transport-neutral Kotlin domain port: bounded payload, tenant and topic validation, TTL, retry class, delivery receipts and close result.
 - [x] 17.12 Added deterministic fake transport tests: 8/8 pass under kotlinc 1.9.0/JDK 21 using local JUnit API shim.
