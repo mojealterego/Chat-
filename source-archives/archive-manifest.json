@@ -509,7 +509,7 @@
       "expanded_bytes": 7951102,
       "sha256": "63c5a7bd96549ae72c3e07f8a57849d3eb501e0c5322fc43587211f9eb04e6bd",
       "crc": "PASS",
-      "compressed_member_bytes": null,
+      "compressed_member_bytes": 7413474,
       "assessment": "MIT code; weights CC BY-NC 4.0; neuroscience foundation model"
     },
     {
@@ -521,7 +521,7 @@
       "expanded_bytes": 1362139,
       "sha256": "acddc61478153336f08be4e2b44b0ac6b9bc4c57a4b3db1f61a3ef8fef87e1be",
       "crc": "PASS",
-      "compressed_member_bytes": null,
+      "compressed_member_bytes": 1244728,
       "assessment": "Aevov analysis/documentation; separate document/code license; not Meta implementation"
     },
     {
@@ -533,7 +533,7 @@
       "expanded_bytes": 297857144,
       "sha256": "e23a3292e3fbad8d8a9857d01d636878a64300da0f330c7e10039507977f036a",
       "crc": "PASS",
-      "compressed_member_bytes": null,
+      "compressed_member_bytes": 243407124,
       "assessment": "Apache-2.0; local AI Tauri app; multiple inference/RAG extensions"
     },
     {
@@ -545,7 +545,7 @@
       "expanded_bytes": 4702348,
       "sha256": "07105de65d37fe5363a7d11fa3be83668fcba9d095b1e642501517db0e8f17c0",
       "crc": "PASS",
-      "compressed_member_bytes": null,
+      "compressed_member_bytes": 1202204,
       "assessment": "MIT; Claude Code/Codex episodic memory, semantic search, SQLite, MCP"
     },
     {
@@ -557,7 +557,7 @@
       "expanded_bytes": 1310883,
       "sha256": "f58532af9dcaf9076f46479533348e47ad2a14cc1575c0748ceb72df86b4f040",
       "crc": "PASS",
-      "compressed_member_bytes": null,
+      "compressed_member_bytes": 404688,
       "assessment": "AGPL-3.0-or-later; training-free model modification; separate safety/license review"
     },
     {
@@ -569,7 +569,7 @@
       "expanded_bytes": 785348,
       "sha256": "52aac4bc97c5662c49bfff29be1f6de5eaa56d08362ccaef2550aa7a7cde2f64",
       "crc": "PASS",
-      "compressed_member_bytes": null,
+      "compressed_member_bytes": 211911,
       "assessment": "MIT; isolated Docker/Kubernetes training labs; AI coach and terminal"
     },
     {
@@ -581,7 +581,7 @@
       "expanded_bytes": 13856578,
       "sha256": "fd94c42678b77a67749505e929024b61ac47c96bc9a4e53ac5777a9732892fdd",
       "crc": "PASS",
-      "compressed_member_bytes": null,
+      "compressed_member_bytes": 12217078,
       "assessment": "No root Android offensive toolkit; README lists exploit/brute-force/auto-pwn modules; license file not present in inspected root"
     },
     {
@@ -593,7 +593,7 @@
       "expanded_bytes": 2995088,
       "sha256": "0f2b45fbe9eb35274a7943efade675d82cfc398e54bbb7b3a45f2186a280a10",
       "crc": "PASS",
-      "compressed_member_bytes": null,
+      "compressed_member_bytes": 1130050,
       "assessment": "Study notes/cheatsheets; no root license found; preserve attribution and verify content rights"
     }
   ],
