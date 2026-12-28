@@ -390,3 +390,31 @@ Porównanie ścieżek wewnątrz obu ZIP-ów wykazało 313 plików wspólnych; 8 
 ### Status
 
 Batch 004 jest wstępnie skatalogowany, ale **nie jest ukończony per-file**. 1 221 plików pozostaje PENDING. Nie przeprowadzono kompilacji, runtime tests, instalacji, testu na fizycznym Samsungu ani wdrożenia prywatnej sieci.
+
+
+## Batch 005 — 10 archiwów / 55 709 plików regularnych
+
+### Intake
+
+- CRC: 10/10 PASS.
+- 65 492 wpisy ZIP, 55 709 plików regularnych, 956 182 605 bajtów po rozpakowaniu.
+- SHA-256 per member: 55 709 rekordów w artefakcie sesji `batch-005-file-inventory.json`; artefakt nie został jeszcze zapisany w repo.
+- Preflight: 0 traversal/ścieżek bezwzględnych, 11 symlinków (Walker 1, WASD 10), 0 encrypted/special entries, 0 NFC/casefold collisions, maksymalny compression ratio 62.51.
+- Nie wykonano ekstrakcji ani uruchomienia kodu.
+
+### Decyzje
+
+- **CVE-2022-27255 Stryker research:** README wskazuje firmware analysis, detection scripts, PoC i exploit specyficzny dla routera. QUARANTINED dla wykonania; tylko defensywna referencja.
+- **StrykerOSS:** Android rooted pentest suite, GPL-3.0; README opisuje Wi-Fi attacks, handshake capture/cracking, HID injection, Nmap/Nuclei i exploit dispatch. QUARANTINED z produkcyjnego runtime.
+- **DGX B200 OMEGA-X V2:** 15 tomów, 15 załączników, V1 i pakiet kodu. Dokumentacja sama deklaruje, że to design/reference, nie raport wdrożenia. Checkpoint OX-Ultra 240.84B i fizyczny DGX B200 niezweryfikowane.
+- **Walker:** README opisuje game brief/build/playtest/inspect/revise/export; publisher instaluje instrukcje do osobnego katalogu, nie generuje automatycznie gotowej gry. 1 symlink `CLAUDE.md`; QUARANTINED z generic extraction.
+- **Everything Game Dev Code:** 1 358 plików, szeroki zbiór agent/skill directories; PENDING dla licencji, skryptów, prompt injection, pochodzenia i duplikatów.
+- **Awesome GameDev Agent Skills:** README deklaruje 82 skills/12 engines; LICENSE i NOTICE obecne; PENDING porównanie z wcześniejszymi GameDev packs.
+- **GameFactory-3A:** Apache-2.0, framework asset/code generation dla UE5/Blender/Unity/Godot/three.js; PENDING zależności i asset provenance.
+- **OpenGame:** Apache-2.0, duży game/video agent studio; PENDING oddzielenie self-hosted/cloud, usług płatnych, third-party assets i providerów.
+- **WASD Engine:** 10 symlinków; GPL-3.0-only fork z zachowanymi upstream MIT notices. README deklaruje developer preview; SAFETY.md ostrzega o wykonywaniu kodu, pluginów i dostępie do sieci/procesów/credentials/files. QUARANTINED z generic extraction.
+- **AETHER-FORGE MCP Core 0.1.0:** Python 3.11 stdlib MCP server, allowlist, validators, unit/protocol tests; pyproject deklaruje Proprietary - All rights reserved. PENDING potwierdzenia praw do kopiowania/redistribution.
+
+### Status
+
+Wygenerowano hash każdego pliku, ale nie ukończono pełnego source review. Nie zainstalowano ani nie scalono żadnego pakietu z Chat+; nie wykonano exploitów ani testów na DGX B200.
