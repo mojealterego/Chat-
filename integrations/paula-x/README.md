@@ -20,7 +20,7 @@ It fixes:
 
 The patch performs POSIX `lstat` regular-file checks and applies mode `0600` to the database and sidecars. Keep the journal inside a trusted, app-private directory. The patch does not prove that every ancestor directory is free of symlinks or hostile replacement races.
 
-Patch SHA-256: `806f188da67c87c979333bbcda308976638e02e10b5f6f9fa73b4f3665fcf2a5`.
+Patch SHA-256: `a76352536dd8f73aa6d4b1f2f3b1fd8266113b602a4d3babf8039d4ebaf1c95a`.
 
 ## Verification
 
