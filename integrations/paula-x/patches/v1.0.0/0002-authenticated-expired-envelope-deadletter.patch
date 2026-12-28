@@ -164,3 +164,5 @@
 +        self.assertTrue(self.journal.verify_chain())
 +
      def test_graceful_shutdown_blocks_new_admissions(self):
+         self.gateway.close()
+         with self.assertRaises(GatewayError):
