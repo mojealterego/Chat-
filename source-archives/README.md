@@ -46,3 +46,10 @@ W tej partii nie uruchomiono żadnego kodu i nie rozpakowano payloadów. 1 221 p
 11 symlinks were found: one in Walker and ten in WASD-Engine. Both archives are quarantined from generic extraction. CVE-2022-27255 research and StrykerOSS remain defensive references only; no exploit or pentest execution. WASD is GPL-3.0-only developer preview with broad execution capabilities. AETHER-FORGE declares proprietary/all rights reserved and needs rights confirmation. DGX/OMEGA-X V2 is engineering documentation, not proof of physical DGX deployment or verified weights.
 
 Detailed assessment: `../docs/integrations/batch-005-ecosystem-assessment.md`. Original ZIP binaries are not stored in Git by this index.
+
+
+## Batch 006 — local AI, memory, neuro-model and security labs
+
+Eight unique archives indexed: Universal Brain Model (Meta), a separate Aevov analysis repository, Atomic Chat, Episodic Memory, Heretic, Pentest Labs, PocketPentester and HTB CPTS study notes. CRC 8/8 PASS; 7,751 entries; 6,966 regular files; 330,820,630 expanded bytes. Metadata preflight found no traversal paths, absolute paths, symlinks, encrypted entries, special files or NFC/casefold collisions. No code was extracted or executed.
+
+See `../docs/integrations/batch-006-ecosystem-assessment.md`.
