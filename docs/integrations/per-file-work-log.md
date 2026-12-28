@@ -448,3 +448,16 @@ Wygenerowano hash każdego pliku, ale nie ukończono pełnego source review. Nie
 - Zenoh: 2 symlinki (ci/nostd-check/rust-toolchain.toml, zenoh/DEFAULT_CONFIG.json5); brak traversal, absolute paths, encrypted entries, special files i name collisions. Preflight WARN; brak ekstrakcji.
 - Selektywnie odczytano dokumentację PAULA/PAULA X i Zenoh. Raporty testowe PAULA to twierdzenia źródłowych logów; nie uruchomiono ich ponownie w tej turze.
 - Nie uruchomiono żadnego kodu. Nie wykonano integracji.
+
+
+## Batch 008 — technical follow-up work
+
+- PAULA source subtree vs production package: 388 vs 488 files; 387 common paths; 381 byte-identical; six changed; 101 production-only and one source-only.
+- Production `MANIFEST_SHA256.txt`: 487/487 payload files match, zero missing/extra/mismatch.
+- Provenance mismatch: package source_provenance hash does not match supplied PAULA.zip archive hash; lineage remains unverified.
+- Applied temporary hardening patch: SQLite connection failure no longer gets masked by cleanup, DB/WAL/SHM are tightened to POSIX 0600 after regular-file checks, exported version aligned to project metadata.
+- Selected Assurance/manifest/release tests: 46/46 PASS; compileall PASS. Full package suite timed out in Java/Swift backend compilation test; no overall suite PASS.
+- Confirmed unresolved recovery edge: expired signed envelopes can remain pending; do not bypass TTL. Dead-letter/reconciliation contract pending.
+- Added Kotlin transport domain port and fake tests: 8/8 pass using kotlinc 1.9.0/JDK 21 with local JUnit API shim. Android Gradle test run not performed.
+- Zenoh: source symlinks not followed; official Android binding minSdk 30 conflicts with Chat+ minSdk 26. Close-path upstream fix merged to main but not present in reported latest release 1.10.2. No live Zenoh test.
+- Full per-file review of all 1,688 new unique files remains PENDING.
