@@ -715,17 +715,50 @@
       "crc": "PASS",
       "compressed_member_bytes": 21681,
       "assessment": "MIT; Terraform/cloud-init vLLM baseline vs speculative decoding demo with Prometheus/Grafana/Streamlit"
+    },
+    {
+      "batch": "008",
+      "name": "PAULA.zip",
+      "bytes": 20981402,
+      "entries": 460,
+      "files": 401,
+      "expanded_bytes": 32687023,
+      "sha256": "75560283fe0366521eb3f0f63e7e6b64e3a183a7ea4118b2527d734951093503",
+      "crc": "PASS",
+      "compressed_member_bytes": 20879346,
+      "assessment": "MIT; PAULA X Mind Engine 4.9 lineage; hardware/GR4/GPU/ASI/phenomenal consciousness explicitly unverified"
+    },
+    {
+      "batch": "008",
+      "name": "PAULA_X_PRODUCTION_PACKAGE_v1.0.0.zip",
+      "bytes": 31819148,
+      "entries": 488,
+      "files": 488,
+      "expanded_bytes": 33686200,
+      "sha256": "c3ca2269222ea40f9f7d5bbf52a496c3476be22c12b9ead63b0a20c4b8f8b6d4",
+      "crc": "PASS",
+      "compressed_member_bytes": 31716732,
+      "assessment": "MIT; PAULA X 4.9 + Offline Assurance; reports claim 461 tests, 89 deterministic simulations and native CTest; production not deployed/verified"
+    },
+    {
+      "batch": "008",
+      "name": "zenoh-main.zip",
+      "bytes": 2134530,
+      "entries": 1016,
+      "files": 799,
+      "expanded_bytes": 8135116,
+      "sha256": "3d1b9e16d47b248b64e95ae621d5bf257477da89383ebf018b582f050191945b",
+      "crc": "PASS",
+      "compressed_member_bytes": 1942874,
+      "assessment": "Eclipse Zenoh 1.10.2; EPL-2.0 OR Apache-2.0; 2 symlinks require safe extraction handling"
     }
   ],
   "totals": {
-    "archives": 39,
-    "submitted_archives": 41,
-    "duplicate_submissions": 2,
-    "entries": 93471,
-    "regular_files": 80588,
-    "archive_bytes": 973469175,
-    "compressed_member_bytes": 951027739,
-    "expanded_bytes": 1822886982
+    "bytes": 1429538256,
+    "entries": 105404,
+    "files": 91093,
+    "expanded_bytes": 2375234438,
+    "compressed_member_bytes": 1404481284
   },
   "duplicate_submissions": [
     {
@@ -741,6 +774,48 @@
       "sha256": "f37aa98914484a1640cd9f1fb16022d39201db570ab53650c14018468b621ab0",
       "duplicate_of_batch": "002",
       "duplicate_of_name": "dcache-master.zip"
+    },
+    {
+      "batch": "008",
+      "name": "chat-ui-main.zip",
+      "sha256": "e1902a7eec1e0248b5aa915fa2e092920629f36edbf970e389833bec775f56d1",
+      "duplicate_of_batch": "007",
+      "duplicate_of_name": "chat-ui-main.zip"
+    },
+    {
+      "batch": "008",
+      "name": "docs-main.zip",
+      "sha256": "ed57f0fb311ecae61a82a0bba111b588aa14d947fbc98eb4bcc6cd802f75d73f",
+      "duplicate_of_batch": "007",
+      "duplicate_of_name": "docs-main.zip"
+    },
+    {
+      "batch": "008",
+      "name": "CfC-main.zip",
+      "sha256": "270be6cb850b083e59b17f4bc8b017bd153bff78640baa0070b315434a8b3490",
+      "duplicate_of_batch": "007",
+      "duplicate_of_name": "CfC-main.zip"
+    },
+    {
+      "batch": "008",
+      "name": "ncps-master.zip",
+      "sha256": "0c031e14fc5814aae08898a9da403750b4aa56b0c56c44bcc067f48bed690c5a",
+      "duplicate_of_batch": "007",
+      "duplicate_of_name": "ncps-master.zip"
+    },
+    {
+      "batch": "008",
+      "name": "nvidia-gpu-setup-quickstart-examples-main.zip",
+      "sha256": "f4acec3365bdd8f873220a5a9b57a6ee352f9d5ad99c06850a6ad917768a14d0",
+      "duplicate_of_batch": "007",
+      "duplicate_of_name": "nvidia-gpu-setup-quickstart-examples-main.zip"
+    },
+    {
+      "batch": "008",
+      "name": "serverless-gaming-agent-main.zip",
+      "sha256": "b5171653c45d7d0a54346edc89986953de38515b38b7b83ebd7c7d5ba3154953",
+      "duplicate_of_batch": "007",
+      "duplicate_of_name": "serverless-gaming-agent-main.zip"
     }
   ],
   "batch_reports": [
@@ -848,6 +923,34 @@
       "execution": "NONE",
       "extraction": "NONE",
       "review": "Selected README, LICENSE, NOTICE and package metadata inspected; all regular members fingerprinted. Fingerprints are not per-file review."
+    },
+    {
+      "batch": "008",
+      "submitted_archives": 10,
+      "unique_archives": 3,
+      "duplicate_submissions": 6,
+      "unavailable_archives": 1,
+      "crc": "PASS_9_OF_9_ACCESSIBLE",
+      "metadata_preflight": "WARN_SYMLINKS",
+      "entries": 1964,
+      "regular_files": 1688,
+      "archive_bytes": 54935080,
+      "compressed_member_bytes": 54538952,
+      "expanded_bytes": 74508339,
+      "symlinks": 2,
+      "symlink_targets": [
+        "ci/nostd-check/rust-toolchain.toml -> ../../rust-toolchain.toml",
+        "zenoh/DEFAULT_CONFIG.json5 -> ../DEFAULT_CONFIG.json5"
+      ],
+      "traversal_paths": 0,
+      "absolute_paths": 0,
+      "encrypted_entries": 0,
+      "special_files": 0,
+      "nfc_casefold_collisions": 0,
+      "max_compression_ratio": 28.3,
+      "execution": "NONE",
+      "extraction": "NONE",
+      "review": "Selected PAULA and Zenoh documents/licenses inspected; 3,307 file fingerprints generated across 9 accessible uploads. Six are exact duplicate archives. Fingerprints are not per-file review."
     }
   ]
 }
