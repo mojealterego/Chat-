@@ -438,3 +438,13 @@ Wygenerowano hash każdego pliku, ale nie ukończono pełnego source review. Nie
 - 0 traversal, 0 ścieżek absolutnych, 0 symlinków, 0 szyfrowanych wpisów, 0 plików specjalnych, 0 kolizji NFC/casefold.
 - Nie rozpakowano i nie uruchomiono kodu. Pełny review per-file: PENDING.
 - Krytyczne: LNNrs deklaruje MIT w Cargo.toml, ale dostarcza GPL-3.0 LICENSE — kwarantanna licencyjna. Chat UI package jest private; brak potwierdzonej licencji root w selektywnie sprawdzonych plikach.
+
+
+## Batch 008 — PAULA X, Zenoh i duplikaty
+
+- 10 pozycji zgłoszonych; 9 archiwów ZIP dostępnych; 9/9 CRC PASS.
+- 3 nowe unikalne archiwa; 6 dokładnych duplikatów SHA-256 z Batch 007; 1 archiwum niedostępne pod przekazaną ścieżką.
+- 3 307 plików regularnych z 9 dostępnych uploadów otrzymało fingerprint SHA-256. Pełny review per-file: PENDING.
+- Zenoh: 2 symlinki (ci/nostd-check/rust-toolchain.toml, zenoh/DEFAULT_CONFIG.json5); brak traversal, absolute paths, encrypted entries, special files i name collisions. Preflight WARN; brak ekstrakcji.
+- Selektywnie odczytano dokumentację PAULA/PAULA X i Zenoh. Raporty testowe PAULA to twierdzenia źródłowych logów; nie uruchomiono ich ponownie w tej turze.
+- Nie uruchomiono żadnego kodu. Nie wykonano integracji.
