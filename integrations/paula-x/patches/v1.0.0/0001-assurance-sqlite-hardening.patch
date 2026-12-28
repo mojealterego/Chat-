@@ -102,5 +102,6 @@
 +    def test_exported_version_matches_release_metadata(self):
 +        self.assertEqual(__version__, '4.9.0a1')
 +
++
 +if __name__ == '__main__':
 +    unittest.main()
