@@ -223,3 +223,21 @@ uczciwie OK / CZEKA / FAIL (2026-12-30: 6 przeszło, 4 czeka —
 16 KB na APK, urządzenie, wagi, NDK — 0 fail; `--strict` daje
 kod 2, dopóki cokolwiek czeka). Ekran Wydanie w nawigacji
 Androida. Bez LICENSE.
+
+## Intake wag Granite (przygotowanie)
+
+`docs/INTAKE-WAG.md` — procedura pobrania GGUF Granite 4.0
+Micro/Tiny z oficjalnego źródła IBM (organizacja ibm-granite na
+Hugging Face wg intake paczki `granite-4.0`): licencja Apache-2.0
+kodu i wag zweryfikowana w paczce, SHA-256/rozmiar/nazwa pliku do
+wpisania wyłącznie ze źródła przy pobraniu (hashów i URL-i nie
+wymyslamy), szacunki rozmiaru/RAM oznaczone jako szacunki, kroki
+na urządzeniu przez menedżer modeli fail-closed. Katalog modeli
+(`chatcore/catalog.py`) ma pola `intake` ze statusami
+przygotowany → gotowy-do-pobrania → pobrany → zweryfikowany;
+walidator pilnuje, że status gotowości wymaga źródła, pliku,
+rozmiaru, SHA-256 i zweryfikowanej licencji, a modele warunkowe
+nie przechodzą intake. Kandydaci jako pierwsi: Granite 4.0 Micro
+i Tiny. Testy katalogu intake 8/8 OK (łącznie 242/242).
+Wag w repo nie ma; APK nadal czeka na pamięć środowiska, buildu
+nie forsujemy. Bez LICENSE.
