@@ -1,6 +1,6 @@
 # Game Builder — moduł Chat+
 
-Punkty 1-5 planu MVP z `docs/GAME-BUILDER-SCALENIE.md`: fundament.
+Punkty 1-6 planu MVP z `docs/GAME-BUILDER-SCALENIE.md`: fundament.
 Koszt 0 zł, bez kont i zakupów. Kod własny, napisany od zera;
 żaden cudzy kod nie jest kopiowany bez zweryfikowanej licencji
 (patrz `INTAKE-LICENCJE.md`), komponenty GPL tylko za zaporą IPC/MCP.
@@ -80,8 +80,22 @@ Kod wyjścia walidatora: 0 = projekt poprawny (ostrzeżenia dopuszczalne),
   struktury; uruchomienie w silniku do weryfikacji na urządzeniu.
 - `examples/godot-latarnia/` — przykładowy eksport `mala-gra-2d.json`.
 
+- `preview.py` — punkt 6: interpreter JSON IR (Sandbox Preview):
+  sceny, wybory z warunkami (własny parser, bez eval), zmienne
+  i efekty `set` (przypisanie/add/toggle; schemat i walidator
+  sprawdzają deklaracje zmiennych), QTE fail-forward, wybory
+  niewidoczne QD, snapshot/restore i playtest skryptowy CLI.
+  Ekran grywalnego podglądu w aplikacji Android (ta sama
+  semantyka); osadzony Godot przejmie tę rolę po teście
+  urządzenia — interpreter deklaratywnych danych jest zgodny
+  z zakazem DCL Google Play.
+- `policy.py` — punkt 6: bramka Play AI policy (oznaczenie
+  treści AI, zgłaszanie w aplikacji, filtr treści zabronionych,
+  log audytu z hashem promptu, provenance assetów AI).
+  Filtr słownikowy to placeholder-first, nie klasyfikator ML.
+
 ## Następny punkt
 
-Punkt 6 planu: podgląd na telefonie (osadzony Godot / Sandbox
-Preview z JSON IR) — wymaga przebudowy APK (Kreator) i testu
-na urządzeniu; przebudowa blokowana pamięcią środowiska.
+Punkt 7 planu: szablony i eksport (3–5 szablonów Tier 1–2,
+eksport Android/Web, paczka `.oxg`, bramka wydania). Przebudowa
+APK i test podglądu na urządzeniu, gdy środowisko pozwoli.

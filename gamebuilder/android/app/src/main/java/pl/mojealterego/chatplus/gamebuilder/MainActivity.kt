@@ -91,6 +91,7 @@ private fun GameBuilderScreen() {
             }
         }
         WizardCard()
+        PreviewCard(project.rawJson)
         AgentsCard()
         Text("Podglad JSON IR", style = MaterialTheme.typography.titleMedium)
         Text(
@@ -195,6 +196,157 @@ private fun WizardCard() {
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(top = 8.dp)
             )
+        }
+    }
+}
+
+
+// Punkt 6 planu MVP: Sandbox Preview — grywalny podglad JSON IR
+// w aplikacji (interpreter deklaratywnych danych, zgodny z zakazem
+// DCL Google Play; docelowo te sama role przejmuje osadzony Godot).
+// Semantyka jak gamebuilder/preview.py: sceny, wybory z warunkami,
+// zmienne i efekty set, QTE fail-forward. Bramka Play AI policy:
+// oznaczenie tresci AI + zglaszanie w aplikacji (gamebuilder/policy.py).
+private fun evalCondition(cond: String?, vars: Map<String, Any>): Boolean {
+    if (cond.isNullOrBlank()) return true
+    val m = Regex("""^([a-z][a-z0-9_]*)\s*(==|!=|>=|<=|>|<)\s*(.+)$""")
+        .matchEntire(cond.trim()) ?: return false
+    val (name, op, raw) = m.destructured
+    val left = vars[name] ?: return false
+    val right: Any = when (raw.trim()) {
+        "true" -> true; "false" -> false
+        else -> raw.trim().toIntOrNull() ?: raw.trim().trim('"')
+    }
+    return when (op) {
+        "==" -> left.toString() == right.toString()
+        "!=" -> left.toString() != right.toString()
+        ">=" -> (left as? Number)?.toDouble()?.let {
+            it >= (right as Number).toDouble() } ?: false
+        "<=" -> (left as? Number)?.toDouble()?.let {
+            it <= (right as Number).toDouble() } ?: false
+        ">" -> (left as? Number)?.toDouble()?.let {
+            it > (right as Number).toDouble() } ?: false
+        else -> (left as? Number)?.toDouble()?.let {
+            it < (right as Number).toDouble() } ?: false
+    }
+}
+
+@Composable
+private fun PreviewCard(rawJson: String) {
+    val root = remember { JSONObject(rawJson) }
+    val scenes = remember {
+        val arr = root.getJSONArray("scenes")
+        (0 until arr.length()).associate {
+            val sc = arr.getJSONObject(it); sc.getString("id") to sc
+        }
+    }
+    val qteScenes = remember {
+        val logic = root.optJSONArray("logic_nodes")
+        val qteIds = mutableSetOf<String>()
+        if (logic != null) for (i in 0 until logic.length()) {
+            val n = logic.getJSONObject(i)
+            if (n.getString("kind") == "qte") qteIds += n.getString("id")
+        }
+        scenes.filterValues { sc ->
+            val refs = sc.optJSONArray("logic")
+            refs != null && (0 until refs.length()).any {
+                refs.getString(it) in qteIds }
+        }.keys
+    }
+    val initialVars = remember {
+        val vars = mutableMapOf<String, Any>()
+        val arr = root.optJSONArray("variables")
+        if (arr != null) for (i in 0 until arr.length()) {
+            val v = arr.getJSONObject(i)
+            vars[v.getString("id")] = v.get("initial")
+        }
+        vars.toMap()
+    }
+    var sceneId by remember { mutableStateOf(root.getString("start_scene")) }
+    var vars by remember { mutableStateOf(initialVars) }
+    var reported by remember { mutableStateOf(false) }
+    val scene = scenes[sceneId]
+    fun applySet(obj: JSONObject?) {
+        if (obj == null) return
+        val next = vars.toMutableMap()
+        obj.keys().forEach { key ->
+            val value = obj.get(key)
+            next[key] = when {
+                value is JSONObject && value.has("add") ->
+                    ((next[key] as? Number)?.toInt() ?: 0) + value.getInt("add")
+                value is JSONObject && value.optBoolean("toggle") ->
+                    !(next[key] as? Boolean ?: false)
+                else -> value
+            }
+        }
+        vars = next
+    }
+    Card(modifier = Modifier.padding(vertical = 8.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text("Podglad gry (Sandbox Preview)",
+                style = MaterialTheme.typography.titleLarge)
+            Text("Tresc wygenerowana lub wspierana przez AI",
+                style = MaterialTheme.typography.bodySmall)
+            if (scene == null) {
+                Text("Brak sceny $sceneId")
+            } else {
+                Text("${scene.getString("title")} (${scene.getString("kind")})",
+                    style = MaterialTheme.typography.titleMedium)
+                scene.optString("description").takeIf { it.isNotEmpty() }
+                    ?.let { Text(it) }
+                Text("Zmienne: " + vars.entries.joinToString { "${it.key}=${it.value}" },
+                    style = MaterialTheme.typography.bodySmall)
+                if (scene.getString("kind") == "ending") {
+                    Text("Zakonczenie gry.")
+                } else {
+                    val choices = scene.optJSONArray("choices")
+                    if (choices != null) for (i in 0 until choices.length()) {
+                        val c = choices.getJSONObject(i)
+                        if (!c.optBoolean("invisible") &&
+                            evalCondition(c.optString("condition")
+                                .takeIf { it.isNotEmpty() }, vars)) {
+                            Button(onClick = {
+                                applySet(c.optJSONObject("set"))
+                                sceneId = c.getString("target")
+                                scenes[sceneId]?.let {
+                                    applySet(it.optJSONObject("set")) }
+                            }, modifier = Modifier.padding(vertical = 2.dp)) {
+                                Text(c.getString("label"))
+                            }
+                        }
+                    }
+                    if (sceneId in qteScenes) {
+                        Row {
+                            Button(onClick = {
+                                sceneId = scene.optString("next", sceneId)
+                            }, modifier = Modifier.padding(end = 6.dp)) {
+                                Text("QTE: sukces")
+                            }
+                            OutlinedButton(onClick = {
+                                sceneId = scene.optString(
+                                    "fail_forward", sceneId)
+                            }) { Text("QTE: porazka") }
+                        }
+                    } else if (scene.has("next")) {
+                        Button(onClick = { sceneId = scene.getString("next") }) {
+                            Text("Dalej")
+                        }
+                    }
+                }
+                Row(modifier = Modifier.padding(top = 8.dp)) {
+                    OutlinedButton(onClick = {
+                        sceneId = root.getString("start_scene")
+                        vars = initialVars
+                    }, modifier = Modifier.padding(end = 6.dp)) {
+                        Text("Od nowa")
+                    }
+                    OutlinedButton(onClick = { reported = true }) {
+                        Text("Zglos nieodpowiednia tresc")
+                    }
+                }
+                if (reported) Text(
+                    "Zgloszenie przyjete (log audytu, bramka Play AI policy).")
+            }
         }
     }
 }

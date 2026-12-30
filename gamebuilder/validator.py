@@ -193,7 +193,14 @@ def validate(doc):
 
     for sid, scene in scene_by_id.items():
         choices = scene.get("choices", [])
+        for var in sorted(set(scene.get("set", {})) - variables):
+            rep.error(f"scena {sid}: efekt set odwoluje sie do "
+                      f"niezadeklarowanej zmiennej {var!r}")
         for choice in choices:
+            for var in sorted(set(choice.get("set", {})) - variables):
+                rep.error(f"scena {sid}: efekt set wyboru "
+                          f"{choice.get('id')!r} odwoluje sie do "
+                          f"niezadeklarowanej zmiennej {var!r}")
             cond = choice.get("condition")
             for var in sorted(condition_vars(cond) - variables):
                 rep.error(f"scena {sid}: warunek wyboru odwoluje sie do "

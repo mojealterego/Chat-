@@ -104,6 +104,10 @@
               },
               "target": {
                 "type": "string"
+              },
+              "set": {
+                "type": "object",
+                "description": "Efekty wyboru: zmienna -> wartosc albo {add: n} / {toggle: true} (interpreter podgladu, punkt 6)."
               }
             },
             "required": [
@@ -146,6 +150,10 @@
         "title": {
           "minLength": 1,
           "type": "string"
+        },
+        "set": {
+          "type": "object",
+          "description": "Efekty przy wejsciu do sceny: zmienna -> wartosc albo {add: n} / {toggle: true}."
         }
       },
       "required": [
