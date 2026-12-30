@@ -1,1 +1,311 @@
-{"$defs":{"asset":{"additionalProperties":false,"properties":{"id":{"pattern":"^[a-z0-9][a-z0-9_-]*$","type":"string"},"kind":{"enum":["sprite","model3d","audio","music","font","other"]},"license":{"minLength":1,"type":"string"},"origin":{"enum":["placeholder","own","generated_ai","licensed"]},"path":{"type":"string"}},"required":["id","kind","origin","license"],"type":"object"},"logic_node":{"additionalProperties":false,"properties":{"id":{"pattern":"^[a-z0-9][a-z0-9_-]*$","type":"string"},"kind":{"enum":["physics","economy","qte","ads","shop","haptics","audio","custom"]},"params":{"type":"object"}},"required":["id","kind"],"type":"object"},"scene":{"additionalProperties":false,"properties":{"assets":{"items":{"type":"string"},"type":"array"},"choices":{"items":{"additionalProperties":false,"properties":{"condition":{"type":"string"},"id":{"type":"string"},"invisible":{"default":false,"type":"boolean"},"label":{"minLength":1,"type":"string"},"target":{"type":"string"}},"required":["id","label","target"],"type":"object"},"type":"array"},"description":{"type":"string"},"fail_forward":{"type":"string"},"id":{"pattern":"^[a-z0-9][a-z0-9_-]*$","type":"string"},"kind":{"enum":["menu","level","dialogue","cutscene","ending"]},"logic":{"items":{"type":"string"},"type":"array"},"next":{"type":"string"},"title":{"minLength":1,"type":"string"}},"required":["id","kind","title"],"type":"object"}},"$id":"https://github.com/mojealterego/Chat-/gamebuilder/schema/json-ir.schema.json","$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"description":"Wspolny, wersjonowany format projektu Game Buildera: edytor no-code, agenci LLM i walidatory edytuja JSON IR, eksporter tlumaczy go na sceny silnika (MVP: Godot).","properties":{"assets":{"default":[],"items":{"$ref":"#/$defs/asset"},"type":"array"},"ir_version":{"pattern":"^1\\.[0-9]+$","type":"string"},"logic_nodes":{"default":[],"items":{"$ref":"#/$defs/logic_node"},"type":"array"},"project":{"additionalProperties":false,"properties":{"archetype":{"type":"string"},"id":{"pattern":"^[a-z0-9][a-z0-9-]*$","type":"string"},"language":{"default":"pl","type":"string"},"style":{"type":"string"},"tier":{"enum":["tier1_2d","tier2_3d","tier3_aa","tier4_aaa"]},"title":{"minLength":1,"type":"string"}},"required":["id","title","tier"],"type":"object"},"provenance":{"additionalProperties":false,"properties":{"ai_assets":{"default":[],"items":{"additionalProperties":false,"properties":{"asset_id":{"type":"string"},"human_edits":{"type":"string"},"license":{"type":"string"},"model":{"type":"string"},"tool":{"type":"string"}},"required":["asset_id","tool","license"],"type":"object"},"type":"array"},"created_by":{"type":"string"}},"type":"object"},"scenes":{"items":{"$ref":"#/$defs/scene"},"minItems":1,"type":"array"},"start_scene":{"minLength":1,"type":"string"},"variables":{"default":[],"items":{"additionalProperties":false,"properties":{"id":{"pattern":"^[a-z][a-z0-9_]*$","type":"string"},"initial":{},"type":{"enum":["bool","int","float","string"]}},"required":["id","type","initial"],"type":"object"},"type":"array"}},"required":["ir_version","project","start_scene","scenes"],"title":"Game Builder JSON IR","type":"object"}
+{
+  "$defs": {
+    "asset": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]*$",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "sprite",
+            "model3d",
+            "audio",
+            "music",
+            "font",
+            "other"
+          ]
+        },
+        "license": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "placeholder",
+            "own",
+            "generated_ai",
+            "licensed"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "size_mb": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Rozmiar assetu w MB; suma na scene liczona wzgledem budzetu tieru (walidator QD)."
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "origin",
+        "license"
+      ],
+      "type": "object"
+    },
+    "logic_node": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]*$",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "physics",
+            "economy",
+            "qte",
+            "ads",
+            "shop",
+            "haptics",
+            "audio",
+            "custom"
+          ]
+        },
+        "params": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "scene": {
+      "additionalProperties": false,
+      "properties": {
+        "assets": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "choices": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "condition": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "invisible": {
+                "default": false,
+                "type": "boolean"
+              },
+              "label": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "target"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "fail_forward": {
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]*$",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "menu",
+            "level",
+            "dialogue",
+            "cutscene",
+            "ending"
+          ]
+        },
+        "logic": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "next": {
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://github.com/mojealterego/Chat-/gamebuilder/schema/json-ir.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Wspolny, wersjonowany format projektu Game Buildera: edytor no-code, agenci LLM i walidatory edytuja JSON IR, eksporter tlumaczy go na sceny silnika (MVP: Godot).",
+  "properties": {
+    "assets": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/asset"
+      },
+      "type": "array"
+    },
+    "ir_version": {
+      "pattern": "^1\\.[0-9]+$",
+      "type": "string"
+    },
+    "logic_nodes": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/logic_node"
+      },
+      "type": "array"
+    },
+    "project": {
+      "additionalProperties": false,
+      "properties": {
+        "archetype": {
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "type": "string"
+        },
+        "language": {
+          "default": "pl",
+          "type": "string"
+        },
+        "style": {
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "tier1_2d",
+            "tier2_3d",
+            "tier3_aa",
+            "tier4_aaa"
+          ]
+        },
+        "title": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "scene_asset_budget_mb": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Opcjonalny budzet assetow na scene w MB; domyslnie wg tieru."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "tier"
+      ],
+      "type": "object"
+    },
+    "provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "ai_assets": {
+          "default": [],
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "asset_id": {
+                "type": "string"
+              },
+              "human_edits": {
+                "type": "string"
+              },
+              "license": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "tool": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "asset_id",
+              "tool",
+              "license"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "created_by": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/scene"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "start_scene": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "variables": {
+      "default": [],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "initial": {},
+          "type": {
+            "enum": [
+              "bool",
+              "int",
+              "float",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "initial"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "ir_version",
+    "project",
+    "start_scene",
+    "scenes"
+  ],
+  "title": "Game Builder JSON IR",
+  "type": "object"
+}

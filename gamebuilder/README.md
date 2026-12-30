@@ -1,6 +1,6 @@
 # Game Builder — moduł Chat+
 
-Punkty 1-3 planu MVP z `docs/GAME-BUILDER-SCALENIE.md`: fundament.
+Punkty 1-4 planu MVP z `docs/GAME-BUILDER-SCALENIE.md`: fundament.
 Koszt 0 zł, bez kont i zakupów. Kod własny, napisany od zera;
 żaden cudzy kod nie jest kopiowany bez zweryfikowanej licencji
 (patrz `INTAKE-LICENCJE.md`), komponenty GPL tylko za zaporą IPC/MCP.
@@ -25,6 +25,8 @@ Koszt 0 zł, bez kont i zakupów. Kod własny, napisany od zera;
 ```bash
 python3 gamebuilder/validator.py gamebuilder/examples/mala-gra-2d.json
 python3 -m unittest discover -s gamebuilder/tests -v
+python3 gamebuilder/wizard.py --title "Latarnia" --archetype narrative
+python3 gamebuilder/gdd.py nowy --title "Latarnia" --brief "Opis gry"
 ```
 
 Kod wyjścia walidatora: 0 = projekt poprawny (ostrzeżenia dopuszczalne),
@@ -52,9 +54,20 @@ Kod wyjścia walidatora: 0 = projekt poprawny (ostrzeżenia dopuszczalne),
   QA), pętla prompt → model → walidator → poprawka, mock
   deterministyczny i kontraktowy adapter llama.cpp GGUF
   (patrz `agents/README.md`).
+- `gdd.py` + `schema/gdd.schema.json` — punkt 4: 16-sekcyjne GDD,
+  generator szkieletu z briefu (draft/todo, zatwierdzenie sekcji to
+  bramka człowieka) i walidator kompletności.
+- `wizard.py` — punkt 4: Kreator Gier (runner, platformer2d, puzzle,
+  narrative; styl i tier) generujący JSON IR na placeholderach,
+  przechodzący walidator. Ekran Kreatora w aplikacji Android.
+- Walidatory QD w `validator.py`: DAG narracji (dialogue/cutscene),
+  wybory niewidoczne śledzone zmienną, QTE fail-forward (każde QTE
+  ma ścieżkę porażki), budżety assetów na scenę wg tieru
+  (25/50/100/150 MB, `size_mb` assetu).
+- `examples/kreator-narracyjna.json`, `examples/gdd-latarnia.json` —
+  wyjścia Kreatora i generatora GDD.
 
 ## Następny punkt
 
-Punkt 4 planu: GDD i schematy (Kreator Gier, JSON IR jako format
-edytora no-code) albo dokończenie inferencji llama.cpp przez
-JNI/NDK po wyborze wag GGUF.
+Punkt 5 planu: pętla produkcji Godot (Tryb 0) + no-code — eksporter
+JSON IR → sceny Godota, Mind Map i Smart Assets edytujące JSON IR.

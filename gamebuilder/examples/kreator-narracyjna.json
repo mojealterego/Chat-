@@ -1,0 +1,173 @@
+{
+  "ir_version": "1.0",
+  "project": {
+    "id": "latarnia",
+    "title": "Latarnia",
+    "archetype": "narrative",
+    "style": "noir",
+    "tier": "tier1_2d",
+    "language": "pl"
+  },
+  "start_scene": "menu",
+  "variables": [
+    {
+      "id": "zaufanie",
+      "type": "int",
+      "initial": 0
+    },
+    {
+      "id": "odwaga",
+      "type": "bool",
+      "initial": false
+    }
+  ],
+  "logic_nodes": [
+    {
+      "id": "qte-ucieczka",
+      "kind": "qte",
+      "params": {
+        "window_ms": 3000,
+        "hold_alternative": true
+      }
+    },
+    {
+      "id": "haptyka-serca",
+      "kind": "haptics",
+      "params": {
+        "pattern": "heartbeat",
+        "stress_param": "zaufanie"
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "tlo",
+      "kind": "sprite",
+      "origin": "placeholder",
+      "license": "own",
+      "size_mb": 0.5
+    },
+    {
+      "id": "bohater",
+      "kind": "sprite",
+      "origin": "placeholder",
+      "license": "own",
+      "size_mb": 0.5
+    }
+  ],
+  "scenes": [
+    {
+      "id": "menu",
+      "kind": "menu",
+      "title": "Menu glowne",
+      "choices": [
+        {
+          "id": "graj",
+          "label": "Graj",
+          "target": "rozdzial1"
+        }
+      ]
+    },
+    {
+      "id": "rozdzial1",
+      "kind": "dialogue",
+      "title": "Rozdzial 1: Spotkanie",
+      "description": "Pierwsza rozmowa. Gra pamieta, jak ja prowadzisz.",
+      "assets": [
+        "tlo",
+        "bohater"
+      ],
+      "choices": [
+        {
+          "id": "szczerze",
+          "label": "Mowisz szczerze",
+          "target": "rozdzial2"
+        },
+        {
+          "id": "wymijajaco",
+          "label": "Odpowiadasz wymijajaco",
+          "target": "rozdzial2"
+        },
+        {
+          "id": "milczenie",
+          "label": "Milczysz",
+          "target": "rozdzial2",
+          "invisible": true,
+          "condition": "zaufanie >= 0"
+        }
+      ]
+    },
+    {
+      "id": "rozdzial2",
+      "kind": "dialogue",
+      "title": "Rozdzial 2: Decyzja",
+      "description": "Wybierz droge. Kazda prowadzi dalej.",
+      "assets": [
+        "tlo",
+        "bohater"
+      ],
+      "logic": [
+        "haptyka-serca"
+      ],
+      "choices": [
+        {
+          "id": "ucieczka",
+          "label": "Uciekasz",
+          "target": "qte-scena"
+        },
+        {
+          "id": "zostajesz",
+          "label": "Zostajesz",
+          "target": "ending-zostajesz",
+          "condition": "odwaga == true"
+        },
+        {
+          "id": "negocjacje",
+          "label": "Negocjujesz",
+          "target": "ending-ugoda"
+        }
+      ]
+    },
+    {
+      "id": "qte-scena",
+      "kind": "cutscene",
+      "title": "Ucieczka (QTE)",
+      "description": "QTE: porazka zmienia scene, nie konczy gry.",
+      "assets": [
+        "tlo",
+        "bohater"
+      ],
+      "logic": [
+        "qte-ucieczka"
+      ],
+      "fail_forward": "po-ucieczce",
+      "next": "ending-wolnosc"
+    },
+    {
+      "id": "po-ucieczce",
+      "kind": "dialogue",
+      "title": "Po ucieczce",
+      "description": "Nie udalo sie, ale historia toczy sie dalej.",
+      "next": "ending-ugoda"
+    },
+    {
+      "id": "ending-wolnosc",
+      "kind": "ending",
+      "title": "Zakonczenie: wolnosc"
+    },
+    {
+      "id": "ending-zostajesz",
+      "kind": "ending",
+      "title": "Zakonczenie: zostajesz"
+    },
+    {
+      "id": "ending-ugoda",
+      "kind": "ending",
+      "title": "Zakonczenie: ugoda"
+    }
+  ],
+  "provenance": {
+    "created_by": "gamebuilder-wizard",
+    "ai_assets": []
+  }
+}

@@ -6,6 +6,15 @@ reguł egzekwowany recznie), unikalnosc id, istnienie odwolan oraz audyt
 grafu narracyjnego: osiagalnosc scen i zakonczen ze sceny startowej,
 slepe uliczki (scena nie-bedaca zakonczeniem bez wyjscia), cykle
 (ostrzezenie: cykl bez wyjscia do zakonczenia to blad).
+Walidatory QD (baza wiedzy Quantic Dream, punkt 4 MVP):
+- DAG narracji: podgraf scen dialogue/cutscene musi byc acykliczny;
+- wybory niewidoczne: wymagaja condition na zadeklarowanej zmiennej,
+  scena dialogowa nie moze miec samych wyborow niewidocznych;
+- QTE fail-forward: scena z wezlem logiki qte musi miec fail_forward
+  do innej sceny (porazka zmienia historie, nie konczy gry);
+- budzety assetow: suma size_mb assetow sceny <= budzet tieru
+  (tier1 25, tier2 50, tier3 100, tier4 150 MB; mozna nadpisac
+  project.scene_asset_budget_mb).
 Provenance: asset generated_ai musi miec wpis w provenance.ai_assets.
 
 Uzycie: python3 validator.py <projekt.json> [--json]
@@ -19,6 +28,11 @@ from collections import deque
 SCENE_KINDS = {"menu", "level", "dialogue", "cutscene", "ending"}
 ASSET_ORIGINS = {"placeholder", "own", "generated_ai", "licensed"}
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
+# Budzety assetow na scene (MB) wg tieru — punkt odniesienia QD:
+# postac z bliska ~25 MB, scena historycznie 100-150 MB (tier4).
+SCENE_ASSET_BUDGET_MB = {"tier1_2d": 25, "tier2_3d": 50,
+                         "tier3_aa": 100, "tier4_aaa": 150}
+CONDITION_KEYWORDS = {"true", "false", "and", "or", "not"}
 
 
 class Report:
@@ -168,6 +182,89 @@ def validate(doc):
     for cyc in cycles:
         if all(n in can_finish for n in cyc):
             rep.warn("cykl w grafie (ma wyjscie do zakonczenia): " + " -> ".join(cyc))
+
+    # --- Walidatory QD (punkt 4 MVP) ---
+    variables = {v.get("id") for v in doc.get("variables", [])
+                 if isinstance(v, dict)}
+
+    def condition_vars(cond):
+        return {t for t in re.findall(r"[a-z][a-z0-9_]*", cond or "")
+                if t not in CONDITION_KEYWORDS}
+
+    for sid, scene in scene_by_id.items():
+        choices = scene.get("choices", [])
+        for choice in choices:
+            cond = choice.get("condition")
+            for var in sorted(condition_vars(cond) - variables):
+                rep.error(f"scena {sid}: warunek wyboru odwoluje sie do "
+                          f"niezadeklarowanej zmiennej {var!r}")
+            if choice.get("invisible") and not cond:
+                rep.error(f"scena {sid}: wybor niewidoczny "
+                          f"{choice.get('id')!r} bez condition "
+                          f"(QD: niewidoczny wybor musi byc sledzony zmienna)")
+        if (scene.get("kind") == "dialogue" and choices
+                and all(c.get("invisible") for c in choices)):
+            rep.error(f"scena {sid}: same wybory niewidoczne "
+                      f"(gracz nie ma jawnej decyzji)")
+        # QTE fail-forward.
+        qte_nodes = [ref for ref in scene.get("logic", [])
+                     if logic_by_id.get(ref, {}).get("kind") == "qte"]
+        if qte_nodes:
+            ff = scene.get("fail_forward")
+            if not ff:
+                rep.error(f"scena {sid}: QTE {qte_nodes} bez fail_forward "
+                          f"(QD: porazka QTE zmienia historie, nie konczy gry)")
+            elif ff == sid:
+                rep.error(f"scena {sid}: fail_forward prowadzi do samej siebie")
+            for ref in qte_nodes:
+                window = logic_by_id[ref].get("params", {}).get("window_ms")
+                if window is not None and not (isinstance(window, (int, float))
+                                               and window > 0):
+                    rep.error(f"wezel QTE {ref}: window_ms musi byc > 0")
+
+    # DAG narracji: podgraf dialogue/cutscene acykliczny.
+    narrative = {sid for sid, s in scene_by_id.items()
+                 if s.get("kind") in ("dialogue", "cutscene")}
+    ncolor = {sid: 0 for sid in narrative}
+
+    def ndfl(node, path):
+        ncolor[node] = 1
+        for nxt in edges.get(node, []):
+            if nxt not in narrative:
+                continue
+            if ncolor[nxt] == 1:
+                rep.error("graf narracyjny QD nie jest DAG: cykl "
+                          + " -> ".join(path[path.index(nxt):] + [nxt]))
+            elif ncolor[nxt] == 0:
+                ndfl(nxt, path + [nxt])
+        ncolor[node] = 2
+
+    for sid in sorted(narrative):
+        if ncolor[sid] == 0:
+            ndfl(sid, [sid])
+
+    # Budzety assetow na scene.
+    budget = project.get("scene_asset_budget_mb")
+    if budget is None:
+        budget = SCENE_ASSET_BUDGET_MB.get(project.get("tier"))
+    if budget is not None:
+        for sid, scene in scene_by_id.items():
+            total = 0.0
+            for ref in scene.get("assets", []):
+                size = asset_by_id.get(ref, {}).get("size_mb")
+                if size is None:
+                    if asset_by_id.get(ref, {}).get("kind") in ("sprite", "model3d"):
+                        rep.warn(f"asset {ref}: brak size_mb, budzet sceny "
+                                 f"{sid} liczony bez niego")
+                    continue
+                if not isinstance(size, (int, float)) or size < 0:
+                    rep.error(f"asset {ref}: size_mb musi byc liczba >= 0")
+                    continue
+                total += size
+            if total > budget:
+                rep.error(f"scena {sid}: budzet assetow przekroczony "
+                          f"({total:g} MB > {budget:g} MB dla tieru "
+                          f"{project.get('tier')})")
 
     # Provenance assetow AI (bramka wydania / AI Asset Ledger).
     ai_ids = {e.get("asset_id") for e in doc.get("provenance", {}).get("ai_assets", [])}
