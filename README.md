@@ -86,3 +86,42 @@ All eight source archives passed ZIP CRC validation. No supplied executable, APK
 - [Transport contract tests](android/app/src/test/java/io/github/mojealterego/chatplus/domain/transport/TransportContractTest.kt)
 
 PAULA hardening is supplied as a patch against the isolated source package; it is not merged into the Android runtime. Zenoh remains an optional future adapter because the published Kotlin binding's Android minSdk and session-close lifecycle must pass compatibility and device gates first.
+
+## Konsolidacja Chat+ (2026-12-30)
+
+Jedna aplikacja z nawigacją modułów w szkielecie Android
+(`gamebuilder/android/`): **Czat, Game Builder, App Builder,
+Foto, Wideo, Głos, Modele, Integracja 235**. Pełny stan:
+[docs/STATUS.md](docs/STATUS.md).
+
+- `gamebuilder/` — plan MVP 1–10 zamknięty: JSON IR, walidator
+  i walidatory QD, GDD 16 sekcji, Kreator Gier, eksporter Godot
+  Tryb 0, Sandbox Preview, kartridż `.oxg` z bramką wydania,
+  audio PL i zgody głosowe, adaptery BYOL.
+- `appbuilder/` — JSON IR aplikacji, Kreator (6 archetypów),
+  eksporter Kotlin/Compose, paczka offline `.oxa`.
+- `chatcore/` — katalog i menedżer modeli GGUF (SHA-256
+  fail-closed), czat lokalny, MCP, lekki RAG/pamięć, głos,
+  foto (EXIF, kolejka), wideo (EDL), rejestr assetów i NOTICE.
+- Integracja wszystkich wymienionych repozytoriów: **235/235**
+  w falach 30/79/95/31
+  ([docs/INTEGRACJA-WSZYSTKICH.md](docs/INTEGRACJA-WSZYSTKICH.md),
+  [docs/INTEGRACJA-PODSUMOWANIE.md](docs/INTEGRACJA-PODSUMOWANIE.md)).
+  37/37 pozycji z atrybucją przypiętych wersją; copyleft tylko
+  za zaporą IPC/MCP albo własny zamiennik.
+
+Demo Python (stdlib, 0 zł, offline):
+
+```bash
+python3 -m gamebuilder.agents "brief gry"
+python3 -m unittest discover -s gamebuilder/tests
+python3 -m unittest discover -s appbuilder/tests
+python3 -m unittest discover -s chatcore/tests
+```
+
+Czeka na: przebudowę APK i test na urządzeniu, intake wag GGUF
+(SHA-256 per wariant) i build natywny llama.cpp JNI/NDK
+(przypięty `f7b4d5d`) — do tego czasu czat działa na mocku
+fail-closed; TTS po intake licencji. Decyzja o LICENSE własnego
+kodu Chat+ należy do Andrzeja — proponowane MIT, plik LICENSE
+nie jest dodawany bez jego decyzji.

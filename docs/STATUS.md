@@ -1,0 +1,83 @@
+# Chat+ — status konsolidacji
+
+Stan na 2026-12-30, gałąź `main`. Jedna aplikacja Chat+:
+czat lokalny, Game Builder, App Builder, foto, wideo, głos,
+modele i integracja wszystkich wymienionych repozytoriów.
+Koszt startu 0 zł, offline-first, licencje: nic nie kopiowane
+bez zweryfikowanej licencji, copyleft tylko za zaporą IPC/MCP
+albo własny zamiennik.
+
+## Moduły nawigacji (Android)
+
+Szkielet `gamebuilder/android/` ma nawigację modułów:
+Czat, Game Builder, App Builder, Foto, Wideo, Głos, Modele,
+Integracja 235. Ekrany czatu, Game Buildera i App Buildera są
+grywalne/interaktywne na mockach i placeholderach; foto, wideo,
+głos, modele i integracja pokazują kontrakty i stan z rejestru.
+
+## Game Builder — plan MVP 1–10
+
+| Punkt | Zakres | Stan |
+|---|---|---|
+| 1 | JSON IR 1.0, walidator grafu, przykład, intake licencji | gotowe |
+| 2 | Szkielet Android Kotlin/Compose, CI 16 KB | gotowe (build zweryfikowany; przebudowa czeka na pamięć środowiska) |
+| 3 | Role agentów, pętla prompt→walidator→poprawka, adapter llama.cpp | gotowe (mock; JNI po intake wag) |
+| 4 | GDD 16 sekcji, Kreator Gier, walidatory QD | gotowe |
+| 5 | Eksporter JSON IR → Godot Tryb 0, Mind Map, Smart Assets | gotowe |
+| 6 | Sandbox Preview grywalny, bramka Play AI policy | gotowe |
+| 7 | Kartridż `.oxg`, bramka wydania, 5 szablonów | gotowe |
+| 8 | Audio: normalizacja PL, kolejka dialogów, zgody głosowe, Oboe | gotowe (TTS po intake licencji) |
+| 9 | Pionowy wycinek narracyjny „Mgła nad przystanią" | gotowe |
+| 10 | Adaptery opcjonalne BYOL (Unity/UE, Cloud Forge, monetyzacja) | kontrakty gotowe |
+
+## App Builder
+
+JSON IR aplikacji 1.0, walidator (osiągalność ekranów, martwe
+akcje, uprawnienia minimalne, AI policy), Kreator z 6
+archetypami, eksporter Kotlin/Compose, paczka offline `.oxa`
+z bramką wydania fail-closed. Testy 17/17.
+
+## Integracja repozytoriów — fale
+
+Pokrycie rejestru: 235/235 pozycji, żadna nie pominięta.
+
+| Fala | Pozycje | Priorytet | Stan |
+|---|---|---|---|
+| 1 | 30 | 5 | gotowe |
+| 2 | 79 | 4 | gotowe |
+| 3 | 95 | 3 | gotowe |
+| 4 | 31 | ≤2 | gotowe |
+
+Moduły rejestru: agenci/pamięć 53, rdzeń czatu/LLM 33, MCP 31,
+głos 27, ikony/dokumentacja 27, modele/RAG 26, foto 14,
+App Builder 13, Game Builder 7, wideo 4.
+
+Decyzje licencyjne: referencja projektowa 110, własny zamiennik
+63, włączyć z atrybucją 37 (37/37 przypiętych wersją, `NOTICE`
+kompletny), zapora copyleft 17, odrzucenia 7, CC-BY 1.
+
+Rdzeń czatu włączany: szkielet JNI/NDK llama.cpp przypięty
+`f7b4d5d`, `ModelEngine` w Kotlinie, ekran czatu lokalnego,
+katalog modeli GGUF i menedżer pobierania z SHA-256 fail-closed.
+
+## Testy
+
+- Game Builder: 78 testów (walidator, agenci, GDD/Kreator/QD,
+  eksport Godot, preview/policy, `.oxg`, audio, wycinek, adaptery).
+- App Builder: 17/17.
+- Rdzeń czatu i fale: katalog/menedżer/czat, MCP/RAG/głos,
+  foto/wideo/assety, przypinanie wersji i NOTICE, konsolidacja
+  dokumentacji z rejestrem.
+
+## Czeka na
+
+1. Urządzenie: przebudowa APK z nawigacją modułów, test na
+   telefonie, 16 KB, TalkBack.
+2. Wagi: intake GGUF (SHA-256 per wariant, licencje Gemma /
+   DeepSeek-R1 / Falcon-H1), build natywny llama.cpp JNI/NDK —
+   dopiero wtedy prawdziwa inferencja; do tego czasu mock
+   fail-closed, bez udawania odpowiedzi.
+3. TTS: intake licencji Kokoro/Chatterbox albo Piper jako proces
+   zewnętrzny; zgody głosowe już egzekwowane.
+4. Decyzja Andrzeja o LICENSE własnego kodu Chat+ — proponowane
+   MIT; plik LICENSE nie jest dodawany bez jego decyzji.

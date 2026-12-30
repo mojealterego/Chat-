@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Row
@@ -39,7 +40,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             MaterialTheme {
-                Surface(modifier = Modifier.fillMaxSize()) { GameBuilderScreen() }
+                Surface(modifier = Modifier.fillMaxSize()) { ChatPlusApp() }
             }
         }
     }
@@ -52,6 +53,120 @@ private data class ProjectPreview(
     val sceneTitles: List<String>,
     val rawJson: String
 )
+
+/**
+ * Konsolidacja Chat+: nawigacja modulow w jednym szkielecie.
+ * Moduly odpowiadaja mapie integracji 235 repozytoriow
+ * (docs/INTEGRACJA-WSZYSTKICH.md, docs/STATUS.md).
+ */
+private enum class ChatModule(val label: String) {
+    CZAT("Czat"), GAME("Game Builder"), APP("App Builder"),
+    FOTO("Foto"), WIDEO("Wideo"), GLOS("Glos"),
+    MODELE("Modele"), INTEGRACJA("Integracja 235")
+}
+
+@Composable
+private fun ChatPlusApp() {
+    var module by remember { mutableStateOf(ChatModule.CZAT) }
+    Column(modifier = Modifier.fillMaxSize()) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text("Chat+", style = MaterialTheme.typography.headlineMedium)
+            Text(
+                "Jedna aplikacja: czat lokalny, Game Builder, App Builder, " +
+                    "foto, wideo, glos, modele i integracja 235 repozytoriow. " +
+                    "Koszt 0 zl, offline-first.",
+                style = MaterialTheme.typography.bodyMedium
+            )
+        }
+        Row(
+            modifier = Modifier
+                .horizontalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp)
+        ) {
+            ChatModule.values().forEach { m ->
+                if (m == module) {
+                    Button(onClick = { module = m },
+                        modifier = Modifier.padding(end = 6.dp)) { Text(m.label) }
+                } else {
+                    OutlinedButton(onClick = { module = m },
+                        modifier = Modifier.padding(end = 6.dp)) { Text(m.label) }
+                }
+            }
+        }
+        when (module) {
+            ChatModule.CZAT -> ModuleScreen { ChatCard() }
+            ChatModule.GAME -> GameBuilderScreen()
+            ChatModule.APP -> ModuleScreen { AppBuilderCard() }
+            ChatModule.FOTO -> ModuleScreen { FotoCard() }
+            ChatModule.WIDEO -> ModuleScreen { WideoCard() }
+            ChatModule.GLOS -> ModuleScreen { GlosCard() }
+            ChatModule.MODELE -> ModuleScreen { ModeleCard() }
+            ChatModule.INTEGRACJA -> ModuleScreen { IntegracjaCard() }
+        }
+    }
+}
+
+@Composable
+private fun ModuleScreen(content: @Composable () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp)
+    ) { content() }
+}
+
+@Composable
+private fun InfoCard(title: String, lines: List<String>) {
+    Card(modifier = Modifier.padding(vertical = 8.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(title, style = MaterialTheme.typography.titleLarge)
+            lines.forEach { Text("- $it") }
+        }
+    }
+}
+
+@Composable
+private fun FotoCard() = InfoCard("Foto (14 repozytoriow w rejestrze)", listOf(
+    "Kontrakt edycji niedestrukcyjnej i kolejka wsadowa (chatcore/photo.py)",
+    "Parser EXIF JPEG/TIFF tylko do odczytu, usuwanie GPS przy eksporcie",
+    "GIMP 3 + darktable jako narzedzia zewnetrzne GPL za zapora IPC/MCP",
+    "Docelowo: profesjonalna edycja zdjec sterowana lokalnym modelem"
+))
+
+@Composable
+private fun WideoCard() = InfoCard("Wideo (4 repozytoria w rejestrze)", listOf(
+    "Kontrakt montazu: lista ujec, walidacja czasow, eksport EDL (chatcore/video.py)",
+    "Shotcut / Kdenlive jako studio zewnetrzne GPL za zapora IPC/MCP",
+    "Docelowo: profesjonalne studio wideo z asystentem lokalnym"
+))
+
+@Composable
+private fun GlosCard() = InfoCard("Glos (27 repozytoriow w rejestrze)", listOf(
+    "Normalizacja PL pod TTS i kolejka dialogow z JSON IR (gamebuilder/audio.py)",
+    "Zgody glosowe fail-closed: klon glosu tylko z wazna zgoda",
+    "TTS po intake licencji (Kokoro/Chatterbox), Piper jako proces zewnetrzny",
+    "Kontrakt Oboe w Androidzie; prawdziwa synteza czeka na wagi"
+))
+
+@Composable
+private fun ModeleCard() = InfoCard("Modele GGUF (26 repozytoriow modele/RAG)", listOf(
+    "Katalog: Granite 4.0 (Apache-2.0), Gemma (Gemma Terms), " +
+        "DeepSeek-R1 distill (warunkowo), Falcon-H1 (warunkowo)",
+    "Menedzer: pobieranie wznawialne, SHA-256 fail-closed, token w Keystore",
+    "Silnik llama.cpp przypiety f7b4d5d; szkielet JNI/NDK gotowy",
+    "Czeka: intake wag (SHA-256 per wariant) i build natywny na urzadzeniu"
+))
+
+@Composable
+private fun IntegracjaCard() = InfoCard("Integracja 235 repozytoriow", listOf(
+    "Pokrycie 235/235: fala 1 = 30, fala 2 = 79, fala 3 = 95, fala 4 = 31",
+    "Decyzje: referencja 110, wlasny zamiennik 63, z atrybucja 37, " +
+        "zapora copyleft 17, odrzucenia 7",
+    "37/37 pozycji z atrybucja przypietych wersja, NOTICE kompletny",
+    "Szczegoly: docs/INTEGRACJA-WSZYSTKICH.md i docs/STATUS.md"
+))
+
 
 @Composable
 private fun GameBuilderScreen() {
@@ -92,10 +207,8 @@ private fun GameBuilderScreen() {
             }
         }
         WizardCard()
-        AppBuilderCard()
         PreviewCard(project.rawJson)
         AgentsCard()
-        ChatCard()
         Text("Podglad JSON IR", style = MaterialTheme.typography.titleMedium)
         Text(
             project.rawJson,
