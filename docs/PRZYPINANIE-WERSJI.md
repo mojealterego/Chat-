@@ -7,7 +7,7 @@ z dokumentów fal 1–4. Wersja/commit wyłącznie z rejestru
 do intake z repo źródłowego — wersji nie wymyślamy. W tym kroku
 nic nie kopiowano; to rejestr przypięć i tekstów atrybucji.
 
-**Podsumowanie: 37 pozycji, 27 przypiętych commitem z rejestru, 10 do intake.**
+**Podsumowanie: 37/37 przypiętych — 27 commitem z rejestru, 10 intake HEAD+LICENSE 30.12.2026. Do intake: 0.**
 
 Zasady włączenia każdej pozycji:
 
@@ -26,8 +26,8 @@ Zasady włączenia każdej pozycji:
 | 53 | llama.cpp | modele/RAG | MIT (ggml authors); `licenses/` osobno | `f7b4d5d` (master) 29.11.2026 | przypięta (commit z rejestru COMPONENTS.md) | llama.cpp — licencja MIT, autorzy: ggml authors; zachować tekst licencji i atrybucję przy dystrybucji |
 | 55 | llmedge | głos | Apache-2.0; submoduły llama/whisper/stable-diffusion.cpp osobno | `d59a644` 29.11.2026 | przypięta (commit z rejestru COMPONENTS.md) | llmedge — licencja Apache-2.0; zachować tekst licencji i atrybucję przy dystrybucji |
 | 61 | hermes-mobile | agenci/pamięć | Apache-2.0 | `e948777` (dev) 29.11.2026 | przypięta (commit z rejestru COMPONENTS.md) | hermes-mobile — licencja Apache-2.0; zachować tekst licencji i atrybucję przy dystrybucji |
-| 79 | Llamatik | głos | MIT | — | do intake z repo źródłowego — brak commita w rejestrze, nie wymyślać wersji | Llamatik — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji |
-| 80 | local-llms-on-android | rdzeń czatu/LLM | MIT | — | do intake z repo źródłowego — brak commita w rejestrze, nie wymyślać wersji | local-llms-on-android — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji |
+| 79 | Llamatik | głos | MIT | `1872245` intake 30.12.2026 | przypięta (intake; LICENSE: MIT) | Llamatik — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji |
+| 80 | local-llms-on-android | rdzeń czatu/LLM | MIT | `6f6ccfb` intake 30.12.2026 | przypięta (intake; LICENSE: MIT) | local-llms-on-android — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji |
 
 ## Fala 2 (13)
 
@@ -40,12 +40,12 @@ Zasady włączenia każdej pozycji:
 | 48 | MCP-Server-Eleven-Labs | MCP | MIT (fotografandrzejmikulski-bit) | `8931ed9` 29.11.2026 | przypięta (commit z rejestru COMPONENTS.md) | MCP-Server-Eleven-Labs — licencja MIT, autorzy: fotografandrzejmikulski-bit; zachować tekst licencji i atrybucję przy dystrybucji |
 | 50 | material-design-icons | ikony/dokumentacja | Apache-2.0 (Google) | `3ccf481` (master) 29.11.2026 | przypięta (commit z rejestru COMPONENTS.md) | material-design-icons — licencja Apache-2.0, autorzy: Google; zachować tekst licencji i atrybucję przy dystrybucji |
 | 57 | langgraph | agenci/pamięć | MIT (LangChain, Inc.) | `4c416a0` 29.11.2026 | przypięta (commit z rejestru COMPONENTS.md) | langgraph — licencja MIT, autorzy: LangChain, Inc.; zachować tekst licencji i atrybucję przy dystrybucji |
-| 115 | elevenlabs-android | głos | MIT | — | do intake z repo źródłowego — brak commita w rejestrze, nie wymyślać wersji | elevenlabs-android — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji |
-| 127 | Librechat-Mobile | rdzeń czatu/LLM | MIT | — | do intake z repo źródłowego — brak commita w rejestrze, nie wymyślać wersji | Librechat-Mobile — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji |
-| 131 | lucidrag | modele/RAG | Unlicense | — | do intake z repo źródłowego — brak commita w rejestrze, nie wymyślać wersji | lucidrag — licencja Unlicense; zachować tekst licencji i atrybucję przy dystrybucji |
-| 134 | Omega-Studio | agenci/pamięć | Apache-2.0 | — | do intake z repo źródłowego — brak commita w rejestrze, nie wymyślać wersji | Omega-Studio — licencja Apache-2.0; zachować tekst licencji i atrybucję przy dystrybucji |
-| 137 | open-router-android-client | rdzeń czatu/LLM | MIT | — | do intake z repo źródłowego — brak commita w rejestrze, nie wymyślać wersji | open-router-android-client — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji |
-| 145 | stable-diffusion.cpp | foto | MIT | — | do intake z repo źródłowego — brak commita w rejestrze, nie wymyślać wersji | stable-diffusion.cpp — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji |
+| 115 | elevenlabs-android | głos | MIT | `a01b967` intake 30.12.2026 | przypięta (intake; LICENSE: MIT) | elevenlabs-android — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji |
+| 127 | Librechat-Mobile | rdzeń czatu/LLM | MIT | `98c7703` intake 30.12.2026 | przypięta (intake; LICENSE: MIT) | Librechat-Mobile — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji |
+| 131 | lucidrag | modele/RAG | Unlicense | `cf0c6e7` intake 30.12.2026 | przypięta (intake; LICENSE: Unlicense) | lucidrag — licencja Unlicense; zachować tekst licencji i atrybucję przy dystrybucji |
+| 134 | Omega-Studio | agenci/pamięć | Apache-2.0 | `7782aae` intake 30.12.2026 | przypięta (intake; LICENSE: Apache-2.0) | Omega-Studio — licencja Apache-2.0; zachować tekst licencji i atrybucję przy dystrybucji |
+| 137 | open-router-android-client | rdzeń czatu/LLM | MIT | `c1b6018` intake 30.12.2026 | przypięta (intake; LICENSE: MIT) | open-router-android-client — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji |
+| 145 | stable-diffusion.cpp | foto | MIT | `88411ef` intake 30.12.2026 | przypięta (intake; LICENSE: MIT) | stable-diffusion.cpp — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji |
 
 ## Fala 3 (6)
 
@@ -55,8 +55,8 @@ Zasady włączenia każdej pozycji:
 | 39 | MMVC_Trainer | głos | MIT | `2f6db66` 29.11.2026 | przypięta (commit z rejestru COMPONENTS.md) | MMVC_Trainer — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji |
 | 58 | langchain | modele/RAG | MIT (LangChain, Inc.) | `33e3336` (master) 29.11.2026 | przypięta (commit z rejestru COMPONENTS.md) | langchain — licencja MIT, autorzy: LangChain, Inc.; zachować tekst licencji i atrybucję przy dystrybucji |
 | 69 | mathematics_dataset | ikony/dokumentacja | Apache-2.0 (DeepMind) | `76942cd` (master) 29.11.2026 | przypięta (commit z rejestru COMPONENTS.md) | mathematics_dataset — licencja Apache-2.0, autorzy: DeepMind; zachować tekst licencji i atrybucję przy dystrybucji |
-| 158 | Agents-for-Humans-Hackathon | agenci/pamięć | MIT | — | do intake z repo źródłowego — brak commita w rejestrze, nie wymyślać wersji | Agents-for-Humans-Hackathon — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji |
-| 177 | compose-multiplatform | App Builder | Apache-2.0 | — | do intake z repo źródłowego — brak commita w rejestrze, nie wymyślać wersji | compose-multiplatform — licencja Apache-2.0; zachować tekst licencji i atrybucję przy dystrybucji |
+| 158 | Agents-for-Humans-Hackathon | agenci/pamięć | MIT | `a1d7d73` intake 30.12.2026 | przypięta (intake; LICENSE: MIT) | Agents-for-Humans-Hackathon — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji |
+| 177 | compose-multiplatform | App Builder | Apache-2.0 | `7b5bcca` intake 30.12.2026 | przypięta (intake; LICENSE.txt: Apache-2.0) | compose-multiplatform — licencja Apache-2.0; zachować tekst licencji i atrybucję przy dystrybucji |
 
 ## Fala 4 (12)
 
@@ -81,5 +81,18 @@ Zasady włączenia każdej pozycji:
   „referencja projektowa; treści tylko z atrybucją CC-BY”.
 - Pozycje dual-licencyjne i z danymi CC BY (np. mathematics_conjectures)
   wymagają przy intake rozdzielenia kodu i danych w NOTICE.
-- NOTICE w korzeniu repo zawiera tylko pozycje przypięte; pozycje
-  do intake pojawią się w nim po przypisaniu commita.
+- NOTICE zawiera wszystkie 37 pozycji przypiętych.
+
+## Intake 30.12.2026 i gotowość rdzenia
+
+10 pozycji bez commita: HEAD domyślnej gałęzi i plik LICENSE odczytane
+z repo źródłowych mojealterego (tylko odczyt, oryginały bez zmian).
+Wszystkie permissive: 7× MIT, 2× Apache-2.0, 1× Unlicense — żadna
+nie wymagała przeniesienia do własnego zamiennika ani zapory.
+Szczegóły: `docs/INTAKE-10-I-RDZEN.md`.
+
+Weryfikacja LICENSE w przypiętych commitach rdzenia:
+
+- llama.cpp `f7b4d5d` — LICENSE: MIT, Copyright (c) 2023-2026 The ggml authors. Gotowy do włączenia z atrybucją; `licenses/` i vendor osobno.
+- llmedge `d59a644` — LICENSE: Apache-2.0. Gotowy z atrybucją; submoduły llama/whisper/stable-diffusion.cpp osobno.
+- localmind `6d90b72` — LICENSE: MIT, Copyright (c) 2026 Abdul Momin Sakib. Gotowy z atrybucją.
