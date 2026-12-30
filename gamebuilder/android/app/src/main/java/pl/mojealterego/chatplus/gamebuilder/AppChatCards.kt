@@ -51,7 +51,11 @@ internal fun AppBuilderCard(language: String) {
 }
 
 @Composable
-internal fun ChatCard(language: String) {
+internal fun ChatCard(
+    language: String,
+    history: List<ChatMessage>,
+    onAppend: (List<ChatMessage>) -> Unit
+) {
     // Czat lokalny (rdzen): kontrakt ModelEngine jak chatcore/contracts.py.
     // Domyslnie mock deterministyczny; prawdziwy silnik llama.cpp JNI
     // (commit f7b4d5d) wlaczy sie po intake wag GGUF (SHA-256 w katalogu)
@@ -59,7 +63,6 @@ internal fun ChatCard(language: String) {
     // modelu nie udajemy odpowiedzi.
     val engine = remember { MockModelEngine() }
     val native = remember { LlamaCppModelEngine(null, null) }
-    var history by remember { mutableStateOf(listOf<Pair<String, String>>()) }
     var input by remember { mutableStateOf("") }
     Card(modifier = Modifier.padding(vertical = 8.dp)) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -80,8 +83,11 @@ internal fun ChatCard(language: String) {
             A11yButton(onClick = {
                 val text = input.trim()
                 if (text.isNotEmpty()) {
-                    val answer = engine.generate(buildChatPrompt(history, text))
-                    history = history + ("user" to text) + ("assistant" to answer)
+                    val pairs = history.map { it.role to it.text }
+                    val answer = engine.generate(buildChatPrompt(pairs, text))
+                    onAppend(listOf(
+                        ChatMessage("user", text),
+                        ChatMessage("assistant", answer)))
                     input = ""
                 }
             }) { Text(tr(language, "akcja.wyslij")) }

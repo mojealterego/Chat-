@@ -17,6 +17,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -63,11 +67,19 @@ private enum class ChatModule(val key: String) {
 internal fun ChatPlusApp() {
     // Ustawienia (model: chatcore/settings.py, katalog tekstow
     // chatcore/i18n.py): jezyk PL/EN, skala tekstu, tryb ciemny.
-    // Stan lokalny szkieletu; trwaly zapis dochodzi z DataStore.
+    // Trwaly zapis: DataStore Preferences (PersistentStore.kt),
+    // kontrakt zgodny z chatcore/settings.py.
+    val context = LocalContext.current
+    val store = remember { DataStorePersistentStore(context) }
+    val scope = rememberCoroutineScope()
+    val settings = store.settings.collectAsState(
+        initial = AppSettings()).value
+    val chatHistory = store.history.collectAsState(
+        initial = emptyList()).value
     var module by remember { mutableStateOf(ChatModule.CZAT) }
-    var language by remember { mutableStateOf("pl") }
-    var textScale by remember { mutableStateOf(1.0f) }
-    var themeMode by remember { mutableStateOf("system") }
+    val language = settings.language
+    val textScale = settings.textScale
+    val themeMode = settings.themeMode
     val dark = when (themeMode) {
         "dark" -> true
         "light" -> false
@@ -110,7 +122,11 @@ internal fun ChatPlusApp() {
             }
         }
         when (module) {
-            ChatModule.CZAT -> ModuleScreen { ChatCard(language) }
+            ChatModule.CZAT -> ModuleScreen {
+                ChatCard(language, chatHistory) { messages ->
+                    scope.launch { store.append(messages) }
+                }
+            }
             ChatModule.AGENCI -> ModuleScreen { AgentsRuntimeCard(language) }
             ChatModule.PRZEGLADARKA -> ModuleScreen { BrowserAgentCard(language) }
             ChatModule.WORKFLOW -> ModuleScreen { WorkflowCard(language) }
@@ -127,11 +143,23 @@ internal fun ChatPlusApp() {
             ChatModule.USTAWIENIA -> ModuleScreen {
                 UstawieniaCard(
                     language = language,
-                    onLanguage = { language = it },
+                    onLanguage = { value ->
+                        scope.launch {
+                            store.update { it.copy(language = value) }
+                        }
+                    },
                     textScale = textScale,
-                    onTextScale = { textScale = it },
+                    onTextScale = { value ->
+                        scope.launch {
+                            store.update { it.copy(textScale = value) }
+                        }
+                    },
                     themeMode = themeMode,
-                    onThemeMode = { themeMode = it }
+                    onThemeMode = { value ->
+                        scope.launch {
+                            store.update { it.copy(themeMode = value) }
+                        }
+                    }
                 )
             }
         }

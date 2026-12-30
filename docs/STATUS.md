@@ -262,3 +262,22 @@ czytają wszystkie pliki `.kt` pakietu. Przygotowanie pod build;
 APK nadal czeka na pamięć środowiska, buildu nie forsujemy.
 Bez LICENSE.
 Audyt podziału 7/7 OK; łącznie testy 258/258 (251 + 7 nowych).
+
+## Trwały DataStore ustawień i sesji czatu
+
+`PersistentStore.kt` (pakiet Androida): kontrakt `SettingsStore`
+i `ChatSessionStore` oraz implementacja
+`DataStorePersistentStore` na DataStore Preferences (jeden magazyn
+`chatplus`, zależność `androidx.datastore:datastore-preferences:1.1.1`).
+Ustawienia zgodne z `chatcore/settings.py` (język pl/en, skala
+tekstu 0,85–1,50, tryb system/light/dark), wartości spoza zakresu
+przy odczycie wracają do domyślnych, błąd odczytu IO daje puste
+preferencje zamiast awarii. Historia czatu trwała (limit 200
+wiadomości, kodek z ucieczką separatorów, role tylko
+user/assistant, czyszczenie sesji w kontrakcie); sekrety nigdy
+nie trafiają do tego magazynu (sejf Keystore osobno). UI:
+Ustawienia i karta czatu podpięte pod Flow magazynu, zapis przez
+`store.update`/`store.append`. Audyt statyczny
+`chatcore/tests/test_datastore_android.py` 9/9 OK; łącznie testy
+267/267 (258 + 9 nowych). APK bez forsowania — kompilacja
+i test na urządzeniu czekają na pamięć środowiska. Bez LICENSE.
