@@ -52,10 +52,12 @@ internal fun A11yOutlinedButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     contentDescription: String? = null,
+    enabled: Boolean = true,
     content: @Composable () -> Unit
 ) {
     OutlinedButton(
         onClick = onClick,
+        enabled = enabled,
         modifier = modifier
             .heightIn(min = 48.dp)
             .then(if (contentDescription != null)

@@ -319,3 +319,26 @@ i audyt statyczny SAF 9/9 (`test_package_io.py`); lacznie
 291/291 (282 + 9 nowych). APK bez forsowania — kompilacja
 i test SAF na urzadzeniu czekaja na pamiec srodowiska.
 Bez LICENSE.
+
+## Menedzer modeli w Androidzie
+
+`ModelManager.kt` (Android): katalog 10 modeli GGUF jako lustro
+`chatcore/catalog.py` (licencja, status intake, szacunki rozmiaru
+i RAM Granite), blokada pobrania fail-closed (`downloadBlockerKey`:
+model warunkowy / niezweryfikowana licencja / niekompletny intake /
+brak SHA-256), pliki w `filesDir/models/<id>.gguf(.part)`, stan
+brak/czesciowy/gotowy/niezweryfikowany, kontrakt pobierania
+wznawialnego (`ResumableDownloader`: naglowek Range od rozmiaru
+.part, dopisywanie append, anulowanie zachowuje .part, weryfikacja
+SHA-256 i atomowa promocja po pobraniu). Token Hugging Face:
+`KeystoreTokenStore` — klucz AES/GCM w Android Keystore (alias
+`chatplus_hf_token`), na dysku tylko szyfrogram `hf_token.enc`,
+token nigdy w repo ani logach. `ModelsCard.kt`: lista katalogu ze
+statusem intake i stanem na urzadzeniu, przycisk pobrania aktywny
+tylko bez blokady, teksty `karta.modele.*` PL/EN. Wag nie pobrano:
+wszystkie modele zablokowane do intake (docs/INTAKE-WAG.md).
+Odpowiednik logiki: `chatcore/manager.py` (`download_blocker`,
+`DownloadSession`, `InMemoryTokenStore`). Testy: logika i audyt
+statyczny Androida 12/12 (`test_model_manager.py`); lacznie
+303/303 (291 + 12 nowych). APK bez forsowania — kompilacja i test
+na urzadzeniu czekaja na pamiec srodowiska. Bez LICENSE.

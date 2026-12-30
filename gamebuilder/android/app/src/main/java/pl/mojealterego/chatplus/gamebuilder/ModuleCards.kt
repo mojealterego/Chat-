@@ -69,11 +69,6 @@ internal fun GlosCard(language: String) = OperationListCard(
 )
 
 @Composable
-internal fun ModeleCard(language: String) = InfoCard(
-    tr(language, "karta.modele.tytul"),
-    tr(language, "karta.modele.linie").lines())
-
-@Composable
 internal fun IntegracjaCard(language: String) = InfoCard(
     tr(language, "karta.integracja.tytul"),
     tr(language, "karta.integracja.linie").lines())
