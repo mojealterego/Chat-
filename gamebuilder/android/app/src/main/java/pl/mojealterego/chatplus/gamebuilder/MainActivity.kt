@@ -50,6 +50,7 @@ internal data class ProjectPreview(
  * (docs/INTEGRACJA-WSZYSTKICH.md, docs/STATUS.md).
  */
 private enum class ChatModule(val key: String) {
+    PULPIT("modul.pulpit"),
     CZAT("modul.czat"), AGENCI("modul.agenci"),
     PRZEGLADARKA("modul.przegladarka"),
     WORKFLOW("modul.workflow"), GAME("modul.game"),
@@ -80,7 +81,7 @@ internal fun ChatPlusApp() {
         initial = AppSettings()).value
     val chatHistory = store.history.collectAsState(
         initial = emptyList()).value
-    var module by remember { mutableStateOf(ChatModule.CZAT) }
+    var module by remember { mutableStateOf(ChatModule.PULPIT) }
     val language = settings.language
     val textScale = settings.textScale
     val themeMode = settings.themeMode
@@ -126,6 +127,9 @@ internal fun ChatPlusApp() {
             }
         }
         when (module) {
+            ChatModule.PULPIT -> ModuleScreen {
+                DashboardCard(language, store)
+            }
             ChatModule.CZAT -> ModuleScreen {
                 ChatCard(language, chatHistory) { messages ->
                     scope.launch { store.append(messages) }

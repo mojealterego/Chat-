@@ -95,8 +95,8 @@ class TestNotesLogic(unittest.TestCase):
 
     def test_i18n_i_audyt_ui(self):
         self.assertEqual(validate_catalog(), [])
-        self.assertEqual(len(STRINGS["pl"]), 274)
-        self.assertEqual(len(STRINGS["en"]), 274)
+        self.assertEqual(len(STRINGS["pl"]), 303)
+        self.assertEqual(len(STRINGS["en"]), 303)
         for key in ("modul.notatki", "a11y.notatki",
                     "karta.notatki.tytul", "karta.notatki.dodaj",
                     "karta.notatki.szukaj_pole",

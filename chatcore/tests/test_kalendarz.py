@@ -118,8 +118,8 @@ class TestCalendarLogic(unittest.TestCase):
 
     def test_i18n_i_audyt_ui(self):
         self.assertEqual(validate_catalog(), [])
-        self.assertEqual(len(STRINGS["pl"]), 292)
-        self.assertEqual(len(STRINGS["en"]), 292)
+        self.assertEqual(len(STRINGS["pl"]), 303)
+        self.assertEqual(len(STRINGS["en"]), 303)
         for key in ("modul.kalendarz", "a11y.kalendarz",
                     "karta.kalendarz.tytul", "karta.kalendarz.dodaj",
                     "karta.kalendarz.konflikt",

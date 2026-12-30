@@ -10,7 +10,7 @@ albo własny zamiennik.
 ## Moduły nawigacji (Android)
 
 Szkielet `gamebuilder/android/` ma nawigację modułów:
-Czat, Agenci, Przeglądarka, Workflow, Game Builder, App Builder,
+Pulpit (pierwszy, ekran startowy), Czat, Agenci, Przeglądarka, Workflow, Game Builder, App Builder,
 Foto, Wideo, Głos, Modele, MCP, Integracja 235, Prywatność, Ustawienia, Wydajność, Wydanie. Ekrany czatu, Game Buildera i App Buildera są
 grywalne/interaktywne na mockach i placeholderach; foto, wideo,
 głos, modele i integracja pokazują kontrakty i stan z rejestru.
@@ -485,3 +485,22 @@ powtarzanie i calodniowe przelaczane, oznaczenia DZIS/KONFLIKT
 teksty `karta.kalendarz.*` PL/EN (katalog 292/292). Testy logiki
 i audytu statycznego 9/9 (`test_kalendarz.py`); lacznie 375/375
 (366 + 9 nowych). APK bez forsowania. Bez LICENSE.
+
+## Pulpit dnia
+
+`chatcore/dashboard.py`: agregacja tylko do odczytu zadan
+(grupy zalegle/dzis/nadchodzace/bez terminu/zrobione),
+kalendarza (dzis/jutro, konflikty, wolne okna), notatek
+(przypiete, ostatnie, tagi), projektow Game/App Buildera
+(liczniki i listy) i statusu bramek wydania (domyslnie
+6 przeszlo / 4 czeka / 0 fail z docs/WYDANIE.md, nadpisywalne
+wynikiem release_gate); lista uwagi: zalegle zadania, konflikty
+wydarzen, zadania high na dzis, bramki failed; sekrety w
+tytulach maskowane, hash stanu bez czasu generacji. Ekran
+Pulpit w Androidzie (`DashboardCard.kt`, modul `modul.pulpit`)
+jako pierwszy modul nawigacji i ekran startowy: liczniki z
+DataStore (zadania/notatki/wydarzenia) i FileProjectStore
+(projekty), bramki 6/10; teksty `karta.pulpit.*` PL/EN
+(katalog 303/303). Testy logiki i audytu statycznego 9/9
+(`test_pulpit.py`); lacznie 384/384 (375 + 9 nowych).
+APK bez forsowania. Bez LICENSE.

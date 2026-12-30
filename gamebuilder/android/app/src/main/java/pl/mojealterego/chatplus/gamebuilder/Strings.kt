@@ -300,6 +300,17 @@ internal object Strings {
         "karta.kalendarz.usun" to "Usun",
         "karta.kalendarz.stopka" to "Konflikty liczone na wystapieniach (powtarzalne rozwijane w zakresie); wolne okna 8:00-20:00. Sekrety odrzucane; usuwanie wymaga potwierdzenia.",
         "karta.kalendarz.blad" to "Operacja odrzucona (walidacja albo sekret).",
+        "modul.pulpit" to "Pulpit",
+        "karta.pulpit.tytul" to "Pulpit dnia",
+        "karta.pulpit.intro" to "Agregacja zadan, kalendarza, notatek, projektow i bramek wydania (chatcore/dashboard.py). Tylko odczyt, offline.",
+        "karta.pulpit.uwaga" to "Wymaga uwagi: {liczba}",
+        "karta.pulpit.zadania" to "Zadania: zalegle {zalegle}, dzis {dzis}, nadchodzace {nadchodzace}",
+        "karta.pulpit.kalendarz" to "Kalendarz: dzis {dzis}, jutro {jutro}, konflikty {konflikty}",
+        "karta.pulpit.notatki" to "Notatki: {liczba}, przypiete {przypiete}",
+        "karta.pulpit.projekty" to "Projekty: gry {gry}, aplikacje {aplikacje}",
+        "karta.pulpit.bramki" to "Bramki wydania: przeszlo {przeszlo}/{razem}, czeka {czeka}, fail {fail}",
+        "karta.pulpit.pusta" to "Nic na dzis. Dodaj zadanie, wydarzenie albo notatke w modulach.",
+        "karta.pulpit.stopka" to "Pulpit niczego nie zmienia w zrodlach; sekrety maskowane. Bramki: docs/WYDANIE.md, swieze sprawdzenie release_gate.",
     )
     val en: Map<String, String> = mapOf(
         "naglowek.podtytul" to "One app: local chat, Game Builder, App Builder, photo, video, voice, models and integration of 235 repositories. Cost 0 zl, offline-first.",
@@ -594,6 +605,17 @@ internal object Strings {
         "karta.kalendarz.usun" to "Delete",
         "karta.kalendarz.stopka" to "Conflicts computed on occurrences (recurring expanded in range); free slots 8:00-20:00. Secrets rejected; deletion requires confirmation.",
         "karta.kalendarz.blad" to "Operation rejected (validation or secret).",
+        "modul.pulpit" to "Dashboard",
+        "karta.pulpit.tytul" to "Day dashboard",
+        "karta.pulpit.intro" to "Aggregation of tasks, calendar, notes, projects and release gates (chatcore/dashboard.py). Read-only, offline.",
+        "karta.pulpit.uwaga" to "Needs attention: {liczba}",
+        "karta.pulpit.zadania" to "Tasks: overdue {zalegle}, today {dzis}, upcoming {nadchodzace}",
+        "karta.pulpit.kalendarz" to "Calendar: today {dzis}, tomorrow {jutro}, conflicts {konflikty}",
+        "karta.pulpit.notatki" to "Notes: {liczba}, pinned {przypiete}",
+        "karta.pulpit.projekty" to "Projects: games {gry}, apps {aplikacje}",
+        "karta.pulpit.bramki" to "Release gates: passed {przeszlo}/{razem}, waiting {czeka}, failed {fail}",
+        "karta.pulpit.pusta" to "Nothing for today. Add a task, event or note in the modules.",
+        "karta.pulpit.stopka" to "Dashboard changes nothing in sources; secrets masked. Gates: docs/WYDANIE.md, fresh check via release_gate.",
     )
 }
 
