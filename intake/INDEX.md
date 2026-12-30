@@ -15,3 +15,7 @@ Samych ZIP-ów ani wag modeli nie ma na main. Procedura: `intake/README.md`.
 | ag2-main.zip | 2026-12-30 | `e857cdb4fc73f6847dc54a6ea1d99ce312c9fb948435b1229dccfe6786e265de` | własny zamiennik / 4 | rozpisana: `intake/ag2/TRESC.md` |
 | ARGON_AV_ZRODLA_TESTY_DOKUMENTACJA_2026-11-15.zip | 2026-12-30 | `843e53af1984ac1c486b3adb905f463f6323218c5f0082aa6511a256f8bb7824` | własny zamiennik / 2 | rozpisana: `intake/argon-av/TRESC.md` |
 | autogen-main.zip | 2026-12-30 | `562eb2ba3aaf0569b7e4f5ea30808b31e2214f7c60d8a041d411a275e001a628` | własny zamiennik / 2 | rozpisana: `intake/autogen/TRESC.md` |
+| axolotl-main.zip | 2026-12-30 | `9dc68dcaae12ced2a79887601b592991b775310fa2a69c4acd303715d5649f96` | referencja / 3 | rozpisana: `intake/axolotl/TRESC.md` |
+| browser-use-main.zip | 2026-12-30 | `0b3037f25a2880c87f590f0705c5931d7d84505c9c91dcb65f122689a5593476` | własny zamiennik / 4 | rozpisana: `intake/browser-use/TRESC.md` |
+| chroma-main.zip | 2026-12-30 | `880c0e76ad0bf1108ecd147c06b17615c44adc177fc89ff24ab6bb9edd6d9aea` | własny zamiennik / 4 | rozpisana: `intake/chroma/TRESC.md` |
+| ComfyUI-master.zip | 2026-12-30 | `d48a181bac9ec6af0ae18cd081af2b06dc03b00c4c15793a76123ae82c20dc70` | odrzucić / 1 | rozpisana: `intake/comfyui/TRESC.md` |
