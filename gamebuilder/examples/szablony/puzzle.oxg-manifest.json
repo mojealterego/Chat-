@@ -1,0 +1,48 @@
+{
+  "template": "puzzle",
+  "oxg_version": "1.0",
+  "project": {
+    "id": "puzzle",
+    "title": "Szablon: puzzle",
+    "archetype": "puzzle",
+    "style": "minimal",
+    "tier": "tier1_2d",
+    "language": "pl"
+  },
+  "scenes": [
+    "menu",
+    "plansza",
+    "podpowiedz",
+    "ending-wygrana"
+  ],
+  "endings": [
+    "ending-wygrana"
+  ],
+  "release_gate_ok": true,
+  "gate_errors": [],
+  "gate_warnings": [
+    "cykl w grafie (ma wyjscie do zakonczenia): plansza -> podpowiedz -> plansza",
+    "projekt bez tresci AI: oznaczenie i zglaszanie nie sa wymagane",
+    "placeholdery w paczce: ['tlo', 'bohater'] (placeholder-first)",
+    "GDD: sekcja mechaniki: todo (do uzupelnienia)",
+    "GDD: sekcja sterowanie: todo (do uzupelnienia)",
+    "GDD: sekcja struktura: todo (do uzupelnienia)",
+    "GDD: sekcja poziomy: todo (do uzupelnienia)",
+    "GDD: sekcja postacie: todo (do uzupelnienia)",
+    "GDD: sekcja narracja: todo (do uzupelnienia)",
+    "GDD: sekcja qte: todo (do uzupelnienia)",
+    "GDD: sekcja grafika: todo (do uzupelnienia)",
+    "GDD: sekcja audio: todo (do uzupelnienia)",
+    "GDD: sekcja ekonomia: todo (do uzupelnienia)",
+    "GDD: sekcja dostepnosc: todo (do uzupelnienia)"
+  ],
+  "playtest": {
+    "ok": true,
+    "ending": "ending-wygrana",
+    "steps": [
+      "graj",
+      "rozwiazana"
+    ]
+  },
+  "pack_command": "python3 gamebuilder/templates.py pack puzzle puzzle.oxg"
+}

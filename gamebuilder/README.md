@@ -1,6 +1,6 @@
 # Game Builder — moduł Chat+
 
-Punkty 1-6 planu MVP z `docs/GAME-BUILDER-SCALENIE.md`: fundament.
+Punkty 1-7 planu MVP z `docs/GAME-BUILDER-SCALENIE.md`: fundament.
 Koszt 0 zł, bez kont i zakupów. Kod własny, napisany od zera;
 żaden cudzy kod nie jest kopiowany bez zweryfikowanej licencji
 (patrz `INTAKE-LICENCJE.md`), komponenty GPL tylko za zaporą IPC/MCP.
@@ -29,6 +29,9 @@ python3 gamebuilder/wizard.py --title "Latarnia" --archetype narrative
 python3 gamebuilder/gdd.py nowy --title "Latarnia" --brief "Opis gry"
 python3 gamebuilder/godot_export.py gamebuilder/examples/mala-gra-2d.json /tmp/latarnia-godot
 python3 gamebuilder/godot_export.py --check /tmp/latarnia-godot
+python3 gamebuilder/oxg.py pack gamebuilder/examples/mala-gra-2d.json /tmp/latarnia.oxg
+python3 gamebuilder/oxg.py verify /tmp/latarnia.oxg
+python3 gamebuilder/templates.py list
 ```
 
 Kod wyjścia walidatora: 0 = projekt poprawny (ostrzeżenia dopuszczalne),
@@ -94,8 +97,26 @@ Kod wyjścia walidatora: 0 = projekt poprawny (ostrzeżenia dopuszczalne),
   log audytu z hashem promptu, provenance assetów AI).
   Filtr słownikowy to placeholder-first, nie klasyfikator ML.
 
+- `oxg.py` — punkt 7: kartridż `.oxg` (ZIP w 100% offline:
+  JSON IR, GDD, eksport Godot, provenance, oznaczenie AI, raport
+  bramki, manifest SHA-256 każdego pliku), pakowanie
+  deterministyczne, weryfikacja integralności (hashe, pliki spoza
+  manifestu, path traversal) i bezpieczne rozpakowanie. Bramka
+  wydania fail-closed: walidator JSON IR + QD, Play AI policy,
+  licencje assetów (brak/nieznana/copyleft blokują), filtr treści,
+  kompletność GDD i automatyczny playtest interpretera do
+  zakończenia; placeholdery ostrzegają (`--strict-placeholders`
+  blokuje przed publikacją).
+- `templates.py` — punkt 7: 5 szablonów Tier 1–2 z Kreatora
+  (narracyjna noir, platformer 2D, runner, puzzle, narracyjna 3D),
+  każdy przechodzi bramkę i pakuje się do `.oxg`. W repo leżą
+  tekstowe manifesty `examples/szablony/*.oxg-manifest.json`;
+  paczki .oxg to binarki ZIP, generowane lokalnie
+  (`templates.py pack <id> <plik.oxg>`), nie idą przez push tekstowy.
+
 ## Następny punkt
 
-Punkt 7 planu: szablony i eksport (3–5 szablonów Tier 1–2,
-eksport Android/Web, paczka `.oxg`, bramka wydania). Przebudowa
-APK i test podglądu na urządzeniu, gdy środowisko pozwoli.
+Punkt 8 planu: audio lokalne (normalizacja PL, TTS lokalny po
+intake licencji, zgody głosowe w schemacie, podgląd Oboe).
+Eksport Android/Web z Godota i przebudowa APK czekają na
+środowisko/urządzenie; paczka `.oxg` jest gotowa offline.
