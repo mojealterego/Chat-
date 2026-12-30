@@ -394,3 +394,18 @@ test mock offline niczego nie wysyla (odpowiednik
 `karta.chmura.*`, `modul.chmura` PL/EN. Testy statyczne/logiki
 8/8 (`test_undo_byok_ui.py`); lacznie 330/330 (322 + 8 nowych).
 APK bez forsowania. Bez LICENSE.
+
+## Wyszukiwanie w projektach i czacie
+
+`chatcore/search_index.py`: indeks odwrocony w pamieci z projektow
+JSON IR Game/App Buildera i historii czatu, normalizacja PL bez
+znakow diakrytycznych, dopasowanie prefiksowe AND, ranking TF
+z premia za tytul, zapytania kompaktowe (filtr zrodla game/app/chat,
+limit, projekcja pol, snippet), usuwanie/aktualizacja dokumentow,
+hash stanu; sekrety i role system nie wchodza do indeksu. Ekran
+Szukaj w Androidzie (`SearchCard.kt`, modul `modul.szukaj`):
+indeks z `FileProjectStore` i historii czatu, pole zapytania,
+wybor zrodla, wyniki z wynikiem i snippetem, teksty
+`karta.szukaj.*` PL/EN. Testy logiki i audytu statycznego 9/9
+(`test_szukaj.py`); lacznie 339/339 (330 + 9 nowych).
+APK bez forsowania. Bez LICENSE.
