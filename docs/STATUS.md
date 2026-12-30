@@ -409,3 +409,23 @@ wybor zrodla, wyniki z wynikiem i snippetem, teksty
 `karta.szukaj.*` PL/EN. Testy logiki i audytu statycznego 9/9
 (`test_szukaj.py`); lacznie 339/339 (330 + 9 nowych).
 APK bez forsowania. Bez LICENSE.
+
+## Pamiec dlugoterminowa czatu
+
+`chatcore/long_term_memory.py`: fakty trwale tylko za jawna zgoda
+uzytkownika (dodanie `consent=True` albo zatwierdzenie propozycji
+modelu z kolejki `pending`; propozycje nie wchodza do kontekstu
+przed zatwierdzeniem), przeglad/edycja/przypinanie/usuwanie
+(usuwanie i czyszczenie wymagaja potwierdzenia `USUN`), sekrety
+odrzucane fail-closed, eksport/import z walidacja i hash stanu.
+Wstrzykiwanie do kontekstu: przypiete najpierw, potem trafnosc do
+zapytania, twardy limit tokenow (domyslnie 512, szacunek
+~4 znaki/token) z raportem pominiec. Ekran Pamiec w Androidzie
+(`MemoryCard.kt`, modul `modul.pamiec`): nowy fakt z przelacznikiem
+zgody, lista faktow z edycja i usuwaniem, propozycje do
+zatwierdzenia/odrzucenia, podglad kontekstu w limicie tokenow;
+zapis DataStore (`MemoryStore` w `PersistentStore.kt`, klucze
+`memory_facts`/`memory_pending`), teksty `karta.pamiec.*` PL/EN
+(katalog 238/238). Testy logiki i audytu statycznego 9/9
+(`test_pamiec.py`); lacznie 348/348 (339 + 9 nowych).
+APK bez forsowania. Bez LICENSE.

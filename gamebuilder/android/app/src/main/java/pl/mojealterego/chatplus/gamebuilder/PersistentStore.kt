@@ -42,6 +42,20 @@ internal interface SettingsStore {
     suspend fun update(transform: (AppSettings) -> AppSettings)
 }
 
+internal data class MemoryFact(
+    val id: String, val text: String, val pinned: Boolean = false)
+
+internal interface MemoryStore {
+    val facts: Flow<List<MemoryFact>>
+    val pendingFacts: Flow<List<MemoryFact>>
+    suspend fun addFact(fact: MemoryFact, consent: Boolean): Boolean
+    suspend fun proposeFact(fact: MemoryFact)
+    suspend fun approveFact(id: String): Boolean
+    suspend fun rejectFact(id: String): Boolean
+    suspend fun editFact(id: String, text: String): Boolean
+    suspend fun deleteFact(id: String, confirm: String): Boolean
+}
+
 internal interface ChatSessionStore {
     val history: Flow<List<ChatMessage>>
     suspend fun append(messages: List<ChatMessage>)
@@ -52,7 +66,7 @@ private val Context.chatPlusDataStore: DataStore<Preferences> by
     preferencesDataStore(name = "chatplus")
 
 internal class DataStorePersistentStore(context: Context) :
-    SettingsStore, ChatSessionStore {
+    SettingsStore, ChatSessionStore, MemoryStore {
 
     private val store = context.applicationContext.chatPlusDataStore
 
@@ -101,6 +115,95 @@ internal class DataStorePersistentStore(context: Context) :
         }
     }
 
+    override val facts: Flow<List<MemoryFact>> = store.data
+        .catch { error ->
+            if (error is IOException) emit(emptyPreferences())
+            else throw error
+        }
+        .map { prefs -> decodeFacts(prefs[KEY_FACTS] ?: "") }
+
+    override val pendingFacts: Flow<List<MemoryFact>> = store.data
+        .catch { error ->
+            if (error is IOException) emit(emptyPreferences())
+            else throw error
+        }
+        .map { prefs -> decodeFacts(prefs[KEY_PENDING] ?: "") }
+
+    // Fakt trwaly tylko za zgoda uzytkownika (fail-closed),
+    // odpowiednik chatcore/long_term_memory.py.
+    override suspend fun addFact(
+        fact: MemoryFact, consent: Boolean): Boolean {
+        if (!consent || fact.text.isBlank()) return false
+        store.edit { prefs ->
+            val next = (decodeFacts(prefs[KEY_FACTS] ?: "") + fact)
+                .takeLast(MAX_FACTS)
+            prefs[KEY_FACTS] = encodeFacts(next)
+        }
+        return true
+    }
+
+    override suspend fun proposeFact(fact: MemoryFact) {
+        if (fact.text.isBlank()) return
+        store.edit { prefs ->
+            val next = (decodeFacts(prefs[KEY_PENDING] ?: "") + fact)
+                .takeLast(MAX_FACTS)
+            prefs[KEY_PENDING] = encodeFacts(next)
+        }
+    }
+
+    override suspend fun approveFact(id: String): Boolean {
+        var done = false
+        store.edit { prefs ->
+            val pending = decodeFacts(prefs[KEY_PENDING] ?: "")
+            val fact = pending.firstOrNull { it.id == id }
+            if (fact != null) {
+                prefs[KEY_PENDING] = encodeFacts(
+                    pending.filterNot { it.id == id })
+                prefs[KEY_FACTS] = encodeFacts(
+                    (decodeFacts(prefs[KEY_FACTS] ?: "") + fact)
+                        .takeLast(MAX_FACTS))
+                done = true
+            }
+        }
+        return done
+    }
+
+    override suspend fun rejectFact(id: String): Boolean {
+        var done = false
+        store.edit { prefs ->
+            val pending = decodeFacts(prefs[KEY_PENDING] ?: "")
+            done = pending.any { it.id == id }
+            prefs[KEY_PENDING] = encodeFacts(
+                pending.filterNot { it.id == id })
+        }
+        return done
+    }
+
+    override suspend fun editFact(id: String, text: String): Boolean {
+        if (text.isBlank()) return false
+        var done = false
+        store.edit { prefs ->
+            val facts = decodeFacts(prefs[KEY_FACTS] ?: "")
+            done = facts.any { it.id == id }
+            prefs[KEY_FACTS] = encodeFacts(facts.map {
+                if (it.id == id) it.copy(text = text) else it })
+        }
+        return done
+    }
+
+    override suspend fun deleteFact(
+        id: String, confirm: String): Boolean {
+        if (confirm != "USUN") return false
+        var done = false
+        store.edit { prefs ->
+            val facts = decodeFacts(prefs[KEY_FACTS] ?: "")
+            done = facts.any { it.id == id }
+            prefs[KEY_FACTS] = encodeFacts(
+                facts.filterNot { it.id == id })
+        }
+        return done
+    }
+
     override suspend fun clear() {
         store.edit { prefs -> prefs.remove(KEY_HISTORY) }
     }
@@ -111,6 +214,27 @@ internal class DataStorePersistentStore(context: Context) :
         private val KEY_TEXT_SCALE = floatPreferencesKey("text_scale")
         private val KEY_THEME = stringPreferencesKey("theme_mode")
         private val KEY_HISTORY = stringPreferencesKey("chat_history")
+        private val KEY_FACTS = stringPreferencesKey("memory_facts")
+        private val KEY_PENDING =
+            stringPreferencesKey("memory_pending")
+        internal const val MAX_FACTS = 500
+
+        internal fun encodeFacts(facts: List<MemoryFact>): String =
+            facts.joinToString("\u001E") { fact ->
+                escape(fact.id) + "\u001F" +
+                    (if (fact.pinned) "1" else "0") + "\u001F" +
+                    escape(fact.text)
+            }
+
+        internal fun decodeFacts(raw: String): List<MemoryFact> {
+            if (raw.isEmpty()) return emptyList()
+            return raw.split("\u001E").mapNotNull { record ->
+                val parts = record.split("\u001F", limit = 3)
+                if (parts.size != 3 || parts[2].isBlank()) null
+                else MemoryFact(unescape(parts[0]),
+                    unescape(parts[2]), parts[1] == "1")
+            }.takeLast(MAX_FACTS)
+        }
 
         // Kodek historii: rekordy rozdzielone U+001E, pola U+001F,
         // ucieczka odwrotnym ukosnikiem — bez zaleznosci JSON.
