@@ -19,3 +19,11 @@ Samych ZIP-ów ani wag modeli nie ma na main. Procedura: `intake/README.md`.
 | browser-use-main.zip | 2026-12-30 | `0b3037f25a2880c87f590f0705c5931d7d84505c9c91dcb65f122689a5593476` | własny zamiennik / 4 | rozpisana: `intake/browser-use/TRESC.md` |
 | chroma-main.zip | 2026-12-30 | `880c0e76ad0bf1108ecd147c06b17615c44adc177fc89ff24ab6bb9edd6d9aea` | własny zamiennik / 4 | rozpisana: `intake/chroma/TRESC.md` |
 | ComfyUI-master.zip | 2026-12-30 | `d48a181bac9ec6af0ae18cd081af2b06dc03b00c4c15793a76123ae82c20dc70` | odrzucić / 1 | rozpisana: `intake/comfyui/TRESC.md` |
+| DeepSeek-R1-main.zip | 2026-12-30 | `b3c55f618f1849b56fde571b4c365d697d9853a29c429b76278101a4bded845a` | włączyć / 4 | rozpisana: `intake/deepseek-r1/TRESC.md` |
+| DeepSeek-V3-main.zip | 2026-12-30 | `bdcccb648680aecd23fe60fa03cd1a70d570c13676c3f27e66339d7967c128bf` | referencja / 2 | rozpisana: `intake/deepseek-v3/TRESC.md` |
+| dify-main.zip | 2026-12-30 | `eefeba6b8e30a6992a9c95122e06832a1768f903b9e38e246c3200cb8f650b4c` | własny zamiennik / 4 | rozpisana: `intake/dify/TRESC.md` |
+| Falcon-H1-main.zip | 2026-12-30 | `65d2d1e4c4ba7fbdc61cbbd9c851a18687f7955718a411e342758f39ba4c60fa` | referencja / 4 | rozpisana: `intake/falcon-h1/TRESC.md` |
+| Flowise-main.zip | 2026-12-30 | `23ccb687332cb69bb8b95bf7847f9f933101c82742aa2423e46fa62703062fff` | własny zamiennik / 4 | rozpisana: `intake/flowise/TRESC.md` |
+| flux-main.zip | 2026-12-30 | `d7c81f2addf22c8be1472fcd198f881459f86cbd5e85ba43d66dd6dc023bf851` | odrzucić / 1 | rozpisana: `intake/flux/TRESC.md` |
+| gemma-main.zip | 2026-12-30 | `24e425f41b944acad2c064286a88fbcac04df49fffde77c348a1360754137c2c` | włączyć / 4 | rozpisana: `intake/gemma/TRESC.md` |
+| granite-4.0-language-models-main.zip | 2026-12-30 | `ad2dfcc8e6f9b960d80d56c0da4203138c83f1b7e0418d296a2c6c1d3f765bb6` | włączyć / 4 | rozpisana: `intake/granite-4.0/TRESC.md` |
