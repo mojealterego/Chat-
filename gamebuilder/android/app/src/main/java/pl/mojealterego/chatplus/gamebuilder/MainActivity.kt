@@ -131,27 +131,113 @@ private fun InfoCard(title: String, lines: List<String>) {
 }
 
 @Composable
-private fun FotoCard() = InfoCard("Foto (14 repozytoriow w rejestrze)", listOf(
-    "Kontrakt edycji niedestrukcyjnej i kolejka wsadowa (chatcore/photo.py)",
-    "Parser EXIF JPEG/TIFF tylko do odczytu, usuwanie GPS przy eksporcie",
-    "GIMP 3 + darktable jako narzedzia zewnetrzne GPL za zapora IPC/MCP",
-    "Docelowo: profesjonalna edycja zdjec sterowana lokalnym modelem"
-))
+private fun OperationListCard(
+    title: String,
+    intro: String,
+    groups: List<Pair<String, List<String>>>
+) {
+    var selected by remember { mutableStateOf(groups.first().first) }
+    Card(modifier = Modifier.padding(vertical = 8.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(title, style = MaterialTheme.typography.titleLarge)
+            Text(intro)
+            Row(modifier = Modifier.horizontalScroll(rememberScrollState())) {
+                groups.forEach { (name, _) ->
+                    if (name == selected) {
+                        Button(onClick = { selected = name }) { Text(name) }
+                    } else {
+                        OutlinedButton(onClick = { selected = name }) {
+                            Text(name)
+                        }
+                    }
+                }
+            }
+            groups.first { it.first == selected }.second.forEach { op ->
+                Text("- $op")
+            }
+        }
+    }
+}
 
 @Composable
-private fun WideoCard() = InfoCard("Wideo (4 repozytoria w rejestrze)", listOf(
-    "Kontrakt montazu: lista ujec, walidacja czasow, eksport EDL (chatcore/video.py)",
-    "Shotcut / Kdenlive jako studio zewnetrzne GPL za zapora IPC/MCP",
-    "Docelowo: profesjonalne studio wideo z asystentem lokalnym"
-))
+private fun FotoCard() = OperationListCard(
+    "Foto - potok edycji (14 repozytoriow w rejestrze)",
+    "Operacje niedestrukcyjne, presety, eksport bez GPS, " +
+        "kolejka wsadowa (chatcore/photo_pipeline.py). " +
+        "GIMP 3 + darktable GPL za zapora IPC/MCP.",
+    listOf(
+        "Presety" to listOf(
+            "portret: balans bieli 5500K, ekspozycja +0.3 EV, " +
+                "odszumianie, wyostrzanie",
+            "krajobraz: ekspozycja -0.2 EV, mocne wyostrzanie",
+            "noc: ekspozycja +1.0 EV, odszumianie 0.8, 3800K",
+            "czarno-biale i miniaturka 800x800"
+        ),
+        "Operacje" to listOf(
+            "crop / resize / rotate 90-180-270",
+            "exposure EV -5..5, white_balance 2000..12000K",
+            "denoise 0..1, sharpen 0..3 - zakresy walidowane",
+            "oryginal nigdy nie jest nadpisywany"
+        ),
+        "Eksport" to listOf(
+            "jpeg / png / webp / tiff, plan z sidecar JSON",
+            "GPS usuwany z EXIF domyslnie (prywatnosc)",
+            "kolejka: wiele zrodel x preset, deduplikacja, ponowienia"
+        )
+    )
+)
 
 @Composable
-private fun GlosCard() = InfoCard("Glos (27 repozytoriow w rejestrze)", listOf(
-    "Normalizacja PL pod TTS i kolejka dialogow z JSON IR (gamebuilder/audio.py)",
-    "Zgody glosowe fail-closed: klon glosu tylko z wazna zgoda",
-    "TTS po intake licencji (Kokoro/Chatterbox), Piper jako proces zewnetrzny",
-    "Kontrakt Oboe w Androidzie; prawdziwa synteza czeka na wagi"
-))
+private fun WideoCard() = OperationListCard(
+    "Wideo - potok montazu (4 repozytoria w rejestrze)",
+    "Os czasu, napisy, eksport EDL/JSON/SRT " +
+        "(chatcore/video_pipeline.py). Shotcut / Kdenlive GPL " +
+        "za zapora IPC/MCP.",
+    listOf(
+        "Os czasu" to listOf(
+            "dopisywanie ujec ripple - bez luk na sciezce",
+            "przycinanie glowy/ogona z przesunieciem reszty",
+            "usuwanie ujecia z domknieciem luki, podzial ujecia",
+            "walidacja nakladek i czasow na kazdej sciezce"
+        ),
+        "Napisy" to listOf(
+            "SRT import/eksport, walidacja czytelnosci",
+            "maks. 21 znakow/s, min. 0.8 s, bez nachodzenia",
+            "napis poza koncem osi czasu blokuje eksport"
+        ),
+        "Eksport" to listOf(
+            "pakiet EDL + JSON + SRT dla adaptera studia",
+            "JSON osi czasu w obie strony (roundtrip)",
+            "eksport fail-closed przy bledach walidacji"
+        )
+    )
+)
+
+@Composable
+private fun GlosCard() = OperationListCard(
+    "Glos - potok STT/TTS (27 repozytoriow w rejestrze)",
+    "Kolejka STT/TTS, normalizacja PL, zgody fail-closed " +
+        "(chatcore/voice_pipeline.py). TTS po intake licencji " +
+        "(Kokoro/Chatterbox), Piper jako proces zewnetrzny.",
+    listOf(
+        "TTS" to listOf(
+            "normalizacja PL: liczby, godziny, kwoty slownie",
+            "dzielenie na fragmenty, szacowany czas, manifest SHA-256",
+            "klon glosu tylko z wazna zgoda - bez zgody zadanie " +
+                "nie powstaje"
+        ),
+        "STT" to listOf(
+            "walidacja WAV przed kolejkowaniem",
+            "mock offline nie udaje rozpoznawania mowy",
+            "whisper.cpp po intake licencji i wag"
+        ),
+        "Kolejka" to listOf(
+            "deduplikacja zadan po hashu tresci",
+            "manifest wynikow JSON z hashami plikow",
+            "bledy silnika raportowane, nie ukrywane"
+        )
+    )
+)
 
 @Composable
 private fun ModeleCard() = InfoCard("Modele GGUF (26 repozytoriow modele/RAG)", listOf(

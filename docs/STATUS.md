@@ -63,14 +63,15 @@ katalog modeli GGUF i menedżer pobierania z SHA-256 fail-closed.
 ## Testy
 
 Pełny przebieg lokalny 2026-12-30 (wszystkie moduły naraz):
-**176/176 OK** (163 + 13 nowych: agent
-przeglądarki i silnik workflow).
+**187/187 OK** (176 + 11 nowych: potoki
+foto/wideo/głosu).
 
 - Game Builder: 84/84 (walidator, agenci, GDD/Kreator/QD,
   eksport Godot, preview/policy, `.oxg`, audio, wycinek,
   adaptery, kontrakty JNI llama.cpp).
 - App Builder: 17/17.
-- Rdzeń czatu (`chatcore`): 75/75 (katalog/menedżer/czat,
+- Rdzeń czatu (`chatcore`): 86/86 (katalog/menedżer/czat,
+  potoki foto/wideo/głosu,
   własny agent przeglądarki i silnik workflow,
   własny runtime agentów z limitami kroków/kosztu,
   confirmOverUsd i pamięcią sesji oraz orkiestracja ról
@@ -102,6 +103,27 @@ kompilacja do potwierdzenia przy kolejnym buildzie.
   eval, retry handlerów, dziennik przebiegu, limit kroków
   przeciw pętli w grafie.
 - Ekrany Przeglądarka i Workflow w nawigacji Androida (kod;
+  przebudowa APK jak wcześniej czeka na pamięć środowiska).
+
+## Własne zamienniki — potoki foto/wideo/głosu
+
+- Potok foto własny (`chatcore/photo_pipeline.py`): operacje
+  niedestrukcyjne z walidacją zakresów, presety (portret,
+  krajobraz, noc, czarno-białe, miniaturka), plan eksportu
+  jpeg/png/webp/tiff bez GPS z sidecar JSON i hashem planu,
+  kolejka wsadowa wiele źródeł × preset z deduplikacją.
+  GIMP/darktable nadal wyłącznie za zaporą IPC/MCP.
+- Potok wideo własny (`chatcore/video_pipeline.py`): oś czasu
+  z dopisywaniem ripple, przycinaniem i usuwaniem z domknięciem
+  luki, napisy SRT w obie strony z walidacją czytelności
+  (≤21 zn/s, ≥0,8 s, bez nachodzenia), pakiet eksportu
+  EDL + JSON + SRT fail-closed dla adaptera studia.
+- Potok głosu własny (`chatcore/voice_pipeline.py`): kolejka
+  STT/TTS z deduplikacją, normalizacja PL pod TTS, zgody głosowe
+  fail-closed przed kolejkowaniem klonu, manifest wyników
+  z SHA-256; mock offline nie udaje rozpoznawania mowy.
+- Ekrany Foto/Wideo/Głos w Androidzie rozwinięte z kart
+  kontraktów do list operacji z wyborem grupy (kod;
   przebudowa APK jak wcześniej czeka na pamięć środowiska).
 
 ## Czeka na
