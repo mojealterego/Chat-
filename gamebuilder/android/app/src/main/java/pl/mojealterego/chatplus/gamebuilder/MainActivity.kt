@@ -132,7 +132,8 @@ private enum class ChatModule(val labelPl: String, val labelEn: String) {
     APP("App Builder", "App Builder"),
     FOTO("Foto", "Photo"), WIDEO("Wideo", "Video"), GLOS("Glos", "Voice"),
     MODELE("Modele", "Models"), INTEGRACJA("Integracja 235", "Integration 235"),
-    PRYWATNOSC("Prywatnosc", "Privacy"), USTAWIENIA("Ustawienia", "Settings");
+    PRYWATNOSC("Prywatnosc", "Privacy"), USTAWIENIA("Ustawienia", "Settings"),
+    WYDAJNOSC("Wydajnosc", "Performance");
 
     fun label(language: String): String =
         if (language == "en") labelEn else labelPl
@@ -208,6 +209,7 @@ private fun ChatPlusApp() {
             ChatModule.MODELE -> ModuleScreen { ModeleCard() }
             ChatModule.INTEGRACJA -> ModuleScreen { IntegracjaCard() }
             ChatModule.PRYWATNOSC -> ModuleScreen { PrywatnoscCard() }
+            ChatModule.WYDAJNOSC -> ModuleScreen { WydajnoscCard() }
             ChatModule.USTAWIENIA -> ModuleScreen {
                 UstawieniaCard(
                     language = language,
@@ -350,6 +352,36 @@ private fun OperationListCard(
     }
 }
 
+
+
+@Composable
+private fun WydajnoscCard() = OperationListCard(
+    "Wydajnosc i termika",
+    "Budzety modulow i straznik termiczny ADPF " +
+        "(model: chatcore/performance.py). Pomiary urzadzenia: " +
+        "Perfetto i PowerManager thermal headroom na telefonie.",
+    listOf(
+        "Budzety" to listOf(
+            "Czat: 50 ms / 64 MB, RAG: 100 ms / 128 MB",
+            "Game/App Builder: 500 ms / 256 MB",
+            "Foto: 1000 ms / 384 MB, Wideo: 2000 ms / 512 MB",
+            "Glos: 300 ms / 192 MB, Modele: 100 ms / 1024 MB",
+            "APK bez wag: budzet rozmiaru 150 MB"
+        ),
+        "Termika ADPF" to listOf(
+            "NONE/LIGHT: bez ograniczen, do 8 watkow",
+            "MODERATE: inferencja degraduje do 2 watkow",
+            "SEVERE: pauza inferencji i eksportu",
+            "CRITICAL: tylko lekkie UI, EMERGENCY: pauza wszystkiego",
+            "Thermal headroom >= 1.0 traktowany jak SEVERE"
+        ),
+        "Benchmark" to listOf(
+            "Smoke lokalny: RAG, czat, integracja w budzetach",
+            "Pomiar czasu i szczytu pamieci operacji chatcore",
+            "Naruszenie budzetu raportowane, nie ukrywane"
+        )
+    )
+)
 
 @Composable
 private fun PrywatnoscCard() = OperationListCard(
