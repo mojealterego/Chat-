@@ -11,7 +11,7 @@ albo własny zamiennik.
 
 Szkielet `gamebuilder/android/` ma nawigację modułów:
 Czat, Agenci, Przeglądarka, Workflow, Game Builder, App Builder,
-Foto, Wideo, Głos, Modele, Integracja 235, Prywatność. Ekrany czatu, Game Buildera i App Buildera są
+Foto, Wideo, Głos, Modele, Integracja 235, Prywatność, Ustawienia. Ekrany czatu, Game Buildera i App Buildera są
 grywalne/interaktywne na mockach i placeholderach; foto, wideo,
 głos, modele i integracja pokazują kontrakty i stan z rejestru.
 
@@ -63,14 +63,15 @@ katalog modeli GGUF i menedżer pobierania z SHA-256 fail-closed.
 ## Testy
 
 Pełny przebieg lokalny 2026-12-30 (wszystkie moduły naraz):
-**198/198 OK** (187 + 11 nowych:
-bezpieczeństwo i dane).
+**211/211 OK** (198 + 13 nowych:
+dostępność i języki).
 
 - Game Builder: 84/84 (walidator, agenci, GDD/Kreator/QD,
   eksport Godot, preview/policy, `.oxg`, audio, wycinek,
   adaptery, kontrakty JNI llama.cpp).
 - App Builder: 17/17.
-- Rdzeń czatu (`chatcore`): 97/97 (bezpieczeństwo i dane,
+- Rdzeń czatu (`chatcore`): 110/110 (dostępność i języki,
+  bezpieczeństwo i dane,
   katalog/menedżer/czat,
   potoki foto/wideo/głosu,
   własny agent przeglądarki i silnik workflow,
@@ -147,6 +148,25 @@ kompilacja do potwierdzenia przy kolejnym buildzie.
   fail-closed po weryfikacji.
 - Ekran Prywatność w nawigacji Androida (kod; przebudowa APK
   jak wcześniej czeka na pamięć środowiska).
+
+## Dostępność i języki
+
+- Katalog tekstów PL/EN (`chatcore/i18n.py`): etykiety 13
+  modułów, akcje, ekran Ustawienia, opisy `a11y.*` dla
+  TalkBack; spójność kluczy i placeholderów pilnowana testami.
+  Etykiety modułów i nagłówek przełączają się PL/EN od razu;
+  karty modułów nadal mają teksty PL w kodzie (pełne podpięcie
+  pod katalog to kolejny krok).
+- Ustawienia (`chatcore/settings.py` + ekran Ustawienia):
+  język PL/EN, rozmiar tekstu 0,85–1,50 dokładany do skali
+  systemowej, tryb ciemny systemowy/jasny/ciemny; model
+  fail-closed, zgodny z kategorią „ustawienia" eksportu danych.
+- Audyt dostępności (`chatcore/accessibility.py`,
+  `docs/DOSTEPNOSC-I-JEZYK.md`): cele dotykowe ≥48 dp przez
+  wrappery przycisków, `contentDescription` ze stanem wyboru,
+  nagłówki semantyczne, kontrast tokenów jasnego i ciemnego
+  motywu ≥4,5:1 (zmierzone 5,52–17,09:1). Audyt działa
+  w testach na prawdziwym `MainActivity.kt`.
 
 ## Czeka na
 

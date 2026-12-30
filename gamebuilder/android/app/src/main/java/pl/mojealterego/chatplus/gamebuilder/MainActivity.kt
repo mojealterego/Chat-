@@ -3,7 +3,9 @@ package pl.mojealterego.chatplus.gamebuilder
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.horizontalScroll
@@ -17,6 +19,9 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.Typography
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -24,9 +29,74 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import org.json.JSONObject
+
+
+/**
+ * Dostepnosc: kazdy przycisk ekranow idzie przez wrapper z celem
+ * dotykowym min. 48 dp i opcjonalnym contentDescription dla
+ * TalkBack (audyt: chatcore/accessibility.py, docs/DOSTEPNOSC-I-JEZYK.md).
+ * Surowe Button/OutlinedButton tylko wewnatrz wrapperow.
+ */
+@Composable
+private fun A11yButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    contentDescription: String? = null,
+    content: @Composable () -> Unit
+) {
+    Button(
+        onClick = onClick,
+        modifier = modifier
+            .heightIn(min = 48.dp)
+            .then(if (contentDescription != null)
+                Modifier.semantics { this.contentDescription = contentDescription }
+                else Modifier),
+        content = content
+    )
+}
+
+@Composable
+private fun A11yOutlinedButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    contentDescription: String? = null,
+    content: @Composable () -> Unit
+) {
+    OutlinedButton(
+        onClick = onClick,
+        modifier = modifier
+            .heightIn(min = 48.dp)
+            .then(if (contentDescription != null)
+                Modifier.semantics { this.contentDescription = contentDescription }
+                else Modifier),
+        content = content
+    )
+}
+
+/** Skala tekstu z Ustawien, dokladana do systemowej skali czcionki. */
+private fun scaledTypography(scale: Float): Typography {
+    val base = Typography()
+    return base.copy(
+        headlineMedium = base.headlineMedium.copy(
+            fontSize = base.headlineMedium.fontSize * scale),
+        titleLarge = base.titleLarge.copy(
+            fontSize = base.titleLarge.fontSize * scale),
+        titleMedium = base.titleMedium.copy(
+            fontSize = base.titleMedium.fontSize * scale),
+        bodyLarge = base.bodyLarge.copy(
+            fontSize = base.bodyLarge.fontSize * scale),
+        bodyMedium = base.bodyMedium.copy(
+            fontSize = base.bodyMedium.fontSize * scale),
+        bodySmall = base.bodySmall.copy(
+            fontSize = base.bodySmall.fontSize * scale)
+    )
+}
 
 /**
  * Punkt 2 planu MVP: szkielet aplikacji.
@@ -38,11 +108,7 @@ import org.json.JSONObject
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent {
-            MaterialTheme {
-                Surface(modifier = Modifier.fillMaxSize()) { ChatPlusApp() }
-            }
-        }
+        setContent { ChatPlusApp() }
     }
 }
 
@@ -59,24 +125,51 @@ private data class ProjectPreview(
  * Moduly odpowiadaja mapie integracji 235 repozytoriow
  * (docs/INTEGRACJA-WSZYSTKICH.md, docs/STATUS.md).
  */
-private enum class ChatModule(val label: String) {
-    CZAT("Czat"), AGENCI("Agenci"), PRZEGLADARKA("Przegladarka"),
-    WORKFLOW("Workflow"), GAME("Game Builder"), APP("App Builder"),
-    FOTO("Foto"), WIDEO("Wideo"), GLOS("Glos"),
-    MODELE("Modele"), INTEGRACJA("Integracja 235"),
-    PRYWATNOSC("Prywatnosc")
+private enum class ChatModule(val labelPl: String, val labelEn: String) {
+    CZAT("Czat", "Chat"), AGENCI("Agenci", "Agents"),
+    PRZEGLADARKA("Przegladarka", "Browser"),
+    WORKFLOW("Workflow", "Workflow"), GAME("Game Builder", "Game Builder"),
+    APP("App Builder", "App Builder"),
+    FOTO("Foto", "Photo"), WIDEO("Wideo", "Video"), GLOS("Glos", "Voice"),
+    MODELE("Modele", "Models"), INTEGRACJA("Integracja 235", "Integration 235"),
+    PRYWATNOSC("Prywatnosc", "Privacy"), USTAWIENIA("Ustawienia", "Settings");
+
+    fun label(language: String): String =
+        if (language == "en") labelEn else labelPl
 }
 
 @Composable
 private fun ChatPlusApp() {
+    // Ustawienia (model: chatcore/settings.py, katalog tekstow
+    // chatcore/i18n.py): jezyk PL/EN, skala tekstu, tryb ciemny.
+    // Stan lokalny szkieletu; trwaly zapis dochodzi z DataStore.
     var module by remember { mutableStateOf(ChatModule.CZAT) }
+    var language by remember { mutableStateOf("pl") }
+    var textScale by remember { mutableStateOf(1.0f) }
+    var themeMode by remember { mutableStateOf("system") }
+    val dark = when (themeMode) {
+        "dark" -> true
+        "light" -> false
+        else -> isSystemInDarkTheme()
+    }
+    MaterialTheme(
+        colorScheme = if (dark) darkColorScheme() else lightColorScheme(),
+        typography = scaledTypography(textScale)
+    ) {
+    Surface(modifier = Modifier.fillMaxSize()) {
     Column(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text("Chat+", style = MaterialTheme.typography.headlineMedium)
+            Text("Chat+", style = MaterialTheme.typography.headlineMedium,
+                modifier = Modifier.semantics { heading() })
             Text(
-                "Jedna aplikacja: czat lokalny, Game Builder, App Builder, " +
-                    "foto, wideo, glos, modele i integracja 235 repozytoriow. " +
-                    "Koszt 0 zl, offline-first.",
+                if (language == "en")
+                    "One app: local chat, Game Builder, App Builder, " +
+                        "photo, video, voice, models and integration of " +
+                        "235 repositories. Cost 0 zl, offline-first."
+                else
+                    "Jedna aplikacja: czat lokalny, Game Builder, App Builder, " +
+                        "foto, wideo, glos, modele i integracja 235 repozytoriow. " +
+                        "Koszt 0 zl, offline-first.",
                 style = MaterialTheme.typography.bodyMedium
             )
         }
@@ -86,12 +179,19 @@ private fun ChatPlusApp() {
                 .padding(horizontal = 16.dp)
         ) {
             ChatModule.values().forEach { m ->
+                val label = m.label(language)
                 if (m == module) {
-                    Button(onClick = { module = m },
-                        modifier = Modifier.padding(end = 6.dp)) { Text(m.label) }
+                    A11yButton(onClick = { module = m },
+                        modifier = Modifier.padding(end = 6.dp),
+                        contentDescription =
+                            if (language == "en") "Module $label, selected"
+                            else "Modul $label, wybrany") { Text(label) }
                 } else {
-                    OutlinedButton(onClick = { module = m },
-                        modifier = Modifier.padding(end = 6.dp)) { Text(m.label) }
+                    A11yOutlinedButton(onClick = { module = m },
+                        modifier = Modifier.padding(end = 6.dp),
+                        contentDescription =
+                            if (language == "en") "Module $label"
+                            else "Modul $label") { Text(label) }
                 }
             }
         }
@@ -108,6 +208,93 @@ private fun ChatPlusApp() {
             ChatModule.MODELE -> ModuleScreen { ModeleCard() }
             ChatModule.INTEGRACJA -> ModuleScreen { IntegracjaCard() }
             ChatModule.PRYWATNOSC -> ModuleScreen { PrywatnoscCard() }
+            ChatModule.USTAWIENIA -> ModuleScreen {
+                UstawieniaCard(
+                    language = language,
+                    onLanguage = { language = it },
+                    textScale = textScale,
+                    onTextScale = { textScale = it },
+                    themeMode = themeMode,
+                    onThemeMode = { themeMode = it }
+                )
+            }
+        }
+    }
+    }
+    }
+}
+
+@Composable
+private fun UstawieniaCard(
+    language: String,
+    onLanguage: (String) -> Unit,
+    textScale: Float,
+    onTextScale: (Float) -> Unit,
+    themeMode: String,
+    onThemeMode: (String) -> Unit
+) {
+    // Ekran Ustawienia: jezyk PL/EN, rozmiar tekstu 85-150%,
+    // tryb ciemny systemowy/jasny/ciemny. Model i walidacja:
+    // chatcore/settings.py; teksty: chatcore/i18n.py.
+    val en = language == "en"
+    Card(modifier = Modifier.padding(vertical = 8.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(if (en) "Settings" else "Ustawienia",
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.semantics { heading() })
+            ChoiceRow(
+                if (en) "Interface language" else "Jezyk interfejsu",
+                listOf("Polski", "English"),
+                if (en) "English" else "Polski"
+            ) { onLanguage(if (it == "English") "en" else "pl") }
+            Text(
+                (if (en) "Text size: " else "Rozmiar tekstu: ") +
+                    "${(textScale * 100).toInt()}%",
+                style = MaterialTheme.typography.titleSmall
+            )
+            Row(modifier = Modifier.padding(vertical = 4.dp)) {
+                A11yOutlinedButton(
+                    onClick = {
+                        onTextScale((textScale - 0.05f).coerceAtLeast(0.85f)) },
+                    contentDescription =
+                        if (en) "Decrease: Text size"
+                        else "Zmniejsz: Rozmiar tekstu"
+                ) { Text("-") }
+                A11yOutlinedButton(
+                    onClick = {
+                        onTextScale((textScale + 0.05f).coerceAtMost(1.50f)) },
+                    modifier = Modifier.padding(start = 6.dp),
+                    contentDescription =
+                        if (en) "Increase: Text size"
+                        else "Zwieksz: Rozmiar tekstu"
+                ) { Text("+") }
+            }
+            ChoiceRow(
+                if (en) "Dark mode" else "Tryb ciemny",
+                if (en) listOf("System", "Light", "Dark")
+                else listOf("Systemowy", "Jasny", "Ciemny"),
+                when (themeMode) {
+                    "light" -> if (en) "Light" else "Jasny"
+                    "dark" -> if (en) "Dark" else "Ciemny"
+                    else -> if (en) "System" else "Systemowy"
+                }
+            ) {
+                onThemeMode(when (it) {
+                    "Light", "Jasny" -> "light"
+                    "Dark", "Ciemny" -> "dark"
+                    else -> "system"
+                })
+            }
+            Text(
+                if (en) "Settings apply immediately and are stored " +
+                    "locally (settings category in data export). Text " +
+                    "size adds to the Android system font scale."
+                else "Ustawienia dzialaja od razu i sa zapisywane " +
+                    "lokalnie (kategoria ustawienia w eksporcie danych). " +
+                    "Rozmiar tekstu doklada sie do ustawien systemowych " +
+                    "Androida.",
+                style = MaterialTheme.typography.bodySmall
+            )
         }
     }
 }
@@ -126,7 +313,8 @@ private fun ModuleScreen(content: @Composable () -> Unit) {
 private fun InfoCard(title: String, lines: List<String>) {
     Card(modifier = Modifier.padding(vertical = 8.dp)) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text(title, style = MaterialTheme.typography.titleLarge)
+            Text(title, style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.semantics { heading() })
             lines.forEach { Text("- $it") }
         }
     }
@@ -141,14 +329,15 @@ private fun OperationListCard(
     var selected by remember { mutableStateOf(groups.first().first) }
     Card(modifier = Modifier.padding(vertical = 8.dp)) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text(title, style = MaterialTheme.typography.titleLarge)
+            Text(title, style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.semantics { heading() })
             Text(intro)
             Row(modifier = Modifier.horizontalScroll(rememberScrollState())) {
                 groups.forEach { (name, _) ->
                     if (name == selected) {
-                        Button(onClick = { selected = name }) { Text(name) }
+                        A11yButton(onClick = { selected = name }) { Text(name) }
                     } else {
-                        OutlinedButton(onClick = { selected = name }) {
+                        A11yOutlinedA11yButton(onClick = { selected = name }) {
                             Text(name)
                         }
                     }
@@ -353,12 +542,12 @@ private fun AgentsRuntimeCard() {
             Text("Role aplikacji: produkt, UX, dane, QA")
             Text("Pamiec sesji: wiadomosci, fakty, wyniki narzedzi")
             Row(modifier = Modifier.padding(vertical = 4.dp)) {
-                OutlinedButton(onClick = { if (steps > 1) steps-- }) {
+                A11yOutlinedA11yButton(onClick = { if (steps > 1) steps-- }) {
                     Text("-")
                 }
                 Text("  Limit krokow: $steps  ",
                     modifier = Modifier.padding(top = 10.dp))
-                OutlinedButton(onClick = { steps++ }) { Text("+") }
+                A11yOutlinedA11yButton(onClick = { steps++ }) { Text("+") }
             }
             ChoiceRow("confirmOverUsd (prog potwierdzenia kosztu)",
                 listOf("0.00", "0.10", "1.00"), confirmOver) {
@@ -387,15 +576,15 @@ private fun BrowserAgentCard() {
             Text("Plan krokow: goto -> click -> type -> extract")
             Text("Mock strony offline; prawdziwa przegladarka po tescie urzadzenia")
             Row(modifier = Modifier.padding(vertical = 4.dp)) {
-                OutlinedButton(onClick = { if (steps > 1) steps-- }) {
+                A11yOutlinedA11yButton(onClick = { if (steps > 1) steps-- }) {
                     Text("-")
                 }
                 Text("  Limit krokow: $steps  ",
                     modifier = Modifier.padding(top = 10.dp))
-                OutlinedButton(onClick = { steps++ }) { Text("+") }
+                A11yOutlinedA11yButton(onClick = { steps++ }) { Text("+") }
             }
             Row(modifier = Modifier.padding(vertical = 4.dp)) {
-                OutlinedButton(onClick = { confirmPaid = !confirmPaid }) {
+                A11yOutlinedA11yButton(onClick = { confirmPaid = !confirmPaid }) {
                     Text(if (confirmPaid) "Zgoda na platne/wysylke: TAK"
                          else "Zgoda na platne/wysylke: NIE (fail-closed)")
                 }
@@ -422,12 +611,12 @@ private fun WorkflowCard() {
             Text("Warunki: porownania i and/or/not na zmiennych, bez eval")
             Text("Dziennik: kazdy wezel i kazda proba z wynikiem/bledem")
             Row(modifier = Modifier.padding(vertical = 4.dp)) {
-                OutlinedButton(onClick = { if (retries > 0) retries-- }) {
+                A11yOutlinedA11yButton(onClick = { if (retries > 0) retries-- }) {
                     Text("-")
                 }
                 Text("  Retry wezla: $retries  ",
                     modifier = Modifier.padding(top = 10.dp))
-                OutlinedButton(onClick = { retries++ }) { Text("+") }
+                A11yOutlinedA11yButton(onClick = { retries++ }) { Text("+") }
             }
             Text(
                 "Brak handlera albo petla w grafie = fail-closed " +
@@ -473,10 +662,12 @@ private fun ChoiceRow(
     Row(modifier = Modifier.padding(vertical = 4.dp)) {
         options.forEach { option ->
             if (option == selected) {
-                Button(onClick = { onSelect(option) },
-                    modifier = Modifier.padding(end = 6.dp)) { Text(option) }
+                A11yButton(onClick = { onSelect(option) },
+                    modifier = Modifier.padding(end = 6.dp),
+                    contentDescription = "$label: $option, wybrana opcja") {
+                    Text(option) }
             } else {
-                OutlinedButton(onClick = { onSelect(option) },
+                A11yOutlinedA11yButton(onClick = { onSelect(option) },
                     modifier = Modifier.padding(end = 6.dp)) { Text(option) }
             }
         }
@@ -638,7 +829,7 @@ private fun PreviewCard(rawJson: String) {
                         if (!c.optBoolean("invisible") &&
                             evalCondition(c.optString("condition")
                                 .takeIf { it.isNotEmpty() }, vars)) {
-                            Button(onClick = {
+                            A11yButton(onClick = {
                                 applySet(c.optJSONObject("set"))
                                 sceneId = c.getString("target")
                                 scenes[sceneId]?.let {
@@ -650,30 +841,30 @@ private fun PreviewCard(rawJson: String) {
                     }
                     if (sceneId in qteScenes) {
                         Row {
-                            Button(onClick = {
+                            A11yButton(onClick = {
                                 sceneId = scene.optString("next", sceneId)
                             }, modifier = Modifier.padding(end = 6.dp)) {
                                 Text("QTE: sukces")
                             }
-                            OutlinedButton(onClick = {
+                            A11yOutlinedA11yButton(onClick = {
                                 sceneId = scene.optString(
                                     "fail_forward", sceneId)
                             }) { Text("QTE: porazka") }
                         }
                     } else if (scene.has("next")) {
-                        Button(onClick = { sceneId = scene.getString("next") }) {
+                        A11yButton(onClick = { sceneId = scene.getString("next") }) {
                             Text("Dalej")
                         }
                     }
                 }
                 Row(modifier = Modifier.padding(top = 8.dp)) {
-                    OutlinedButton(onClick = {
+                    A11yOutlinedA11yButton(onClick = {
                         sceneId = root.getString("start_scene")
                         vars = initialVars
                     }, modifier = Modifier.padding(end = 6.dp)) {
                         Text("Od nowa")
                     }
-                    OutlinedButton(onClick = { reported = true }) {
+                    A11yOutlinedA11yButton(onClick = { reported = true }) {
                         Text("Zglos nieodpowiednia tresc")
                     }
                 }
@@ -744,8 +935,11 @@ private fun ChatCard() {
             OutlinedTextField(
                 value = input,
                 onValueChange = { input = it },
-                label = { Text("Wiadomosc") })
-            Button(onClick = {
+                label = { Text("Wiadomosc") },
+                modifier = Modifier.semantics {
+                    contentDescription =
+                        "Pole wiadomosci do czatu lokalnego" })
+            A11yButton(onClick = {
                 val text = input.trim()
                 if (text.isNotEmpty()) {
                     val answer = engine.generate(buildChatPrompt(history, text))
