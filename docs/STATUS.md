@@ -449,3 +449,20 @@ w `PersistentStore.kt`, klucz `tasks_local`), teksty
 `karta.zadania.*` PL/EN (katalog 258/258). Testy logiki i
 audytu statycznego 9/9 (`test_zadania.py`); lacznie 357/357
 (348 + 9 nowych). APK bez forsowania. Bez LICENSE.
+
+## Notatki lokalne z tagami i wyszukiwaniem
+
+`chatcore/notes.py`: notatki offline (tytul, tresc, tagi
+znormalizowane bez # i znakow diakrytycznych, unikalne, limit
+20; przypinanie, edycja, usuwanie za potwierdzeniem `USUN`,
+sekrety odrzucane, eksport/import i hash stanu). Wyszukiwanie
+prefiksowe AND bez diakrytykow po tytule, tagach i tresci
+(ranking tytul > tag > tresc, przypiete najpierw), filtr tagu,
+lista tagow z licznikami. Ekran Notatki w Androidzie
+(`NotesCard.kt`, modul `modul.notatki`): dodawanie z tagami po
+przecinku, pole wyszukiwania, przypinanie/odepinanie/usuwanie;
+zapis DataStore (`NoteStore` w `PersistentStore.kt`, klucz
+`notes_local`), teksty `karta.notatki.*` PL/EN (katalog
+274/274). Testy logiki i audytu statycznego 9/9
+(`test_notatki.py`); lacznie 366/366 (357 + 9 nowych).
+APK bez forsowania. Bez LICENSE.

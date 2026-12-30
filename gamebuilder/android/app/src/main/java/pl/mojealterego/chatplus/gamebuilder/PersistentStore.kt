@@ -71,6 +71,18 @@ internal interface TaskStore {
     suspend fun deleteTask(id: String, confirm: String): Boolean
 }
 
+internal data class LocalNote(
+    val id: String, val title: String, val body: String = "",
+    val tags: List<String> = emptyList(),
+    val pinned: Boolean = false)
+
+internal interface NoteStore {
+    val notes: Flow<List<LocalNote>>
+    suspend fun addNote(note: LocalNote): Boolean
+    suspend fun setNotePinned(id: String, pinned: Boolean): Boolean
+    suspend fun deleteNote(id: String, confirm: String): Boolean
+}
+
 internal interface ChatSessionStore {
     val history: Flow<List<ChatMessage>>
     suspend fun append(messages: List<ChatMessage>)
@@ -81,7 +93,8 @@ private val Context.chatPlusDataStore: DataStore<Preferences> by
     preferencesDataStore(name = "chatplus")
 
 internal class DataStorePersistentStore(context: Context) :
-    SettingsStore, ChatSessionStore, MemoryStore, TaskStore {
+    SettingsStore, ChatSessionStore, MemoryStore, TaskStore,
+    NoteStore {
 
     private val store = context.applicationContext.chatPlusDataStore
 
@@ -273,6 +286,63 @@ internal class DataStorePersistentStore(context: Context) :
         return done
     }
 
+    override val notes: Flow<List<LocalNote>> = store.data
+        .catch { error ->
+            if (error is IOException) emit(emptyPreferences())
+            else throw error
+        }
+        .map { prefs -> decodeNotes(prefs[KEY_NOTES] ?: "") }
+
+    // Sekrety w tytule/tresci odrzucane fail-closed (notes.py);
+    // tagi normalizowane: male litery, bez #, unikalne.
+    override suspend fun addNote(note: LocalNote): Boolean {
+        val title = note.title.trim()
+        if (title.isEmpty() || title.length > 200 ||
+            note.body.length > 20000 ||
+            SECRET_PATTERN.containsMatchIn(title) ||
+            SECRET_PATTERN.containsMatchIn(note.body)) {
+            return false
+        }
+        val tags = note.tags.map { raw ->
+            raw.trim().removePrefix("#").lowercase()
+                .replace(Regex("[^a-z0-9_-]+"), "-")
+                .trim('-', '_').take(40).trim('-', '_')
+        }.filter { it.isNotEmpty() }.distinct()
+        if (tags.size > 20) return false
+        store.edit { prefs ->
+            val next = (decodeNotes(prefs[KEY_NOTES] ?: "") +
+                note.copy(title = title, tags = tags))
+                .takeLast(MAX_NOTES)
+            prefs[KEY_NOTES] = encodeNotes(next)
+        }
+        return true
+    }
+
+    override suspend fun setNotePinned(
+        id: String, pinned: Boolean): Boolean {
+        var done = false
+        store.edit { prefs ->
+            val notes = decodeNotes(prefs[KEY_NOTES] ?: "")
+            done = notes.any { it.id == id }
+            prefs[KEY_NOTES] = encodeNotes(notes.map {
+                if (it.id == id) it.copy(pinned = pinned) else it })
+        }
+        return done
+    }
+
+    override suspend fun deleteNote(
+        id: String, confirm: String): Boolean {
+        if (confirm != "USUN") return false
+        var done = false
+        store.edit { prefs ->
+            val notes = decodeNotes(prefs[KEY_NOTES] ?: "")
+            done = notes.any { it.id == id }
+            prefs[KEY_NOTES] = encodeNotes(
+                notes.filterNot { it.id == id })
+        }
+        return done
+    }
+
     override suspend fun clear() {
         store.edit { prefs -> prefs.remove(KEY_HISTORY) }
     }
@@ -288,6 +358,9 @@ internal class DataStorePersistentStore(context: Context) :
             stringPreferencesKey("memory_pending")
         private val KEY_TASKS =
             stringPreferencesKey("tasks_local")
+        private val KEY_NOTES =
+            stringPreferencesKey("notes_local")
+        internal const val MAX_NOTES = 2000
         internal const val MAX_TASKS = 1000
         private val SECRET_PATTERN = Regex(
             "(api[_-]?key|haslo|password|token|secret)\\s*[:=]",
@@ -315,6 +388,30 @@ internal class DataStorePersistentStore(context: Context) :
                     done = parts[5] == "1")
             }.takeLast(MAX_TASKS)
         }
+        internal fun encodeNotes(notes: List<LocalNote>): String =
+            notes.joinToString("\u001E") { note ->
+                listOf(escape(note.id), escape(note.title),
+                    escape(note.body),
+                    note.tags.joinToString(","),
+                    if (note.pinned) "1" else "0")
+                    .joinToString("\u001F")
+            }
+
+        internal fun decodeNotes(raw: String): List<LocalNote> {
+            if (raw.isEmpty()) return emptyList()
+            return raw.split("\u001E").mapNotNull { record ->
+                val parts = record.split("\u001F")
+                if (parts.size != 5 || parts[1].isBlank()) null
+                else LocalNote(
+                    id = unescape(parts[0]),
+                    title = unescape(parts[1]),
+                    body = unescape(parts[2]),
+                    tags = parts[3].split(",")
+                        .filter { it.isNotEmpty() },
+                    pinned = parts[4] == "1")
+            }.takeLast(MAX_NOTES)
+        }
+
         internal const val MAX_FACTS = 500
 
         internal fun encodeFacts(facts: List<MemoryFact>): String =
