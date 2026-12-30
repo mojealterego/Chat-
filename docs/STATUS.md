@@ -11,7 +11,7 @@ albo własny zamiennik.
 
 Szkielet `gamebuilder/android/` ma nawigację modułów:
 Czat, Agenci, Przeglądarka, Workflow, Game Builder, App Builder,
-Foto, Wideo, Głos, Modele, Integracja 235, Prywatność, Ustawienia, Wydajność, Wydanie. Ekrany czatu, Game Buildera i App Buildera są
+Foto, Wideo, Głos, Modele, MCP, Integracja 235, Prywatność, Ustawienia, Wydajność, Wydanie. Ekrany czatu, Game Buildera i App Buildera są
 grywalne/interaktywne na mockach i placeholderach; foto, wideo,
 głos, modele i integracja pokazują kontrakty i stan z rejestru.
 
@@ -342,3 +342,24 @@ Odpowiednik logiki: `chatcore/manager.py` (`download_blocker`,
 statyczny Androida 12/12 (`test_model_manager.py`); lacznie
 303/303 (291 + 12 nowych). APK bez forsowania — kompilacja i test
 na urzadzeniu czekaja na pamiec srodowiska. Bez LICENSE.
+
+## MCP w Androidzie
+
+`McpClient.kt` (Android): klient JSON-RPC 2.0 (initialize /
+tools/list / tools/call) z transportem wstrzykiwanym (stdio/HTTP
+na urzadzeniu, `MockMcpTransport` offline), klasyfikacja ryzyka
+narzedzia (`McpToolRisk`: lokalne / wysylka / platne wg adnotacji
+MCP i slow kluczowych) i bramka zgody czlowieka fail-closed —
+narzedzie platne/wysylkowe bez `confirm` nie wychodzi z klienta
+(blad -32001). Rejestr `MCP_SERVER_REGISTRY`: 31 pozycji modulu
+MCP z mapy integracji 235 (nr, repo, fala, prio, licencja, status;
+zrodlo docs/integracja-wszystkich.json, nic nie kopiowano).
+`McpCard.kt`: lista serwerow wg fal, mock z narzedziami kazdej
+klasy ryzyka, przelacznik zgody, teksty `karta.mcp.*` PL/EN;
+modul MCP w nawigacji obok Modeli. Odpowiednik logiki:
+`chatcore/mcp.py` (`SERVER_REGISTRY`, `classify_tool`,
+`requires_consent`, `mock_chatplus_server`, `confirm` w
+`McpClient`). Testy: logika i audyt statyczny Androida 10/10
+(`test_mcp_android.py`); lacznie 313/313 (303 + 10 nowych).
+APK bez forsowania — kompilacja i transport na urzadzeniu
+czekaja na pamiec srodowiska. Bez LICENSE.

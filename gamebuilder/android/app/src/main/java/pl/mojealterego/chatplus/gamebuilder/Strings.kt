@@ -176,6 +176,19 @@ internal object Strings {
         "karta.projekty.importuj" to "Importuj paczke",
         "karta.projekty.wyeksportowano" to "Wyeksportowano paczke projektu.",
         "karta.projekty.zaimportowano" to "Zaimportowano: {nazwa}",
+        "modul.mcp" to "MCP",
+        "karta.mcp.tytul" to "MCP - klient narzedzi (31 repozytoriow w rejestrze)",
+        "karta.mcp.intro" to "Klient JSON-RPC 2.0: initialize, tools/list, tools/call (chatcore/mcp.py). Transport stdio/HTTP na urzadzeniu, mock offline do testow.",
+        "karta.mcp.serwery" to "Serwery z mapy integracji: {liczba}",
+        "karta.mcp.fala" to "Fala {fala} ({liczba})",
+        "karta.mcp.mock" to "Mock offline (chatplus-mock):",
+        "karta.mcp.ryzyko.lokalne" to "lokalne",
+        "karta.mcp.ryzyko.wysylka" to "wysylka - zgoda",
+        "karta.mcp.ryzyko.platne" to "platne - zgoda",
+        "karta.mcp.zgoda_tak" to "Zgoda na platne/wysylke: TAK",
+        "karta.mcp.zgoda_nie" to "Zgoda na platne/wysylke: NIE (fail-closed)",
+        "karta.mcp.zablokowane" to "Zablokowane: brak zgody czlowieka",
+        "karta.mcp.stopka" to "Narzedzie platne/wysylkowe bez zgody nie wychodzi z klienta. Serwery z rejestru: wybor i licencja wg docs/INTEGRACJA-WSZYSTKICH.md, nic nie kopiowano."
     )
     val en: Map<String, String> = mapOf(
         "naglowek.podtytul" to "One app: local chat, Game Builder, App Builder, photo, video, voice, models and integration of 235 repositories. Cost 0 zl, offline-first.",
@@ -346,6 +359,19 @@ internal object Strings {
         "karta.projekty.importuj" to "Import package",
         "karta.projekty.wyeksportowano" to "Project package exported.",
         "karta.projekty.zaimportowano" to "Imported: {nazwa}",
+        "modul.mcp" to "MCP",
+        "karta.mcp.tytul" to "MCP - tool client (31 repositories in the registry)",
+        "karta.mcp.intro" to "JSON-RPC 2.0 client: initialize, tools/list, tools/call (chatcore/mcp.py). Stdio/HTTP transport on device, offline mock for tests.",
+        "karta.mcp.serwery" to "Servers from the integration map: {liczba}",
+        "karta.mcp.fala" to "Wave {fala} ({liczba})",
+        "karta.mcp.mock" to "Offline mock (chatplus-mock):",
+        "karta.mcp.ryzyko.lokalne" to "local",
+        "karta.mcp.ryzyko.wysylka" to "send - consent",
+        "karta.mcp.ryzyko.platne" to "paid - consent",
+        "karta.mcp.zgoda_tak" to "Consent for paid/send: YES",
+        "karta.mcp.zgoda_nie" to "Consent for paid/send: NO (fail-closed)",
+        "karta.mcp.zablokowane" to "Blocked: no human consent",
+        "karta.mcp.stopka" to "A paid/send tool without consent never leaves the client. Registry servers: selection and licence per docs/INTEGRACJA-WSZYSTKICH.md, nothing copied."
     )
 }
 

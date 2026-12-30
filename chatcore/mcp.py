@@ -21,7 +21,11 @@ class McpError(Exception):
 class McpClient:
     """Klient MCP: handshake, lista narzędzi, wywołanie z walidacją."""
 
-    def __init__(self, transport, client_name="Chat+", client_version="0.1"):
+    def __init__(self, transport, client_name="Chat+", client_version="0.1",
+                 confirm=None):
+        # confirm(tool_dict) -> bool: zgoda czlowieka na narzedzie
+        # platne/wysylkowe; brak confirm = fail-closed.
+        self._confirm = confirm
         self._transport = transport
         self._ids = itertools.count(1)
         self._client = {"name": client_name, "version": client_version}
@@ -61,6 +65,12 @@ class McpClient:
             self.list_tools()
         if name not in self._tools:
             raise McpError(-32602, f"nieznane narzędzie: {name}")
+        tool = self._tools[name]
+        if requires_consent(tool) and not (
+                self._confirm and self._confirm(tool)):
+            raise McpError(-32001,
+                           f"narzędzie {name} ({classify_tool(tool)}) "
+                           "wymaga zgody człowieka")
         result = self._rpc("tools/call",
                            {"name": name, "arguments": arguments or {}})
         if result.get("isError"):
@@ -80,9 +90,9 @@ class MockMcpServer:
         self.name, self.version = name, version
         self._tools = {}
 
-    def tool(self, name, description=""):
+    def tool(self, name, description="", annotations=None):
         def deco(fn):
-            self._tools[name] = (description, fn)
+            self._tools[name] = (description, fn, annotations or {})
             return fn
         return deco
 
@@ -98,8 +108,9 @@ class MockMcpServer:
             if method == "tools/list":
                 return self._ok(rid, {"tools": [
                     {"name": n, "description": d,
-                     "inputSchema": {"type": "object"}}
-                    for n, (d, _) in sorted(self._tools.items())]})
+                     "inputSchema": {"type": "object"},
+                     "annotations": a}
+                    for n, (d, _, a) in sorted(self._tools.items())]})
             if method == "tools/call":
                 name = params.get("name")
                 if name not in self._tools:
@@ -122,3 +133,105 @@ class MockMcpServer:
     def _err(rid, code, message):
         return {"jsonrpc": "2.0", "id": rid,
                 "error": {"code": code, "message": message}}
+
+
+# --- Rejestr serwerow MCP z mapy integracji 235 (modul MCP: 31) ---
+# Zrodlo: docs/integracja-wszystkich.json. Nic nie kopiowano z tych
+# repozytoriow; lista sluzy wyborowi serwera i decyzji licencyjnej.
+SERVER_REGISTRY = [
+    {"nr": 3, "repo": 'OMEGA-MCP-Server', "fala": 1, "prio": 5, "licencja": 'brak (`private: true`)', "status": 'do wdrożenia'},
+    {"nr": 18, "repo": 'New-Math-Engine', "fala": 4, "prio": 1, "licencja": 'brak', "status": 'do wdrożenia'},
+    {"nr": 38, "repo": 'mobile-mcp', "fala": 2, "prio": 4, "licencja": 'Apache-2.0', "status": 'do wdrożenia'},
+    {"nr": 46, "repo": 'mcpo', "fala": 2, "prio": 4, "licencja": 'MIT (Open WebUI)', "status": 'do wdrożenia'},
+    {"nr": 47, "repo": 'mcp-server-phone', "fala": 4, "prio": 2, "licencja": 'MIT (VirtualSMS)', "status": 'referencja projektowa'},
+    {"nr": 48, "repo": 'MCP-Server-Eleven-Labs', "fala": 2, "prio": 4, "licencja": 'MIT (fotografandrzejmikulski-bit)', "status": 'do wdrożenia'},
+    {"nr": 49, "repo": 'mcp-server', "fala": 4, "prio": 2, "licencja": 'MIT (SMS SERVICES PTE. LTD.)', "status": 'referencja projektowa'},
+    {"nr": 52, "repo": 'localmind', "fala": 1, "prio": 5, "licencja": 'MIT (Abdul Momin Sakib)', "status": 'do wdrożenia'},
+    {"nr": 62, "repo": 'mcp-coding-agent', "fala": 2, "prio": 4, "licencja": '**brak pliku LICENSE** (kod własny)', "status": 'do wdrożenia'},
+    {"nr": 63, "repo": 'mcp', "fala": 3, "prio": 3, "licencja": 'Apache-2.0 (IBM)', "status": 'referencja projektowa'},
+    {"nr": 71, "repo": 'agent', "fala": 1, "prio": 5, "licencja": 'Apache-2.0', "status": 'referencja projektowa'},
+    {"nr": 74, "repo": 'engram', "fala": 1, "prio": 5, "licencja": 'NOASSERTION', "status": 'własna wersja do napisania'},
+    {"nr": 83, "repo": 'mcp-context-forge', "fala": 1, "prio": 5, "licencja": 'Apache-2.0', "status": 'referencja projektowa'},
+    {"nr": 84, "repo": 'NewGPT', "fala": 1, "prio": 5, "licencja": 'brak/nieustalona', "status": 'do wdrożenia'},
+    {"nr": 95, "repo": 'Agent-Android', "fala": 2, "prio": 4, "licencja": 'brak/nieustalona', "status": 'do wdrożenia'},
+    {"nr": 97, "repo": 'Agent-God-Level-Omega', "fala": 2, "prio": 4, "licencja": 'brak/nieustalona', "status": 'do wdrożenia'},
+    {"nr": 105, "repo": 'awesome-mcp-servers', "fala": 2, "prio": 4, "licencja": 'MIT', "status": 'referencja projektowa'},
+    {"nr": 112, "repo": 'DesktopCommanderMCP', "fala": 2, "prio": 4, "licencja": 'MIT', "status": 'referencja projektowa'},
+    {"nr": 116, "repo": 'elevenlabs-mcp', "fala": 2, "prio": 4, "licencja": 'MIT', "status": 'referencja projektowa'},
+    {"nr": 119, "repo": 'ext-skills', "fala": 2, "prio": 4, "licencja": 'Apache-2.0', "status": 'referencja projektowa'},
+    {"nr": 121, "repo": 'firecrawl-mcp-server', "fala": 2, "prio": 4, "licencja": 'MIT', "status": 'referencja projektowa'},
+    {"nr": 122, "repo": 'github-mcp-server', "fala": 2, "prio": 4, "licencja": 'MIT', "status": 'referencja projektowa'},
+    {"nr": 132, "repo": 'mcp-toolbox', "fala": 2, "prio": 4, "licencja": 'Apache-2.0', "status": 'referencja projektowa'},
+    {"nr": 142, "repo": 'rust-sdk', "fala": 2, "prio": 4, "licencja": 'NOASSERTION', "status": 'własna wersja do napisania'},
+    {"nr": 175, "repo": 'chrome-devtools-mcp', "fala": 3, "prio": 3, "licencja": 'Apache-2.0', "status": 'referencja projektowa'},
+    {"nr": 178, "repo": 'computer-use-linux', "fala": 3, "prio": 3, "licencja": 'MIT', "status": 'referencja projektowa'},
+    {"nr": 183, "repo": 'example-remote-server', "fala": 3, "prio": 3, "licencja": 'MIT', "status": 'referencja projektowa'},
+    {"nr": 187, "repo": 'gemini-notebook-mcp-cli', "fala": 3, "prio": 3, "licencja": 'MIT', "status": 'referencja projektowa'},
+    {"nr": 188, "repo": 'git-mcp', "fala": 3, "prio": 3, "licencja": 'Apache-2.0', "status": 'referencja projektowa'},
+    {"nr": 203, "repo": 'notebooklm-mcp', "fala": 3, "prio": 3, "licencja": 'MIT', "status": 'referencja projektowa'},
+    {"nr": 225, "repo": 'sugar-mcp', "fala": 3, "prio": 3, "licencja": 'MIT', "status": 'referencja projektowa'},]
+
+# Narzedzia platne/wysylkowe wymagaja zgody czlowieka przed wywolaniem
+# (fail-closed, jak agent przegladarki i confirmOverUsd).
+PAID_KEYWORDS = ("pay", "payment", "purchase", "buy", "platn", "kup",
+                 "invoice", "checkout", "billing")
+SEND_KEYWORDS = ("send", "submit", "sms", "email", "mail", "message",
+                 "wyslij", "wiadomosc", "post", "publish")
+
+
+def classify_tool(tool):
+    """Ryzyko narzedzia: 'platne' | 'wysylka' | 'lokalne'.
+
+    Adnotacje MCP maja pierwszenstwo: readOnlyHint=True to lokalne,
+    destructiveHint/openWorldHint podnosza do wysylki. Bez adnotacji
+    decyduja slowa kluczowe nazwy i opisu; narzedzie bez slow
+    platnych/wysylkowych i bez adnotacji ryzyka jest lokalne.
+    """
+    ann = tool.get("annotations") or {}
+    if ann.get("readOnlyHint") is True:
+        return "lokalne"
+    text = (tool.get("name", "") + " " + tool.get("description", "")).lower()
+    if any(k in text for k in PAID_KEYWORDS):
+        return "platne"
+    if any(k in text for k in SEND_KEYWORDS):
+        return "wysylka"
+    if ann.get("destructiveHint") or ann.get("openWorldHint"):
+        return "wysylka"
+    return "lokalne"
+
+
+def requires_consent(tool):
+    return classify_tool(tool) in ("platne", "wysylka")
+
+
+def servers_by_wave(wave=None):
+    return [s for s in SERVER_REGISTRY if wave is None or s["fala"] == wave]
+
+
+def registry_summary():
+    waves = {}
+    for s in SERVER_REGISTRY:
+        waves[s["fala"]] = waves.get(s["fala"], 0) + 1
+    return {"razem": len(SERVER_REGISTRY), "fale": waves}
+
+
+def mock_chatplus_server():
+    """Mock z narzedziami kazdej klasy ryzyka (offline, 0 zl)."""
+    server = MockMcpServer(name="chatplus-mock", version="0.1")
+
+    @server.tool("echo", "Zwraca tekst (lokalne, read-only)",
+                 annotations={"readOnlyHint": True})
+    def echo(text=""):
+        return text
+
+    @server.tool("send_message", "Wysyla wiadomosc (wymaga zgody)",
+                 annotations={"openWorldHint": True})
+    def send_message(text=""):
+        return f"wyslano (mock): {text}"
+
+    @server.tool("pay_invoice", "Placi fakture (wymaga zgody)",
+                 annotations={"destructiveHint": True})
+    def pay_invoice(amount="0"):
+        return f"oplacono (mock): {amount}"
+
+    return server
