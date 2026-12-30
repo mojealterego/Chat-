@@ -27,3 +27,6 @@ Samych ZIP-ów ani wag modeli nie ma na main. Procedura: `intake/README.md`.
 | flux-main.zip | 2026-12-30 | `d7c81f2addf22c8be1472fcd198f881459f86cbd5e85ba43d66dd6dc023bf851` | odrzucić / 1 | rozpisana: `intake/flux/TRESC.md` |
 | gemma-main.zip | 2026-12-30 | `24e425f41b944acad2c064286a88fbcac04df49fffde77c348a1360754137c2c` | włączyć / 4 | rozpisana: `intake/gemma/TRESC.md` |
 | granite-4.0-language-models-main.zip | 2026-12-30 | `ad2dfcc8e6f9b960d80d56c0da4203138c83f1b7e0418d296a2c6c1d3f765bb6` | włączyć / 4 | rozpisana: `intake/granite-4.0/TRESC.md` |
+| Architektura Nowego Silnika AI 2027 _1_.pdf | 2026-12-30 | `104cbe2168bff693707da9c7726ef5350b2ebb6e5cf2344d0b727a35097ee5a9` | referencja / 3 | rozpisana: `intake/architektura-silnika-ai-2027-1/TRESC.md` |
+| Architektura Nowego Silnika AI 2027 _2_.pdf | 2026-12-30 | `b08084f1e4b2a6fefdb66c5e11923d3a901929981e6e60babf2603c79a7e7f82` | duplikat wariantowy / 1 | rozpisana: `intake/architektura-silnika-ai-2027-2/TRESC.md` |
+| Ulepszenie Projektu Gemini-OpenAI Bridge.pdf | 2026-12-30 | `779d4e46d84b878b1379cf467742733fa294cc649cbcae5f18f657f56ad78f47` | własny zamiennik / 4 | rozpisana: `intake/gemini-openai-bridge/TRESC.md` |
