@@ -37,12 +37,18 @@ internal fun AppBuilderCard(language: String) {
         "galeria-foto" to tr(language, "karta.appbuilder.ekrany_galeria")
     )
     var archetype by remember { mutableStateOf(archetypes[0]) }
+    fun appJson(a: String) =
+        "{\"ir_version\":\"1.0\",\"project\":{\"title\":\"$a\"," +
+            "\"archetype\":\"$a\"},\"screens\":[]}"
+    val journal = remember { ProjectJournalState(appJson(archetypes[0])) }
+    var journalTick by remember { mutableStateOf(0) }
     Card(modifier = Modifier.padding(vertical = 8.dp)) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(tr(language, "karta.appbuilder.tytul"), style = MaterialTheme.typography.titleLarge)
             Text(tr(language, "karta.appbuilder.podtytul"))
             ChoiceRow(language, tr(language, "karta.appbuilder.archetyp"), archetypes, archetype) {
                 archetype = it
+                journal.apply("archetype", appJson(it)); journalTick++
             }
             Text(tr(language, "karta.appbuilder.ekrany", "ekrany" to (screens[archetype] ?: "")))
             Text(
@@ -51,11 +57,16 @@ internal fun AppBuilderCard(language: String) {
             )
         }
     }
-    ProjectsCard(
-        language, "app",
-        "{\"ir_version\":\"1.0\",\"project\":{\"title\":\"$archetype\"," +
-            "\"archetype\":\"$archetype\"},\"screens\":[]}"
-    ) { loaded ->
+    UndoRedoBar(language, journal, journalTick) { restored ->
+        val a = runCatching {
+            JSONObject(restored).getJSONObject("project")
+                .optString("archetype")
+        }.getOrDefault("")
+        if (a in archetypes) archetype = a
+        journalTick++
+    }
+    ProjectsCard(language, "app", appJson(archetype)) { loaded ->
+        journal.apply("load", loaded); journalTick++
         val loadedArchetype = runCatching {
             JSONObject(loaded).getJSONObject("project")
                 .optString("archetype")

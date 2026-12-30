@@ -378,3 +378,19 @@ Keystore/env, confirmOverUsd, budzet sesji, circuit breaker,
 retry, cache, walidacja wyjscia, mock offline). Testy 9/9
 (`test_pdf_wdrozenie.py`); lacznie 322/322 (313 + 9 nowych).
 Bez LICENSE, kod z PDF-ow nie kopiowany.
+
+## Undo/redo UI i ekran adaptera BYOK
+
+`JournalCloudCards.kt`: `ProjectJournalState` (migawki JSON IR,
+undo/redo, hash stanu SHA-256, lancuch hashy wpisow; odpowiednik
+`chatcore/transactions.py`) i `UndoRedoBar` podpiete w Game
+Builderze (wczytanie projektu = wpis `load`, cofniecie przywraca
+JSON IR i tytul) oraz App Builderze (zmiana archetypu i wczytanie
+= wpisy dziennika). Ekran `CloudByokCard` w module Chmura BYOK:
+domyslnie off, klucz tylko status Keystore, bramka kosztu
+`confirmOverUsd` 0,10 USD i budzetu sesji 1,00 USD fail-closed,
+test mock offline niczego nie wysyla (odpowiednik
+`chatcore/cloud_adapter.py`). Teksty `karta.undo.*`,
+`karta.chmura.*`, `modul.chmura` PL/EN. Testy statyczne/logiki
+8/8 (`test_undo_byok_ui.py`); lacznie 330/330 (322 + 8 nowych).
+APK bez forsowania. Bez LICENSE.

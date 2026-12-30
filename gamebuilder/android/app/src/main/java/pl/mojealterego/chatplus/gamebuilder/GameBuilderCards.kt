@@ -41,6 +41,8 @@ internal fun GameBuilderScreen(language: String) {
         )
     }
     var rawJson by remember { mutableStateOf(project.rawJson) }
+    val journal = remember { ProjectJournalState(project.rawJson) }
+    var journalTick by remember { mutableStateOf(0) }
     var title by remember { mutableStateOf(project.title) }
     Column(
         modifier = Modifier
@@ -63,11 +65,20 @@ internal fun GameBuilderScreen(language: String) {
         }
         WizardCard(language)
         ProjectsCard(language, "game", rawJson) { loaded ->
+            journal.apply("load", loaded); journalTick++
             rawJson = loaded
             title = runCatching {
                 JSONObject(loaded).getJSONObject("project")
                     .getString("title")
             }.getOrDefault(title)
+        }
+        UndoRedoBar(language, journal, journalTick) { restored ->
+            rawJson = restored
+            title = runCatching {
+                JSONObject(restored).getJSONObject("project")
+                    .getString("title")
+            }.getOrDefault(title)
+            journalTick++
         }
         key(rawJson) { PreviewCard(language, rawJson) }
         AgentsCard(language)
