@@ -133,7 +133,8 @@ private enum class ChatModule(val labelPl: String, val labelEn: String) {
     FOTO("Foto", "Photo"), WIDEO("Wideo", "Video"), GLOS("Glos", "Voice"),
     MODELE("Modele", "Models"), INTEGRACJA("Integracja 235", "Integration 235"),
     PRYWATNOSC("Prywatnosc", "Privacy"), USTAWIENIA("Ustawienia", "Settings"),
-    WYDAJNOSC("Wydajnosc", "Performance");
+    WYDAJNOSC("Wydajnosc", "Performance"),
+    WYDANIE("Wydanie", "Release");
 
     fun label(language: String): String =
         if (language == "en") labelEn else labelPl
@@ -210,6 +211,7 @@ private fun ChatPlusApp() {
             ChatModule.INTEGRACJA -> ModuleScreen { IntegracjaCard() }
             ChatModule.PRYWATNOSC -> ModuleScreen { PrywatnoscCard() }
             ChatModule.WYDAJNOSC -> ModuleScreen { WydajnoscCard() }
+            ChatModule.WYDANIE -> ModuleScreen { WydanieCard() }
             ChatModule.USTAWIENIA -> ModuleScreen {
                 UstawieniaCard(
                     language = language,
@@ -379,6 +381,35 @@ private fun WydajnoscCard() = OperationListCard(
             "Smoke lokalny: RAG, czat, integracja w budzetach",
             "Pomiar czasu i szczytu pamieci operacji chatcore",
             "Naruszenie budzetu raportowane, nie ukrywane"
+        )
+    )
+)
+
+@Composable
+private fun WydanieCard() = OperationListCard(
+    "Wydanie - bramki przed publikacja",
+    "Lista wydania: docs/WYDANIE.md; sprawdzenie lokalne: " +
+        "python3 -m chatcore.release_gate --run-tests. " +
+        "Bez LICENSE (decyzja 2026-12-30).",
+    listOf(
+        "Przeszlo" to listOf(
+            "Testy lokalne wszystkich modulow",
+            "Play AI policy: oznaczenie AI, zglaszanie, provenance",
+            "NOTICE: 37/37 pozycji przypietych wersja",
+            "Prywatnosc: Keystore, eksport SHA-256, brak sekretow",
+            "Dostepnosc: 48 dp, contentDescription, kontrast AA",
+            "Wydajnosc: budzety modulow, termika ADPF, APK 150 MB"
+        ),
+        "Czeka" to listOf(
+            "16 KB: weryfikacja check_16kb.py na zbudowanym APK",
+            "Urzadzenie: przebudowa APK, telefon, TalkBack",
+            "Wagi GGUF: intake SHA-256 i licencji, Granite ready",
+            "NDK: build natywny llama.cpp f7b4d5d, inferencja"
+        ),
+        "Przed publikacja" to listOf(
+            "release_gate --strict ma dac kod 0",
+            "Release z R8 i wlasnym kluczem podpisywania",
+            "Google Play: osobna decyzja, Data safety, AI disclosure"
         )
     )
 )

@@ -11,7 +11,7 @@ albo własny zamiennik.
 
 Szkielet `gamebuilder/android/` ma nawigację modułów:
 Czat, Agenci, Przeglądarka, Workflow, Game Builder, App Builder,
-Foto, Wideo, Głos, Modele, Integracja 235, Prywatność, Ustawienia, Wydajność. Ekrany czatu, Game Buildera i App Buildera są
+Foto, Wideo, Głos, Modele, Integracja 235, Prywatność, Ustawienia, Wydajność, Wydanie. Ekrany czatu, Game Buildera i App Buildera są
 grywalne/interaktywne na mockach i placeholderach; foto, wideo,
 głos, modele i integracja pokazują kontrakty i stan z rejestru.
 
@@ -63,14 +63,15 @@ katalog modeli GGUF i menedżer pobierania z SHA-256 fail-closed.
 ## Testy
 
 Pełny przebieg lokalny 2026-12-30 (wszystkie moduły naraz):
-**224/224 OK** (211 + 13 nowych:
-wydajność i termika).
+**234/234 OK** (224 + 10 nowych:
+bramki wydania).
 
 - Game Builder: 84/84 (walidator, agenci, GDD/Kreator/QD,
   eksport Godot, preview/policy, `.oxg`, audio, wycinek,
   adaptery, kontrakty JNI llama.cpp).
 - App Builder: 17/17.
-- Rdzeń czatu (`chatcore`): 123/123 (wydajność i termika,
+- Rdzeń czatu (`chatcore`): 133/133 (bramki wydania,
+  wydajność i termika,
   dostępność i języki,
   bezpieczeństwo i dane,
   katalog/menedżer/czat,
@@ -200,3 +201,14 @@ z pomiarem czasu i szczytu pamięci — w budżetach
 (2026-12-30: RAG ok. 3,5 ms, czat ok. 0,4 ms). Ekran
 Wydajność w Androidzie. Pomiary na urządzeniu (Perfetto,
 ADPF headroom) czekają na telefon. Bez LICENSE.
+
+## Lista wydania
+
+`docs/WYDANIE.md` — 10 bramek przed publikacją: testy, 16 KB,
+Play AI policy, NOTICE, prywatność, dostępność, wydajność,
+urządzenie, wagi GGUF, NDK/llama.cpp. Skrypt
+`chatcore/release_gate.py` sprawdza je lokalnie i raportuje
+uczciwie OK / CZEKA / FAIL (2026-12-30: 6 przeszło, 4 czeka —
+16 KB na APK, urządzenie, wagi, NDK — 0 fail; `--strict` daje
+kod 2, dopóki cokolwiek czeka). Ekran Wydanie w nawigacji
+Androida. Bez LICENSE.
