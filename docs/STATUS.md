@@ -466,3 +466,22 @@ zapis DataStore (`NoteStore` w `PersistentStore.kt`, klucz
 274/274). Testy logiki i audytu statycznego 9/9
 (`test_notatki.py`); lacznie 366/366 (357 + 9 nowych).
 APK bez forsowania. Bez LICENSE.
+
+## Kalendarz lokalny
+
+`chatcore/calendar_local.py`: wydarzenia offline (poczatek/koniec
+ISO, domyslnie 1 h, calodniowe, miejsce, powtarzalnosc
+dzienna/tygodniowa/miesieczna/roczna z `until` albo `count`,
+rozwijanie wystapien w zakresie z limitem 500, miesieczna
+przycina dzien do konca miesiaca), wykrywanie konfliktow
+(nakladanie wystapien roznych wydarzen; stykajace sie to nie
+konflikt), wolne okna dnia 8:00-20:00, usuwanie za
+potwierdzeniem `USUN`, sekrety odrzucane, eksport/import i hash
+stanu. Ekran Kalendarz w Androidzie (`CalendarCard.kt`, modul
+`modul.kalendarz`): dodawanie dzis/jutro/za tydzien 9:00-10:00,
+powtarzanie i calodniowe przelaczane, oznaczenia DZIS/KONFLIKT
+(konflikty na wystapieniach 30 dni), usuwanie; zapis DataStore
+(`EventStore` w `PersistentStore.kt`, klucz `calendar_local`),
+teksty `karta.kalendarz.*` PL/EN (katalog 292/292). Testy logiki
+i audytu statycznego 9/9 (`test_kalendarz.py`); lacznie 375/375
+(366 + 9 nowych). APK bez forsowania. Bez LICENSE.

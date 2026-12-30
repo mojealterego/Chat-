@@ -83,6 +83,18 @@ internal interface NoteStore {
     suspend fun deleteNote(id: String, confirm: String): Boolean
 }
 
+internal data class LocalEvent(
+    val id: String, val title: String,
+    val startEpochMinute: Long, val endEpochMinute: Long,
+    val allDay: Boolean = false,
+    val recurrence: String = "none")
+
+internal interface EventStore {
+    val events: Flow<List<LocalEvent>>
+    suspend fun addEvent(event: LocalEvent): Boolean
+    suspend fun deleteEvent(id: String, confirm: String): Boolean
+}
+
 internal interface ChatSessionStore {
     val history: Flow<List<ChatMessage>>
     suspend fun append(messages: List<ChatMessage>)
@@ -94,7 +106,7 @@ private val Context.chatPlusDataStore: DataStore<Preferences> by
 
 internal class DataStorePersistentStore(context: Context) :
     SettingsStore, ChatSessionStore, MemoryStore, TaskStore,
-    NoteStore {
+    NoteStore, EventStore {
 
     private val store = context.applicationContext.chatPlusDataStore
 
@@ -343,6 +355,46 @@ internal class DataStorePersistentStore(context: Context) :
         return done
     }
 
+    override val events: Flow<List<LocalEvent>> = store.data
+        .catch { error ->
+            if (error is IOException) emit(emptyPreferences())
+            else throw error
+        }
+        .map { prefs -> decodeEvents(prefs[KEY_EVENTS] ?: "") }
+
+    // Sekrety w tytule odrzucane fail-closed
+    // (calendar_local.py); koniec po poczatku, powtarzalnosc
+    // none/daily/weekly/monthly/yearly.
+    override suspend fun addEvent(event: LocalEvent): Boolean {
+        val title = event.title.trim()
+        if (title.isEmpty() || title.length > 200 ||
+            SECRET_PATTERN.containsMatchIn(title) ||
+            event.endEpochMinute <= event.startEpochMinute ||
+            event.recurrence !in setOf("none", "daily", "weekly",
+                "monthly", "yearly")) {
+            return false
+        }
+        store.edit { prefs ->
+            val next = (decodeEvents(prefs[KEY_EVENTS] ?: "") +
+                event.copy(title = title)).takeLast(MAX_EVENTS)
+            prefs[KEY_EVENTS] = encodeEvents(next)
+        }
+        return true
+    }
+
+    override suspend fun deleteEvent(
+        id: String, confirm: String): Boolean {
+        if (confirm != "USUN") return false
+        var done = false
+        store.edit { prefs ->
+            val events = decodeEvents(prefs[KEY_EVENTS] ?: "")
+            done = events.any { it.id == id }
+            prefs[KEY_EVENTS] = encodeEvents(
+                events.filterNot { it.id == id })
+        }
+        return done
+    }
+
     override suspend fun clear() {
         store.edit { prefs -> prefs.remove(KEY_HISTORY) }
     }
@@ -360,6 +412,9 @@ internal class DataStorePersistentStore(context: Context) :
             stringPreferencesKey("tasks_local")
         private val KEY_NOTES =
             stringPreferencesKey("notes_local")
+        private val KEY_EVENTS =
+            stringPreferencesKey("calendar_local")
+        internal const val MAX_EVENTS = 2000
         internal const val MAX_NOTES = 2000
         internal const val MAX_TASKS = 1000
         private val SECRET_PATTERN = Regex(
@@ -410,6 +465,34 @@ internal class DataStorePersistentStore(context: Context) :
                         .filter { it.isNotEmpty() },
                     pinned = parts[4] == "1")
             }.takeLast(MAX_NOTES)
+        }
+
+        internal fun encodeEvents(events: List<LocalEvent>): String =
+            events.joinToString("\u001E") { event ->
+                listOf(escape(event.id), escape(event.title),
+                    event.startEpochMinute.toString(),
+                    event.endEpochMinute.toString(),
+                    if (event.allDay) "1" else "0",
+                    event.recurrence)
+                    .joinToString("\u001F")
+            }
+
+        internal fun decodeEvents(raw: String): List<LocalEvent> {
+            if (raw.isEmpty()) return emptyList()
+            return raw.split("\u001E").mapNotNull { record ->
+                val parts = record.split("\u001F")
+                val start = parts.getOrNull(2)?.toLongOrNull()
+                val end = parts.getOrNull(3)?.toLongOrNull()
+                if (parts.size != 6 || parts[1].isBlank() ||
+                    start == null || end == null || end <= start) null
+                else LocalEvent(
+                    id = unescape(parts[0]),
+                    title = unescape(parts[1]),
+                    startEpochMinute = start,
+                    endEpochMinute = end,
+                    allDay = parts[4] == "1",
+                    recurrence = parts[5])
+            }.takeLast(MAX_EVENTS)
         }
 
         internal const val MAX_FACTS = 500
