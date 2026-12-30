@@ -89,10 +89,14 @@ PAULA hardening is supplied as a patch against the isolated source package; it i
 
 ## Konsolidacja Chat+ (2026-12-30)
 
-Jedna aplikacja z nawigacją modułów w szkielecie Android
-(`gamebuilder/android/`): **Czat, Game Builder, App Builder,
-Foto, Wideo, Głos, Modele, Integracja 235**. Pełny stan:
-[docs/STATUS.md](docs/STATUS.md).
+Jedna aplikacja z nawigacją 23 modułów w szkielecie Android
+(`gamebuilder/android/`): **Pulpit, Czat, Agenci, Przeglądarka,
+Workflow, Game Builder, App Builder, Foto, Wideo, Głos, Modele,
+MCP, Chmura BYOK, Szukaj, Pamięć, Zadania, Notatki, Kalendarz,
+Integracja 235, Prywatność, Ustawienia, Wydajność, Wydanie**.
+Pełny stan: [docs/STATUS.md](docs/STATUS.md), audyt repo:
+[docs/AUDYT-REPO.md](docs/AUDYT-REPO.md). Testy modułów
+(chatcore + Game Builder + App Builder): 384/384.
 
 - `gamebuilder/` — plan MVP 1–10 zamknięty: JSON IR, walidator
   i walidatory QD, GDD 16 sekcji, Kreator Gier, eksporter Godot

@@ -1,6 +1,6 @@
 # Chat+ — status konsolidacji
 
-Stan na 2026-12-30, gałąź `main`. Jedna aplikacja Chat+:
+Stan na 2026-12-31, gałąź `main`. Jedna aplikacja Chat+:
 czat lokalny, Game Builder, App Builder, foto, wideo, głos,
 modele i integracja wszystkich wymienionych repozytoriów.
 Koszt startu 0 zł, offline-first, licencje: nic nie kopiowane
@@ -9,9 +9,11 @@ albo własny zamiennik.
 
 ## Moduły nawigacji (Android)
 
-Szkielet `gamebuilder/android/` ma nawigację modułów:
-Pulpit (pierwszy, ekran startowy), Czat, Agenci, Przeglądarka, Workflow, Game Builder, App Builder,
-Foto, Wideo, Głos, Modele, MCP, Integracja 235, Prywatność, Ustawienia, Wydajność, Wydanie. Ekrany czatu, Game Buildera i App Buildera są
+Szkielet `gamebuilder/android/` ma nawigację 23 modułów:
+Pulpit (pierwszy, ekran startowy), Czat, Agenci, Przeglądarka,
+Workflow, Game Builder, App Builder, Foto, Wideo, Głos, Modele,
+MCP, Chmura BYOK, Szukaj, Pamięć, Zadania, Notatki, Kalendarz,
+Integracja 235, Prywatność, Ustawienia, Wydajność, Wydanie. Ekrany czatu, Game Buildera i App Buildera są
 grywalne/interaktywne na mockach i placeholderach; foto, wideo,
 głos, modele i integracja pokazują kontrakty i stan z rejestru.
 
@@ -503,4 +505,14 @@ DataStore (zadania/notatki/wydarzenia) i FileProjectStore
 (projekty), bramki 6/10; teksty `karta.pulpit.*` PL/EN
 (katalog 303/303). Testy logiki i audytu statycznego 9/9
 (`test_pulpit.py`); lacznie 384/384 (375 + 9 nowych).
+APK bez forsowania. Bez LICENSE.
+
+## Audyt repo (2026-12-31)
+
+Pełny audyt statyczny i spójności: [AUDYT-REPO.md](AUDYT-REPO.md).
+Wynik: 656 plików, testy modułów 384/384 (chatcore 283, Game
+Builder 84, App Builder 17; osobny zestaw `tests/` 287 definicji),
+rejestr 235/235, NOTICE 37 pozycji, katalog PL/EN 303/303,
+brak pliku LICENSE (decyzja Andrzeja), brak plików sekretów.
+Naprawione w audycie: lista modułów w README i STATUS (23).
 APK bez forsowania. Bez LICENSE.
