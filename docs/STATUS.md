@@ -11,7 +11,7 @@ albo własny zamiennik.
 
 Szkielet `gamebuilder/android/` ma nawigację modułów:
 Czat, Agenci, Przeglądarka, Workflow, Game Builder, App Builder,
-Foto, Wideo, Głos, Modele, Integracja 235. Ekrany czatu, Game Buildera i App Buildera są
+Foto, Wideo, Głos, Modele, Integracja 235, Prywatność. Ekrany czatu, Game Buildera i App Buildera są
 grywalne/interaktywne na mockach i placeholderach; foto, wideo,
 głos, modele i integracja pokazują kontrakty i stan z rejestru.
 
@@ -63,14 +63,15 @@ katalog modeli GGUF i menedżer pobierania z SHA-256 fail-closed.
 ## Testy
 
 Pełny przebieg lokalny 2026-12-30 (wszystkie moduły naraz):
-**187/187 OK** (176 + 11 nowych: potoki
-foto/wideo/głosu).
+**198/198 OK** (187 + 11 nowych:
+bezpieczeństwo i dane).
 
 - Game Builder: 84/84 (walidator, agenci, GDD/Kreator/QD,
   eksport Godot, preview/policy, `.oxg`, audio, wycinek,
   adaptery, kontrakty JNI llama.cpp).
 - App Builder: 17/17.
-- Rdzeń czatu (`chatcore`): 86/86 (katalog/menedżer/czat,
+- Rdzeń czatu (`chatcore`): 97/97 (bezpieczeństwo i dane,
+  katalog/menedżer/czat,
   potoki foto/wideo/głosu,
   własny agent przeglądarki i silnik workflow,
   własny runtime agentów z limitami kroków/kosztu,
@@ -125,6 +126,27 @@ kompilacja do potwierdzenia przy kolejnym buildzie.
 - Ekrany Foto/Wideo/Głos w Androidzie rozwinięte z kart
   kontraktów do list operacji z wyborem grupy (kod;
   przebudowa APK jak wcześniej czeka na pamięć środowiska).
+
+## Bezpieczeństwo i dane
+
+- Sejf sekretów (`chatcore/privacy.py`): kontrakt `SecretVault`
+  (na Androidzie Android Keystore, klucz AES-GCM, szyfrogram
+  lokalnie); sekrety nigdy w repo, eksportach ani logach —
+  eksport/import odrzuca klucze wyglądające na sekrety
+  fail-closed, dziennik audytu sanityzuje szczegóły.
+- Eksport/import danych użytkownika: JSON z SHA-256 treści,
+  import weryfikuje format, wersję, kategorie i hash, zanim
+  nadpisze dane. Kategorie: profil, czaty, projekty gry
+  i aplikacji, ustawienia, pamięć.
+- Usuwanie danych kategorii lub całości wymaga jawnego
+  potwierdzenia `USUN` i jest audytowane.
+- Dziennik audytu lokalny append-only z łańcuchem hashy
+  (weryfikacja integralności całego dziennika).
+- Kopia zapasowa projektów Game/App Buildera: manifest
+  SHA-256 każdego projektu i całej paczki, odtwarzanie
+  fail-closed po weryfikacji.
+- Ekran Prywatność w nawigacji Androida (kod; przebudowa APK
+  jak wcześniej czeka na pamięć środowiska).
 
 ## Czeka na
 

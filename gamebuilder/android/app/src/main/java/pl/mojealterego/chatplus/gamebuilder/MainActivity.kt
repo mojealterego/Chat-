@@ -63,7 +63,8 @@ private enum class ChatModule(val label: String) {
     CZAT("Czat"), AGENCI("Agenci"), PRZEGLADARKA("Przegladarka"),
     WORKFLOW("Workflow"), GAME("Game Builder"), APP("App Builder"),
     FOTO("Foto"), WIDEO("Wideo"), GLOS("Glos"),
-    MODELE("Modele"), INTEGRACJA("Integracja 235")
+    MODELE("Modele"), INTEGRACJA("Integracja 235"),
+    PRYWATNOSC("Prywatnosc")
 }
 
 @Composable
@@ -106,6 +107,7 @@ private fun ChatPlusApp() {
             ChatModule.GLOS -> ModuleScreen { GlosCard() }
             ChatModule.MODELE -> ModuleScreen { ModeleCard() }
             ChatModule.INTEGRACJA -> ModuleScreen { IntegracjaCard() }
+            ChatModule.PRYWATNOSC -> ModuleScreen { PrywatnoscCard() }
         }
     }
 }
@@ -158,6 +160,31 @@ private fun OperationListCard(
         }
     }
 }
+
+
+@Composable
+private fun PrywatnoscCard() = OperationListCard(
+    "Prywatnosc - bezpieczenstwo i dane",
+    "Kod wlasny chatcore/privacy.py; sekrety tylko w Android " +
+        "Keystore, nigdy w repo, eksportach ani logach.",
+    listOf(
+        "Sejf" to listOf(
+            "Kontrakt SecretVault: put/get/delete, lista tylko nazw",
+            "Android: klucz AES-GCM w Keystore, szyfrogram lokalnie",
+            "Eksport odrzuca klucze wygladajace na sekrety (fail-closed)"
+        ),
+        "Dane" to listOf(
+            "Eksport JSON z SHA-256, import weryfikuje hash i schemat",
+            "Kategorie: profil, czaty, projekty gry/aplikacji, ustawienia, pamiec",
+            "Usuwanie kategorii lub calosci po jawnym potwierdzeniu USUN"
+        ),
+        "Audyt i kopia" to listOf(
+            "Dziennik audytu append-only z lancuchem hashy",
+            "Kopia projektow Game/App Buildera: manifest SHA-256",
+            "Odtwarzanie kopii fail-closed po weryfikacji"
+        )
+    )
+)
 
 @Composable
 private fun FotoCard() = OperationListCard(
