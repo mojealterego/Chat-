@@ -1,6 +1,6 @@
 # Game Builder — moduł Chat+
 
-Punkt 1 planu MVP z `docs/GAME-BUILDER-SCALENIE.md`: fundament.
+Punkty 1-3 planu MVP z `docs/GAME-BUILDER-SCALENIE.md`: fundament.
 Koszt 0 zł, bez kont i zakupów. Kod własny, napisany od zera;
 żaden cudzy kod nie jest kopiowany bez zweryfikowanej licencji
 (patrz `INTAKE-LICENCJE.md`), komponenty GPL tylko za zaporą IPC/MCP.
@@ -46,9 +46,15 @@ Kod wyjścia walidatora: 0 = projekt poprawny (ostrzeżenia dopuszczalne),
   koszcie 0 zł, zanim ktokolwiek zatwierdzi płatną generację
   (`confirmOverUsd`).
 
+- `android/` — punkt 2: szkielet aplikacji Android (Kotlin/Compose,
+  podgląd JSON IR, ekran agentów, CI 16 KB).
+- `agents/` — punkt 3: role agentów (reżyser, mechanika, narracja,
+  QA), pętla prompt → model → walidator → poprawka, mock
+  deterministyczny i kontraktowy adapter llama.cpp GGUF
+  (patrz `agents/README.md`).
+
 ## Następny punkt
 
-Punkt 2 planu: szkielet aplikacji Android (moduły zawężone do MVP,
-wersje rozstrzygnięte czystym buildem, CI 16 KB od startu) — po
-domknięciu intake licencji z punktu 1 w zakresie komponentów,
-które faktycznie wejdą do buildu.
+Punkt 4 planu: GDD i schematy (Kreator Gier, JSON IR jako format
+edytora no-code) albo dokończenie inferencji llama.cpp przez
+JNI/NDK po wyborze wag GGUF.

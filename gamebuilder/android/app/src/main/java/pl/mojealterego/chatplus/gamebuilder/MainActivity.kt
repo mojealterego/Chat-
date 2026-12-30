@@ -84,6 +84,7 @@ private fun GameBuilderScreen() {
                 project.sceneTitles.forEach { Text("- $it") }
             }
         }
+        AgentsCard()
         Text("Podglad JSON IR", style = MaterialTheme.typography.titleMedium)
         Text(
             project.rawJson,
@@ -91,5 +92,31 @@ private fun GameBuilderScreen() {
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(top = 8.dp)
         )
+    }
+}
+
+
+@Composable
+private fun AgentsCard() {
+    // Punkt 3 planu MVP: warstwa rol agentow (gamebuilder/agents/).
+    // Na urzadzeniu dziala na razie kontrakt + mock deterministyczny;
+    // prawdziwy model GGUF (llama.cpp, mmap, SHA-256) dochodzi po
+    // wyborze wag przez uzytkownika — bez pobierania czegokolwiek.
+    val roles = listOf(
+        "Rezyser / GDD — szkielet gry z briefu",
+        "Mechanika — wezly logiki i zmienne",
+        "Narracja — graf dialogow bez slepych uliczek",
+        "QA / walidator — poprawki wg bledow walidatora"
+    )
+    Card(modifier = Modifier.padding(vertical = 8.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text("Agenci (lokalny LLM)", style = MaterialTheme.typography.titleLarge)
+            Text("Petla: prompt -> model -> walidator JSON IR -> poprawka")
+            roles.forEach { Text("- $it") }
+            Text(
+                "Silnik: mock deterministyczny (offline, 0 zl). " +
+                    "Docelowo llama.cpp GGUF po weryfikacji SHA-256 modelu."
+            )
+        }
     }
 }
