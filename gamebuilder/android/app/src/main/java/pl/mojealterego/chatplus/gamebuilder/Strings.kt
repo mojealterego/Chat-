@@ -152,6 +152,10 @@ internal object Strings {
         "karta.projekty.wczytano" to "Wczytano: {nazwa}",
         "karta.projekty.usunieto" to "Usunieto: {nazwa}",
         "karta.projekty.blad" to "Operacja nieudana (walidacja lub zapis).",
+        "karta.projekty.eksportuj" to "Eksportuj paczke",
+        "karta.projekty.importuj" to "Importuj paczke",
+        "karta.projekty.wyeksportowano" to "Wyeksportowano paczke projektu.",
+        "karta.projekty.zaimportowano" to "Zaimportowano: {nazwa}",
     )
     val en: Map<String, String> = mapOf(
         "naglowek.podtytul" to "One app: local chat, Game Builder, App Builder, photo, video, voice, models and integration of 235 repositories. Cost 0 zl, offline-first.",
@@ -298,6 +302,10 @@ internal object Strings {
         "karta.projekty.wczytano" to "Loaded: {nazwa}",
         "karta.projekty.usunieto" to "Deleted: {nazwa}",
         "karta.projekty.blad" to "Operation failed (validation or storage).",
+        "karta.projekty.eksportuj" to "Export package",
+        "karta.projekty.importuj" to "Import package",
+        "karta.projekty.wyeksportowano" to "Project package exported.",
+        "karta.projekty.zaimportowano" to "Imported: {nazwa}",
     )
 }
 

@@ -17,6 +17,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 
 // Lista trwalych projektow JSON IR (ProjectStore.kt): zapis biezacego,
 // wczytywanie i usuwanie z potwierdzeniem (AlertDialog). Teksty:
@@ -34,6 +36,34 @@ internal fun ProjectsCard(
     var refresh by remember { mutableStateOf(0) }
     var status by remember { mutableStateOf("") }
     var pendingDelete by remember { mutableStateOf<ProjectMeta?>(null) }
+    val exportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument(PackageIo.MIME)) { uri ->
+        if (uri != null) {
+            status = runCatching {
+                val bytes = PackageIo.exportPackage(kind, currentJson)
+                context.contentResolver.openOutputStream(uri)?.use {
+                    it.write(bytes)
+                } ?: error("strumien")
+                tr(language, "karta.projekty.wyeksportowano")
+            }.getOrElse { tr(language, "karta.projekty.blad") }
+        }
+    }
+    val importLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            status = runCatching {
+                val bytes = context.contentResolver
+                    .openInputStream(uri)?.use { it.readBytes() }
+                    ?: error("strumien")
+                // Weryfikacja manifestu SHA-256 przed zapisem.
+                val raw = PackageIo.importPackage(kind, bytes)
+                val meta = store.save(kind, raw)
+                refresh++
+                tr(language, "karta.projekty.zaimportowano",
+                    "nazwa" to meta.title)
+            }.getOrElse { tr(language, "karta.projekty.blad") }
+        }
+    }
     val projects = remember(refresh) {
         runCatching { store.list(kind) }.getOrDefault(emptyList())
     }
@@ -54,6 +84,22 @@ internal fun ProjectsCard(
                     tr(language, "karta.projekty.blad")
                 }
             }) { Text(tr(language, "karta.projekty.zapisz")) }
+            Row(modifier = Modifier.padding(vertical = 4.dp)) {
+                A11yOutlinedButton(onClick = {
+                    exportLauncher.launch(
+                        "projekt" + PackageIo.extension(kind))
+                }) {
+                    Text(tr(language, "karta.projekty.eksportuj"))
+                }
+                A11yOutlinedButton(
+                    onClick = {
+                        importLauncher.launch(arrayOf(PackageIo.MIME))
+                    },
+                    modifier = Modifier.padding(start = 6.dp)
+                ) {
+                    Text(tr(language, "karta.projekty.importuj"))
+                }
+            }
             if (projects.isEmpty()) {
                 Text(tr(language, "karta.projekty.pusty"))
             }

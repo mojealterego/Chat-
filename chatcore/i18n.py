@@ -169,6 +169,10 @@ STRINGS: dict[str, dict[str, str]] = {
         "karta.projekty.wczytano": "Wczytano: {nazwa}",
         "karta.projekty.usunieto": "Usunieto: {nazwa}",
         "karta.projekty.blad": "Operacja nieudana (walidacja lub zapis).",
+        "karta.projekty.eksportuj": "Eksportuj paczke",
+        "karta.projekty.importuj": "Importuj paczke",
+        "karta.projekty.wyeksportowano": "Wyeksportowano paczke projektu.",
+        "karta.projekty.zaimportowano": "Zaimportowano: {nazwa}",
     },
     "en": {
         "naglowek.podtytul": "One app: local chat, Game Builder, App Builder, photo, video, voice, models and integration of 235 repositories. Cost 0 zl, offline-first.",
@@ -315,6 +319,10 @@ STRINGS: dict[str, dict[str, str]] = {
         "karta.projekty.wczytano": "Loaded: {nazwa}",
         "karta.projekty.usunieto": "Deleted: {nazwa}",
         "karta.projekty.blad": "Operation failed (validation or storage).",
+        "karta.projekty.eksportuj": "Export package",
+        "karta.projekty.importuj": "Import package",
+        "karta.projekty.wyeksportowano": "Project package exported.",
+        "karta.projekty.zaimportowano": "Imported: {nazwa}",
     },
 }
 

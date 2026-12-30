@@ -298,3 +298,24 @@ podgląd) i App Builderze (archetyp). Odpowiednik logiki:
 (`test_projekty_android.py`); łącznie 282/282 (267 + 15 nowych).
 APK bez forsowania — kompilacja i test na urządzeniu czekają na
 pamięć środowiska. Bez LICENSE.
+
+## Import/eksport paczek .oxg/.oxa (SAF)
+
+`PackageIo.kt` (Android): kontrakt plikow Storage Access
+Framework — eksport przez `CreateDocument`, import przez
+`OpenDocument`, bez uprawnien do plikow; uzytkownik wybiera
+miejsce. Paczka to ZIP z manifestem (`oxg-manifest.json` /
+`oxa-manifest.json`) z SHA-256 kazdego pliku. Import fail-closed:
+weryfikacja manifestu i hashy PRZED zapisem do ProjectStore
+(path traversal, duplikaty, pliki spoza manifestu, limity
+50 MB / 500 plikow odrzucaja cala paczke, nic nie zapisuje).
+Pelne paczki wydania (`gamebuilder/oxg.py`,
+`appbuilder/package.py`) przechodza import; eksport z aplikacji
+jest minimalny (JSON IR + manifest, deterministyczny).
+Przyciski Eksportuj/Importuj paczke w `ProjectsCard.kt`
+(teksty `karta.projekty.eksportuj/importuj/...` PL/EN).
+Odpowiednik logiki: `chatcore/package_io.py`. Testy: logika
+i audyt statyczny SAF 9/9 (`test_package_io.py`); lacznie
+291/291 (282 + 9 nowych). APK bez forsowania — kompilacja
+i test SAF na urzadzeniu czekaja na pamiec srodowiska.
+Bez LICENSE.
