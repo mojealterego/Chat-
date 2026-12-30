@@ -164,12 +164,15 @@ kompilator. Kod jest na main.
 
 ## Dostępność i języki
 
-- Katalog tekstów PL/EN (`chatcore/i18n.py`): etykiety 13
-  modułów, akcje, ekran Ustawienia, opisy `a11y.*` dla
-  TalkBack; spójność kluczy i placeholderów pilnowana testami.
-  Etykiety modułów i nagłówek przełączają się PL/EN od razu;
-  karty modułów nadal mają teksty PL w kodzie (pełne podpięcie
-  pod katalog to kolejny krok).
+- Katalog tekstów PL/EN (`chatcore/i18n.py`, 131 kluczy):
+  etykiety 15 modułów, akcje, ekran Ustawienia, opisy `a11y.*`
+  dla TalkBack i **wszystkie karty modułów** (`karta.*`).
+  Cały interfejs Androida przełącza się PL/EN od razu; obiekt
+  `Strings` w `MainActivity.kt` generowany z katalogu,
+  zgodność 1:1 i brak twardych tekstów UI pilnowane testami
+  `test_i18n_karty.py` (9/9). Luka „karty tylko po polsku"
+  zamknięta; audyt naprawił też literówkę
+  `A11yOutlinedA11yButton`.
 - Ustawienia (`chatcore/settings.py` + ekran Ustawienia):
   język PL/EN, rozmiar tekstu 0,85–1,50 dokładany do skali
   systemowej, tryb ciemny systemowy/jasny/ciemny; model
@@ -238,6 +241,7 @@ przygotowany → gotowy-do-pobrania → pobrany → zweryfikowany;
 walidator pilnuje, że status gotowości wymaga źródła, pliku,
 rozmiaru, SHA-256 i zweryfikowanej licencji, a modele warunkowe
 nie przechodzą intake. Kandydaci jako pierwsi: Granite 4.0 Micro
-i Tiny. Testy katalogu intake 8/8 OK (łącznie 242/242).
+i Tiny. Testy katalogu intake 8/8 OK (łącznie 242/242); po podpięciu
+kart pod katalog PL/EN łącznie 251/251.
 Wag w repo nie ma; APK nadal czeka na pamięć środowiska, buildu
 nie forsujemy. Bez LICENSE.

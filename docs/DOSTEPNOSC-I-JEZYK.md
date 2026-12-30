@@ -5,18 +5,32 @@ Stan na 2026-12-30, gałąź `main`. Kod własny, 0 zł, bez LICENSE
 
 ## Katalog tekstów PL/EN (`chatcore/i18n.py`)
 
-- Jeden katalog dla modułów: etykiety nawigacji 13 modułów
-  (12 dotychczasowych + Ustawienia), akcje wspólne, ekran
-  Ustawienia, opisy dostępności `a11y.*` dla TalkBack.
+- Jeden katalog dla modułów: etykiety nawigacji 15 modułów,
+  akcje wspólne, ekran Ustawienia, opisy dostępności `a11y.*`
+  dla TalkBack oraz **wszystkie karty modułów** (`karta.*`,
+  90 kluczy: tytuły, wstępy, grupy operacji i ich pozycje,
+  stopki, komunikaty podglądu i czatu) — łącznie 131 kluczy
+  PL i 131 EN.
 - PL jest językiem źródłowym i fallbackiem; brak klucza w EN
   zwraca PL, brak w PL to błąd programisty (`KeyError`).
 - `validate_catalog()` pilnuje: te same klucze PL/EN, brak
   pustych tekstów, zgodne placeholdery `{nazwa}`.
-- W Androidzie etykiety modułów i nagłówek przełączają się
-  PL/EN od razu po zmianie w Ustawieniach; pełne podpięcie
-  wszystkich kart pod katalog to kolejny krok (karty modułów
-  nadal mają teksty PL w kodzie — uczciwie, nie udajemy
-  kompletnego tłumaczenia).
+- W Androidzie **cały interfejs przełącza się PL/EN od razu**
+  po zmianie w Ustawieniach: nawigacja, nagłówek, Ustawienia
+  i każda karta modułu (Czat, Agenci, Przeglądarka, Workflow,
+  Game Builder z Kreatorem/Podglądem/agentami, App Builder,
+  Foto, Wideo, Głos, Modele, Integracja, Prywatność,
+  Wydajność, Wydanie). Karty biorą `language` i teksty przez
+  `tr(language, klucz)`; obiekt `Strings` w `MainActivity.kt`
+  jest generowany z `chatcore/i18n.py` (jedno źródło prawdy),
+  a testy `test_i18n_karty.py` pilnują zgodności 1:1,
+  użycia każdego klucza karty/modułu, przekazywania języka
+  do wszystkich kart i braku twardych tekstów UI poza
+  katalogiem. Poza katalogiem zostają tylko identyfikatory
+  (archetypy, tiery, klucze JSON), symbole +/− i nazwa Chat+.
+  Audyt przy okazji wykrył i naprawił literówkę
+  `A11yOutlinedA11yButton` (niezdefiniowany composable)
+  na `A11yOutlinedButton`.
 
 ## Ustawienia (`chatcore/settings.py` + ekran Ustawienia)
 

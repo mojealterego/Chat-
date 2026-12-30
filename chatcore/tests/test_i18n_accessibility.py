@@ -20,7 +20,7 @@ class CatalogTest(unittest.TestCase):
 
     def test_module_labels_both_languages(self):
         keys = module_keys()
-        self.assertEqual(len(keys), 13)  # 12 modulow + Ustawienia
+        self.assertEqual(len(keys), 15)  # 14 modulow + Ustawienia
         for key in keys:
             self.assertTrue(t(key, "pl"))
             self.assertTrue(t(key, "en"))
