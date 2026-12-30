@@ -1,0 +1,61 @@
+{
+  "ir_version": "1.0",
+  "smart_assets": [
+    {
+      "id": "tlo-wybrzeze",
+      "kind": "sprite",
+      "license": "own",
+      "origin": "placeholder",
+      "scenes": [
+        "poziom1"
+      ],
+      "logic": [
+        {
+          "id": "ekonomia-monet",
+          "kind": "economy",
+          "params": {
+            "coin_value": 1,
+            "revive_cost": 10
+          }
+        },
+        {
+          "id": "fizyka-skoku",
+          "kind": "physics",
+          "params": {
+            "gravity": 980,
+            "jump_velocity": 420
+          }
+        }
+      ],
+      "placeholder_file": "assets/tlo-wybrzeze.svg"
+    },
+    {
+      "id": "bohater",
+      "kind": "sprite",
+      "license": "own",
+      "origin": "placeholder",
+      "scenes": [
+        "poziom1"
+      ],
+      "logic": [
+        {
+          "id": "ekonomia-monet",
+          "kind": "economy",
+          "params": {
+            "coin_value": 1,
+            "revive_cost": 10
+          }
+        },
+        {
+          "id": "fizyka-skoku",
+          "kind": "physics",
+          "params": {
+            "gravity": 980,
+            "jump_velocity": 420
+          }
+        }
+      ],
+      "placeholder_file": "assets/bohater.svg"
+    }
+  ]
+}

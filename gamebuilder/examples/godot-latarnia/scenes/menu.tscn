@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu.gd" id="1"]
+
+[node name="menu" type="Control"]
+script = ExtResource("1")
+
+[node name="Title" type="Label" parent="."]
+text = "Menu glowne"
+
+[node name="Btn_graj" type="Button" parent="."]
+offset_top = 80.0
+offset_bottom = 120.0
+text = "Graj"
+
+[connection signal="pressed" from="Btn_graj" to="." method="_on_choice_graj"]

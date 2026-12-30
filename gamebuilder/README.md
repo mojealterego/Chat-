@@ -1,6 +1,6 @@
 # Game Builder — moduł Chat+
 
-Punkty 1-4 planu MVP z `docs/GAME-BUILDER-SCALENIE.md`: fundament.
+Punkty 1-5 planu MVP z `docs/GAME-BUILDER-SCALENIE.md`: fundament.
 Koszt 0 zł, bez kont i zakupów. Kod własny, napisany od zera;
 żaden cudzy kod nie jest kopiowany bez zweryfikowanej licencji
 (patrz `INTAKE-LICENCJE.md`), komponenty GPL tylko za zaporą IPC/MCP.
@@ -27,6 +27,8 @@ python3 gamebuilder/validator.py gamebuilder/examples/mala-gra-2d.json
 python3 -m unittest discover -s gamebuilder/tests -v
 python3 gamebuilder/wizard.py --title "Latarnia" --archetype narrative
 python3 gamebuilder/gdd.py nowy --title "Latarnia" --brief "Opis gry"
+python3 gamebuilder/godot_export.py gamebuilder/examples/mala-gra-2d.json /tmp/latarnia-godot
+python3 gamebuilder/godot_export.py --check /tmp/latarnia-godot
 ```
 
 Kod wyjścia walidatora: 0 = projekt poprawny (ostrzeżenia dopuszczalne),
@@ -67,7 +69,19 @@ Kod wyjścia walidatora: 0 = projekt poprawny (ostrzeżenia dopuszczalne),
 - `examples/kreator-narracyjna.json`, `examples/gdd-latarnia.json` —
   wyjścia Kreatora i generatora GDD.
 
+- `godot_export.py` — punkt 5: pętla produkcji Godot Tryb 0.
+  Eksporter JSON IR → tekstowy projekt Godot 4 (`project.godot`,
+  sceny `.tscn`, skrypty GDScript z węzłów logiki i wyborów,
+  placeholdery SVG, autoload `GameState` ze zmiennych), Mind Map
+  i Smart Assets jako dane JSON IR (`mindmap.json`,
+  `smart_assets.json`), manifest z SHA-256 i walidator eksportu
+  (pliki, odwołania `ext_resource`, metody połączeń, cele scen,
+  hashe). Bez pobierania Godota: eksport tekstowy + walidacja
+  struktury; uruchomienie w silniku do weryfikacji na urządzeniu.
+- `examples/godot-latarnia/` — przykładowy eksport `mala-gra-2d.json`.
+
 ## Następny punkt
 
-Punkt 5 planu: pętla produkcji Godot (Tryb 0) + no-code — eksporter
-JSON IR → sceny Godota, Mind Map i Smart Assets edytujące JSON IR.
+Punkt 6 planu: podgląd na telefonie (osadzony Godot / Sandbox
+Preview z JSON IR) — wymaga przebudowy APK (Kreator) i testu
+na urządzeniu; przebudowa blokowana pamięcią środowiska.

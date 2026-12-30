@@ -1,0 +1,123 @@
+{
+  "assets": [
+    {
+      "id": "tlo-wybrzeze",
+      "kind": "sprite",
+      "license": "own",
+      "origin": "placeholder"
+    },
+    {
+      "id": "bohater",
+      "kind": "sprite",
+      "license": "own",
+      "origin": "placeholder"
+    }
+  ],
+  "ir_version": "1.0",
+  "logic_nodes": [
+    {
+      "id": "fizyka-skoku",
+      "kind": "physics",
+      "params": {
+        "gravity": 980,
+        "jump_velocity": 420
+      }
+    },
+    {
+      "id": "ekonomia-monet",
+      "kind": "economy",
+      "params": {
+        "coin_value": 1,
+        "revive_cost": 10
+      }
+    }
+  ],
+  "project": {
+    "archetype": "platformer",
+    "id": "latarnia",
+    "language": "pl",
+    "style": "noir",
+    "tier": "tier1_2d",
+    "title": "Latarnia"
+  },
+  "provenance": {
+    "ai_assets": [],
+    "created_by": "gamebuilder-example"
+  },
+  "scenes": [
+    {
+      "choices": [
+        {
+          "id": "graj",
+          "label": "Graj",
+          "target": "poziom1"
+        }
+      ],
+      "id": "menu",
+      "kind": "menu",
+      "title": "Menu glowne"
+    },
+    {
+      "assets": [
+        "tlo-wybrzeze",
+        "bohater"
+      ],
+      "choices": [
+        {
+          "condition": "klucz == true",
+          "id": "drzwi",
+          "label": "Otworz drzwi latarni",
+          "target": "finale"
+        },
+        {
+          "condition": "klucz == false",
+          "id": "wroc",
+          "label": "Wroc po klucz",
+          "target": "poziom1"
+        },
+        {
+          "id": "odpusc",
+          "label": "Odpusc i wroc do domu",
+          "target": "ending-dom"
+        }
+      ],
+      "description": "Platformowka 2D: zbierz monety i klucz.",
+      "id": "poziom1",
+      "kind": "level",
+      "logic": [
+        "fizyka-skoku",
+        "ekonomia-monet"
+      ],
+      "title": "Droga do latarni"
+    },
+    {
+      "id": "finale",
+      "kind": "cutscene",
+      "next": "ending-swiatlo",
+      "title": "Swiatlo latarni"
+    },
+    {
+      "id": "ending-swiatlo",
+      "kind": "ending",
+      "title": "Zakonczenie: swiatlo"
+    },
+    {
+      "id": "ending-dom",
+      "kind": "ending",
+      "title": "Zakonczenie: dom"
+    }
+  ],
+  "start_scene": "menu",
+  "variables": [
+    {
+      "id": "klucz",
+      "initial": false,
+      "type": "bool"
+    },
+    {
+      "id": "monety",
+      "initial": 0,
+      "type": "int"
+    }
+  ]
+}

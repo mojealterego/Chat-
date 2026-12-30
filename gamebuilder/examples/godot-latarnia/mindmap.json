@@ -1,0 +1,71 @@
+{
+  "ir_version": "1.0",
+  "start_scene": "menu",
+  "nodes": [
+    {
+      "id": "menu",
+      "kind": "menu",
+      "title": "Menu glowne"
+    },
+    {
+      "id": "poziom1",
+      "kind": "level",
+      "title": "Droga do latarni"
+    },
+    {
+      "id": "finale",
+      "kind": "cutscene",
+      "title": "Swiatlo latarni"
+    },
+    {
+      "id": "ending-swiatlo",
+      "kind": "ending",
+      "title": "Zakonczenie: swiatlo"
+    },
+    {
+      "id": "ending-dom",
+      "kind": "ending",
+      "title": "Zakonczenie: dom"
+    }
+  ],
+  "edges": [
+    {
+      "from": "menu",
+      "to": "poziom1",
+      "choice": "graj",
+      "label": "Graj",
+      "condition": null,
+      "invisible": false
+    },
+    {
+      "from": "poziom1",
+      "to": "finale",
+      "choice": "drzwi",
+      "label": "Otworz drzwi latarni",
+      "condition": "klucz == true",
+      "invisible": false
+    },
+    {
+      "from": "poziom1",
+      "to": "poziom1",
+      "choice": "wroc",
+      "label": "Wroc po klucz",
+      "condition": "klucz == false",
+      "invisible": false
+    },
+    {
+      "from": "poziom1",
+      "to": "ending-dom",
+      "choice": "odpusc",
+      "label": "Odpusc i wroc do domu",
+      "condition": null,
+      "invisible": false
+    },
+    {
+      "from": "finale",
+      "to": "ending-swiatlo",
+      "choice": null,
+      "label": "next"
+    }
+  ]
+}

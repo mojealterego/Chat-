@@ -1,0 +1,27 @@
+{
+  "files": {
+    "README.md": "9358d2fea573d2970be70ab70477b6b392adc8197b758f5b0c026d121dc8c1cd",
+    "assets/bohater.svg": "9c732401c6009d3ab10967a9099cfdd3755020270baaffe754c1874a93ef8641",
+    "assets/tlo-wybrzeze.svg": "d5658518046b534d4a5aed102495a213938fbebd0cc146806402f62b3a208114",
+    "game.json": "99adc5bc2226389ef2ba914b5af709b4c04fa91027f721110279e2b41f567366",
+    "mindmap.json": "5de1bbeb906d3bf6af09178c389994afcbcd01015a6155904fbb7cfdfed3ea70",
+    "project.godot": "c23028a0aa7611f54b31778684c5ea625a6ee9abdd323b104821e7b7242d8cfe",
+    "scenes/ending-dom.tscn": "c0a4ff7c13bee6894ee3691eb969cb5fe21d7ae371cc14f516a3c21a3f97545b",
+    "scenes/ending-swiatlo.tscn": "7a973988ccde79904998b475df7ea90d8ebc7c51de5b455de3a7c46b46209e74",
+    "scenes/finale.tscn": "88aa3208fba4e6c1470f54629e9fbee996c3498e8b80d55195f1704177645e80",
+    "scenes/menu.tscn": "3e947fc533ebd6c122a679bd8345c0ad9fed37a53f19cf0cf6ab561907f08fc6",
+    "scenes/poziom1.tscn": "17afe6a6a66bd24ae0261f924c2964a0a387c8d0021db78464c25e11b3f7eb76",
+    "scripts/ending-dom.gd": "e451c8c58e58a15aa4ac4e2fd874ec1bfc3c5e8c02da3806876e8b5f3c6e70f8",
+    "scripts/ending-swiatlo.gd": "6148104ca7a2305022da80ec5ac0b6a0988b286f18c0d4e1e609830c809325b9",
+    "scripts/finale.gd": "14992e4dbe9b5066b1430e35e48c98ec1b33ab03549c1c82b2514be685db2ee3",
+    "scripts/game_state.gd": "e4fae0b08ba49c3acda9ec314d3bc6de412df4bc5555d646f3581e03486f05b7",
+    "scripts/logic/ekonomia-monet.gd": "fecda75d8f14cdccaf356dbcd4eeac4531698ec126b8616cb44b9953ac82baa5",
+    "scripts/logic/fizyka-skoku.gd": "167f58e1d3306fa7fb6e82d62001146ee23fe77e6d8c2285e40eb90d56bd31c1",
+    "scripts/menu.gd": "11ac05144d1bd6d0e68c7d3d284351e3fe10fe37aa1699a7e9ddcf83b73dfe37",
+    "scripts/poziom1.gd": "63de2862349967ef5172febfabb926454b881c28e5719a16c4fbfaa2fa15b2bc",
+    "smart_assets.json": "5065128485b2c9ff35c0e431950baaeaf27f370d9d7412c7f62eef0e60b613a1"
+  },
+  "ir_version": "1.0",
+  "project": "latarnia",
+  "start_scene": "menu"
+}

@@ -1,0 +1,16 @@
+; Projekt wygenerowany przez Game Builder z JSON IR (Tryb 0).
+config_version=5
+
+[application]
+
+config/name="Latarnia"
+run/main_scene="res://scenes/menu.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+
+[autoload]
+
+GameState="*res://scripts/game_state.gd"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
