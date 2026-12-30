@@ -1,4 +1,4 @@
-# Game Builder — scalenie czterech dokumentów w jedną całość
+# Game Builder — scalenie pięciu dokumentów w jedną całość
 
 Data: 2026-12-30. Dokumenty źródłowe w repozytorium Chat-:
 
@@ -9,6 +9,9 @@ Data: 2026-12-30. Dokumenty źródłowe w repozytorium Chat-:
 - `docs/OMEGA-X-MOBILE-STUDIO.md` (warstwa natywna/wydajnościowa:
   C++23, Vulkan 1.4, inferencja lokalna, 16 KB, ADPF, eksport
   na urządzeniu)
+- `docs/NO-CODE-BUILDBOX-MAX.md` (warstwa no-code: Mind Map,
+  Smart Assets, JSON IR, Sandbox Preview, Kreator Gier, węzły
+  monetyzacji, Dual-Engine Cloud Forge Unity 6 / UE 5.9 BYOL)
 
 Odniesienia: rejestr `docs/COMPONENTS.md` (235 pozycji),
 `docs/ANALIZA_WSZYSTKICH_REPO.md` (774 repo), `docs/ANALIZA_RYNKU.md`,
@@ -16,15 +19,17 @@ Odniesienia: rejestr `docs/COMPONENTS.md` (235 pozycji),
 
 ## Werdykt w jednym zdaniu
 
-Cztery dokumenty opisują **jeden produkt na czterech poziomach**:
+Pięć dokumentów opisuje **jeden produkt na pięciu poziomach**:
 OMEGA-GENESIS to wizja (mobilny klient, paczka `.oxg`, offline),
 OMNI-FORGE to dyscyplina produkcji (role, GDD, bramki, router,
 walidatory, zapora licencyjna), Game Builder Studio PRO to konkretna
 aplikacja Android, która to realizuje (moduły `core/` + `feature/`,
 Filament, osadzony Godot, orkiestrator, schematy JSON, CI 16 KB),
-a OMEGA-X Mobile Studio to warstwa natywna/wydajnościowa pod nią
+OMEGA-X Mobile Studio to warstwa natywna/wydajnościowa pod nią
 (rdzeń C++23, inferencja lokalna, 16 KB, ADPF, telemetria,
-eksport na urządzeniu) —
+eksport na urządzeniu), a dokument no-code/Buildbox Max to warstwa
+użytkownika nad nią (Mind Map, Smart Assets, Kreator Gier i wspólny
+format projektu JSON IR) —
 budujemy jedną aplikację **Chat+ z modułem Game Builder**, lokalnie
 na Godocie z lokalnym LLM i kosztem startu 0 zł, a warstwy AAA/UE5.8,
 farmy GPU i płatnych API zostają opcjonalnymi adapterami na później,
@@ -39,6 +44,7 @@ nie warunkiem startu.
 | **Game Builder Studio PRO** | Konkretna aplikacja: monorepo Android Kotlin/Compose z modułami `core/` (designsystem, model, network, database, rendering/Filament, audio, haptics, godot-embed) i `feature/` (dashboard, ai-director, narrative-flowchart, asset3d-studio, character-creator, dubbing-lab, cutscene-sequencer, sfx-music-lab, settings-architect, build-deploy), schematy JSON Kotlin↔Python, haptyka serca z fallbackami, normalizacja polskiego TTS, CI 16 KB ELF i testy FGS, lista kontrolna Google Play, szablon narracyjny jako projekt weryfikacyjny | UE 5.8 + farma GPU + płatne API (ElevenLabs, Meshy/Tripo/Rodin, Stable Audio, Wwise) jako ścieżka domyślna — to koszty i zależności, nie start; wersje AGP 9.2.1 / Compose BOM 2026.11.01 / Filament 1.82.0 / OpenUSD v26.11.1 niezweryfikowane buildem; orkiestrator LangGraph+CrewAI jako osobny backend Python zanim zadziała pętla lokalna |
 
 | **OMEGA-X Mobile Studio** | Warstwa natywna: mmap modeli GGUF wyrównany do 16 KB, gramatyki wyjścia agenta (XGrammar-2 jako wzorzec walidacji JSON scen), alokator świadomy strony, ADPF/termika, Perfetto, KTX2/ASTC, SPSC dla wejścia, eksport APK na urządzeniu (wzorzec Godota), bramy walidacji 16 KB/termiczna/matematyczna/adaptacyjna | Własny silnik Vulkan zamiast Godota, T-MAC/BitNet i TurboQuant jako fundament inferencji (modele trójwartościowe i 3-bit KV to badania, nie ekosystem GGUF), HiRadix Tree, translacja CUDA→Vulkan, ray query/mesh shading jako wymóg, węzeł Blackwell, przyspieszenia symulacyjne 2,63×/3,94× jako fakty |
+| **No-code / Buildbox Max** | Warstwa użytkownika: **JSON IR** jako otwarty, wersjonowany format projektu (sceny, graf, węzły, fizyka, ekonomia, reklamy) — kontrakt edytor ↔ silnik bez vendor lock-in; **Mind Map** przepływu scen, **Smart Assets** (asset + fizyka/logika), **Kreator Gier** (archetyp + styl), tryby Pocket/Tablet/Desktop, węzły monetyzacji (reklamy, Revive, sklep) i zgodność Play (DCL, Billing, UMP) jako wymagania projektowe; model **BYOL** dla kompilacji cudzymi silnikami | Osobny Sandbox Preview Runtime jako drugi silnik podglądu (podgląd robi osadzony Godot); Unity 6 / UE 5.9 i Cloud Forge jako ścieżka startowa (licencje, tantiemy, Sekcja 18 EULA do weryfikacji prawnej); Gemini Nano jako jedyne lokalne AI (tylko wybrane urządzenia, zimne wywołanie, UNAVAILABLE/BUSY); płatne API assetów i mediacja reklam jako fundament (koszt, konta, zgody); twierdzenia o EULA UE 5.9 z 10.12.2026, progach i cenach bez sprawdzenia u źródła |
 
 Zasada scalenia z OMNI-FORGE obowiązuje też tutaj: **jeden właściciel
 każdej funkcji**. Wizja nie pisze kodu, dyscyplina nie udaje silnika,
@@ -53,6 +59,10 @@ Chat+ (Android, Kotlin/Compose) — jedna aplikacja
 │   działają na modelu lokalnym, klucze tylko w backendzie/env
 ├── Moduł Game Builder (feature/ ze Studio PRO, zawężone do MVP):
 │   ├── dashboard projektów + wybór Tier (start: Tier 1–2 Godot)
+│   ├── Kreator Gier (archetyp + styl) i Mind Map przepływu scen
+│   │   (no-code) — edytują JSON IR, nie pliki silnika wprost
+│   ├── Smart Assets: biblioteka assetów z gotową fizyką/logiką
+│   │   (placeholder-first; generatory chmurowe tylko BYOK)
 │   ├── ai-director: czat z rolami (3–6 aktywnych), bramki HITL,
 │   │   confirmOverUsd, placeholder-first (OMNI-FORGE)
 │   ├── narrative-flowchart: graf rozdziałów/wyborów + walidator
@@ -68,14 +78,18 @@ Chat+ (Android, Kotlin/Compose) — jedna aplikacja
 │   (edycja plików), osadzony podgląd/uruchamianie na telefonie
 ├── Dyscyplina produkcji (OMNI-FORGE): router skilli tylko Godot+web,
 │   16-sekcyjne GDD, bramki, dziennik sesji, zapora licencyjna IPC/MCP
-├── Kontrakty: schematy JSON (project_manifest, chapter_script,
-│   character_bible, audio_event_manifest, legal_consent_record)
-│   + manifest .oxg (ZIP + SHA-256 + provenance/C2PA)
+├── Kontrakty: **JSON IR** projektu (no-code) jako wspólny format
+│   edytora, agentów i eksporterów + schematy JSON Studio PRO
+│   (project_manifest, chapter_script, character_bible,
+│   audio_event_manifest, legal_consent_record) + manifest .oxg
+│   (ZIP + SHA-256 + provenance/C2PA)
 ├── Warstwa natywna (OMEGA-X, zawężona do MVP): llama.cpp/GGUF mmap
 │   16 KB, gramatyki JSON wyjścia agenta, ADPF/termika, Perfetto,
 │   KTX2/ASTC przez Godota, CI 16 KB, eksport na urządzeniu
 └── Adaptery opcjonalne (po MVP, BYOL, koszt po stronie użytkownika):
-    UE 5.8 przez MCP, Blender/GIMP za zaporą IPC, płatne API 3D/TTS/SFX,
+    UE 5.8/5.9 przez MCP i eksporter projektu, eksporter Unity 6,
+    Cloud Forge na koncie GitHub/Unity użytkownika, Blender/GIMP za
+    zaporą IPC, płatne API 3D/TTS/SFX, mediacja AppLovin/AdMob,
     Wwise/FMOD, orkiestrator LangGraph/CrewAI na stacji GPU
 ```
 
@@ -131,6 +145,38 @@ Decyzje scalające, wprost:
    własnych modeli i pomiarów; wchodzą co najwyżej jako eksperyment
    po MVP z bramką poprawności bitowej z dokumentu. OMEGA-GGUF v3
    nie zastępuje GGUF bez konwertera i zgodności wstecznej.
+10. **JSON IR to wspólny format projektu — i to jest najcenniejszy
+    wkład piątego dokumentu.** Mind Map, Smart Assets, Kreator Gier,
+    agenci LLM i walidatory edytują jeden otwarty, wersjonowany
+    JSON IR (sceny, graf przepływu, węzły logiczne, fizyka, ekonomia,
+    miejsca reklam); eksporter tłumaczy go na sceny Godota (MVP),
+    a po MVP opcjonalnie na projekt Unity 6 / UE 5.9. Dzięki temu
+    no-code nie jest osobnym produktem, tylko widokiem na ten sam
+    projekt, który buduje pętla OMNI-FORGE, a schematy Studio PRO
+    stają się schematami JSON IR (walidacja gramatykami z OMEGA-X).
+11. **Sandbox Preview = podgląd w osadzonym Godocie, nie osobny
+    silnik.** Dokument no-code wymaga prekompilowanego interpretera
+    JSON IR zgodnego z zakazem DCL Google Play; tę rolę spełnia
+    Godot embed z Studio PRO uruchamiający wyeksportowaną scenę
+    z JSON IR (kod interpretowany/deklaratywny, bez pobierania
+    .so/DEX). Drugi runtime podglądu (2D+3D, fizyka, węzły) to
+    duplikacja silnika — odrzucony, jeden właściciel podglądu.
+    Deep link/QR do prototypu wchodzi dopiero z paczką `.oxg`.
+12. **Unity 6 / UE 5.9 / Cloud Forge: tylko adaptery BYOL po MVP.**
+    Eksport JSON IR do projektu Unity/UE i kompilacja na koncie
+    GitHub/Unity użytkownika to sensowna ścieżka rozwoju, ale nie
+    start: UE to tantiemy 5% powyżej 1 mln USD na produkt i Sekcja 18
+    EULA (hosted platforms) wymagająca opinii prawnej, Unity to
+    próg Personal 200 tys. USD i zakaz opakowywania runtime;
+    twierdzenia dokumentu o EULA UE 5.9 z 10.12.2026 (publiczne forki,
+    próg seats 10 mln USD, agenci AI) są niezweryfikowane i przed
+    jakąkolwiek decyzją sprawdzamy je w pełnym tekście EULA u Epic.
+    Gemini Nano/AICore tylko jako opcjonalny akcelerator na
+    urządzeniach, które je mają — podstawą lokalnego AI zostaje
+    GGUF z Chat+ (działa offline na każdym telefonie z rejestru),
+    a płatne API assetów (Tripo/Meshy/ElevenLabs) i mediacja
+    AppLovin/AdMob wchodzą po MVP jako węzły BYOK z `confirmOverUsd`
+    i zgodami UMP, nie jako fundament.
 
 ## 3. Co odrzucamy jako warunek startu (i dlaczego)
 
@@ -147,6 +193,10 @@ Decyzje scalające, wprost:
 | T-MAC/BitNet, TurboQuant, HiRadix, DejaVu, CUDA→Vulkan | Brak modeli/ekosystemu w rejestrze; liczby symulacyjne; CUDA nie istnieje na Androidzie | Eksperyment po MVP z pomiarami |
 | Węzeł Blackwell RTX PRO 6000 | Sprzęt za dziesiątki tys. USD; sprzeczny ze startem 0 zł | Adapter zdalny opcjonalny, jak farma GPU |
 | Hub D2C 92% | Model biznesowy wymagający podmiotu, VAT, zwrotów, wsparcia | Decyzja biznesowa po produkcie |
+| Eksporter Unity 6 / UE 5.9 + Cloud Forge | Licencje i tantiemy UE 5% >1 mln USD, Sekcja 18 EULA do weryfikacji prawnej, próg Unity Personal 200 tys. USD; Godot MIT wystarcza na MVP | Adaptery BYOL po MVP, na koncie użytkownika |
+| Osobny Sandbox Preview Runtime | Drugi silnik podglądu obok Godot embed; zgodność DCL zapewnia deklaratywny JSON IR w Godocie | Odrzucony; podgląd = Godot embed |
+| Gemini Nano jako jedyne lokalne AI | Tylko wybrane urządzenia, zimne wywołanie do minuty, UNAVAILABLE/BUSY; GGUF z Chat+ działa szerzej i offline | Opcjonalny akcelerator po wykryciu urządzenia |
+| Mediacja AppLovin/AdMob + płatne API assetów na start | Konta, zgody UMP/CMP, koszty per generacja; monetyzacja Gra-dla-par (AdMob+UMP) już istnieje jako wzorzec | Węzły BYOK po MVP z `confirmOverUsd` |
 
 Koszt cyklu ze Studio PRO (Tier 2: 27–42 USD, Tier 4: 316–483 USD)
 to koszt ścieżki płatnej. Ścieżka startowa MVP ma kosztować **0 zł**:
@@ -192,6 +242,13 @@ eksport Android/Web, CI na publicznym repo.
    lokalnie, do decyzji Andrzeja. Publikacja gry opartej o prawdziwe
    osoby wymaga osobnej oceny prawnej (dobra osobiste, RODO) przed
    jakimkolwiek wydaniem.
+8. **Twierdzenia licencyjne piątego dokumentu** (EULA UE 5.9
+   z 10.12.2026: publiczne forki, seats 10 mln USD, agenci AI;
+   ceny CI/API; daty Billing/API 36; progi testerów) traktujemy
+   jak pozostałe liczby dokumentów: do weryfikacji u źródła przed
+   użyciem. Bezpieczne założenia niezależne od nich: BYOL, brak
+   pobierania kodu natywnego (DCL), JSON IR deklaratywny, zgody
+   UMP przed SDK reklam, Billing w aktualnej wersji przy publikacji.
 
 ## 5. Miejsce „Człowieka Roku"
 
@@ -228,13 +285,20 @@ moduł post-game i DLC. Dlatego:
    XGrammar-2), 3–6 ról, router skilli tylko Godot+web z własnymi
    pomiarami, bramki HITL i `confirmOverUsd`, dziennik sesji,
    ADPF/termika i Perfetto od pierwszego prototypu.
-4. **GDD i schematy**: 16-sekcyjne GDD generowane do schematów JSON
-   Studio PRO; walidator grafu narracji (BFS) i ekonomii.
-5. **Pętla produkcji Godot (Tryb 0)**: placeholder-first, edycja scen
-   tekstowych, headless walidacja projektu, playtest botów
-   skryptowych, naprawy w pętli z dziennikiem.
-6. **Podgląd i uruchomienie na telefonie**: prototyp osadzenia Godota
-   vs eksport osobnej gry, w tym eksport testowego APK na urządzeniu;
+4. **GDD, schematy i JSON IR**: 16-sekcyjne GDD generowane do
+   schematów JSON Studio PRO; **specyfikacja JSON IR** (sceny, Mind
+   Map, węzły, fizyka, ekonomia, reklamy) jako wspólny format
+   edytora/agentów/eksporterów; walidator grafu narracji (BFS)
+   i ekonomii; Kreator Gier (archetyp + styl) tworzący JSON IR.
+5. **Pętla produkcji Godot (Tryb 0) + no-code**: eksporter
+   JSON IR → sceny Godota, Mind Map i Smart Assets edytujące
+   JSON IR, placeholder-first, edycja scen tekstowych, headless
+   walidacja projektu, playtest botów skryptowych, naprawy w pętli
+   z dziennikiem.
+6. **Podgląd i uruchomienie na telefonie (Sandbox Preview)**:
+   prototyp osadzenia Godota jako interpretera JSON IR zgodnego
+   z DCL vs eksport osobnej gry, w tym eksport testowego APK
+   na urządzeniu;
    Filament tylko, jeśli wygra podgląd glTF; KTX2/ASTC w potoku
    assetów; sesja termiczna Perfetto/ADPF jako bramka. Haptyka
    i settings-architect z dostępnością.
@@ -247,12 +311,15 @@ moduł post-game i DLC. Dlatego:
    graf, QTE, haptyka serca, flowchart, dubbing lokalny; treść
    szablonu poza publicznym repo.
 10. **Adaptery i eksperymenty po MVP**: drugi silnik web,
-    Blender/GIMP za zaporą IPC, UE 5.8 MCP, płatne API BYOK,
-    orkiestrator LangGraph/CrewAI na stacji GPU, Wwise, węzeł
-    zdalny Blackwell; eksperymenty natywne OMEGA-X (T-MAC/BitNet,
-    TurboQuant, HiRadix, LiteRT/QNN, SME2) tylko z bramką
-    poprawności i pomiarami na urządzeniu — każdy osobną decyzją
-    z budżetem i intake.
+    Blender/GIMP za zaporą IPC, eksporter JSON IR → Unity 6 i
+    UE 5.8/5.9 + Cloud Forge BYOL (po weryfikacji EULA/Sekcji 18
+    u źródła i opinii prawnej), węzły monetyzacji AppLovin/AdMob
+    + UMP i Billing, Gemini Nano jako akcelerator na obsługiwanych
+    urządzeniach, płatne API BYOK, orkiestrator LangGraph/CrewAI
+    na stacji GPU, Wwise, węzeł zdalny Blackwell; eksperymenty
+    natywne OMEGA-X (T-MAC/BitNet, TurboQuant, HiRadix, LiteRT/QNN,
+    SME2) tylko z bramką poprawności i pomiarami na urządzeniu —
+    każdy osobną decyzją z budżetem i intake.
 
 **Kryterium sukcesu MVP**: jedna kompletna, grywalna gra 2D/małe 3D
 zbudowana w pętli Game Buildera na Godocie z lokalnym LLM,
