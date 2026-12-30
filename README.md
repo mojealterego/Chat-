@@ -122,6 +122,6 @@ python3 -m unittest discover -s chatcore/tests
 Czeka na: przebudowę APK i test na urządzeniu, intake wag GGUF
 (SHA-256 per wariant) i build natywny llama.cpp JNI/NDK
 (przypięty `f7b4d5d`) — do tego czasu czat działa na mocku
-fail-closed; TTS po intake licencji. Decyzja o LICENSE własnego
-kodu Chat+ należy do Andrzeja — proponowane MIT, plik LICENSE
-nie jest dodawany bez jego decyzji.
+fail-closed; TTS po intake licencji. LICENSE własnego kodu Chat+:
+Andrzej zdecydował 2026-12-30 — kontynuować bez LICENSE;
+pliku LICENSE nie dodajemy.

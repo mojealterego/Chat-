@@ -37,9 +37,10 @@ class KonsolidacjaTest(unittest.TestCase):
         self.assertIn("docs/STATUS.md", self.readme)
 
     def test_license_decyzja_andrzeja(self):
-        self.assertIn("MIT", self.status)
-        self.assertIn("bez jego decyzji", self.status)
-        self.assertIn("bez jego decyzji", self.readme)
+        # decyzja 2026-12-30: kontynuować bez LICENSE
+        self.assertIn("bez LICENSE", self.status)
+        self.assertIn("bez LICENSE", self.readme)
+        self.assertFalse((ROOT / "LICENSE").exists())
 
 
 if __name__ == "__main__":

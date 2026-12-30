@@ -18,8 +18,8 @@ class PinningTests(unittest.TestCase):
     def test_pinned_and_intake_split(self):
         pinned = [p for p in PINS if p["wersja_commit"]]
         intake = [p for p in PINS if not p["wersja_commit"]]
-        self.assertEqual(len(pinned), 27)
-        self.assertEqual(len(intake), 10)
+        self.assertEqual(len(pinned), 37)
+        self.assertEqual(len(intake), 0)
         for p in intake:
             self.assertIn("do intake", p["status_przypiecia"])
 
@@ -31,16 +31,16 @@ class PinningTests(unittest.TestCase):
 
     def test_gate_blocks_only_unpinned(self):
         blocks = gate(PINS)
-        self.assertEqual(len(blocks), 10)
+        self.assertEqual(len(blocks), 0)
         for b in blocks:
             self.assertIn("brak przypiętej wersji", b)
 
     def test_notice_only_pinned(self):
         text = notice(PINS)
         entries = [ln for ln in text.splitlines() if ln.startswith("- ")]
-        self.assertEqual(len(entries), 27)
+        self.assertEqual(len(entries), 37)
         self.assertIn("llama.cpp", text)
-        self.assertNotIn("- Llamatik", text)  # do intake, poza NOTICE
+        self.assertIn("- Llamatik", text)  # po intake 2026-12-30 w NOTICE
 
     def test_notice_file_matches_generated(self):
         on_disk = (ROOT / "NOTICE").read_text(encoding="utf-8")

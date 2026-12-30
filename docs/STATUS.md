@@ -62,12 +62,28 @@ katalog modeli GGUF i menedżer pobierania z SHA-256 fail-closed.
 
 ## Testy
 
-- Game Builder: 78 testów (walidator, agenci, GDD/Kreator/QD,
-  eksport Godot, preview/policy, `.oxg`, audio, wycinek, adaptery).
+Pełny przebieg lokalny 2026-12-30 (wszystkie moduły naraz):
+**152/152 OK**.
+
+- Game Builder: 84/84 (walidator, agenci, GDD/Kreator/QD,
+  eksport Godot, preview/policy, `.oxg`, audio, wycinek,
+  adaptery, kontrakty JNI llama.cpp).
 - App Builder: 17/17.
-- Rdzeń czatu i fale: katalog/menedżer/czat, MCP/RAG/głos,
-  foto/wideo/assety, przypinanie wersji i NOTICE, konsolidacja
-  dokumentacji z rejestrem.
+- Rdzeń czatu (`chatcore`): 51/51 (katalog/menedżer/czat,
+  MCP/RAG/głos, foto/wideo/assety, przypinanie wersji i NOTICE,
+  fale 4, konsolidacja dokumentacji z rejestrem).
+
+Naprawiona regresja z tego przebiegu: testy przypinania wersji
+oczekiwały stanu sprzed intake (27 przypiętych / 10 do intake);
+po intake 2026-12-30 jest 37/37 przypiętych i 0 do intake,
+bramka nie blokuje żadnej pozycji, NOTICE ma 37 wpisów —
+testy zaktualizowane do tego stanu.
+
+Przebudowa APK 2026-12-30: jedna próba niskopamięciowa
+(Gradle 8.9 offline, `-Xmx768m`, 1 worker, bez daemona) —
+daemon Gradle padł przy starcie (pamięć środowiska), APK
+z nawigacją modułów nadal niezbudowany. Kod jest na main,
+kompilacja do potwierdzenia przy kolejnym buildzie.
 
 ## Czeka na
 
@@ -79,5 +95,6 @@ katalog modeli GGUF i menedżer pobierania z SHA-256 fail-closed.
    fail-closed, bez udawania odpowiedzi.
 3. TTS: intake licencji Kokoro/Chatterbox albo Piper jako proces
    zewnętrzny; zgody głosowe już egzekwowane.
-4. Decyzja Andrzeja o LICENSE własnego kodu Chat+ — proponowane
-   MIT; plik LICENSE nie jest dodawany bez jego decyzji.
+4. LICENSE własnego kodu Chat+: Andrzej zdecydował
+   2026-12-30 — kontynuować **bez LICENSE**; pliku LICENSE
+   nie dodajemy, temat zamknięty do ewentualnej zmiany decyzji.
