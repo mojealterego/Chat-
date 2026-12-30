@@ -60,7 +60,8 @@ private data class ProjectPreview(
  * (docs/INTEGRACJA-WSZYSTKICH.md, docs/STATUS.md).
  */
 private enum class ChatModule(val label: String) {
-    CZAT("Czat"), AGENCI("Agenci"), GAME("Game Builder"), APP("App Builder"),
+    CZAT("Czat"), AGENCI("Agenci"), PRZEGLADARKA("Przegladarka"),
+    WORKFLOW("Workflow"), GAME("Game Builder"), APP("App Builder"),
     FOTO("Foto"), WIDEO("Wideo"), GLOS("Glos"),
     MODELE("Modele"), INTEGRACJA("Integracja 235")
 }
@@ -96,6 +97,8 @@ private fun ChatPlusApp() {
         when (module) {
             ChatModule.CZAT -> ModuleScreen { ChatCard() }
             ChatModule.AGENCI -> ModuleScreen { AgentsRuntimeCard() }
+            ChatModule.PRZEGLADARKA -> ModuleScreen { BrowserAgentCard() }
+            ChatModule.WORKFLOW -> ModuleScreen { WorkflowCard() }
             ChatModule.GAME -> GameBuilderScreen()
             ChatModule.APP -> ModuleScreen { AppBuilderCard() }
             ChatModule.FOTO -> ModuleScreen { FotoCard() }
@@ -251,6 +254,71 @@ private fun AgentsRuntimeCard() {
             Text(
                 "Narzedzia lokalne kosztuja 0 zl; platne adaptery BYOK " +
                     "powyzej progu wymagaja potwierdzenia (fail-closed)."
+            )
+        }
+    }
+}
+
+@Composable
+private fun BrowserAgentCard() {
+    // Wlasny agent przegladarki (chatcore/browser_agent.py, zamiennik
+    // browser-use): kontrakt krokow goto/click/type/extract/submit/
+    // pay/send, limity krokow/kosztu, allowlista domen, zgoda
+    // czlowieka przed akcja platna/wysylka (fail-closed), mock strony.
+    var steps by remember { mutableStateOf(20) }
+    var confirmPaid by remember { mutableStateOf(false) }
+    Card(modifier = Modifier.padding(vertical = 8.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text("Przegladarka — agent wlasny",
+                style = MaterialTheme.typography.titleLarge)
+            Text("Plan krokow: goto -> click -> type -> extract")
+            Text("Mock strony offline; prawdziwa przegladarka po tescie urzadzenia")
+            Row(modifier = Modifier.padding(vertical = 4.dp)) {
+                OutlinedButton(onClick = { if (steps > 1) steps-- }) {
+                    Text("-")
+                }
+                Text("  Limit krokow: $steps  ",
+                    modifier = Modifier.padding(top = 10.dp))
+                OutlinedButton(onClick = { steps++ }) { Text("+") }
+            }
+            Row(modifier = Modifier.padding(vertical = 4.dp)) {
+                OutlinedButton(onClick = { confirmPaid = !confirmPaid }) {
+                    Text(if (confirmPaid) "Zgoda na platne/wysylke: TAK"
+                         else "Zgoda na platne/wysylke: NIE (fail-closed)")
+                }
+            }
+            Text(
+                "pay/submit/send bez zgody czlowieka nie sa wykonywane; " +
+                    "domena poza allowlista blokuje plan."
+            )
+        }
+    }
+}
+
+@Composable
+private fun WorkflowCard() {
+    // Wlasny silnik workflow (chatcore/workflow.py, zamiennik
+    // dify/Flowise): wezly task/condition, bezpieczne warunki bez
+    // eval, retry handlerow, dziennik przebiegu, limit krokow.
+    var retries by remember { mutableStateOf(2) }
+    Card(modifier = Modifier.padding(vertical = 8.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text("Workflow — silnik wlasny",
+                style = MaterialTheme.typography.titleLarge)
+            Text("Graf wezlow: task -> condition -> task")
+            Text("Warunki: porownania i and/or/not na zmiennych, bez eval")
+            Text("Dziennik: kazdy wezel i kazda proba z wynikiem/bledem")
+            Row(modifier = Modifier.padding(vertical = 4.dp)) {
+                OutlinedButton(onClick = { if (retries > 0) retries-- }) {
+                    Text("-")
+                }
+                Text("  Retry wezla: $retries  ",
+                    modifier = Modifier.padding(top = 10.dp))
+                OutlinedButton(onClick = { retries++ }) { Text("+") }
+            }
+            Text(
+                "Brak handlera albo petla w grafie = fail-closed " +
+                    "z wpisem w dzienniku."
             )
         }
     }

@@ -10,8 +10,8 @@ albo własny zamiennik.
 ## Moduły nawigacji (Android)
 
 Szkielet `gamebuilder/android/` ma nawigację modułów:
-Czat, Game Builder, App Builder, Foto, Wideo, Głos, Modele,
-Integracja 235. Ekrany czatu, Game Buildera i App Buildera są
+Czat, Agenci, Przeglądarka, Workflow, Game Builder, App Builder,
+Foto, Wideo, Głos, Modele, Integracja 235. Ekrany czatu, Game Buildera i App Buildera są
 grywalne/interaktywne na mockach i placeholderach; foto, wideo,
 głos, modele i integracja pokazują kontrakty i stan z rejestru.
 
@@ -63,13 +63,15 @@ katalog modeli GGUF i menedżer pobierania z SHA-256 fail-closed.
 ## Testy
 
 Pełny przebieg lokalny 2026-12-30 (wszystkie moduły naraz):
-**163/163 OK**.
+**176/176 OK** (163 + 13 nowych: agent
+przeglądarki i silnik workflow).
 
 - Game Builder: 84/84 (walidator, agenci, GDD/Kreator/QD,
   eksport Godot, preview/policy, `.oxg`, audio, wycinek,
   adaptery, kontrakty JNI llama.cpp).
 - App Builder: 17/17.
-- Rdzeń czatu (`chatcore`): 62/62 (katalog/menedżer/czat,
+- Rdzeń czatu (`chatcore`): 75/75 (katalog/menedżer/czat,
+  własny agent przeglądarki i silnik workflow,
   własny runtime agentów z limitami kroków/kosztu,
   confirmOverUsd i pamięcią sesji oraz orkiestracja ról
   Game/App Buildera na tym runtime,
@@ -87,6 +89,20 @@ Przebudowa APK 2026-12-30: jedna próba niskopamięciowa
 daemon Gradle padł przy starcie (pamięć środowiska), APK
 z nawigacją modułów nadal niezbudowany. Kod jest na main,
 kompilacja do potwierdzenia przy kolejnym buildzie.
+
+## Własne zamienniki — przeglądarka i workflow
+
+- Agent przeglądarki własny (`chatcore/browser_agent.py`, zamiennik
+  browser-use): kontrakt kroków goto/click/type/extract/submit/
+  pay/send, limity kroków i kosztu, allowlista domen, zgoda
+  człowieka przed akcją płatną/wysyłką (fail-closed), mock strony
+  offline; prawdziwa przeglądarka po teście urządzenia.
+- Silnik workflow własny (`chatcore/workflow.py`, zamiennik
+  dify/Flowise): węzły task/condition, bezpieczne warunki bez
+  eval, retry handlerów, dziennik przebiegu, limit kroków
+  przeciw pętli w grafie.
+- Ekrany Przeglądarka i Workflow w nawigacji Androida (kod;
+  przebudowa APK jak wcześniej czeka na pamięć środowiska).
 
 ## Czeka na
 
