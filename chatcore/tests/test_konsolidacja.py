@@ -13,9 +13,10 @@ class KonsolidacjaTest(unittest.TestCase):
             (ROOT / "docs/integracja-wszystkich.json").read_text("utf-8"))
         cls.status = (ROOT / "docs/STATUS.md").read_text("utf-8")
         cls.readme = (ROOT / "README.md").read_text("utf-8")
-        cls.main = (ROOT / "gamebuilder/android/app/src/main/java/pl/"
-                    "mojealterego/chatplus/gamebuilder/MainActivity.kt"
-                    ).read_text("utf-8")
+        kt_dir = (ROOT / "gamebuilder/android/app/src/main/java/pl/"
+                  "mojealterego/chatplus/gamebuilder")
+        cls.main = "\n".join(
+            p.read_text("utf-8") for p in sorted(kt_dir.glob("*.kt")))
 
     def test_rejestr_235_i_fale(self):
         self.assertEqual(self.rejestr["pozycji"], 235)

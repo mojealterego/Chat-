@@ -10,8 +10,8 @@ from chatcore.i18n import STRINGS, module_keys, t, validate_catalog
 from chatcore.settings import AppSettings
 
 ROOT = Path(__file__).resolve().parents[2]
-MAIN_KT = (ROOT / "gamebuilder/android/app/src/main/java/pl/"
-           "mojealterego/chatplus/gamebuilder/MainActivity.kt")
+KT_DIR = (ROOT / "gamebuilder/android/app/src/main/java/pl/"
+          "mojealterego/chatplus/gamebuilder")
 
 
 class CatalogTest(unittest.TestCase):
@@ -86,7 +86,7 @@ class AccessibilityTest(unittest.TestCase):
         self.assertEqual(MIN_TOUCH_TARGET_DP, 48)
 
     def test_android_screens_pass_audit(self):
-        source = MAIN_KT.read_text("utf-8")
+        source = "\n".join(p.read_text("utf-8") for p in sorted(KT_DIR.glob("*.kt")))
         self.assertEqual(audit_kotlin_source(source), [])
         self.assertIn("UstawieniaCard", source)
         self.assertIn("scaledTypography", source)

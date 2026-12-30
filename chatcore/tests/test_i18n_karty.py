@@ -1,7 +1,7 @@
 """Karty modulow Androida podpiete pod katalog PL/EN.
 
 Jedno zrodlo prawdy: chatcore/i18n.py. Obiekt Strings w
-MainActivity.kt jest generowany z katalogu; te testy pilnuja
+Strings.kt jest generowany z katalogu; te testy pilnuja
 zgodnosci 1:1, uzycia kazdego klucza karty/modulu, braku
 twardych tekstow UI poza katalogiem i przekazywania jezyka
 do wszystkich kart.
@@ -14,13 +14,13 @@ from pathlib import Path
 from chatcore.i18n import STRINGS, t, validate_catalog
 
 ROOT = Path(__file__).resolve().parents[2]
-MAIN = (ROOT / "gamebuilder/android/app/src/main/java/pl/"
-        "mojealterego/chatplus/gamebuilder/MainActivity.kt")
+KT_DIR = (ROOT / "gamebuilder/android/app/src/main/java/pl/"
+          "mojealterego/chatplus/gamebuilder")
 
 
 def kotlin_strings() -> dict[str, dict[str, str]]:
-    src = MAIN.read_text(encoding="utf-8")
-    block = src[src.index("private object Strings {"):]
+    src = "\n".join(p.read_text(encoding="utf-8") for p in sorted(KT_DIR.glob("*.kt")))
+    block = src[src.index("internal object Strings {"):]
     block = block[:block.index("\n}\n")]
     result: dict[str, dict[str, str]] = {}
     for lang in ("pl", "en"):
@@ -67,7 +67,7 @@ class TestKatalogKart(unittest.TestCase):
 class TestZgodnoscKotlin(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.src = MAIN.read_text(encoding="utf-8")
+        cls.src = "\n".join(p.read_text(encoding="utf-8") for p in sorted(KT_DIR.glob("*.kt")))
         cls.kt = kotlin_strings()
 
     def test_strings_1_do_1_z_katalogiem(self):
@@ -103,7 +103,7 @@ class TestZgodnoscKotlin(unittest.TestCase):
     def test_brak_twardych_tekstow_ui(self):
         # Poza blokiem Strings nie ma polskich zdan UI w Text("...").
         rest = self.src
-        a = rest.index("private object Strings {")
+        a = rest.index("internal object Strings {")
         b = rest.index("\n}\n", a)
         rest = rest[:a] + rest[b:]
         rest = re.sub(r"//.*", "", rest)

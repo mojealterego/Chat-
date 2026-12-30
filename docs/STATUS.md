@@ -245,3 +245,20 @@ i Tiny. Testy katalogu intake 8/8 OK (łącznie 242/242); po podpięciu
 kart pod katalog PL/EN łącznie 251/251.
 Wag w repo nie ma; APK nadal czeka na pamięć środowiska, buildu
 nie forsujemy. Bez LICENSE.
+
+## Podział MainActivity.kt na pliki modułów
+
+`MainActivity.kt` (1172 linie) podzielony na pliki tego samego
+pakietu: `MainActivity.kt` (aktywność, nawigacja, Ustawienia),
+`Strings.kt` (katalog PL/EN generowany z `chatcore/i18n.py`),
+`UiCommon.kt` (wrappery dostępności, karty wspólne),
+`ModuleCards.kt`, `GameBuilderCards.kt`, `AgentCards.kt`,
+`AppChatCards.kt`. Symbole między plikami jako `internal`,
+importy przycięte per plik. Audyt statyczny
+`chatcore/tests/test_podzial_android.py`: ten sam pakiet, brak
+duplikatów deklaracji, każdy import użyty, surowe Button tylko
+w wrapperach, MainActivity < 300 linii. Testy i18n i konsolidacji
+czytają wszystkie pliki `.kt` pakietu. Przygotowanie pod build;
+APK nadal czeka na pamięć środowiska, buildu nie forsujemy.
+Bez LICENSE.
+Audyt podziału 7/7 OK; łącznie testy 258/258 (251 + 7 nowych).
