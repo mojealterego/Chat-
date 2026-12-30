@@ -1,0 +1,100 @@
+{
+  "ir_version": "1.0",
+  "app": {
+    "id": "przyklad-galeria-foto",
+    "title": "Przyklad galeria-foto",
+    "archetype": "galeria-foto",
+    "style": "prestige",
+    "package": "pl.mojealterego.przykladgaleriafoto"
+  },
+  "start_screen": "start",
+  "screens": [
+    {
+      "id": "start",
+      "kind": "gallery",
+      "title": "Przyklad galeria-foto",
+      "components": [
+        {
+          "id": "galeria",
+          "kind": "gallery",
+          "model": "zdjecie",
+          "fields": [
+            "tytul",
+            "plik"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "otworz",
+          "kind": "navigate",
+          "label": "Zdjecie",
+          "target": "podglad"
+        }
+      ]
+    },
+    {
+      "id": "podglad",
+      "kind": "detail",
+      "title": "Podglad",
+      "components": [
+        {
+          "id": "obraz",
+          "kind": "image",
+          "model": "zdjecie",
+          "fields": [
+            "plik",
+            "tytul",
+            "data"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "udostepnij",
+          "kind": "share",
+          "label": "Udostepnij"
+        },
+        {
+          "id": "usun",
+          "kind": "delete",
+          "label": "Usun",
+          "model": "zdjecie",
+          "target": "start"
+        }
+      ]
+    }
+  ],
+  "data_models": [
+    {
+      "id": "zdjecie",
+      "fields": [
+        {
+          "id": "tytul",
+          "type": "string"
+        },
+        {
+          "id": "plik",
+          "type": "image"
+        },
+        {
+          "id": "data",
+          "type": "date"
+        }
+      ]
+    }
+  ],
+  "permissions": [
+    {
+      "name": "camera",
+      "rationale": "robienie zdjec do galerii"
+    },
+    {
+      "name": "storage"
+    }
+  ],
+  "assets": [],
+  "provenance": {
+    "ai_assets": []
+  }
+}

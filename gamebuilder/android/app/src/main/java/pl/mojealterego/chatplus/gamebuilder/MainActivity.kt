@@ -91,6 +91,7 @@ private fun GameBuilderScreen() {
             }
         }
         WizardCard()
+        AppBuilderCard()
         PreviewCard(project.rawJson)
         AgentsCard()
         Text("Podglad JSON IR", style = MaterialTheme.typography.titleMedium)
@@ -347,6 +348,44 @@ private fun PreviewCard(rawJson: String) {
                 if (reported) Text(
                     "Zgloszenie przyjete (log audytu, bramka Play AI policy).")
             }
+        }
+    }
+}
+
+@Composable
+private fun AppBuilderCard() {
+    // App Builder (appbuilder/): Kreator Aplikacji analogiczny do
+    // Kreatora Gier. Archetyp -> JSON IR aplikacji (ekrany, nawigacja,
+    // formularze, dane, uprawnienia minimalne, AI policy) -> eksport
+    // Kotlin/Compose i paczka offline .oxa. Integracja wszystkich
+    // 235 repozytoriow: docs/INTEGRACJA-WSZYSTKICH.md.
+    val archetypes = listOf(
+        "lista-detail", "formularz", "dashboard", "czat", "sklep",
+        "galeria-foto"
+    )
+    val screens = mapOf(
+        "lista-detail" to "lista, szczegoly, edycja (formularz)",
+        "formularz" to "formularz, dziekujemy",
+        "dashboard" to "dashboard z wykresem, lista, edycja",
+        "czat" to "czat AI (oznaczenie + zglaszanie), ustawienia",
+        "sklep" to "katalog, produkt, koszyk",
+        "galeria-foto" to "galeria, podglad (kamera z uzasadnieniem)"
+    )
+    var archetype by remember { mutableStateOf(archetypes[0]) }
+    Card(modifier = Modifier.padding(vertical = 8.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text("App Builder", style = MaterialTheme.typography.titleLarge)
+            Text("Archetyp -> JSON IR aplikacji -> Kotlin/Compose + paczka .oxa (0 zl)")
+            ChoiceRow("Archetyp aplikacji", archetypes, archetype) {
+                archetype = it
+            }
+            Text("Ekrany: ${screens[archetype]}")
+            Text(
+                "Walidator: osiagalnosc ekranow, martwe akcje, uprawnienia " +
+                    "minimalne, AI policy. Mapa integracji 235 repozytoriow " +
+                    "w docs/INTEGRACJA-WSZYSTKICH.md.",
+                style = MaterialTheme.typography.bodySmall
+            )
         }
     }
 }

@@ -1,0 +1,99 @@
+{
+  "ir_version": "1.0",
+  "app": {
+    "id": "przyklad-czat",
+    "title": "Przyklad czat",
+    "archetype": "czat",
+    "style": "prestige",
+    "package": "pl.mojealterego.przykladczat"
+  },
+  "start_screen": "start",
+  "screens": [
+    {
+      "id": "start",
+      "kind": "chat",
+      "title": "Przyklad czat",
+      "components": [
+        {
+          "id": "rozmowa",
+          "kind": "chat",
+          "model": "wiadomosc",
+          "fields": [
+            "tresc",
+            "autor"
+          ],
+          "generated_ai": true
+        }
+      ],
+      "actions": [
+        {
+          "id": "generuj",
+          "kind": "ai_generate",
+          "label": "Odpowiedz AI"
+        },
+        {
+          "id": "zglos",
+          "kind": "report",
+          "label": "Zglos tresc"
+        },
+        {
+          "id": "ustawienia",
+          "kind": "navigate",
+          "label": "Ustawienia",
+          "target": "ustawienia"
+        }
+      ]
+    },
+    {
+      "id": "ustawienia",
+      "kind": "settings",
+      "title": "Ustawienia",
+      "components": [
+        {
+          "id": "tekst",
+          "kind": "text"
+        }
+      ],
+      "actions": [
+        {
+          "id": "wroc",
+          "kind": "navigate",
+          "label": "Wroc",
+          "target": "start"
+        }
+      ]
+    }
+  ],
+  "data_models": [
+    {
+      "id": "wiadomosc",
+      "fields": [
+        {
+          "id": "tresc",
+          "type": "string"
+        },
+        {
+          "id": "autor",
+          "type": "string"
+        },
+        {
+          "id": "data",
+          "type": "date"
+        }
+      ]
+    }
+  ],
+  "permissions": [
+    {
+      "name": "internet"
+    }
+  ],
+  "assets": [],
+  "provenance": {
+    "ai_assets": []
+  },
+  "ai_policy": {
+    "disclosure": "Tresc wygenerowana lub wspierana przez AI",
+    "report_action": true
+  }
+}

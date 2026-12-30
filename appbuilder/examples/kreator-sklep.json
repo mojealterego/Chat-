@@ -1,0 +1,155 @@
+{
+  "ir_version": "1.0",
+  "app": {
+    "id": "przyklad-sklep",
+    "title": "Przyklad sklep",
+    "archetype": "sklep",
+    "style": "prestige",
+    "package": "pl.mojealterego.przykladsklep"
+  },
+  "start_screen": "start",
+  "screens": [
+    {
+      "id": "start",
+      "kind": "list",
+      "title": "Przyklad sklep",
+      "components": [
+        {
+          "id": "katalog",
+          "kind": "list",
+          "model": "produkt",
+          "fields": [
+            "nazwa",
+            "cena",
+            "zdjecie"
+          ]
+        },
+        {
+          "id": "szukaj",
+          "kind": "search"
+        }
+      ],
+      "actions": [
+        {
+          "id": "otworz",
+          "kind": "navigate",
+          "label": "Produkt",
+          "target": "produkt"
+        }
+      ]
+    },
+    {
+      "id": "produkt",
+      "kind": "detail",
+      "title": "Produkt",
+      "components": [
+        {
+          "id": "detal",
+          "kind": "detail",
+          "model": "produkt",
+          "fields": [
+            "nazwa",
+            "cena",
+            "opis",
+            "zdjecie"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "do-koszyka",
+          "kind": "save",
+          "label": "Do koszyka",
+          "model": "zamowienie",
+          "target": "koszyk"
+        }
+      ]
+    },
+    {
+      "id": "koszyk",
+      "kind": "form",
+      "title": "Koszyk",
+      "components": [
+        {
+          "id": "formularz",
+          "kind": "form",
+          "model": "zamowienie",
+          "fields": [
+            "ilosc",
+            "email"
+          ],
+          "form_fields": [
+            {
+              "id": "ilosc",
+              "required": true,
+              "validation": "liczba>0"
+            },
+            {
+              "id": "email",
+              "required": true,
+              "validation": "email"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "zamow",
+          "kind": "submit",
+          "label": "Zamow",
+          "model": "zamowienie",
+          "target": "start"
+        }
+      ]
+    }
+  ],
+  "data_models": [
+    {
+      "id": "produkt",
+      "fields": [
+        {
+          "id": "nazwa",
+          "type": "string"
+        },
+        {
+          "id": "cena",
+          "type": "money"
+        },
+        {
+          "id": "opis",
+          "type": "string"
+        },
+        {
+          "id": "zdjecie",
+          "type": "image"
+        }
+      ]
+    },
+    {
+      "id": "zamowienie",
+      "fields": [
+        {
+          "id": "produkt",
+          "type": "string"
+        },
+        {
+          "id": "ilosc",
+          "type": "int"
+        },
+        {
+          "id": "email",
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "permissions": [],
+  "assets": [],
+  "provenance": {
+    "ai_assets": []
+  },
+  "tabs": [
+    "start",
+    "koszyk"
+  ]
+}

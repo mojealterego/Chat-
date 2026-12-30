@@ -1,0 +1,129 @@
+{
+  "ir_version": "1.0",
+  "app": {
+    "id": "przyklad-lista-detail",
+    "title": "Przyklad lista-detail",
+    "archetype": "lista-detail",
+    "style": "prestige",
+    "package": "pl.mojealterego.przykladlistadetail"
+  },
+  "start_screen": "start",
+  "screens": [
+    {
+      "id": "start",
+      "kind": "list",
+      "title": "Przyklad lista-detail",
+      "components": [
+        {
+          "id": "lista",
+          "kind": "list",
+          "model": "pozycja",
+          "fields": [
+            "nazwa",
+            "data"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "otworz",
+          "kind": "navigate",
+          "label": "Otworz",
+          "target": "szczegoly"
+        },
+        {
+          "id": "dodaj",
+          "kind": "navigate",
+          "label": "Dodaj",
+          "target": "edycja"
+        }
+      ]
+    },
+    {
+      "id": "szczegoly",
+      "kind": "detail",
+      "title": "Szczegoly",
+      "components": [
+        {
+          "id": "detal",
+          "kind": "detail",
+          "model": "pozycja",
+          "fields": [
+            "nazwa",
+            "opis",
+            "data"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "usun",
+          "kind": "delete",
+          "label": "Usun",
+          "model": "pozycja",
+          "target": "start"
+        }
+      ]
+    },
+    {
+      "id": "edycja",
+      "kind": "form",
+      "title": "Nowa pozycja",
+      "components": [
+        {
+          "id": "formularz",
+          "kind": "form",
+          "model": "pozycja",
+          "fields": [
+            "nazwa",
+            "opis"
+          ],
+          "form_fields": [
+            {
+              "id": "nazwa",
+              "required": true,
+              "validation": "niepuste"
+            },
+            {
+              "id": "opis",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "zapisz",
+          "kind": "submit",
+          "label": "Zapisz",
+          "model": "pozycja",
+          "target": "start"
+        }
+      ]
+    }
+  ],
+  "data_models": [
+    {
+      "id": "pozycja",
+      "fields": [
+        {
+          "id": "nazwa",
+          "type": "string"
+        },
+        {
+          "id": "opis",
+          "type": "string"
+        },
+        {
+          "id": "data",
+          "type": "date"
+        }
+      ]
+    }
+  ],
+  "permissions": [],
+  "assets": [],
+  "provenance": {
+    "ai_assets": []
+  }
+}

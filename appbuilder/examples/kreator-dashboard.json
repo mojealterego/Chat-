@@ -1,0 +1,127 @@
+{
+  "ir_version": "1.0",
+  "app": {
+    "id": "przyklad-dashboard",
+    "title": "Przyklad dashboard",
+    "archetype": "dashboard",
+    "style": "prestige",
+    "package": "pl.mojealterego.przykladdashboard"
+  },
+  "start_screen": "start",
+  "screens": [
+    {
+      "id": "start",
+      "kind": "dashboard",
+      "title": "Przyklad dashboard",
+      "components": [
+        {
+          "id": "wykres",
+          "kind": "chart",
+          "model": "pomiar",
+          "fields": [
+            "nazwa",
+            "wartosc"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "do-listy",
+          "kind": "navigate",
+          "label": "Dane",
+          "target": "lista"
+        }
+      ]
+    },
+    {
+      "id": "lista",
+      "kind": "list",
+      "title": "Pomiary",
+      "components": [
+        {
+          "id": "lista",
+          "kind": "list",
+          "model": "pomiar",
+          "fields": [
+            "nazwa",
+            "wartosc",
+            "data"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "dodaj",
+          "kind": "navigate",
+          "label": "Dodaj",
+          "target": "edycja"
+        }
+      ]
+    },
+    {
+      "id": "edycja",
+      "kind": "form",
+      "title": "Nowy pomiar",
+      "components": [
+        {
+          "id": "formularz",
+          "kind": "form",
+          "model": "pomiar",
+          "fields": [
+            "nazwa",
+            "wartosc"
+          ],
+          "form_fields": [
+            {
+              "id": "nazwa",
+              "required": true,
+              "validation": "niepuste"
+            },
+            {
+              "id": "wartosc",
+              "required": true,
+              "validation": "liczba"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "zapisz",
+          "kind": "submit",
+          "label": "Zapisz",
+          "model": "pomiar",
+          "target": "lista"
+        }
+      ]
+    }
+  ],
+  "data_models": [
+    {
+      "id": "pomiar",
+      "fields": [
+        {
+          "id": "nazwa",
+          "type": "string"
+        },
+        {
+          "id": "wartosc",
+          "type": "float"
+        },
+        {
+          "id": "data",
+          "type": "date"
+        }
+      ]
+    }
+  ],
+  "permissions": [],
+  "assets": [],
+  "provenance": {
+    "ai_assets": []
+  },
+  "tabs": [
+    "start",
+    "lista"
+  ]
+}

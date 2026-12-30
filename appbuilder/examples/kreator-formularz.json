@@ -1,0 +1,99 @@
+{
+  "ir_version": "1.0",
+  "app": {
+    "id": "przyklad-formularz",
+    "title": "Przyklad formularz",
+    "archetype": "formularz",
+    "style": "prestige",
+    "package": "pl.mojealterego.przykladformularz"
+  },
+  "start_screen": "start",
+  "screens": [
+    {
+      "id": "start",
+      "kind": "form",
+      "title": "Przyklad formularz",
+      "components": [
+        {
+          "id": "formularz",
+          "kind": "form",
+          "model": "zgloszenie",
+          "fields": [
+            "imie",
+            "email",
+            "tresc"
+          ],
+          "form_fields": [
+            {
+              "id": "imie",
+              "required": true,
+              "validation": "niepuste"
+            },
+            {
+              "id": "email",
+              "required": true,
+              "validation": "email"
+            },
+            {
+              "id": "tresc",
+              "required": true,
+              "validation": "min:10"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "wyslij",
+          "kind": "submit",
+          "label": "Wyslij",
+          "model": "zgloszenie",
+          "target": "dziekujemy"
+        }
+      ]
+    },
+    {
+      "id": "dziekujemy",
+      "kind": "custom",
+      "title": "Dziekujemy",
+      "components": [
+        {
+          "id": "tekst",
+          "kind": "text"
+        }
+      ],
+      "actions": [
+        {
+          "id": "wroc",
+          "kind": "navigate",
+          "label": "Wroc",
+          "target": "start"
+        }
+      ]
+    }
+  ],
+  "data_models": [
+    {
+      "id": "zgloszenie",
+      "fields": [
+        {
+          "id": "imie",
+          "type": "string"
+        },
+        {
+          "id": "email",
+          "type": "string"
+        },
+        {
+          "id": "tresc",
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "permissions": [],
+  "assets": [],
+  "provenance": {
+    "ai_assets": []
+  }
+}
