@@ -60,7 +60,7 @@ private data class ProjectPreview(
  * (docs/INTEGRACJA-WSZYSTKICH.md, docs/STATUS.md).
  */
 private enum class ChatModule(val label: String) {
-    CZAT("Czat"), GAME("Game Builder"), APP("App Builder"),
+    CZAT("Czat"), AGENCI("Agenci"), GAME("Game Builder"), APP("App Builder"),
     FOTO("Foto"), WIDEO("Wideo"), GLOS("Glos"),
     MODELE("Modele"), INTEGRACJA("Integracja 235")
 }
@@ -95,6 +95,7 @@ private fun ChatPlusApp() {
         }
         when (module) {
             ChatModule.CZAT -> ModuleScreen { ChatCard() }
+            ChatModule.AGENCI -> ModuleScreen { AgentsRuntimeCard() }
             ChatModule.GAME -> GameBuilderScreen()
             ChatModule.APP -> ModuleScreen { AppBuilderCard() }
             ChatModule.FOTO -> ModuleScreen { FotoCard() }
@@ -219,6 +220,41 @@ private fun GameBuilderScreen() {
     }
 }
 
+
+@Composable
+private fun AgentsRuntimeCard() {
+    // Wlasny runtime agentow (chatcore/agents_runtime.py): petla
+    // narzedzi, limity krokow/kosztu, bramka confirmOverUsd,
+    // pamiec sesji. Orkiestracja rol: chatcore/orchestration.py.
+    var steps by remember { mutableStateOf(12) }
+    var confirmOver by remember { mutableStateOf("0.00") }
+    Card(modifier = Modifier.padding(vertical = 8.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text("Agenci — runtime wlasny",
+                style = MaterialTheme.typography.titleLarge)
+            Text("Petla narzedzi: planner -> narzedzie -> wynik -> final")
+            Text("Role gry: rezyser, mechanika, narracja, QA")
+            Text("Role aplikacji: produkt, UX, dane, QA")
+            Text("Pamiec sesji: wiadomosci, fakty, wyniki narzedzi")
+            Row(modifier = Modifier.padding(vertical = 4.dp)) {
+                OutlinedButton(onClick = { if (steps > 1) steps-- }) {
+                    Text("-")
+                }
+                Text("  Limit krokow: $steps  ",
+                    modifier = Modifier.padding(top = 10.dp))
+                OutlinedButton(onClick = { steps++ }) { Text("+") }
+            }
+            ChoiceRow("confirmOverUsd (prog potwierdzenia kosztu)",
+                listOf("0.00", "0.10", "1.00"), confirmOver) {
+                confirmOver = it
+            }
+            Text(
+                "Narzedzia lokalne kosztuja 0 zl; platne adaptery BYOK " +
+                    "powyzej progu wymagaja potwierdzenia (fail-closed)."
+            )
+        }
+    }
+}
 
 @Composable
 private fun AgentsCard() {

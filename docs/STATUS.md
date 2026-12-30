@@ -63,13 +63,16 @@ katalog modeli GGUF i menedżer pobierania z SHA-256 fail-closed.
 ## Testy
 
 Pełny przebieg lokalny 2026-12-30 (wszystkie moduły naraz):
-**152/152 OK**.
+**163/163 OK**.
 
 - Game Builder: 84/84 (walidator, agenci, GDD/Kreator/QD,
   eksport Godot, preview/policy, `.oxg`, audio, wycinek,
   adaptery, kontrakty JNI llama.cpp).
 - App Builder: 17/17.
-- Rdzeń czatu (`chatcore`): 51/51 (katalog/menedżer/czat,
+- Rdzeń czatu (`chatcore`): 62/62 (katalog/menedżer/czat,
+  własny runtime agentów z limitami kroków/kosztu,
+  confirmOverUsd i pamięcią sesji oraz orkiestracja ról
+  Game/App Buildera na tym runtime,
   MCP/RAG/głos, foto/wideo/assety, przypinanie wersji i NOTICE,
   fale 4, konsolidacja dokumentacji z rejestrem).
 
