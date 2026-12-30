@@ -1,0 +1,31 @@
+NOTICE — komponenty zewnętrzne Chat+ (przypięte wersje, fale 1–4)
+Generowane z docs/przypinanie-wersji.json przez chatcore/pinning.py.
+Pozycje bez przypiętego commita nie są tu wymienione i nie wolno ich włączać do czasu intake.
+
+- MCP-Server-Eleven-Labs 8931ed9 (MIT) — MCP-Server-Eleven-Labs — licencja MIT, autorzy: fotografandrzejmikulski-bit; zachować tekst licencji i atrybucję przy dystrybucji — moduł: MCP; fala 2
+- MMVC_Trainer 2f6db66 (MIT) — MMVC_Trainer — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji — moduł: głos; fala 3
+- Meta3D d5494fd (MIT) — Meta3D — licencja MIT, autorzy: Meta3D authors; zachować tekst licencji i atrybucję przy dystrybucji — moduł: Game Builder; fala 4
+- MetaGPT cc5b39e (MIT) — MetaGPT — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji — moduł: agenci/pamięć; fala 2
+- OMEGA-Professional-Studio-PS f784232 (MIT) — OMEGA-Professional-Studio-PS — licencja MIT OR Apache-2.0, autorzy: PhotoCraft; zachować tekst licencji i atrybucję przy dystrybucji — moduł: foto; fala 4
+- Omega-X-Evolution- cdb67fe (Apache-2.0) — Omega-X-Evolution- — licencja Apache-2.0, autorzy: baza ShinkaEvolve; zachować tekst licencji i atrybucję przy dystrybucji — moduł: modele/RAG; fala 4
+- hermes-mobile e948777 (Apache-2.0) — hermes-mobile — licencja Apache-2.0; zachować tekst licencji i atrybucję przy dystrybucji — moduł: agenci/pamięć; fala 1
+- langchain 33e3336 (MIT) — langchain — licencja MIT, autorzy: LangChain, Inc.; zachować tekst licencji i atrybucję przy dystrybucji — moduł: modele/RAG; fala 3
+- langgraph 4c416a0 (MIT) — langgraph — licencja MIT, autorzy: LangChain, Inc.; zachować tekst licencji i atrybucję przy dystrybucji — moduł: agenci/pamięć; fala 2
+- lean4 0ec1c28 (Apache-2.0) — lean4 — licencja Apache-2.0, autorzy: + `LICENSES/`; zachować tekst licencji i atrybucję przy dystrybucji — moduł: ikony/dokumentacja; fala 4
+- llama.cpp f7b4d5d (MIT) — llama.cpp — licencja MIT, autorzy: ggml authors; zachować tekst licencji i atrybucję przy dystrybucji — moduł: modele/RAG; fala 1
+- llmedge d59a644 (Apache-2.0) — llmedge — licencja Apache-2.0; zachować tekst licencji i atrybucję przy dystrybucji — moduł: głos; fala 1
+- localmind 6d90b72 (MIT) — localmind — licencja MIT, autorzy: Abdul Momin Sakib; zachować tekst licencji i atrybucję przy dystrybucji — moduł: MCP; fala 1
+- material-design-icons 3ccf481 (Apache-2.0) — material-design-icons — licencja Apache-2.0, autorzy: Google; zachować tekst licencji i atrybucję przy dystrybucji — moduł: ikony/dokumentacja; fala 2
+- mathematics_conjectures a38b950 (Apache-2.0) — mathematics_conjectures — licencja Apache-2.0, autorzy: kod; zachować tekst licencji i atrybucję przy dystrybucji — moduł: ikony/dokumentacja; fala 4
+- mathematics_dataset 76942cd (Apache-2.0) — mathematics_dataset — licencja Apache-2.0, autorzy: DeepMind; zachować tekst licencji i atrybucję przy dystrybucji — moduł: ikony/dokumentacja; fala 3
+- mathematics_in_lean c6bf9de (Apache-2.0) — mathematics_in_lean — licencja Apache-2.0; zachować tekst licencji i atrybucję przy dystrybucji — moduł: ikony/dokumentacja; fala 4
+- mathlib4 1eca142 (Apache-2.0) — mathlib4 — licencja Apache-2.0; zachować tekst licencji i atrybucję przy dystrybucji — moduł: ikony/dokumentacja; fala 4
+- maui 66a7111 (MIT) — maui — licencja MIT, autorzy: .NET Foundation; zachować tekst licencji i atrybucję przy dystrybucji — moduł: App Builder; fala 4
+- mcp-server a49b7c3 (MIT) — mcp-server — licencja MIT, autorzy: SMS SERVICES PTE. LTD.; zachować tekst licencji i atrybucję przy dystrybucji — moduł: MCP; fala 4
+- mcp-server-phone 66a2c98 (MIT) — mcp-server-phone — licencja MIT, autorzy: VirtualSMS; zachować tekst licencji i atrybucję przy dystrybucji — moduł: MCP; fala 4
+- mcpo d8778f6 (MIT) — mcpo — licencja MIT, autorzy: Open WebUI; zachować tekst licencji i atrybucję przy dystrybucji — moduł: MCP; fala 2
+- mobile-mcp f097d50 (Apache-2.0) — mobile-mcp — licencja Apache-2.0; zachować tekst licencji i atrybucję przy dystrybucji — moduł: MCP; fala 2
+- mobile-use 84d53ce (Apache-2.0) — mobile-use — licencja Apache-2.0; zachować tekst licencji i atrybucję przy dystrybucji — moduł: agenci/pamięć; fala 2
+- mujoco 0eaa683 (Apache-2.0) — mujoco — licencja Apache-2.0; zachować tekst licencji i atrybucję przy dystrybucji — moduł: Game Builder; fala 4
+- multidim-image-augmentation ae6328c (Apache-2.0) — multidim-image-augmentation — licencja Apache-2.0, autorzy: google-deepmind; zachować tekst licencji i atrybucję przy dystrybucji — moduł: foto; fala 4
+- n8n-nodes-futureagi b8bb094 (MIT) — n8n-nodes-futureagi — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji — moduł: ikony/dokumentacja; fala 3
