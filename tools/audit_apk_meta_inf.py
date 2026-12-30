@@ -36,7 +36,10 @@ def _read_limited(path: Path, limit: int) -> bytes:
     path = Path(path)
     if type(limit) is not int or limit < 1:
         raise MetaInfAuditError("Read limit must be a positive integer.")
-    parent_fd = _open_directory_chain(path.parent)
+    try:
+        parent_fd = _open_directory_chain(path.parent)
+    except (OSError, StampCertificateError) as exc:
+        raise MetaInfAuditError(str(exc)) from exc
     try:
         try:
             payload = _read_regular_at(parent_fd, path.name, limit)
@@ -173,7 +176,10 @@ def _hash_payload_at(root_fd: int, name: str) -> Tuple[str, str, int]:
 
 def _hash_payload(path: Path) -> Tuple[str, str, int]:
     path = Path(path)
-    parent_fd = _open_directory_chain(path.parent)
+    try:
+        parent_fd = _open_directory_chain(path.parent)
+    except (OSError, StampCertificateError) as exc:
+        raise MetaInfAuditError(str(exc)) from exc
     try:
         return _hash_payload_at(parent_fd, path.name)
     finally:

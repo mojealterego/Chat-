@@ -8,7 +8,7 @@
 - [x] 0.2 Provider-agnostic direction i jawne adaptery dostawców.
 - [x] 0.3 Zachowanie oryginalnych APK/ZIP jako materiału do statycznej analizy; brak rebrandingu podpisanych APK.
 - [x] 0.4 Audyt ZIP bez wykonywania kodu oraz inwentarze SHA-256 dla dotychczasowych partii.
-- [ ] 0.5 Ustalić jednolity rejestr provenance: źródło, commit/revision, licencja, SHA-256, status per plik, decyzja integracyjna. **IN PROGRESS:** rejestr i walidator wdrożone; 108 archiwów, 48 raportów per-file. Bramka ścisła nadal FAIL: 60 brakujących raportów, uszkodzony digest legacy, odrzucone wpisy ZIP i brak base.apk. [Dowody](docs/validation/provenance-0.5.md).
+- [ ] 0.5 Ustalić jednolity rejestr provenance: źródło, commit/revision, licencja, SHA-256, status per plik, decyzja integracyjna. **IN PROGRESS:** rejestr i walidator wdrożone; 108 archiwów, 48 raportów per-file. Bramka ścisła nadal FAIL: 60 brakujących raportów, uszkodzony digest legacy, odrzucone wpisy ZIP i brak base.apk. [Dowody](docs/validation/provenance-0.5.md), [regresja 287/287](docs/validation/provenance-0.5-followup.md), [lista brakujących oryginałów](docs/validation/provenance-0.5-missing-sources.md).
 - [ ] 0.6 Dodać SBOM i licencje NOTICE dla każdego importowanego komponentu.
 - [ ] 0.7 Dodać bramkę supply-chain: pinned revisions, checksum/signature, dependency audit, reproducible build.
 - [ ] 0.8 Ustalić limity rozmiarów, retencji, magazynowania i politykę Git LFS dla dużych materiałów źródłowych.

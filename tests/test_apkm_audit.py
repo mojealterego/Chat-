@@ -147,7 +147,7 @@ def _make_elf(elf_class: int, machine: int, *, stack_flags: int = 6,
     dynamic_bytes = bytearray()
     for tag, value in dynamic_values:
         dynamic_bytes += struct.pack("<qQ" if is_64 else "<iI", tag, value)
-    dynamic_offset = 0x100
+    dynamic_offset = 0x160  # Beyond the full ELF64 program-header table (0x120).
     strtab_offset = 0x240 if is_64 else 0x200
     data[dynamic_offset:dynamic_offset + len(dynamic_bytes)] = dynamic_bytes
     data[strtab_offset:strtab_offset + len(strtab)] = strtab

@@ -39,8 +39,8 @@ class ApkPackageAuditTests(unittest.TestCase):
         self.assertTrue(signature["cms_signature_valid"])
         self.assertFalse(signature["certificate_trust_validated"])
         self.assertEqual(signature["signer"], "APKMirror.com")
-        self.assertEqual(signature["manifest_section_digests_pass"], 40)
-        self.assertEqual(signature["manifest_section_digests_expected"], 40)
+        self.assertEqual(signature["section_digests_pass"], 40)
+        self.assertEqual(signature["section_digests_expected"], 40)
 
     def test_all_split_contracts_match_source_metadata(self):
         release = REPORT["release"]
@@ -48,7 +48,7 @@ class ApkPackageAuditTests(unittest.TestCase):
         self.assertEqual(release["package"], "com.openai.chatgpt")
         self.assertEqual(release["version_code"], 2632129)
         self.assertTrue(audit["package_version_consistent"])
-        self.assertTrue(audit["all_split_manifests_has_code_false"])
+        self.assertTrue(audit["has_code_false_all_36"])
         self.assertEqual(audit["unique_split_ids"], 36)
         self.assertEqual(audit["zip_crc_pass"], 36)
         self.assertTrue(SPLITS["coverage"]["language_coverage_complete"])
@@ -86,7 +86,7 @@ class ApkPackageAuditTests(unittest.TestCase):
         summary = REPORT["summary"]
         self.assertEqual(summary["expected_apkm_files"], 43)
         self.assertEqual(summary["received_apkm_files"], 42)
-        self.assertEqual(summary["received_apkm_bytes"], 99861669)
+        self.assertEqual(summary["total_received_apkm_bytes"], 99861669)
         base = next(item for item in REPORT["manifest_payload_files"] if item["name"] == "base.apk")
         self.assertEqual(base["manifest_sha1"], "Y6kIoRZfGO388MA10LnLKOOJ9IY=")
         self.assertEqual(base["status"], "MISSING")

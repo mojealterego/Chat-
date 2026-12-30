@@ -18,7 +18,7 @@ EXPECTED_EXTERNAL_COUNT = 3
 EXPECTED_GROUPS = {"icons": 13, "external_icons": 3, "reaction_icons": 5, "onboarding_icons": 1, "subagent_icons": 50, "utility_icons": 4, "health_icons": 2, "health_illustrations": 4, "framework_ui_icons": 42}
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 _COLOR = re.compile(r"^#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
-_TOKEN = re.compile(r"[MLCQZ]|[-+]?(?:\d+(?:\.\d*)?|\.\d+)")
+_TOKEN = re.compile(r"[MLHVCQZ]|[-+]?(?:\d+(?:\.\d*)?|\.\d+)")
 _ARITY = {"M": 2, "L": 2, "H": 1, "V": 1, "C": 6, "Q": 4, "Z": 0}
 
 
@@ -50,7 +50,7 @@ def _safe_file(root: Path, relative: str, limit: int = 128 * 1024) -> bytes:
 def _validate_path_data(path_data: str, name: str, filled: bool) -> None:
     tokens = _TOKEN.findall(path_data)
     residue = _TOKEN.sub("", path_data)
-    if residue.strip(" ,\\t\\r\\n") or not tokens or tokens[0] != "M":
+    if residue.strip(" ,\t\r\n") or not tokens or tokens[0] != "M":
         raise IconAuditError(f"{name}: malformed path data")
     index = 0
     commands: list[str] = []
@@ -110,7 +110,7 @@ def _validate_vector(data: bytes, metadata: dict[str, Any], name: str) -> None:
             except ValueError as exc:
                 raise IconAuditError(f"{name}: stroke width must be positive") from exc
         path_data = path.get(ANDROID + "pathData", "")
-        filled = bool(fill and not (len(fill) == 9 and fill[-2:].lower() == "00"))
+        filled = bool(fill and not (len(fill) == 9 and fill[1:3].lower() == "00"))
         _validate_path_data(path_data, name, filled)
 
 

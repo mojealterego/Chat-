@@ -23,7 +23,7 @@ def make_shared_elf(elf_class: int, machine: int) -> bytes:
     ]
     dynamic_entry_format = "<qQ" if is_64 else "<iI"
     dynamic = b"".join(struct.pack(dynamic_entry_format, tag, value) for tag, value in dynamic_values)
-    dynamic_offset = 0x100
+    dynamic_offset = 0x160  # Beyond the full ELF64 program-header table (0x120).
     strtab_offset = 0x240 if is_64 else 0x200
     data[dynamic_offset:dynamic_offset + len(dynamic)] = dynamic
     data[strtab_offset:strtab_offset + len(strtab)] = strtab

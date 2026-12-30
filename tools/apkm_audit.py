@@ -269,7 +269,10 @@ def _read_apk_file_no_follow(path: Path) -> bytes:
     path = Path(path)
     if not path.name or path.name in (".", ".."):
         raise AuditError("APK path must identify a regular file.")
-    parent_fd = _open_directory_chain(path.parent)
+    try:
+        parent_fd = _open_directory_chain(path.parent)
+    except (OSError, StampCertificateError) as exc:
+        raise AuditError(str(exc)) from exc
     try:
         try:
             payload = _read_regular_at(parent_fd, path.name, MAX_APK_BYTES)

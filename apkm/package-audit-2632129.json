@@ -92,7 +92,8 @@
       "path": "APKM_installer.url",
       "size_bytes": 58,
       "sha256": "59b706c92cf23da65a07f58abf8bbbdc5a47bec34c040e6c87f2ff5348125cae",
-      "target": "https://www.apkmirror.com/installer"
+      "target": "https://www.apkmirror.com/installer",
+      "executed": false
     },
     "package_icon": {
       "path": "icon.png",

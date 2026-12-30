@@ -4269,7 +4269,7 @@
       "status": "PENDING"
     },
     {
-      "bytes": 408,
+      "bytes": 425,
       "decision": "Existing first-party adapter or review patch; source-file/license verification pending; do not infer byte equivalence.",
       "license": {
         "file_level_verified": false,
@@ -4281,7 +4281,7 @@
         "upstream_commit": null,
         "value": "8757825e4e9fb2e3b53b057267b6b11b562afa8d890943f4f810d72c811cc382"
       },
-      "sha256": "9304bab015ae98df3550c070f78ed86799ccf925331d28939ff127231c88789b",
+      "sha256": "7f4a61a94c5a2dd33a14d79a75d2e0defcfd3eba02a6aba21ec2c5e60ece091d",
       "source": "rs-module-main.zip",
       "source_archive_sha256": "8757825e4e9fb2e3b53b057267b6b11b562afa8d890943f4f810d72c811cc382",
       "status": "PENDING"
@@ -4305,7 +4305,7 @@
       "status": "PENDING"
     },
     {
-      "bytes": 967,
+      "bytes": 1576,
       "decision": "Existing first-party adapter or review patch; source-file/license verification pending; do not infer byte equivalence.",
       "license": {
         "file_level_verified": false,
@@ -4317,7 +4317,7 @@
         "upstream_commit": null,
         "value": "de72e09225e7d679b9d8e36dfd0ed2ca938c0f2ad105f4ca2fa1dc72b03137a7"
       },
-      "sha256": "0179c069a6457a1028b0e281dbc52e1217dafed9ac7ccc8d407707e2e6ee3a43",
+      "sha256": "47b564d426bda3575f0e65092eb130137059f9f4aaffb6bf66672fdea98b753c",
       "source": "searchsploit-module-main.zip",
       "source_archive_sha256": "de72e09225e7d679b9d8e36dfd0ed2ca938c0f2ad105f4ca2fa1dc72b03137a7",
       "status": "PENDING"

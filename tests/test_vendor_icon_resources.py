@@ -11,6 +11,19 @@ INDEX = ROOT / "apkm/source-assets/split_config.xxxhdpi/icon-assets-manifest.jso
 
 
 class VendorIconResourceTests(unittest.TestCase):
+    def test_axis_commands_and_android_argb_alpha(self):
+        metadata = {"logical_size_dp": [24, 24], "width_px": 24, "height_px": 24}
+        def vector(color, path):
+            return (f'<vector xmlns:android="http://schemas.android.com/apk/res/android" '
+                    f'android:width="24dp" android:height="24dp" '
+                    f'android:viewportWidth="24" android:viewportHeight="24">'
+                    f'<path android:fillColor="{color}" android:pathData="{path}"/>'
+                    f'</vector>').encode()
+        _validate_vector(vector("#00112233", "M1,1 H2 V3"), metadata, "transparent")
+        _validate_vector(vector("#FF112200", "M1,1 H2 V3 Z"), metadata, "opaque")
+        with self.assertRaisesRegex(IconAuditError, "not closed"):
+            _validate_vector(vector("#FF112200", "M1,1 H2 V3"), metadata, "opaque")
+
     def test_all_one_hundred_twenty_four_vector_assets_validate(self):
         report = audit_icon_resources(ROOT)
         self.assertEqual(report["status"], "PASS")
@@ -83,7 +96,9 @@ class VendorIconResourceTests(unittest.TestCase):
         }
         self.assertTrue(expected.issubset(manifest["subagent_icons"]))
         self.assertEqual(len(expected), 9)
-        duplicate = manifest["duplicate_uploads"][0]
+        duplicates = [item for item in manifest["duplicate_uploads"] if item["source_path"] == "codex_ui_subagent_sprout_wheel_dark.webp"]
+        self.assertEqual(len(duplicates), 1)
+        duplicate = duplicates[0]
         self.assertEqual(duplicate["status"], "IDENTICAL_TO_PREVIOUS_BATCH_NO_DUPLICATE_RESOURCE")
         self.assertEqual(duplicate["duplicate_of"], "codex_ui_subagent_sprout_wheel_dark")
 
@@ -179,12 +194,18 @@ class VendorIconResourceTests(unittest.TestCase):
         for name, metadata in manifest["framework_ui_icons"].items():
             self.assertTrue(name.startswith("chatplus_framework_"))
             self.assertTrue(metadata["vector_path"].endswith(name + ".xml"))
-            self.assertEqual(metadata["logical_size_dp"], [metadata["width_px"] / 4, metadata["height_px"] / 4])
+            source = metadata["source_path"]
+            if "drawable-anydpi-" in source:
+                self.assertTrue(source.endswith(".xml"))
+                self.assertTrue(all(v > 0 for v in metadata["logical_size_dp"]))
+            else:
+                density = 2 if "drawable-xhdpi-" in source else 4
+                self.assertEqual(metadata["logical_size_dp"], [metadata["width_px"] / density, metadata["height_px"] / density])
 
 
     def test_batch_eleven_adds_six_framework_vectors_and_records_four_duplicates(self):
         manifest = json.loads(INDEX.read_text(encoding="utf-8"))
-        self.assertEqual(len(manifest["framework_ui_icons"]), 39)
+        self.assertEqual(len(manifest["framework_ui_icons"]), 42)
         expected = {
             "chatplus_framework_checkbox_checked_idle",
             "chatplus_framework_checkbox_checked_pressed",
@@ -266,7 +287,7 @@ class VendorIconResourceTests(unittest.TestCase):
             "chatplus_framework_share_pack_surface",
         }
         self.assertTrue(expected.issubset(manifest["framework_ui_icons"]))
-        self.assertEqual(len(manifest["framework_ui_icons"]), 39)
+        self.assertEqual(len(manifest["framework_ui_icons"]), 42)
         for key in expected:
             metadata = manifest["framework_ui_icons"][key]
             self.assertTrue(metadata["vector_path"].endswith(key + ".xml"))
@@ -364,8 +385,8 @@ class VendorIconResourceTests(unittest.TestCase):
         }
         actual = {item["name"] for item in report["icons"]}
         self.assertTrue(new_names.issubset(actual))
-        self.assertEqual(report["framework_ui_icons_validated"], 39)
-        self.assertEqual(report["total_vectors_validated"], 121)
+        self.assertEqual(report["framework_ui_icons_validated"], 42)
+        self.assertEqual(report["total_vectors_validated"], 124)
 
 
     def test_batch_seventeen_adds_three_mirrored_call_controls(self):

@@ -66,6 +66,23 @@ class ProvenanceTests(unittest.TestCase):
         (self.root / p.INDEX).write_text("{}")
         self.assertEqual(p.main(["--root", str(self.root), "build", "--check"]), 2)
 
+    def test_strict_gate_accepts_complete_fixture_and_rejects_missing_report(self):
+        with zipfile.ZipFile(self.archive, "w") as archive:
+            archive.writestr("a.txt", b"alpha")
+        sha = hashlib.sha256(self.archive.read_bytes()).hexdigest()
+        self.manifest(dict(self.entry, sha256=sha, bytes=self.archive.stat().st_size,
+                           entries=1, files=1))
+        self.write(p.APK, {"release": {"version_code": 1}, "manifest_payload_files": [],
+                           "meta_inf_files": []})
+        args = ["--root", str(self.root)]
+        self.assertEqual(p.main(args + ["build", "--require-complete"]), 2)
+        self.assertEqual(p.main(args + ["scan", sha, str(self.archive)]), 0)
+        self.assertEqual(p.main(args + ["build", "--require-complete"]), 0)
+        self.assertEqual(p.main(args + ["build", "--check", "--require-complete"]), 0)
+        self.write(p.APK, {"release": {"version_code": 1}, "manifest_payload_files": [
+            {"name": "base.apk", "sha256": None}], "meta_inf_files": []})
+        self.assertEqual(p.main(args + ["build", "--require-complete"]), 2)
+
     def test_revision_hint_is_bound_to_zip_digest(self):
         row = p.archive_rows(self.root)[0][self.sha]
         self.assertIsNone(p.revision_hint(row, self.archive))
