@@ -97,7 +97,7 @@ class TestZgodnoscKotlin(unittest.TestCase):
                      "IntegracjaCard", "PrywatnoscCard", "WydajnoscCard",
                      "WydanieCard", "WizardCard", "PreviewCard",
                      "AgentsCard"):
-            self.assertIn(f"fun {card}(language: String", self.src, card)
+            self.assertRegex(self.src, r"fun " + card + r"\(\s*language: String", card)
             self.assertIn(f"{card}(language", self.src, card)
 
     def test_brak_twardych_tekstow_ui(self):

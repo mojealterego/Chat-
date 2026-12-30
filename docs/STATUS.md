@@ -281,3 +281,20 @@ Ustawienia i karta czatu podpięte pod Flow magazynu, zapis przez
 `chatcore/tests/test_datastore_android.py` 9/9 OK; łącznie testy
 267/267 (258 + 9 nowych). APK bez forsowania — kompilacja
 i test na urządzeniu czekają na pamięć środowiska. Bez LICENSE.
+
+## Trwałe projekty Game/App Buildera
+
+`ProjectStore.kt` (Android): magazyn plików JSON IR w
+`filesDir/projects/<game|app>/<id>.json`, zapis atomowy
+(tmp + rename), lista z metadanymi i SHA-256, wczytywanie
+fail-closed (ir_version 1.0, project.title, brak sekretów),
+limity 100 projektów i 2 MB, usuwanie tylko z potwierdzeniem.
+`ProjectsCard.kt`: zapis bieżącego projektu, lista, wczytywanie
+i usuwanie z dialogiem potwierdzenia (teksty `karta.projekty.*`
+PL/EN); podpięte w Game Builderze (wczytany projekt zastępuje
+podgląd) i App Builderze (archetyp). Odpowiednik logiki:
+`chatcore/project_store.py`. Testy: logika 8/8
+(`test_project_store.py`) i audyt statyczny Androida 7/7
+(`test_projekty_android.py`); łącznie 282/282 (267 + 15 nowych).
+APK bez forsowania — kompilacja i test na urządzeniu czekają na
+pamięć środowiska. Bez LICENSE.

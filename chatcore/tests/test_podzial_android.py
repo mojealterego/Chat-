@@ -53,6 +53,10 @@ class TestPodzialAndroid(unittest.TestCase):
             body = re.sub(r"^import\s+[\w.]+$", "", src, flags=re.M)
             for imp in imports:
                 sym = imp.split(".")[-1]
+            if sym in ("getValue", "setValue"):
+                continue  # delegat `by remember`
+                if sym in ("getValue", "setValue"):
+                    continue  # delegat `by remember`
                 self.assertRegex(body, r"\b" + re.escape(sym) + r"\b",
                                  f"{name}: nieuzyty import {imp}")
 

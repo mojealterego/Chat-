@@ -10,7 +10,10 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -37,6 +40,8 @@ internal fun GameBuilderScreen(language: String) {
             rawJson = raw
         )
     }
+    var rawJson by remember { mutableStateOf(project.rawJson) }
+    var title by remember { mutableStateOf(project.title) }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -51,17 +56,24 @@ internal fun GameBuilderScreen(language: String) {
         )
         Card(modifier = Modifier.padding(vertical = 8.dp)) {
             Column(modifier = Modifier.padding(16.dp)) {
-                Text(project.title, style = MaterialTheme.typography.titleLarge)
+                Text(title, style = MaterialTheme.typography.titleLarge)
                 Text("${project.archetype} / ${project.tier}")
                 project.sceneTitles.forEach { Text("- $it") }
             }
         }
         WizardCard(language)
-        PreviewCard(language, project.rawJson)
+        ProjectsCard(language, "game", rawJson) { loaded ->
+            rawJson = loaded
+            title = runCatching {
+                JSONObject(loaded).getJSONObject("project")
+                    .getString("title")
+            }.getOrDefault(title)
+        }
+        key(rawJson) { PreviewCard(language, rawJson) }
         AgentsCard(language)
         Text(tr(language, "karta.game.podglad_ir"), style = MaterialTheme.typography.titleMedium)
         Text(
-            project.rawJson,
+            rawJson,
             fontFamily = FontFamily.Monospace,
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(top = 8.dp)
