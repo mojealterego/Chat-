@@ -57,6 +57,8 @@ The APKM folder audit is complete for the files received. The package installati
 - [Unified implementation roadmap](roadmap.md)
 - [Original ZIP archive intake directory](source-archives/README.md)
 - [Archive SHA-256 manifest](source-archives/archive-manifest.json)
+- [Unified provenance registry and verification](source-archives/provenance/README.md)
+- [Roadmap 0.5 verification record](docs/validation/provenance-0.5.md)
 - [Batch 003 source archive folder index](source-archives/batch-003/README.md)
 
 ## External tool and Agent Skills intake

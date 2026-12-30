@@ -3,6 +3,7 @@
 This directory is the canonical index for original ZIP batches supplied for Chat+ analysis.
 
 - `archive-manifest.json` records exact file sizes, ZIP entry counts, expanded sizes, SHA-256 and CRC results.
+- [Unified provenance index](provenance/index.json) adds the recovered 48-archive intake, exact-byte member receipts, commit hints, APK evidence and integration-file fingerprints. No original ZIP payload has been uploaded by this step.
 - `../roadmap.md` tracks review, integration decisions and acceptance gates.
 - `../docs/integrations/per-file-work-log.md` tracks file-level review status.
 

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import errno
 import hashlib
 import json
 import os
@@ -60,6 +61,10 @@ def _open_directory_chain(path: Path, *, create: bool = False) -> int:
                     raise
                 os.mkdir(component, 0o700, dir_fd=descriptor)
                 child = os.open(component, flags, dir_fd=descriptor)
+            except OSError as exc:
+                if exc.errno in (errno.ENOTDIR, errno.ELOOP):
+                    raise StampCertificateError("Unsafe directory component") from exc
+                raise
             if not stat.S_ISDIR(os.fstat(child).st_mode):
                 os.close(child)
                 raise StampCertificateError(f"Path component is not a directory: {component}")

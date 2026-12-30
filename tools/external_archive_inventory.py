@@ -12,7 +12,7 @@ import re
 import stat
 import sys
 import unicodedata
-import unicodedata
+from pathlib import Path, PurePosixPath
 import zipfile
 import zlib
 from dataclasses import asdict, dataclass
@@ -58,7 +58,7 @@ def _open_zip_no_follow(path: str):
         try:
             descriptor = os.open(
                 name,
-                os.O_RDONLY | os.O_NOFOLLOW | getattr(os, "O_CLOEXEC", 0),
+                os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | getattr(os, "O_CLOEXEC", 0),
                 dir_fd=parent_fd,
             )
             info = os.fstat(descriptor)
@@ -129,12 +129,22 @@ def inspect_archive(
     max_member_bytes: int = DEFAULT_MAX_MEMBER_BYTES,
     max_total_bytes: int = DEFAULT_MAX_TOTAL_BYTES,
     max_ratio: float = DEFAULT_MAX_RATIO,
+    expected_sha256: str | None = None,
+    expected_bytes: int | None = None,
 ) -> list[MemberRecord]:
     _validate_limits(max_files, max_member_bytes, max_total_bytes, max_ratio)
     archive_label = os.path.basename(os.fspath(path))
     records: list[MemberRecord] = []
 
     with _open_zip_no_follow(path) as source:
+        before = os.fstat(source.fileno())
+        if expected_bytes is not None and before.st_size != expected_bytes:
+            raise ValueError("Archive size mismatch")
+        if expected_sha256 is not None:
+            digest = hashlib.file_digest(source, "sha256").hexdigest()
+            if digest != expected_sha256:
+                raise ValueError("Archive SHA-256 mismatch")
+            source.seek(0)
         try:
             archive = zipfile.ZipFile(source, "r")
         except (OSError, zipfile.BadZipFile, ValueError) as exc:
@@ -144,10 +154,9 @@ def inspect_archive(
             infos = archive.infolist()
             if not infos:
                 raise ValueError(f"{archive_label}: archive contains no entries.")
-            regular_count = sum(not item.is_dir() for item in infos)
-            if regular_count > max_files:
+            if len(infos) > max_files:
                 raise ValueError(
-                    f"{archive_label}: file count {regular_count} exceeds limit {max_files}"
+                    f"{archive_label}: entry count {len(infos)} exceeds limit {max_files}"
                 )
 
             seen: dict[str, tuple[str, bool]] = {}
@@ -222,20 +231,23 @@ def inspect_archive(
                     if item["kind"] not in ("directory",):
                         item["reasons"].append("archive_total_size_limit_exceeded")
 
-            # Catch file-vs-child conflicts independently of archive entry order.
+            # Index all names before hashing: reject both sides of collisions
+            # and detect ancestor conflicts in O(total path components).
+            by_name = {}
             for item in planned:
-                if item["kind"] != "file":
-                    continue
-                prefix = unicodedata.normalize("NFC", item["name"]).casefold() + "/"
-                if any(
-                    unicodedata.normalize("NFC", other["name"]).casefold().startswith(prefix)
-                    for other in planned if other is not item
-                ):
-                    item["reasons"].append("regular_file_conflicts_with_child_path")
-                    for other in planned:
-                        other_name = unicodedata.normalize("NFC", other["name"]).casefold()
-                        if other_name.startswith(prefix):
-                            other["reasons"].append("path_nested_under_regular_file")
+                key = unicodedata.normalize("NFC", item["name"]).casefold()
+                by_name.setdefault(key, []).append(item)
+            for key, items in by_name.items():
+                if len(items) > 1:
+                    for item in items:
+                        item["reasons"].append("duplicate_or_casefold_collision")
+                parts = key.split("/")
+                for i in range(1, len(parts)):
+                    for ancestor in by_name.get("/".join(parts[:i]), ()):
+                        if ancestor["kind"] == "file":
+                            ancestor["reasons"].append("regular_file_conflicts_with_child_path")
+                            for item in items:
+                                item["reasons"].append("path_nested_under_regular_file")
 
             # Phase 2: hash only members from a fully preflighted archive.
             for item in planned:
@@ -276,6 +288,11 @@ def inspect_archive(
                     status="REJECTED" if reasons else "PASS",
                     reasons=tuple(reasons),
                 ))
+        after = os.fstat(source.fileno())
+        if (before.st_size, before.st_mtime_ns, before.st_ctime_ns) != (
+            after.st_size, after.st_mtime_ns, after.st_ctime_ns
+        ):
+            raise ValueError("Archive changed during inspection")
     return records
 
 def build_report(paths: Iterable[str], **limits: int | float) -> dict:

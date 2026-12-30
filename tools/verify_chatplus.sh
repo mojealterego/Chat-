@@ -4,6 +4,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
+echo "[0/11] Provenance registry consistency (strict completeness checked separately)"
+python3 tools/provenance_registry.py build --check
+
 echo "[1/11] Python regression tests"
 python3 -m unittest discover -s tests -v
 

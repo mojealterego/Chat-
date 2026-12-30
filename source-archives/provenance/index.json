@@ -1,0 +1,4411 @@
+{
+  "algorithm": "SHA-256",
+  "apk_files": [
+    {
+      "bytes": 58,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "APKM_installer.url",
+      "revision": 2632129,
+      "sha256": "59b706c92cf23da65a07f58abf8bbbdc5a47bec34c040e6c87f2ff5348125cae",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 1597,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "VERIFIED_LOCAL",
+      "license": null,
+      "path": "META-INF/APKMIRRO.RSA",
+      "revision": 2632129,
+      "sha256": "e69395ef85d72b842eb48439def2981c21d7c6597200c29c03dcf02df2a1e3b2",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 3064,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "VERIFIED_LOCAL",
+      "license": null,
+      "path": "META-INF/APKMIRRO.SF",
+      "revision": 2632129,
+      "sha256": "92c184bb271582fef0250c44e42858b61f41ff384507682b5fd4fc51773ee994",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 2943,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "VERIFIED_LOCAL",
+      "license": null,
+      "path": "META-INF/MANIFEST.MF",
+      "revision": 2632129,
+      "sha256": "0ab63a55c82087447e9f9d9b55cc2125a2ea788595df3d114d53e9af3dda0be0",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": null,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "MISSING",
+      "license": null,
+      "path": "base.apk",
+      "revision": 2632129,
+      "sha256": null,
+      "source": "com.openai.chatgpt",
+      "status": "PENDING"
+    },
+    {
+      "bytes": 14867,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "icon.png",
+      "revision": 2632129,
+      "sha256": "4e2fd1df4ed6e215262bdfff54c272c83176ba8bf58e0392b2123d6acb762d14",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 1116,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "info.json",
+      "revision": 2632129,
+      "sha256": "47e2c39139e5003db2b178fd74199facc476ead2b9722df432f02e9d99f2c0f6",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 1990866,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.ar.apk",
+      "revision": 2632129,
+      "sha256": "7ef4ab73f397aa9b4950895c807af86a5b2f87e4e5a0649a44e6bb1b7600485a",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 18043955,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.arm64_v8a.apk",
+      "revision": 2632129,
+      "sha256": "7461cc2fb0a1ff52957ac873ecf43790def73a30e057f8395d7c92dabcda3121",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 12502089,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.armeabi_v7a.apk",
+      "revision": 2632129,
+      "sha256": "0938af2ee7eb0bf201cbbc401d2cc73d4113e2b1bcb1ee71106d7c975ec4fe46",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 827602,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.de.apk",
+      "revision": 2632129,
+      "sha256": "d9813add2789e7f58d3bfac4c6353aaea95fc7cb15a805ec54fa25fe7439de00",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 1171666,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.en.apk",
+      "revision": 2632129,
+      "sha256": "47b7ee7eb2eb179de9a0cea32ac595c4a45224ecf72b2551524da5107c1af27a",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 1310930,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.es.apk",
+      "revision": 2632129,
+      "sha256": "95343c4ae26d29533816b0207a6af5b84d14acd7479b4e5e9d1b4c4bd53e57a0",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 774354,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.et.apk",
+      "revision": 2632129,
+      "sha256": "ed97cdd80bacf9704cc96bf696b8121b187639068ae8c4a033d53d0144961b92",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 794834,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.fi.apk",
+      "revision": 2632129,
+      "sha256": "e4461e49ae533c7ee3f728d1c3dac15a211c9d7e9df933e261407cd0821c6705",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 1384658,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.fr.apk",
+      "revision": 2632129,
+      "sha256": "8217352718768c1d2ca93061d036b3f2a8ce4010a50f056190b952a81a5e385a",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 222910,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.hdpi.apk",
+      "revision": 2632129,
+      "sha256": "6722f47b5f85656f3e10ca3f1a5c3fa3bb24ddb0b33f613b935c5163ea1da560",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 1237202,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.hi.apk",
+      "revision": 2632129,
+      "sha256": "eb60eb9258f2caae7ef03ae877954935b61bc6a47a9b92f3587c2c1aa2734d71",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 843986,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.hu.apk",
+      "revision": 2632129,
+      "sha256": "6c2b7fd6cc39cdbf18d5a7432a70867f5348f437825b6d0a41b9a59d1f90f48b",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 774354,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.in.apk",
+      "revision": 2632129,
+      "sha256": "1222f3753c842b820fb5ed91323abcdece2851a19e9a50eae74a15dec4cf8aee",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 811218,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.it.apk",
+      "revision": 2632129,
+      "sha256": "2162a9ccdc8df62405c4ca4848cf6e70baec874e9086fcd984f5b7d149836eb4",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 69842,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.iw.apk",
+      "revision": 2632129,
+      "sha256": "84d47e3d29369d1718b80465537b47e3d147762c110a3af8459dcfa79abf6a27",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 905426,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.ja.apk",
+      "revision": 2632129,
+      "sha256": "9ef8f6134d46bc4e117e3fe3e8ddb44043676dfab0dcba82930af01f2a3a8063",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 835794,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.ko.apk",
+      "revision": 2632129,
+      "sha256": "4c67b0bec0204054876f87e6bf3544a9ff40c16683eaa0a0af414313c99d7fd6",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 271717,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.ldpi.apk",
+      "revision": 2632129,
+      "sha256": "8dd1f10cacad885601f49afb01be18d6ece453c0384b62c0966c0bf15daf2551",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 194238,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.mdpi.apk",
+      "revision": 2632129,
+      "sha256": "22d9dc985d1316dfcf0d0be47af0bf37a99ea6feca8b79a8c398769b4cbb8519",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 790738,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.ms.apk",
+      "revision": 2632129,
+      "sha256": "46b2932c03163ee8baf7366bf80de70c02235fd033c8a3b6a9a4303a351848f8",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 807122,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.nl.apk",
+      "revision": 2632129,
+      "sha256": "dfb20dfad16dd4ae57536dfb27880b596047b016ea759f7c1b40f3fc9cd7d2e3",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 835794,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.pl.apk",
+      "revision": 2632129,
+      "sha256": "4b59e741d3702268cf983f2cb99863310d46f98bed3a46d65df0425165a15c8b",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 1368274,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.pt.apk",
+      "revision": 2632129,
+      "sha256": "8d51c6aca6fb1b855b375ec2554401bbd0994ab1548e85c2c96893b4cddb144f",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 1102034,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.ru.apk",
+      "revision": 2632129,
+      "sha256": "34423518a1842b2e23b8b6f7a73c1452cb26b39722b45ce89fec2be09218f7d6",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 790738,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.sv.apk",
+      "revision": 2632129,
+      "sha256": "04f7f5e26f072455c315bdcee98e2d4577d32b046ac3011fefe748774b3d9e94",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 1229010,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.th.apk",
+      "revision": 2632129,
+      "sha256": "017db113b5f48ad338108f086d49b0105c075aa5a1b15a09d8ac3b9e4aa5e9d7",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 798930,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.tr.apk",
+      "revision": 2632129,
+      "sha256": "992366e047e138ffc39fac00baee4a661f57d12ff19dc919241032757e012905",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 387409,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.tvdpi.apk",
+      "revision": 2632129,
+      "sha256": "cc732907faef5b6baa7f46d2a43d3f80b6f0aa9674998b4228003a1cc29450d6",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 1061074,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.uk.apk",
+      "revision": 2632129,
+      "sha256": "e34f1569301caaf1050ffc945bd7f10666a0a5032bbcf57136522d70ca871bf8",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 884946,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.vi.apk",
+      "revision": 2632129,
+      "sha256": "725adb2b0d669f692dfb8a2cd5eae33cb39efbe4189a8fd887d038dad13d611c",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 21169137,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.x86.apk",
+      "revision": 2632129,
+      "sha256": "8c99e2791b859150481191aeda04c1cb9c17d760192e285c0e79033aa04c17ac",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 20091922,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.x86_64.apk",
+      "revision": 2632129,
+      "sha256": "bf673b29268336025561d7da861d5848563447754cdcadc1c51427df51e9dba9",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 395068,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.xhdpi.apk",
+      "revision": 2632129,
+      "sha256": "e2f7fa5a50a9737dcdebbe87f93a1136e5a922db872611491e78a46ca2f16fec",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 456633,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.xxhdpi.apk",
+      "revision": 2632129,
+      "sha256": "07eaa61176ef3271ca84ab4de360e3a9aa9ed0a7ee491823b6e444ef99add1d0",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 952352,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.xxxhdpi.apk",
+      "revision": 2632129,
+      "sha256": "7c860c9fb39a250c3f8ec92ed9502c7f4d930b59d520269868d2b6dd0401c969",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    },
+    {
+      "bytes": 1749202,
+      "decision": "Static reference only; not eligible for product import.",
+      "evidence": "REPORTED",
+      "license": null,
+      "path": "split_config.zh.apk",
+      "revision": 2632129,
+      "sha256": "bd27af4ba7296cc98176f6945b528f0d50d7fd0b6619bf44b8fede16614ac665",
+      "source": "com.openai.chatgpt",
+      "status": "PRESERVED"
+    }
+  ],
+  "archives": [
+    {
+      "batch": "intake-48",
+      "bytes": 72832373,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 730,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "03f83de8d2fd89d1c9a83eb10ce3e7ac8907a965b0afa95fdc6b834e69f206dd",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "whimsicalart-master/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 419,
+        "legacy_regular_count_match": null,
+        "regular_files": 419,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/03f83de8d2fd89d1c9a83eb10ce3e7ac8907a965b0afa95fdc6b834e69f206dd.json.gz",
+        "report_sha256": "489723844dfd88421de135316e9f1bdd733b9747eb86f3e5780f8d2343c7c3e3"
+      },
+      "reported_crc": null,
+      "reported_sha256": "03f83de8d2fd89d1c9a83eb10ce3e7ac8907a965b0afa95fdc6b834e69f206dd",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "728853ab51301edfcbbda82aae0045b05d37dcba",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "03f83de8d2fd89d1c9a83eb10ce3e7ac8907a965b0afa95fdc6b834e69f206dd"
+      },
+      "sha256": "03f83de8d2fd89d1c9a83eb10ce3e7ac8907a965b0afa95fdc6b834e69f206dd",
+      "source": "whimsicalart-master.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "007",
+      "bytes": 2819949,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 182,
+      "expected_regular_files": 160,
+      "flagged_entries_reported": null,
+      "id": "040f0315ce4f3bba69225be176273537d702adb2baddea498801c37918104259",
+      "license": {
+        "assessment": "Apache-2.0; local image-to-3D desktop/web/CLI/MCP; third-party TripoSR MIT and Diffusers/DINO Apache; trademark restrictions",
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "040f0315ce4f3bba69225be176273537d702adb2baddea498801c37918104259",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "040f0315ce4f3bba69225be176273537d702adb2baddea498801c37918104259"
+      },
+      "sha256": "040f0315ce4f3bba69225be176273537d702adb2baddea498801c37918104259",
+      "source": "senacula-shapestudio-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "003",
+      "bytes": 36787930,
+      "decision": "No license found; reverse-engineered legacy Skype 5.5 client and bundled executable/native binaries.",
+      "entries": 1685,
+      "expected_regular_files": 1573,
+      "flagged_entries_reported": null,
+      "id": "0531aed2cd1cf540b35fcd79b3c15ad88c023ef8b3c571ee720c3c40374ab627",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "0531aed2cd1cf540b35fcd79b3c15ad88c023ef8b3c571ee720c3c40374ab627",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "0531aed2cd1cf540b35fcd79b3c15ad88c023ef8b3c571ee720c3c40374ab627"
+      },
+      "sha256": "0531aed2cd1cf540b35fcd79b3c15ad88c023ef8b3c571ee720c3c40374ab627",
+      "source": "skypeopensource2-master.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "QUARANTINED"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 28276555,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 14192,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "05c3ce3024ff3f72b826d17940c33cc01c291344bc0f10b1633357529964aa71",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "gem5-stable/COPYING",
+          "gem5-stable/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 11081,
+        "legacy_regular_count_match": null,
+        "regular_files": 11081,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/05c3ce3024ff3f72b826d17940c33cc01c291344bc0f10b1633357529964aa71.json.gz",
+        "report_sha256": "2c777f6e127a0f8a94a8882f1a75ec78c05d4690ac2e44244b238c4704bdf60b"
+      },
+      "reported_crc": null,
+      "reported_sha256": "05c3ce3024ff3f72b826d17940c33cc01c291344bc0f10b1633357529964aa71",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "9d368896ce119c17e1289dcbb18f33624724b843",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "05c3ce3024ff3f72b826d17940c33cc01c291344bc0f10b1633357529964aa71"
+      },
+      "sha256": "05c3ce3024ff3f72b826d17940c33cc01c291344bc0f10b1633357529964aa71",
+      "source": "gem5-stable.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "006",
+      "bytes": 1234648,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 185,
+      "expected_regular_files": 166,
+      "flagged_entries_reported": null,
+      "id": "07105de65d37fe5363a7d11fa3be83668fcba9d095b1e642501517db0e8f17c0",
+      "license": {
+        "assessment": "MIT; Claude Code/Codex episodic memory, semantic search, SQLite, MCP",
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "07105de65d37fe5363a7d11fa3be83668fcba9d095b1e642501517db0e8f17c0",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "07105de65d37fe5363a7d11fa3be83668fcba9d095b1e642501517db0e8f17c0"
+      },
+      "sha256": "07105de65d37fe5363a7d11fa3be83668fcba9d095b1e642501517db0e8f17c0",
+      "source": "episodic-memory-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 2661956,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 45,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "08ed95c2378f77fef688274cd00ae00557ddfadce15b3bb2ff937b324817aa61",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "WebVoc-master/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 30,
+        "legacy_regular_count_match": null,
+        "regular_files": 30,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/08ed95c2378f77fef688274cd00ae00557ddfadce15b3bb2ff937b324817aa61.json.gz",
+        "report_sha256": "12fc77bd38fc9a03db10967577d0c1cee83bcbd2993dd9155a3443fff3f65a8c"
+      },
+      "reported_crc": null,
+      "reported_sha256": "08ed95c2378f77fef688274cd00ae00557ddfadce15b3bb2ff937b324817aa61",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "f8f407bf717233c871dca2f62f4e45b0940e8cad",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "08ed95c2378f77fef688274cd00ae00557ddfadce15b3bb2ff937b324817aa61"
+      },
+      "sha256": "08ed95c2378f77fef688274cd00ae00557ddfadce15b3bb2ff937b324817aa61",
+      "source": "WebVoc-master.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 141958,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 83,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "0a559df50a3cc95785fb8f33c623468c39be33074f48e32c35303d5e31a80665",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "elan-4.4.0/LICENSE",
+          "elan-4.4.0/LICENSE-APACHE",
+          "elan-4.4.0/LICENSE-MIT"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 69,
+        "legacy_regular_count_match": null,
+        "regular_files": 69,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/0a559df50a3cc95785fb8f33c623468c39be33074f48e32c35303d5e31a80665.json.gz",
+        "report_sha256": "3c9a3ee1e67c663213bbc4324d09734fa46092947d589bbed3a06dc2d1e7d66c"
+      },
+      "reported_crc": null,
+      "reported_sha256": "0a559df50a3cc95785fb8f33c623468c39be33074f48e32c35303d5e31a80665",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "3cc76985a1becb3c03cd65c1c5007e6f186ae474",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "0a559df50a3cc95785fb8f33c623468c39be33074f48e32c35303d5e31a80665"
+      },
+      "sha256": "0a559df50a3cc95785fb8f33c623468c39be33074f48e32c35303d5e31a80665",
+      "source": "elan-4.4.0.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 1999959,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 156,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 1,
+      "id": "0b418e19354e756d4a8449bd64b1d22279d4d30fba3ecf226d069e02c5d19dc1",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "gmn-helpers-master/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 129,
+        "legacy_regular_count_match": null,
+        "regular_files": 129,
+        "rejected_entries": 1,
+        "report": "source-archives/provenance/members/0b418e19354e756d4a8449bd64b1d22279d4d30fba3ecf226d069e02c5d19dc1.json.gz",
+        "report_sha256": "3d2134ca68d0d65536f054fb3fcb84cfa89127bbe3c213f6125e2cc259ade39a"
+      },
+      "reported_crc": null,
+      "reported_sha256": "0b418e19354e756d4a8449bd64b1d22279d4d30fba3ecf226d069e02c5d19dc1",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "1385eb3c40ab73b7cb3405b9913a3b40a04823ec",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "0b418e19354e756d4a8449bd64b1d22279d4d30fba3ecf226d069e02c5d19dc1"
+      },
+      "sha256": "0b418e19354e756d4a8449bd64b1d22279d4d30fba3ecf226d069e02c5d19dc1",
+      "source": "gmn-helpers-master.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "007",
+      "bytes": 6054285,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 113,
+      "expected_regular_files": 91,
+      "flagged_entries_reported": null,
+      "id": "0c031e14fc5814aae08898a9da403750b4aa56b0c56c44bcc067f48bed690c5a",
+      "license": {
+        "assessment": "Neural Circuit Policies for PyTorch/TensorFlow; Apache-2.0; LTC/CfC structured wiring; includes legacy TF1 reproducibility code",
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "0c031e14fc5814aae08898a9da403750b4aa56b0c56c44bcc067f48bed690c5a",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "0c031e14fc5814aae08898a9da403750b4aa56b0c56c44bcc067f48bed690c5a"
+      },
+      "sha256": "0c031e14fc5814aae08898a9da403750b4aa56b0c56c44bcc067f48bed690c5a",
+      "source": "ncps-master.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 17725728,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 3622,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "0d16a389c5d8bacb04b9bc3481df0abbdafb36b9557c92b34094f75a2318867b",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "ds4-main/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 3513,
+        "legacy_regular_count_match": null,
+        "regular_files": 3513,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/0d16a389c5d8bacb04b9bc3481df0abbdafb36b9557c92b34094f75a2318867b.json.gz",
+        "report_sha256": "5adf503778ca6818992faa588a28498ecf032298ff7e5a2cf8cba5e637d3374f"
+      },
+      "reported_crc": null,
+      "reported_sha256": "0d16a389c5d8bacb04b9bc3481df0abbdafb36b9557c92b34094f75a2318867b",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "b3f50180ec2c7324892be1f50bc83555ccb8d5e7",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "0d16a389c5d8bacb04b9bc3481df0abbdafb36b9557c92b34094f75a2318867b"
+      },
+      "sha256": "0d16a389c5d8bacb04b9bc3481df0abbdafb36b9557c92b34094f75a2318867b",
+      "source": "ds4-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 66256735,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 2487,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 8,
+      "id": "0da3ac01406d8a7b814ae868ea642b48599778396cc9a3dd892f99156939156f",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "acl-anthology-master/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 2378,
+        "legacy_regular_count_match": null,
+        "regular_files": 2378,
+        "rejected_entries": 8,
+        "report": "source-archives/provenance/members/0da3ac01406d8a7b814ae868ea642b48599778396cc9a3dd892f99156939156f.json.gz",
+        "report_sha256": "6ca9ff00beadc6d740b564ea8cf9ccb75289d4e8cb8f82ad8c9896accf9018d9"
+      },
+      "reported_crc": null,
+      "reported_sha256": "0da3ac01406d8a7b814ae868ea642b48599778396cc9a3dd892f99156939156f",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "37f8244b23f7647a84173868f26bb0f52fb2cb77",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "0da3ac01406d8a7b814ae868ea642b48599778396cc9a3dd892f99156939156f"
+      },
+      "sha256": "0da3ac01406d8a7b814ae868ea642b48599778396cc9a3dd892f99156939156f",
+      "source": "acl-anthology-master.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 1350166,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 60,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "105a53e96200837897e26a86d236fd3c60cfa7fffc1eff296394b01c4f3d36f2",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 60,
+        "legacy_regular_count_match": null,
+        "regular_files": 60,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/105a53e96200837897e26a86d236fd3c60cfa7fffc1eff296394b01c4f3d36f2.json.gz",
+        "report_sha256": "a4c4c75c41f93c28f5475d2202c42a17f37766b57405daa64860f7f2581989b5"
+      },
+      "reported_crc": null,
+      "reported_sha256": "105a53e96200837897e26a86d236fd3c60cfa7fffc1eff296394b01c4f3d36f2",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "upstream_commit_evidence": "NO_GIT_COMMENT",
+        "value": "105a53e96200837897e26a86d236fd3c60cfa7fffc1eff296394b01c4f3d36f2"
+      },
+      "sha256": "105a53e96200837897e26a86d236fd3c60cfa7fffc1eff296394b01c4f3d36f2",
+      "source": "AETHER_STUDIO_AUTONOMOUS_PRODUCTION_COMPLEX_AS-2026_v1.0.0.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "002",
+      "bytes": 196838,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 80,
+      "expected_regular_files": 61,
+      "flagged_entries_reported": null,
+      "id": "162dbbb137005190b104186f78db3155653f45af213c223984d8ecd592067aac",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": "MIT",
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "162dbbb137005190b104186f78db3155653f45af213c223984d8ecd592067aac",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "162dbbb137005190b104186f78db3155653f45af213c223984d8ecd592067aac"
+      },
+      "sha256": "162dbbb137005190b104186f78db3155653f45af213c223984d8ecd592067aac",
+      "source": "ion-intl-tel-input-master.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "002",
+      "bytes": 67580635,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 533,
+      "expected_regular_files": 316,
+      "flagged_entries_reported": null,
+      "id": "1b2371043859807354aa1579aa92e3a9e0701c775a8329c3af13ae8a5b40c934",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": "No recognized license",
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "1b2371043859807354aa1579aa92e3a9e0701c775a8329c3af13ae8a5b40c934",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "1b2371043859807354aa1579aa92e3a9e0701c775a8329c3af13ae8a5b40c934"
+      },
+      "sha256": "1b2371043859807354aa1579aa92e3a9e0701c775a8329c3af13ae8a5b40c934",
+      "source": "Antigravity-Android-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "004",
+      "bytes": 1075390,
+      "decision": "Historical baseline for v1.1.0 comparison: 120 SKILL.md files; no unique paths absent from v1.1.0. Retain as version provenance, not a second product module.",
+      "entries": 557,
+      "expected_regular_files": 313,
+      "flagged_entries_reported": null,
+      "id": "203be12addfb32b3de5e7d533f0cde5f9e62f46408f0a85216f58283c4cb300a",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": "Apache-2.0; NOTICE included",
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "203be12addfb32b3de5e7d533f0cde5f9e62f46408f0a85216f58283c4cb300a",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "203be12addfb32b3de5e7d533f0cde5f9e62f46408f0a85216f58283c4cb300a"
+      },
+      "sha256": "203be12addfb32b3de5e7d533f0cde5f9e62f46408f0a85216f58283c4cb300a",
+      "source": "awesome-gamedev-agent-plugin-v1.0.2.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "REVIEWED_NO_CHANGE"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 103280018,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 16237,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 11,
+      "id": "22ff32d83382138e4cdf3bc67532ed77420da9e347d45101918ed3d7f3e87344",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "lean4-4.37.0-rc1/LICENSE",
+          "lean4-4.37.0-rc1/LICENSES"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 15111,
+        "legacy_regular_count_match": null,
+        "regular_files": 15111,
+        "rejected_entries": 11,
+        "report": "source-archives/provenance/members/22ff32d83382138e4cdf3bc67532ed77420da9e347d45101918ed3d7f3e87344.json.gz",
+        "report_sha256": "e1afc7d2e6eb71e40d9f3b781d0159dd47039f60ae8866e851e50f7c79a9d1e3"
+      },
+      "reported_crc": null,
+      "reported_sha256": "22ff32d83382138e4cdf3bc67532ed77420da9e347d45101918ed3d7f3e87344",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "22ff32d83382138e4cdf3bc67532ed77420da9e347d45101918ed3d7f3e87344"
+      },
+      "sha256": "22ff32d83382138e4cdf3bc67532ed77420da9e347d45101918ed3d7f3e87344",
+      "source": "lean4-4.37.0-rc1.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 213995641,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 9305,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "25c268868268d4bbbf3977afc17aacb4820c1f6954b8ac3a7100168868f8cdcf",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "LiteRT-main/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 8537,
+        "legacy_regular_count_match": null,
+        "regular_files": 8539,
+        "rejected_entries": 2,
+        "report": "source-archives/provenance/members/25c268868268d4bbbf3977afc17aacb4820c1f6954b8ac3a7100168868f8cdcf.json.gz",
+        "report_sha256": "e640ec682e400626e08bda84c40f274aa9f04d17f85089a391c1c64c6dad09c9"
+      },
+      "reported_crc": null,
+      "reported_sha256": "25c268868268d4bbbf3977afc17aacb4820c1f6954b8ac3a7100168868f8cdcf",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "fc64b4d2854efe06f3fb5accdb331a673d4cebb8",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "25c268868268d4bbbf3977afc17aacb4820c1f6954b8ac3a7100168868f8cdcf"
+      },
+      "sha256": "25c268868268d4bbbf3977afc17aacb4820c1f6954b8ac3a7100168868f8cdcf",
+      "source": "LiteRT-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "002",
+      "bytes": 659683,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 204,
+      "expected_regular_files": 178,
+      "flagged_entries_reported": null,
+      "id": "262948b9d97f6614566cfd8ce7ffe763eed617542259a59461c19870b8ac4d90",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": "Apache-2.0",
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "262948b9d97f6614566cfd8ce7ffe763eed617542259a59461c19870b8ac4d90",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "262948b9d97f6614566cfd8ce7ffe763eed617542259a59461c19870b8ac4d90"
+      },
+      "sha256": "262948b9d97f6614566cfd8ce7ffe763eed617542259a59461c19870b8ac4d90",
+      "source": "antigravity-sdk-python-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 3569601,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 71,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "2680e5bab0a72cf41d8d683d5b7ecd6a5d2a0b6b66a6f360323ee9dc3b402c88",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "generic-neuromotor-interface-main/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 58,
+        "legacy_regular_count_match": null,
+        "regular_files": 58,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/2680e5bab0a72cf41d8d683d5b7ecd6a5d2a0b6b66a6f360323ee9dc3b402c88.json.gz",
+        "report_sha256": "0945db8ef47b0e585b63df62189f20a46a2eead0714092b7f2e0523cd6524355"
+      },
+      "reported_crc": null,
+      "reported_sha256": "2680e5bab0a72cf41d8d683d5b7ecd6a5d2a0b6b66a6f360323ee9dc3b402c88",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "b6bf250e2be5a67b23488104335373cdb87a15c9",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "2680e5bab0a72cf41d8d683d5b7ecd6a5d2a0b6b66a6f360323ee9dc3b402c88"
+      },
+      "sha256": "2680e5bab0a72cf41d8d683d5b7ecd6a5d2a0b6b66a6f360323ee9dc3b402c88",
+      "source": "generic-neuromotor-interface-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "007",
+      "bytes": 22986466,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 23,
+      "expected_regular_files": 21,
+      "flagged_entries_reported": null,
+      "id": "270be6cb850b083e59b17f4bc8b017bd153bff78640baa0070b315434a8b3490",
+      "license": {
+        "assessment": "Closed-form continuous-time neural network reference; Apache-2.0; TensorFlow/PyTorch legacy research implementation",
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "270be6cb850b083e59b17f4bc8b017bd153bff78640baa0070b315434a8b3490",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "270be6cb850b083e59b17f4bc8b017bd153bff78640baa0070b315434a8b3490"
+      },
+      "sha256": "270be6cb850b083e59b17f4bc8b017bd153bff78640baa0070b315434a8b3490",
+      "source": "CfC-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 16497311,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 2046,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "287eda5870440d7f099396140e9c280ba76bcd7e1fa42d78f25be6788b4e2463",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "woodpecker-main/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 1750,
+        "legacy_regular_count_match": null,
+        "regular_files": 1750,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/287eda5870440d7f099396140e9c280ba76bcd7e1fa42d78f25be6788b4e2463.json.gz",
+        "report_sha256": "229ee312fe4c5323eb53aa4cd98a439b4653f6595ad322cfb00e7154150e4e13"
+      },
+      "reported_crc": null,
+      "reported_sha256": "287eda5870440d7f099396140e9c280ba76bcd7e1fa42d78f25be6788b4e2463",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "b614c6db991b5fc25ae74907fc65725b1934f5fc",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "287eda5870440d7f099396140e9c280ba76bcd7e1fa42d78f25be6788b4e2463"
+      },
+      "sha256": "287eda5870440d7f099396140e9c280ba76bcd7e1fa42d78f25be6788b4e2463",
+      "source": "woodpecker-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 820369,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 556,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "2c37dbb31cb8aad81dace75781f6121daf6583e77a69a7eccd42d88996ee1174",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "ramulator2-main/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 463,
+        "legacy_regular_count_match": null,
+        "regular_files": 463,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/2c37dbb31cb8aad81dace75781f6121daf6583e77a69a7eccd42d88996ee1174.json.gz",
+        "report_sha256": "f4093fabc58a1873f9834029a15f925265407fed42efaecec32a611736ba12b2"
+      },
+      "reported_crc": null,
+      "reported_sha256": "2c37dbb31cb8aad81dace75781f6121daf6583e77a69a7eccd42d88996ee1174",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "7bead6cb7c4b03e095c6d4769ae3181a8e0bf6da",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "2c37dbb31cb8aad81dace75781f6121daf6583e77a69a7eccd42d88996ee1174"
+      },
+      "sha256": "2c37dbb31cb8aad81dace75781f6121daf6583e77a69a7eccd42d88996ee1174",
+      "source": "ramulator2-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "002",
+      "bytes": 3360965,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 23,
+      "expected_regular_files": 15,
+      "flagged_entries_reported": null,
+      "id": "2e6d3559e57bace42f3d6b728cd8bf13bf2e95e0eccdb5de045f1f7ffdb05895",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": "No license found",
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "2e6d3559e57bace42f3d6b728cd8bf13bf2e95e0eccdb5de045f1f7ffdb05895",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "2e6d3559e57bace42f3d6b728cd8bf13bf2e95e0eccdb5de045f1f7ffdb05895"
+      },
+      "sha256": "2e6d3559e57bace42f3d6b728cd8bf13bf2e95e0eccdb5de045f1f7ffdb05895",
+      "source": "antigravity-cli-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "002",
+      "bytes": 7129,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 7,
+      "expected_regular_files": 7,
+      "flagged_entries_reported": null,
+      "id": "2f69f6dabcaff75dab29be5d32539e5a3d215f46ddea1aac3256c6004ddb77fd",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "2f69f6dabcaff75dab29be5d32539e5a3d215f46ddea1aac3256c6004ddb77fd",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "2f69f6dabcaff75dab29be5d32539e5a3d215f46ddea1aac3256c6004ddb77fd"
+      },
+      "sha256": "2f69f6dabcaff75dab29be5d32539e5a3d215f46ddea1aac3256c6004ddb77fd",
+      "source": "twilio-chatgpt-installable-plugin-v1.0.1.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "004",
+      "bytes": 11241240,
+      "decision": "Selective docs and engine metadata reviewed. Source scanning and active pentest/POC execution require a separate authorized, isolated lab review; no code was executed.",
+      "entries": 343,
+      "expected_regular_files": 300,
+      "flagged_entries_reported": null,
+      "id": "3135f345a19e51b9aadce4d5d766e9bd863dc495321b75a261514643cf4d0831",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": "AGPL-3.0; pentest engine metadata says AGPL-3.0-only",
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "3135f345a19e51b9aadce4d5d766e9bd863dc495321b75a261514643cf4d0831",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "3135f345a19e51b9aadce4d5d766e9bd863dc495321b75a261514643cf4d0831"
+      },
+      "sha256": "3135f345a19e51b9aadce4d5d766e9bd863dc495321b75a261514643cf4d0831",
+      "source": "OpenHack-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 156711541,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 3813,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "3620c2b3fab08d4ce157335f65ccb27ebc905288cea9c326419604ab73ac3b8f",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "VibeApp-main/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 3193,
+        "legacy_regular_count_match": null,
+        "regular_files": 3193,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/3620c2b3fab08d4ce157335f65ccb27ebc905288cea9c326419604ab73ac3b8f.json.gz",
+        "report_sha256": "ef774029f1778528e4d0d0abd0ebadecedb4dd6d97350986cf60f39898a9f8e5"
+      },
+      "reported_crc": null,
+      "reported_sha256": "3620c2b3fab08d4ce157335f65ccb27ebc905288cea9c326419604ab73ac3b8f",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "4f1b516d61efe806b5cb8bdca68a2b8e08c3cd29",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "3620c2b3fab08d4ce157335f65ccb27ebc905288cea9c326419604ab73ac3b8f"
+      },
+      "sha256": "3620c2b3fab08d4ce157335f65ccb27ebc905288cea9c326419604ab73ac3b8f",
+      "source": "VibeApp-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 28191795,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 138,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "3815e922edc57c201e4c031311e58cb758745ea2884708d7232588e1fa4b45dc",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "LTNtorch-main/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 117,
+        "legacy_regular_count_match": null,
+        "regular_files": 117,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/3815e922edc57c201e4c031311e58cb758745ea2884708d7232588e1fa4b45dc.json.gz",
+        "report_sha256": "2235f1992da54dfca06c4f21c916a4ef995cfb517420c6260039ec585da111e7"
+      },
+      "reported_crc": null,
+      "reported_sha256": "3815e922edc57c201e4c031311e58cb758745ea2884708d7232588e1fa4b45dc",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "d1bd98169cc2121f8cdd25ff99901e4589923c95",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "3815e922edc57c201e4c031311e58cb758745ea2884708d7232588e1fa4b45dc"
+      },
+      "sha256": "3815e922edc57c201e4c031311e58cb758745ea2884708d7232588e1fa4b45dc",
+      "source": "LTNtorch-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 16999506,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 10282,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 1,
+      "id": "3b5c06f8ff3dc04f19d16c54bbc57f733cd5b36104929265a3458a2e5423ae40",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "forgejo/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 8399,
+        "legacy_regular_count_match": null,
+        "regular_files": 8399,
+        "rejected_entries": 1,
+        "report": "source-archives/provenance/members/3b5c06f8ff3dc04f19d16c54bbc57f733cd5b36104929265a3458a2e5423ae40.json.gz",
+        "report_sha256": "88c76789f6b69f7988bc2376e2ffb359e28991a1ebc1b1b899efec5233fe9f2b"
+      },
+      "reported_crc": null,
+      "reported_sha256": "3b5c06f8ff3dc04f19d16c54bbc57f733cd5b36104929265a3458a2e5423ae40",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "08f8259a95e6633b05bc0c92a74aed87f7748331",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "3b5c06f8ff3dc04f19d16c54bbc57f733cd5b36104929265a3458a2e5423ae40"
+      },
+      "sha256": "3b5c06f8ff3dc04f19d16c54bbc57f733cd5b36104929265a3458a2e5423ae40",
+      "source": "forgejo-forgejo.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 199650264,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 181,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "3c30b80e7ab9e164268c18e46bbf38589224ae486d68bcb4c985ca98816fc189",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 181,
+        "legacy_regular_count_match": null,
+        "regular_files": 181,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/3c30b80e7ab9e164268c18e46bbf38589224ae486d68bcb4c985ca98816fc189.json.gz",
+        "report_sha256": "6f2fc7cd334e0e40c26a3f0d4adb744b15c341f25bab73fdc9887d39d1ff85a9"
+      },
+      "reported_crc": null,
+      "reported_sha256": "3c30b80e7ab9e164268c18e46bbf38589224ae486d68bcb4c985ca98816fc189",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "upstream_commit_evidence": "NO_GIT_COMMENT",
+        "value": "3c30b80e7ab9e164268c18e46bbf38589224ae486d68bcb4c985ca98816fc189"
+      },
+      "sha256": "3c30b80e7ab9e164268c18e46bbf38589224ae486d68bcb4c985ca98816fc189",
+      "source": "all.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 70373069,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 10398,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "3c951ca3289efcdff78e246502611b3475f839407a6c47cfff04d325ff6c7bcd",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "AbsentMotion-main/LICENSE",
+          "AbsentMotion-main/NOTICE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 9985,
+        "legacy_regular_count_match": null,
+        "regular_files": 9985,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/3c951ca3289efcdff78e246502611b3475f839407a6c47cfff04d325ff6c7bcd.json.gz",
+        "report_sha256": "19885322d7f4d3b373fa2478c021c5fa184d0931fff4e14de4efdfec8dd6c350"
+      },
+      "reported_crc": null,
+      "reported_sha256": "3c951ca3289efcdff78e246502611b3475f839407a6c47cfff04d325ff6c7bcd",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "5c8e5e831bf8a0ad4521d5df93093508ce9f679c",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "3c951ca3289efcdff78e246502611b3475f839407a6c47cfff04d325ff6c7bcd"
+      },
+      "sha256": "3c951ca3289efcdff78e246502611b3475f839407a6c47cfff04d325ff6c7bcd",
+      "source": "AbsentMotion-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "008",
+      "bytes": 2134530,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 1016,
+      "expected_regular_files": 799,
+      "flagged_entries_reported": null,
+      "id": "3d1b9e16d47b248b64e95ae621d5bf257477da89383ebf018b582f050191945b",
+      "license": {
+        "assessment": "Eclipse Zenoh 1.10.2; EPL-2.0 OR Apache-2.0; 2 symlinks require safe extraction handling",
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "3d1b9e16d47b248b64e95ae621d5bf257477da89383ebf018b582f050191945b",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "3d1b9e16d47b248b64e95ae621d5bf257477da89383ebf018b582f050191945b"
+      },
+      "sha256": "3d1b9e16d47b248b64e95ae621d5bf257477da89383ebf018b582f050191945b",
+      "source": "zenoh-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 2814965,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 1368,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "3ee35ad5e2e9ae96072e2c6b4b1f13c3b9855df5afb729446645e69a49145693",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "MaterialFiles-master/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 1191,
+        "legacy_regular_count_match": null,
+        "regular_files": 1191,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/3ee35ad5e2e9ae96072e2c6b4b1f13c3b9855df5afb729446645e69a49145693.json.gz",
+        "report_sha256": "b762396c440c1333a6b0d4dcde094344afdb23f794b98bc049741588d5472321"
+      },
+      "reported_crc": null,
+      "reported_sha256": "3ee35ad5e2e9ae96072e2c6b4b1f13c3b9855df5afb729446645e69a49145693",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "93c333960aa897836ba3f215a19d0cb0de494db1",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "3ee35ad5e2e9ae96072e2c6b4b1f13c3b9855df5afb729446645e69a49145693"
+      },
+      "sha256": "3ee35ad5e2e9ae96072e2c6b4b1f13c3b9855df5afb729446645e69a49145693",
+      "source": "MaterialFiles-master.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 100995297,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 4697,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "3ee72c270d062c6ef861adfcb4fa925228368945d2edb9094d3e9191f37687e8",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "Operit-main/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 3436,
+        "legacy_regular_count_match": null,
+        "regular_files": 3436,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/3ee72c270d062c6ef861adfcb4fa925228368945d2edb9094d3e9191f37687e8.json.gz",
+        "report_sha256": "46dceb47fb6c7d45573178f743e8e468cdf46ae8cf14304394af63fd3ddde9b1"
+      },
+      "reported_crc": null,
+      "reported_sha256": "3ee72c270d062c6ef861adfcb4fa925228368945d2edb9094d3e9191f37687e8",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "7a39941bad80209973c535046a18195c5da9e647",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "3ee72c270d062c6ef861adfcb4fa925228368945d2edb9094d3e9191f37687e8"
+      },
+      "sha256": "3ee72c270d062c6ef861adfcb4fa925228368945d2edb9094d3e9191f37687e8",
+      "source": "Operit-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 191481,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 119,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "3f462665ad968760fa89b8b51fc6c3accf52050e2ae2010b6140ee08a8764674",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "opencut-main/LICENSE",
+          "opencut-main/NOTICE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 71,
+        "legacy_regular_count_match": null,
+        "regular_files": 71,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/3f462665ad968760fa89b8b51fc6c3accf52050e2ae2010b6140ee08a8764674.json.gz",
+        "report_sha256": "ee0ed164c2c1650be23c63fb02c369db221b90431e71cecd1a71910a81e84413"
+      },
+      "reported_crc": null,
+      "reported_sha256": "3f462665ad968760fa89b8b51fc6c3accf52050e2ae2010b6140ee08a8764674",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "89af7e7edeeebe432769064957f3d1a9deadcbb4",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "3f462665ad968760fa89b8b51fc6c3accf52050e2ae2010b6140ee08a8764674"
+      },
+      "sha256": "3f462665ad968760fa89b8b51fc6c3accf52050e2ae2010b6140ee08a8764674",
+      "source": "opencut-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 1881357,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 574,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "497a7add6ad50134d64b7227517ca34731db9f33d666f4e8ecfbd0ed7abbf946",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "platform-main/COPYING"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 345,
+        "legacy_regular_count_match": null,
+        "regular_files": 345,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/497a7add6ad50134d64b7227517ca34731db9f33d666f4e8ecfbd0ed7abbf946.json.gz",
+        "report_sha256": "945930695db2d4dae4f2d4863d6036b9ef37810362c8bef342e9af10ee74da67"
+      },
+      "reported_crc": null,
+      "reported_sha256": "497a7add6ad50134d64b7227517ca34731db9f33d666f4e8ecfbd0ed7abbf946",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "bc720b9b89fc4eb2d0744c1837af82a6e04dcde5",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "497a7add6ad50134d64b7227517ca34731db9f33d666f4e8ecfbd0ed7abbf946"
+      },
+      "sha256": "497a7add6ad50134d64b7227517ca34731db9f33d666f4e8ecfbd0ed7abbf946",
+      "source": "platform-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "005",
+      "bytes": 31211780,
+      "decision": "Android rooted pentest suite GPL-3.0 with active wireless, HID, exploit and credential-testing capabilities; no production Chat+ integration. Defensive inventory only, full source review pending.",
+      "entries": 1568,
+      "expected_regular_files": 1296,
+      "flagged_entries_reported": null,
+      "id": "4d0506c77a4fcc8cae66b7123eb0e451c60609233eed2dc38d4692b0057649ea",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "4d0506c77a4fcc8cae66b7123eb0e451c60609233eed2dc38d4692b0057649ea",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "4d0506c77a4fcc8cae66b7123eb0e451c60609233eed2dc38d4692b0057649ea"
+      },
+      "sha256": "4d0506c77a4fcc8cae66b7123eb0e451c60609233eed2dc38d4692b0057649ea",
+      "source": "strykerapp-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "QUARANTINED"
+    },
+    {
+      "batch": "003",
+      "bytes": 73101126,
+      "decision": "MIT Flutter/Firebase/Agora sample; legacy dependency graph and embedded Firebase project configuration/APKs must not be reused.",
+      "entries": 197,
+      "expected_regular_files": 127,
+      "flagged_entries_reported": null,
+      "id": "4d55d93f266f1cb21f3041527a666ad016f4ae15d4f103f70e827ad7e280c3c2",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "4d55d93f266f1cb21f3041527a666ad016f4ae15d4f103f70e827ad7e280c3c2",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "4d55d93f266f1cb21f3041527a666ad016f4ae15d4f103f70e827ad7e280c3c2"
+      },
+      "sha256": "4d55d93f266f1cb21f3041527a666ad016f4ae15d4f103f70e827ad7e280c3c2",
+      "source": "Skype-Clone-master.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "REVIEWED_NO_CHANGE"
+    },
+    {
+      "batch": "007",
+      "bytes": 27629,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 26,
+      "expected_regular_files": 21,
+      "flagged_entries_reported": null,
+      "id": "505b2bb158d83af18a5bb6352b58c341657ae493ffb72c09a867633b1cb9c883",
+      "license": {
+        "assessment": "MIT; Terraform/cloud-init vLLM baseline vs speculative decoding demo with Prometheus/Grafana/Streamlit",
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "505b2bb158d83af18a5bb6352b58c341657ae493ffb72c09a867633b1cb9c883",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "505b2bb158d83af18a5bb6352b58c341657ae493ffb72c09a867633b1cb9c883"
+      },
+      "sha256": "505b2bb158d83af18a5bb6352b58c341657ae493ffb72c09a867633b1cb9c883",
+      "source": "speculative-decoding-example-vllm-blackwell-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "006",
+      "bytes": 255251,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 226,
+      "expected_regular_files": 147,
+      "flagged_entries_reported": null,
+      "id": "52aac4bc97c5662c49bfff29be1f6de5eaa56d08362ccaef2550aa7a7cde2f64",
+      "license": {
+        "assessment": "MIT; isolated Docker/Kubernetes training labs; AI coach and terminal",
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "52aac4bc97c5662c49bfff29be1f6de5eaa56d08362ccaef2550aa7a7cde2f64",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "52aac4bc97c5662c49bfff29be1f6de5eaa56d08362ccaef2550aa7a7cde2f64"
+      },
+      "sha256": "52aac4bc97c5662c49bfff29be1f6de5eaa56d08362ccaef2550aa7a7cde2f64",
+      "source": "pentest-labs-master.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "005",
+      "bytes": 218899989,
+      "decision": "Large Apache-2.0 OpenGame/OpenMotion agentic game and video studio. README advertises hosted services, 25 game templates, 22 agents and multi-platform publishing; verify local/cloud boundary, bundled assets, provider dependencies and third-party licenses.",
+      "entries": 27907,
+      "expected_regular_files": 23447,
+      "flagged_entries_reported": null,
+      "id": "55db54afda07150d589c683da21a415e415bb978de2d2045b0b625b2b3836940",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "55db54afda07150d589c683da21a415e415bb978de2d2045b0b625b2b3836940",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "55db54afda07150d589c683da21a415e415bb978de2d2045b0b625b2b3836940"
+      },
+      "sha256": "55db54afda07150d589c683da21a415e415bb978de2d2045b0b625b2b3836940",
+      "source": "opengame-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "005",
+      "bytes": 40127,
+      "decision": "Small Python 3.11 stdlib MCP/JSON-RPC core with tool allowlist and deterministic domain validators. pyproject declares proprietary/all-rights-reserved; no redistribution or source merge until rights are confirmed. AEF-001 marked complete by package, not independently verified here.",
+      "entries": 19,
+      "expected_regular_files": 13,
+      "flagged_entries_reported": null,
+      "id": "56245157437646e4ba661421c8a36462f5645bb85a2118372bfe06e92596f5fc",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "56245157437646e4ba661421c8a36462f5645bb85a2118372bfe06e92596f5fc",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "56245157437646e4ba661421c8a36462f5645bb85a2118372bfe06e92596f5fc"
+      },
+      "sha256": "56245157437646e4ba661421c8a36462f5645bb85a2118372bfe06e92596f5fc",
+      "source": "AETHER-FORGE-MCP-Core-v0.1.0.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 2947963,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 3,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "5bdd88f0f3ee1b5487ca1e73b24e62c4ad3223dd305eee6ccb032a15c3dc2bef",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 2,
+        "legacy_regular_count_match": null,
+        "regular_files": 2,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/5bdd88f0f3ee1b5487ca1e73b24e62c4ad3223dd305eee6ccb032a15c3dc2bef.json.gz",
+        "report_sha256": "47070140d06714c3f161c8e654a4cca293f70d40bf8a387d67bd6e9b39aa484d"
+      },
+      "reported_crc": null,
+      "reported_sha256": "5bdd88f0f3ee1b5487ca1e73b24e62c4ad3223dd305eee6ccb032a15c3dc2bef",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "254cad3d3f981d28c6fe3e89164034f692cce03f",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "5bdd88f0f3ee1b5487ca1e73b24e62c4ad3223dd305eee6ccb032a15c3dc2bef"
+      },
+      "sha256": "5bdd88f0f3ee1b5487ca1e73b24e62c4ad3223dd305eee6ccb032a15c3dc2bef",
+      "source": "EndToEndTraceability-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "002",
+      "bytes": 40780296,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 2236,
+      "expected_regular_files": 1931,
+      "flagged_entries_reported": null,
+      "id": "5e7c215efc5481d6f2ca448be0581dedcaa7083e9ff87a89903f514050524d82",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": "BSD-3-Clause; GPL/BSD components",
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "5e7c215efc5481d6f2ca448be0581dedcaa7083e9ff87a89903f514050524d82",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "5e7c215efc5481d6f2ca448be0581dedcaa7083e9ff87a89903f514050524d82"
+      },
+      "sha256": "5e7c215efc5481d6f2ca448be0581dedcaa7083e9ff87a89903f514050524d82",
+      "source": "open-iov-master.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 97434633,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 13274,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 25,
+      "id": "5ff9723866aaf0e4c9508d09d103e90d4ad2e718e9438d046a73b4690de15f9e",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "executorch-main/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 11507,
+        "legacy_regular_count_match": null,
+        "regular_files": 11507,
+        "rejected_entries": 25,
+        "report": "source-archives/provenance/members/5ff9723866aaf0e4c9508d09d103e90d4ad2e718e9438d046a73b4690de15f9e.json.gz",
+        "report_sha256": "6493cde229755ce2057a456eb028d9a803a8fa8754c54e3242a9859a13293de4"
+      },
+      "reported_crc": null,
+      "reported_sha256": "5ff9723866aaf0e4c9508d09d103e90d4ad2e718e9438d046a73b4690de15f9e",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "f5a1f3cf6149da34347a7383b76556de05a0dcc8",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "5ff9723866aaf0e4c9508d09d103e90d4ad2e718e9438d046a73b4690de15f9e"
+      },
+      "sha256": "5ff9723866aaf0e4c9508d09d103e90d4ad2e718e9438d046a73b4690de15f9e",
+      "source": "executorch-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "006",
+      "bytes": 7423126,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 51,
+      "expected_regular_files": 42,
+      "flagged_entries_reported": null,
+      "id": "63c5a7bd96549ae72c3e07f8a57849d3eb501e0c5322fc43587211f9eb04e6bd",
+      "license": {
+        "assessment": "MIT code; weights CC BY-NC 4.0; neuroscience foundation model",
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "63c5a7bd96549ae72c3e07f8a57849d3eb501e0c5322fc43587211f9eb04e6bd",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "63c5a7bd96549ae72c3e07f8a57849d3eb501e0c5322fc43587211f9eb04e6bd"
+      },
+      "sha256": "63c5a7bd96549ae72c3e07f8a57849d3eb501e0c5322fc43587211f9eb04e6bd",
+      "source": "universal-brain-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "004",
+      "bytes": 38499,
+      "decision": "Selected architecture/legal/status documents reviewed; deployment scripts and remaining files still require per-file review. Private LTE/5G lab blueprint only; physical RF is gated by authorization.",
+      "entries": 53,
+      "expected_regular_files": 35,
+      "flagged_entries_reported": null,
+      "id": "63e11a037dc10cf016fa1f22e3fad1e6a3bd2c452bb5dc0ba7d2cba7efe28c71",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": "No license file found",
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "63e11a037dc10cf016fa1f22e3fad1e6a3bd2c452bb5dc0ba7d2cba7efe28c71",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "63e11a037dc10cf016fa1f22e3fad1e6a3bd2c452bb5dc0ba7d2cba7efe28c71"
+      },
+      "sha256": "63e11a037dc10cf016fa1f22e3fad1e6a3bd2c452bb5dc0ba7d2cba7efe28c71",
+      "source": "mini-mobile-7-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 1372357,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 393,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "65dfb93789d0fc4ed3b24d2153a1ceef991ca7a6c2fccfc4554b8d4639215a5c",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "DroidRunner-main/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 288,
+        "legacy_regular_count_match": null,
+        "regular_files": 288,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/65dfb93789d0fc4ed3b24d2153a1ceef991ca7a6c2fccfc4554b8d4639215a5c.json.gz",
+        "report_sha256": "2cdf5c76b32ec08ffa05af1dea455ac03a6b9437979d7a370e0c882d206e12bf"
+      },
+      "reported_crc": null,
+      "reported_sha256": "65dfb93789d0fc4ed3b24d2153a1ceef991ca7a6c2fccfc4554b8d4639215a5c",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "5126eacf2855a252d38121238d787eacec6f3965",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "65dfb93789d0fc4ed3b24d2153a1ceef991ca7a6c2fccfc4554b8d4639215a5c"
+      },
+      "sha256": "65dfb93789d0fc4ed3b24d2153a1ceef991ca7a6c2fccfc4554b8d4639215a5c",
+      "source": "DroidRunner-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 15670,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 8,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "6a9483c4b97a63f2e4d14bce63cd9484f3d49f4a1da1ad310c38e350b2e7670f",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "awesome-private-ai-main/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 5,
+        "legacy_regular_count_match": null,
+        "regular_files": 5,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/6a9483c4b97a63f2e4d14bce63cd9484f3d49f4a1da1ad310c38e350b2e7670f.json.gz",
+        "report_sha256": "d2571d37c7dd198634a448bac9d1e7e6e617fcf65887cf2fd077c0562f375e3a"
+      },
+      "reported_crc": null,
+      "reported_sha256": "6a9483c4b97a63f2e4d14bce63cd9484f3d49f4a1da1ad310c38e350b2e7670f",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "47988e51d2fdc9e363bab421d7ebc9b5b006ff90",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "6a9483c4b97a63f2e4d14bce63cd9484f3d49f4a1da1ad310c38e350b2e7670f"
+      },
+      "sha256": "6a9483c4b97a63f2e4d14bce63cd9484f3d49f4a1da1ad310c38e350b2e7670f",
+      "source": "awesome-private-ai-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 28681204,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 1847,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "6c6c94e415396c99c353edd647a1af0df4ef2b61be311e5649e617c657274433",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "app-main/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 1583,
+        "legacy_regular_count_match": null,
+        "regular_files": 1583,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/6c6c94e415396c99c353edd647a1af0df4ef2b61be311e5649e617c657274433.json.gz",
+        "report_sha256": "daca0c205c1a5b84147cf246f7164bbc0d063a7615b3ea445da4c864ba4afaf3"
+      },
+      "reported_crc": null,
+      "reported_sha256": "6c6c94e415396c99c353edd647a1af0df4ef2b61be311e5649e617c657274433",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "10291ad0996fbf1f2994d33187aeb9352776963f",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "6c6c94e415396c99c353edd647a1af0df4ef2b61be311e5649e617c657274433"
+      },
+      "sha256": "6c6c94e415396c99c353edd647a1af0df4ef2b61be311e5649e617c657274433",
+      "source": "app-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 39123632,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 3887,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "740f129f820dce79346f3a7738eb269d6792a19a516cea81aabf5d7a381799d7",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "qai-appbuilder-main/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 3175,
+        "legacy_regular_count_match": null,
+        "regular_files": 3175,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/740f129f820dce79346f3a7738eb269d6792a19a516cea81aabf5d7a381799d7.json.gz",
+        "report_sha256": "1e6b9018e662c5629f0e5af36aa6ffc7e69ed5eac091a73093ed5a23457985a1"
+      },
+      "reported_crc": null,
+      "reported_sha256": "740f129f820dce79346f3a7738eb269d6792a19a516cea81aabf5d7a381799d7",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "e4618025fed0999fd00de9444fc72b60811311ff",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "740f129f820dce79346f3a7738eb269d6792a19a516cea81aabf5d7a381799d7"
+      },
+      "sha256": "740f129f820dce79346f3a7738eb269d6792a19a516cea81aabf5d7a381799d7",
+      "source": "qai-appbuilder-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "008",
+      "bytes": 20981402,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 460,
+      "expected_regular_files": 401,
+      "flagged_entries_reported": null,
+      "id": "75560283fe0366521eb3f0f63e7e6b64e3a183a7ea4118b2527d734951093503",
+      "license": {
+        "assessment": "MIT; PAULA X Mind Engine 4.9 lineage; hardware/GR4/GPU/ASI/phenomenal consciousness explicitly unverified",
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "75560283fe0366521eb3f0f63e7e6b64e3a183a7ea4118b2527d734951093503",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "75560283fe0366521eb3f0f63e7e6b64e3a183a7ea4118b2527d734951093503"
+      },
+      "sha256": "75560283fe0366521eb3f0f63e7e6b64e3a183a7ea4118b2527d734951093503",
+      "source": "PAULA.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 19238,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 24,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "756c28b901405406e112e1b34c828b712bcb63cee39313c1a3a3002304334865",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "calcom-docker-main/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 19,
+        "legacy_regular_count_match": null,
+        "regular_files": 19,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/756c28b901405406e112e1b34c828b712bcb63cee39313c1a3a3002304334865.json.gz",
+        "report_sha256": "691a5fd24ff85cd1e24a72b0b516c57b1e882fc651ed2dda560692f90b82fded"
+      },
+      "reported_crc": null,
+      "reported_sha256": "756c28b901405406e112e1b34c828b712bcb63cee39313c1a3a3002304334865",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "86cd238314261642c893b1d6636105380c93bc7a",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "756c28b901405406e112e1b34c828b712bcb63cee39313c1a3a3002304334865"
+      },
+      "sha256": "756c28b901405406e112e1b34c828b712bcb63cee39313c1a3a3002304334865",
+      "source": "calcom-docker-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 244421472,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 596,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "76411c71c444a72a9049e630c1608ef6f7e8852790076890075bef4907ee5577",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "geniex-qairt-plugin-main/LICENSE.txt"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 527,
+        "legacy_regular_count_match": null,
+        "regular_files": 527,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/76411c71c444a72a9049e630c1608ef6f7e8852790076890075bef4907ee5577.json.gz",
+        "report_sha256": "128b553d33b5bb9ad13adabe497a202f25dd7faaf677aa0c6b05a35a28152bd4"
+      },
+      "reported_crc": null,
+      "reported_sha256": "76411c71c444a72a9049e630c1608ef6f7e8852790076890075bef4907ee5577",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "7af06c45ad99c261d791844bcd67fb08655789b9",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "76411c71c444a72a9049e630c1608ef6f7e8852790076890075bef4907ee5577"
+      },
+      "sha256": "76411c71c444a72a9049e630c1608ef6f7e8852790076890075bef4907ee5577",
+      "source": "geniex-qairt-plugin-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 17148170,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 675,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 1,
+      "id": "78094ff948232ca1126bf4c61d78844418ad21d1a31c8098988ec5878d24fb45",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "kria-dfx-hw-xlnx_rel_v2022.1/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 519,
+        "legacy_regular_count_match": null,
+        "regular_files": 528,
+        "rejected_entries": 9,
+        "report": "source-archives/provenance/members/78094ff948232ca1126bf4c61d78844418ad21d1a31c8098988ec5878d24fb45.json.gz",
+        "report_sha256": "0a7915cf0b7d2c0669564285d1896bc44e0f334e5bc6ad0eb45416860f37c265"
+      },
+      "reported_crc": null,
+      "reported_sha256": "78094ff948232ca1126bf4c61d78844418ad21d1a31c8098988ec5878d24fb45",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "78a12368898b149dccf8c9ca603ae7b2bbcd6008",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "78094ff948232ca1126bf4c61d78844418ad21d1a31c8098988ec5878d24fb45"
+      },
+      "sha256": "78094ff948232ca1126bf4c61d78844418ad21d1a31c8098988ec5878d24fb45",
+      "source": "kria-dfx-hw-xlnx_rel_v2022.1.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "004",
+      "bytes": 1361791,
+      "decision": "Promising MCP adapter for user-authorized Android/iOS device automation; source and security boundaries reviewed selectively. Manifest advertises darwin compatibility, and full device-control permission review remains pending.",
+      "entries": 101,
+      "expected_regular_files": 82,
+      "flagged_entries_reported": null,
+      "id": "793bff5decb02a234e3ddcf63a73cbf6835e282b905416859083d7eaa9e10600",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": "Apache-2.0",
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "793bff5decb02a234e3ddcf63a73cbf6835e282b905416859083d7eaa9e10600",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "793bff5decb02a234e3ddcf63a73cbf6835e282b905416859083d7eaa9e10600"
+      },
+      "sha256": "793bff5decb02a234e3ddcf63a73cbf6835e282b905416859083d7eaa9e10600",
+      "source": "mobile-mcp-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "004",
+      "bytes": 473296,
+      "decision": "Next.js/React/Vercel AI SDK web template. Useful UI/provider patterns only; not a replacement for Chat+'s native Android/Jetpack Compose architecture. Remaining 180 files pending.",
+      "entries": 237,
+      "expected_regular_files": 183,
+      "flagged_entries_reported": null,
+      "id": "7d148dc63d31a2c119d9b59246f86c7658242ea241b611c23ce5b100862a91a9",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": "Apache-2.0",
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "7d148dc63d31a2c119d9b59246f86c7658242ea241b611c23ce5b100862a91a9",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "7d148dc63d31a2c119d9b59246f86c7658242ea241b611c23ce5b100862a91a9"
+      },
+      "sha256": "7d148dc63d31a2c119d9b59246f86c7658242ea241b611c23ce5b100862a91a9",
+      "source": "chatbot-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 7762402,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 1612,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 1,
+      "id": "7d5a451805d0e8ff68811b6a8b6a81b0d95fb3ecafac43315270b5ee4ad9da7a",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "manim-main/LICENSE",
+          "manim-main/LICENSE.community"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 1459,
+        "legacy_regular_count_match": null,
+        "regular_files": 1459,
+        "rejected_entries": 1,
+        "report": "source-archives/provenance/members/7d5a451805d0e8ff68811b6a8b6a81b0d95fb3ecafac43315270b5ee4ad9da7a.json.gz",
+        "report_sha256": "5ce301c3351f1ce6990f940a814abeb626d4368abcbfc1cd6481864f22c8d3e7"
+      },
+      "reported_crc": null,
+      "reported_sha256": "7d5a451805d0e8ff68811b6a8b6a81b0d95fb3ecafac43315270b5ee4ad9da7a",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "8c258a0082dc760d9a93671bbdfaca3cc53a6f91",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "7d5a451805d0e8ff68811b6a8b6a81b0d95fb3ecafac43315270b5ee4ad9da7a"
+      },
+      "sha256": "7d5a451805d0e8ff68811b6a8b6a81b0d95fb3ecafac43315270b5ee4ad9da7a",
+      "source": "manim-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 44177,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 41,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "81cbeff78532ccce9226c30941fac50233842c7c41ecabc7dffc15584fda0719",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "quote4-master/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 35,
+        "legacy_regular_count_match": null,
+        "regular_files": 35,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/81cbeff78532ccce9226c30941fac50233842c7c41ecabc7dffc15584fda0719.json.gz",
+        "report_sha256": "9e7df78b8f9939c5baac07ebde3297f6eff44a0878c10109238d714fbcbe1fea"
+      },
+      "reported_crc": null,
+      "reported_sha256": "81cbeff78532ccce9226c30941fac50233842c7c41ecabc7dffc15584fda0719",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "ad0c9f87cfe7b41b93446472004724a1646a22f4",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "81cbeff78532ccce9226c30941fac50233842c7c41ecabc7dffc15584fda0719"
+      },
+      "sha256": "81cbeff78532ccce9226c30941fac50233842c7c41ecabc7dffc15584fda0719",
+      "source": "quote4-master.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "004",
+      "bytes": 3404060,
+      "decision": "Contains proprietary executable/shared library of unverifiable provenance, possible telemetry warning in source info, chmod 777 installation into system paths and embedded router credential lists. Exclude all payloads.",
+      "entries": 10,
+      "expected_regular_files": 8,
+      "flagged_entries_reported": null,
+      "id": "8757825e4e9fb2e3b53b057267b6b11b562afa8d890943f4f810d72c811cc382",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": "No license; info.md declares proprietary software",
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "8757825e4e9fb2e3b53b057267b6b11b562afa8d890943f4f810d72c811cc382",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "8757825e4e9fb2e3b53b057267b6b11b562afa8d890943f4f810d72c811cc382"
+      },
+      "sha256": "8757825e4e9fb2e3b53b057267b6b11b562afa8d890943f4f810d72c811cc382",
+      "source": "rs-module-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "QUARANTINED"
+    },
+    {
+      "batch": "005",
+      "bytes": 3361754,
+      "decision": "Apache-2.0 framework for agentic game asset/code production across UE5, Blender, Unity, Godot and three.js. Asset generation, QA, harness and adapters are relevant; full dependency/provider and per-file review pending.",
+      "entries": 1723,
+      "expected_regular_files": 1274,
+      "flagged_entries_reported": null,
+      "id": "8e8f1266567270b8264c27a1ecd13960b6f5d3e842714180fa55577cdd4be7c2",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "8e8f1266567270b8264c27a1ecd13960b6f5d3e842714180fa55577cdd4be7c2",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "8e8f1266567270b8264c27a1ecd13960b6f5d3e842714180fa55577cdd4be7c2"
+      },
+      "sha256": "8e8f1266567270b8264c27a1ecd13960b6f5d3e842714180fa55577cdd4be7c2",
+      "source": "GameFactory-3A-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "005",
+      "bytes": 29694940,
+      "decision": "Contains CVE-2022-27255 firmware analysis, PoC and device-specific exploit code. Keep as a defensive research reference only; do not run PoCs or integrate exploit execution.",
+      "entries": 27,
+      "expected_regular_files": 21,
+      "flagged_entries_reported": null,
+      "id": "94f600f9ab6f29f25975baa2a9010e12278675304da227c5a2c2c22aa547ea74",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "94f600f9ab6f29f25975baa2a9010e12278675304da227c5a2c2c22aa547ea74",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "94f600f9ab6f29f25975baa2a9010e12278675304da227c5a2c2c22aa547ea74"
+      },
+      "sha256": "94f600f9ab6f29f25975baa2a9010e12278675304da227c5a2c2c22aa547ea74",
+      "source": "cve-2022-27255-stryker-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "QUARANTINED"
+    },
+    {
+      "batch": "005",
+      "bytes": 6315097,
+      "decision": "README describes 82 skills across 12 engines and a router/Game Loop. LICENSE and NOTICE included; assess duplication against existing GameDev Agent 1.1.0 and previous skill packs before selecting.",
+      "entries": 584,
+      "expected_regular_files": 355,
+      "flagged_entries_reported": null,
+      "id": "95d4f43b7ea6c08a63bfb1bfd1efe34c1396d37584ab6f0d2996c161e8668496",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "95d4f43b7ea6c08a63bfb1bfd1efe34c1396d37584ab6f0d2996c161e8668496",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "95d4f43b7ea6c08a63bfb1bfd1efe34c1396d37584ab6f0d2996c161e8668496"
+      },
+      "sha256": "95d4f43b7ea6c08a63bfb1bfd1efe34c1396d37584ab6f0d2996c161e8668496",
+      "source": "awesome-gamedev-agent-skills-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 83770183,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 46911,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "9c1442c3c5efcfcf9d9185a9fcc9823c03c987de1f9784d62eb61125004de833",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 6395,
+        "legacy_regular_count_match": null,
+        "regular_files": 46868,
+        "rejected_entries": 40473,
+        "report": "source-archives/provenance/members/9c1442c3c5efcfcf9d9185a9fcc9823c03c987de1f9784d62eb61125004de833.json.gz",
+        "report_sha256": "ffb161e5a14cf8bee30073cc1b65d4670b79aab9ce82db0c7280f3aedb6cf9de"
+      },
+      "reported_crc": null,
+      "reported_sha256": "9c1442c3c5efcfcf9d9185a9fcc9823c03c987de1f9784d62eb61125004de833",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "upstream_commit_evidence": "NO_GIT_COMMENT",
+        "value": "9c1442c3c5efcfcf9d9185a9fcc9823c03c987de1f9784d62eb61125004de833"
+      },
+      "sha256": "9c1442c3c5efcfcf9d9185a9fcc9823c03c987de1f9784d62eb61125004de833",
+      "source": "brave-core-master (1).zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 2148598,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 837,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "9c317b8ac976e58e72d802a0f44a5931e7063a222824360f426e134ea1b22167",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 725,
+        "legacy_regular_count_match": null,
+        "regular_files": 725,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/9c317b8ac976e58e72d802a0f44a5931e7063a222824360f426e134ea1b22167.json.gz",
+        "report_sha256": "33639a3e957181ecac590bee4643d9c82291f05786fc974de270d72c353a07f1"
+      },
+      "reported_crc": null,
+      "reported_sha256": "9c317b8ac976e58e72d802a0f44a5931e7063a222824360f426e134ea1b22167",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "daa66b6c921fbd3e47707cd05f03acfceef6f34f",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "9c317b8ac976e58e72d802a0f44a5931e7063a222824360f426e134ea1b22167"
+      },
+      "sha256": "9c317b8ac976e58e72d802a0f44a5931e7063a222824360f426e134ea1b22167",
+      "source": "NewGPT-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 67234540,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 69846,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 5,
+      "id": "9db0d1952a9d2678841dfcfb405375129cbb644debdce1c91421da0d09f8dc7f",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "rust-main/LICENSE-APACHE",
+          "rust-main/LICENSE-MIT",
+          "rust-main/license-metadata.json"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 64943,
+        "legacy_regular_count_match": null,
+        "regular_files": 64945,
+        "rejected_entries": 7,
+        "report": "source-archives/provenance/members/9db0d1952a9d2678841dfcfb405375129cbb644debdce1c91421da0d09f8dc7f.json.gz",
+        "report_sha256": "f22ae31d4762a5362406db9c6309473c7518a0ee8e6c7dd6a34def5ac3c83cc8"
+      },
+      "reported_crc": null,
+      "reported_sha256": "9db0d1952a9d2678841dfcfb405375129cbb644debdce1c91421da0d09f8dc7f",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "b61bfe5f22374c5570299aee056c23ad9acc81ff",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "9db0d1952a9d2678841dfcfb405375129cbb644debdce1c91421da0d09f8dc7f"
+      },
+      "sha256": "9db0d1952a9d2678841dfcfb405375129cbb644debdce1c91421da0d09f8dc7f",
+      "source": "rust-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 1831267,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 553,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "9e5f8cbbdf9e036fab6c70aaf2f6f258be8794534a802c862a33e3ff6e7d2882",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "libuv-1.x/LICENSE",
+          "libuv-1.x/LICENSE-docs",
+          "libuv-1.x/LICENSE-extra"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 497,
+        "legacy_regular_count_match": null,
+        "regular_files": 497,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/9e5f8cbbdf9e036fab6c70aaf2f6f258be8794534a802c862a33e3ff6e7d2882.json.gz",
+        "report_sha256": "e3abd3b356463fec94c961d5a6d48fb14f707fb358a38404d3ddfca81e0cdea3"
+      },
+      "reported_crc": null,
+      "reported_sha256": "9e5f8cbbdf9e036fab6c70aaf2f6f258be8794534a802c862a33e3ff6e7d2882",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "de4c8602d54255c4e7f3fa91dd6f44b682679724",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "9e5f8cbbdf9e036fab6c70aaf2f6f258be8794534a802c862a33e3ff6e7d2882"
+      },
+      "sha256": "9e5f8cbbdf9e036fab6c70aaf2f6f258be8794534a802c862a33e3ff6e7d2882",
+      "source": "libuv-1.x.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "005",
+      "bytes": 1418406,
+      "decision": "15-volume engineering documentation, 15 execution annexes, V1 reference and code archive. Documentation explicitly distinguishes proposals/simulation from deployed and hardware-verified facts; physical DGX and checkpoint not verified.",
+      "entries": 67,
+      "expected_regular_files": 67,
+      "flagged_entries_reported": null,
+      "id": "a54bf8a38751adf0b611e35040a88b11ebba54ec16f8e7d063b4395d6560d41f",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "a54bf8a38751adf0b611e35040a88b11ebba54ec16f8e7d063b4395d6560d41f",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "a54bf8a38751adf0b611e35040a88b11ebba54ec16f8e7d063b4395d6560d41f"
+      },
+      "sha256": "a54bf8a38751adf0b611e35040a88b11ebba54ec16f8e7d063b4395d6560d41f",
+      "source": "DGX_B200_OMEGAX_PAKIET_WIELOTOMOWY_V2.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "006",
+      "bytes": 1247110,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 12,
+      "expected_regular_files": 9,
+      "flagged_entries_reported": null,
+      "id": "acddc61478153336f08be4e2b44b0ac6b9bc4c57a4b3db1f61a3ef8fef87e1be",
+      "license": {
+        "assessment": "Aevov analysis/documentation; separate document/code license; not Meta implementation",
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "acddc61478153336f08be4e2b44b0ac6b9bc4c57a4b3db1f61a3ef8fef87e1be",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "acddc61478153336f08be4e2b44b0ac6b9bc4c57a4b3db1f61a3ef8fef87e1be"
+      },
+      "sha256": "acddc61478153336f08be4e2b44b0ac6b9bc4c57a4b3db1f61a3ef8fef87e1be",
+      "source": "universal-brain-model-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 9029187,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 6375,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "ae89d1aacb8465a3afe154224b3925de5e7f57910a7a3a09a78b6ffaaf61b95a",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "rocq-master/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 6020,
+        "legacy_regular_count_match": null,
+        "regular_files": 6020,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/ae89d1aacb8465a3afe154224b3925de5e7f57910a7a3a09a78b6ffaaf61b95a.json.gz",
+        "report_sha256": "8e8d0df41c9d02714c3f0320d1c626740330203293204855b75b9cc1dff31608"
+      },
+      "reported_crc": null,
+      "reported_sha256": "ae89d1aacb8465a3afe154224b3925de5e7f57910a7a3a09a78b6ffaaf61b95a",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "eaf2ee5624dc9faeaac7e5597a9e0ca4c77918a0",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "ae89d1aacb8465a3afe154224b3925de5e7f57910a7a3a09a78b6ffaaf61b95a"
+      },
+      "sha256": "ae89d1aacb8465a3afe154224b3925de5e7f57910a7a3a09a78b6ffaaf61b95a",
+      "source": "rocq-master.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 6644,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 8,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "b0207e1b252ef74f33d9d2db83007a37307ca84de408b268577fa3d1ea9e06a4",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 6,
+        "legacy_regular_count_match": null,
+        "regular_files": 6,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/b0207e1b252ef74f33d9d2db83007a37307ca84de408b268577fa3d1ea9e06a4.json.gz",
+        "report_sha256": "57231a0a7ba8c0ffca4f458144a2ada678c9835032d0fe3e29c0d2aa92a19a59"
+      },
+      "reported_crc": null,
+      "reported_sha256": "b0207e1b252ef74f33d9d2db83007a37307ca84de408b268577fa3d1ea9e06a4",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "upstream_commit_evidence": "NO_GIT_COMMENT",
+        "value": "b0207e1b252ef74f33d9d2db83007a37307ca84de408b268577fa3d1ea9e06a4"
+      },
+      "sha256": "b0207e1b252ef74f33d9d2db83007a37307ca84de408b268577fa3d1ea9e06a4",
+      "source": "huihui-deepseek-v4-space.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 1103112,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 10,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "b14da7e6493741794776897a2be3c28f16e5ddb7ecc5729acd3f6c666e0a5535",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "geocode-main/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 9,
+        "legacy_regular_count_match": null,
+        "regular_files": 9,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/b14da7e6493741794776897a2be3c28f16e5ddb7ecc5729acd3f6c666e0a5535.json.gz",
+        "report_sha256": "70d6519f6ac314ab2ad71f35b2bf58d9eddcf1a671ddc79261af36815a64551a"
+      },
+      "reported_crc": null,
+      "reported_sha256": "b14da7e6493741794776897a2be3c28f16e5ddb7ecc5729acd3f6c666e0a5535",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "8f4f3b24688f27a0c628fcad05c3167096bcf57b",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "b14da7e6493741794776897a2be3c28f16e5ddb7ecc5729acd3f6c666e0a5535"
+      },
+      "sha256": "b14da7e6493741794776897a2be3c28f16e5ddb7ecc5729acd3f6c666e0a5535",
+      "source": "geocode-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 2678276,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 448,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "b469ef743e28e3369f8b5b6e48f206d7baf9058f443a1d3a9b520ad6206687d7",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "language-server-protocol-gh-pages/License-code.txt",
+          "language-server-protocol-gh-pages/License.txt"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 383,
+        "legacy_regular_count_match": null,
+        "regular_files": 383,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/b469ef743e28e3369f8b5b6e48f206d7baf9058f443a1d3a9b520ad6206687d7.json.gz",
+        "report_sha256": "1abe06adbeed94c797ffc9f49a7175363ad2596a45b28799d0b3359ce841058d"
+      },
+      "reported_crc": null,
+      "reported_sha256": "b469ef743e28e3369f8b5b6e48f206d7baf9058f443a1d3a9b520ad6206687d7",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "6714b477746a6d4b29fb5510152a3b82206a2e16",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "b469ef743e28e3369f8b5b6e48f206d7baf9058f443a1d3a9b520ad6206687d7"
+      },
+      "sha256": "b469ef743e28e3369f8b5b6e48f206d7baf9058f443a1d3a9b520ad6206687d7",
+      "source": "language-server-protocol-gh-pages.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "007",
+      "bytes": 54483,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 21,
+      "expected_regular_files": 15,
+      "flagged_entries_reported": null,
+      "id": "b5171653c45d7d0a54346edc89986953de38515b38b7b83ebd7c7d5ba3154953",
+      "license": {
+        "assessment": "Spin/WASI HTTP gaming agent with Ollama-compatible LLM and dice/coin tools; ISC package manifest, no tests defined",
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "b5171653c45d7d0a54346edc89986953de38515b38b7b83ebd7c7d5ba3154953",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "b5171653c45d7d0a54346edc89986953de38515b38b7b83ebd7c7d5ba3154953"
+      },
+      "sha256": "b5171653c45d7d0a54346edc89986953de38515b38b7b83ebd7c7d5ba3154953",
+      "source": "serverless-gaming-agent-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 34812747,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 3994,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "bb74707b1a51dbd6f7c5ce31210ea375251d2fe4ed451e1d61c3dd9551d110f4",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "photocraft-main/LICENSE-APACHE",
+          "photocraft-main/LICENSE-MIT",
+          "photocraft-main/NOTICE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 3466,
+        "legacy_regular_count_match": null,
+        "regular_files": 3466,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/bb74707b1a51dbd6f7c5ce31210ea375251d2fe4ed451e1d61c3dd9551d110f4.json.gz",
+        "report_sha256": "066e7f08da474d9db1dae74c36af212f0205936d1be6030a3cd1c40116a4cc48"
+      },
+      "reported_crc": null,
+      "reported_sha256": "bb74707b1a51dbd6f7c5ce31210ea375251d2fe4ed451e1d61c3dd9551d110f4",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "c65b6ada00ab87f13aca675fc8c4c4cd563e8211",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "bb74707b1a51dbd6f7c5ce31210ea375251d2fe4ed451e1d61c3dd9551d110f4"
+      },
+      "sha256": "bb74707b1a51dbd6f7c5ce31210ea375251d2fe4ed451e1d61c3dd9551d110f4",
+      "source": "photocraft-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "002",
+      "bytes": 261486,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 12,
+      "expected_regular_files": 8,
+      "flagged_entries_reported": null,
+      "id": "bd0ce9db18c40d62cf91cdee952cec9e3f7ff3061f39a363cc9c7be1a204e542",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "bd0ce9db18c40d62cf91cdee952cec9e3f7ff3061f39a363cc9c7be1a204e542",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "bd0ce9db18c40d62cf91cdee952cec9e3f7ff3061f39a363cc9c7be1a204e542"
+      },
+      "sha256": "bd0ce9db18c40d62cf91cdee952cec9e3f7ff3061f39a363cc9c7be1a204e542",
+      "source": "sms-man-virtual-numbers-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "005",
+      "bytes": 112511897,
+      "decision": "Contains 10 symlinks; do not generic-extract. README identifies DeepSeek Harness developer preview; GPL-3.0-only fork plus retained upstream MIT notices. SAFETY.md warns code execution, plugins, network, processes and credentials can affect host; isolated review only.",
+      "entries": 31814,
+      "expected_regular_files": 27778,
+      "flagged_entries_reported": null,
+      "id": "c0d02424f307e7e7a10496df45d521dcc3a0a7593017a544f1ddb47270c5b856",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "c0d02424f307e7e7a10496df45d521dcc3a0a7593017a544f1ddb47270c5b856",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "c0d02424f307e7e7a10496df45d521dcc3a0a7593017a544f1ddb47270c5b856"
+      },
+      "sha256": "c0d02424f307e7e7a10496df45d521dcc3a0a7593017a544f1ddb47270c5b856",
+      "source": "WASD-Engine-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "QUARANTINED"
+    },
+    {
+      "batch": "008",
+      "bytes": 31819148,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 488,
+      "expected_regular_files": 488,
+      "flagged_entries_reported": null,
+      "id": "c3ca2269222ea40f9f7d5bbf52a496c3476be22c12b9ead63b0a20c4b8f8b6d4",
+      "license": {
+        "assessment": "MIT; PAULA X 4.9 + Offline Assurance; reports claim 461 tests, 89 deterministic simulations and native CTest; production not deployed/verified",
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "c3ca2269222ea40f9f7d5bbf52a496c3476be22c12b9ead63b0a20c4b8f8b6d4",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "c3ca2269222ea40f9f7d5bbf52a496c3476be22c12b9ead63b0a20c4b8f8b6d4"
+      },
+      "sha256": "c3ca2269222ea40f9f7d5bbf52a496c3476be22c12b9ead63b0a20c4b8f8b6d4",
+      "source": "PAULA_X_PRODUCTION_PACKAGE_v1.0.0.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 14027359,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 1270,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "c4295067b9a37a8e5ad575f71264e7e1cb0189393fa0b229ba18b1f756b58548",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 1233,
+        "legacy_regular_count_match": null,
+        "regular_files": 1233,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/c4295067b9a37a8e5ad575f71264e7e1cb0189393fa0b229ba18b1f756b58548.json.gz",
+        "report_sha256": "24722d8daedbfe5eba34e423d768b1d6d15b3ad53b3f6ba7a2a9f7e543d8b780"
+      },
+      "reported_crc": null,
+      "reported_sha256": "c4295067b9a37a8e5ad575f71264e7e1cb0189393fa0b229ba18b1f756b58548",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "3c7d95c99318aadefbe1d2a901c1ee3a6ca4e5d8",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "c4295067b9a37a8e5ad575f71264e7e1cb0189393fa0b229ba18b1f756b58548"
+      },
+      "sha256": "c4295067b9a37a8e5ad575f71264e7e1cb0189393fa0b229ba18b1f756b58548",
+      "source": "nomad-manual-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "004",
+      "bytes": 6610,
+      "decision": "Installer downloads APK/chroot payloads over HTTP, uses root, uninstalls/reinstalls apps, grants broad permissions and performs destructive filesystem operations without verified checksums or a robust rollback. Do not execute or import.",
+      "entries": 4,
+      "expected_regular_files": 3,
+      "flagged_entries_reported": null,
+      "id": "c52b4ba558b3d5bb4882120cf62b88bcd6c6c3d9c87631ef0d4c90224bbff8ca",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": "Apache-2.0",
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "c52b4ba558b3d5bb4882120cf62b88bcd6c6c3d9c87631ef0d4c90224bbff8ca",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "c52b4ba558b3d5bb4882120cf62b88bcd6c6c3d9c87631ef0d4c90224bbff8ca"
+      },
+      "sha256": "c52b4ba558b3d5bb4882120cf62b88bcd6c6c3d9c87631ef0d4c90224bbff8ca",
+      "source": "TermuxToNethunter-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "QUARANTINED"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 34475,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 10,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "c53eafcab8fbb9d2228251960ac2c527aa4d0193c68c82be855ec059ceb81c3a",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "cf-images-r2-cache-main/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 8,
+        "legacy_regular_count_match": null,
+        "regular_files": 8,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/c53eafcab8fbb9d2228251960ac2c527aa4d0193c68c82be855ec059ceb81c3a.json.gz",
+        "report_sha256": "0edfdda5a43ccf94a9e0ae067842a088d2bb636c095944412f371e9969f58e41"
+      },
+      "reported_crc": null,
+      "reported_sha256": "c53eafcab8fbb9d2228251960ac2c527aa4d0193c68c82be855ec059ceb81c3a",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "9486ba0e6b660ed1a9a7cbc1d9f77a258874fd88",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "c53eafcab8fbb9d2228251960ac2c527aa4d0193c68c82be855ec059ceb81c3a"
+      },
+      "sha256": "c53eafcab8fbb9d2228251960ac2c527aa4d0193c68c82be855ec059ceb81c3a",
+      "source": "cf-images-r2-cache-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "003",
+      "bytes": 7556,
+      "decision": "Implements public virtual numbers and shared inbox retrieval of inbound messages; token-shaped file requires redaction before any public binary retention.",
+      "entries": 9,
+      "expected_regular_files": 7,
+      "flagged_entries_reported": null,
+      "id": "c740816815751c764a6ad0e72cdebceedf37b7981a1ded58fd7eb9607215203c",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "c740816815751c764a6ad0e72cdebceedf37b7981a1ded58fd7eb9607215203c",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "c740816815751c764a6ad0e72cdebceedf37b7981a1ded58fd7eb9607215203c"
+      },
+      "sha256": "c740816815751c764a6ad0e72cdebceedf37b7981a1ded58fd7eb9607215203c",
+      "source": "OnlineSimBot-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "QUARANTINED"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 818271,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 180,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "c74a3b677b68a4b261a6dfb3280fca0e76dcf1875d9a9bca7052da9c7b14e6cd",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "rocq-platform-starter-main/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 116,
+        "legacy_regular_count_match": null,
+        "regular_files": 116,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/c74a3b677b68a4b261a6dfb3280fca0e76dcf1875d9a9bca7052da9c7b14e6cd.json.gz",
+        "report_sha256": "542b74419195b388b90af72acd64950644b57322c4758586fa0e059e0f3c04f3"
+      },
+      "reported_crc": null,
+      "reported_sha256": "c74a3b677b68a4b261a6dfb3280fca0e76dcf1875d9a9bca7052da9c7b14e6cd",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "fe3bf64cd7d6b7a56c6c9e2c950e2fd32c00c175",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "c74a3b677b68a4b261a6dfb3280fca0e76dcf1875d9a9bca7052da9c7b14e6cd"
+      },
+      "sha256": "c74a3b677b68a4b261a6dfb3280fca0e76dcf1875d9a9bca7052da9c7b14e6cd",
+      "source": "rocq-platform-starter-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "002",
+      "bytes": 4520083,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 291,
+      "expected_regular_files": 221,
+      "flagged_entries_reported": null,
+      "id": "c81c5cf2030eae47071849b5e8675756efec0f75975eba1177951e649986bff7",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": "AGPL-3.0",
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "c81c5cf2030eae47071849b5e8675756efec0f75975eba1177951e649986bff7",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "c81c5cf2030eae47071849b5e8675756efec0f75975eba1177951e649986bff7"
+      },
+      "sha256": "c81c5cf2030eae47071849b5e8675756efec0f75975eba1177951e649986bff7",
+      "source": "Antigravity-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "001",
+      "bytes": 57133996,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 5080,
+      "expected_regular_files": 5080,
+      "flagged_entries_reported": null,
+      "id": "ce33d170ba4473c723e7c2a33d678cb670faa1bb01625c0ea8eb3758ae1f4234",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "ce33d170ba4473c723e7c2a33d678cb670faa1bb01625c0ea8eb3758ae1f4234",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "ce33d170ba4473c723e7c2a33d678cb670faa1bb01625c0ea8eb3758ae1f4234"
+      },
+      "sha256": "ce33d170ba4473c723e7c2a33d678cb670faa1bb01625c0ea8eb3758ae1f4234",
+      "source": "base.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 77037894,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 819,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "d1c1267a5c0ff0103c6d42f7ccb5bc37318469bd8277a85721f4ea390a3a166d",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "ToolNeuron-re-write/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 572,
+        "legacy_regular_count_match": null,
+        "regular_files": 572,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/d1c1267a5c0ff0103c6d42f7ccb5bc37318469bd8277a85721f4ea390a3a166d.json.gz",
+        "report_sha256": "5860ecd47c7e91a2cdf0f73ea853250c471a0c5d537d2c364e6af9bf9143b2ec"
+      },
+      "reported_crc": null,
+      "reported_sha256": "d1c1267a5c0ff0103c6d42f7ccb5bc37318469bd8277a85721f4ea390a3a166d",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "7708976cb68eb7d6c06eca50428c65d59642c0c5",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "d1c1267a5c0ff0103c6d42f7ccb5bc37318469bd8277a85721f4ea390a3a166d"
+      },
+      "sha256": "d1c1267a5c0ff0103c6d42f7ccb5bc37318469bd8277a85721f4ea390a3a166d",
+      "source": "ToolNeuron-re-write.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "003",
+      "bytes": 9778032,
+      "decision": "Microsoft documentation under CC BY 4.0 and code under MIT per README; historical business communication reference.",
+      "entries": 649,
+      "expected_regular_files": 640,
+      "flagged_entries_reported": null,
+      "id": "d49c7d79428dd1d262c2ff1adb4e2175fc87071b8fd63a7c26ed565d88c79583",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "d49c7d79428dd1d262c2ff1adb4e2175fc87071b8fd63a7c26ed565d88c79583",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "d49c7d79428dd1d262c2ff1adb4e2175fc87071b8fd63a7c26ed565d88c79583"
+      },
+      "sha256": "d49c7d79428dd1d262c2ff1adb4e2175fc87071b8fd63a7c26ed565d88c79583",
+      "source": "OfficeDocs-SkypeForBusiness-live.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PRESERVED"
+    },
+    {
+      "batch": "003",
+      "bytes": 4791,
+      "decision": "Curated links to public SMS inbox websites; Apache-2.0 marker present; no product integration.",
+      "entries": 3,
+      "expected_regular_files": 2,
+      "flagged_entries_reported": null,
+      "id": "d88db44f5be66a23d8e6c16c663c95a5af53e995ea1a642f1cfbbb8814b397e2",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "d88db44f5be66a23d8e6c16c663c95a5af53e995ea1a642f1cfbbb8814b397e2",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "d88db44f5be66a23d8e6c16c663c95a5af53e995ea1a642f1cfbbb8814b397e2"
+      },
+      "sha256": "d88db44f5be66a23d8e6c16c663c95a5af53e995ea1a642f1cfbbb8814b397e2",
+      "source": "VirtualPhoneNumber-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "REVIEWED_NO_CHANGE"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 284223,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 194,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "d95d661f47778634d78b8c81db6433032e0c636717ba826a085806d38eaef1d0",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "cwm-main/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 152,
+        "legacy_regular_count_match": null,
+        "regular_files": 152,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/d95d661f47778634d78b8c81db6433032e0c636717ba826a085806d38eaef1d0.json.gz",
+        "report_sha256": "7d05c1420c9d0e21f27e15700609aefee3867421a49888e60f714ffd37c75076"
+      },
+      "reported_crc": null,
+      "reported_sha256": "d95d661f47778634d78b8c81db6433032e0c636717ba826a085806d38eaef1d0",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "7930e0298bf32aae28cc0e35e18a54c772603364",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "d95d661f47778634d78b8c81db6433032e0c636717ba826a085806d38eaef1d0"
+      },
+      "sha256": "d95d661f47778634d78b8c81db6433032e0c636717ba826a085806d38eaef1d0",
+      "source": "cwm-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "004",
+      "bytes": 931,
+      "decision": "Tiny installer clones ExploitDB without a pinned revision; delete script removes system git and unconditionally deletes /exploitdb. No install or exploit execution; only a future read-only, pinned vulnerability-reference adapter may be considered.",
+      "entries": 4,
+      "expected_regular_files": 3,
+      "flagged_entries_reported": null,
+      "id": "de72e09225e7d679b9d8e36dfd0ed2ca938c0f2ad105f4ca2fa1dc72b03137a7",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": "No license file found",
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "de72e09225e7d679b9d8e36dfd0ed2ca938c0f2ad105f4ca2fa1dc72b03137a7",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "de72e09225e7d679b9d8e36dfd0ed2ca938c0f2ad105f4ca2fa1dc72b03137a7"
+      },
+      "sha256": "de72e09225e7d679b9d8e36dfd0ed2ca938c0f2ad105f4ca2fa1dc72b03137a7",
+      "source": "searchsploit-module-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "QUARANTINED"
+    },
+    {
+      "batch": "007",
+      "bytes": 5794701,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 1417,
+      "expected_regular_files": 1199,
+      "flagged_entries_reported": null,
+      "id": "e1902a7eec1e0248b5aa915fa2e092920629f36edbf970e389833bec775f56d1",
+      "license": {
+        "assessment": "Hugging Face Chat UI SvelteKit; private package; license file not found at inspected root; broad agent/MCP/Slack/Hub integrations",
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "e1902a7eec1e0248b5aa915fa2e092920629f36edbf970e389833bec775f56d1",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "e1902a7eec1e0248b5aa915fa2e092920629f36edbf970e389833bec775f56d1"
+      },
+      "sha256": "e1902a7eec1e0248b5aa915fa2e092920629f36edbf970e389833bec775f56d1",
+      "source": "chat-ui-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "006",
+      "bytes": 244997244,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 6730,
+      "expected_regular_files": 6150,
+      "flagged_entries_reported": null,
+      "id": "e23a3292e3fbad8d8a9857d01d636878a64300da0f330c7e10039507977f036a",
+      "license": {
+        "assessment": "Apache-2.0; local AI Tauri app; multiple inference/RAG extensions",
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "e23a3292e3fbad8d8a9857d01d636878a64300da0f330c7e10039507977f036a",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "e23a3292e3fbad8d8a9857d01d636878a64300da0f330c7e10039507977f036a"
+      },
+      "sha256": "e23a3292e3fbad8d8a9857d01d636878a64300da0f330c7e10039507977f036a",
+      "source": "Atomic-Chat-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "005",
+      "bytes": 236224,
+      "decision": "Contains symlink CLAUDE.md; do not extract with generic tooling. Framework publishes instructions to separate game directories and supports Godot C#, Bevy Rust and Babylon.js; selective README reviewed.",
+      "entries": 118,
+      "expected_regular_files": 100,
+      "flagged_entries_reported": null,
+      "id": "e4c0a3185319232943ecf13ad7535d89b1e9b8449976b6183f78f9beea40b2ea",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "e4c0a3185319232943ecf13ad7535d89b1e9b8449976b6183f78f9beea40b2ea",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "e4c0a3185319232943ecf13ad7535d89b1e9b8449976b6183f78f9beea40b2ea"
+      },
+      "sha256": "e4c0a3185319232943ecf13ad7535d89b1e9b8449976b6183f78f9beea40b2ea",
+      "source": "walker-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "QUARANTINED"
+    },
+    {
+      "batch": "005",
+      "bytes": 103059751,
+      "decision": "Large agent/game-development instruction and skill collection with multiple agent-specific directories. Requires full provenance, license, prompt-injection, scripts and overlap review before reuse.",
+      "entries": 1665,
+      "expected_regular_files": 1358,
+      "flagged_entries_reported": null,
+      "id": "e5636554d61fa8c94ef0ef347734c9a938f6152d4ce27ba715df372563fe9814",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "e5636554d61fa8c94ef0ef347734c9a938f6152d4ce27ba715df372563fe9814",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "e5636554d61fa8c94ef0ef347734c9a938f6152d4ce27ba715df372563fe9814"
+      },
+      "sha256": "e5636554d61fa8c94ef0ef347734c9a938f6152d4ce27ba715df372563fe9814",
+      "source": "everything-game-dev-code-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "007",
+      "bytes": 127917,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 41,
+      "expected_regular_files": 32,
+      "flagged_entries_reported": null,
+      "id": "e60698fedb0423ecc9e5a926a27b7065410d287bd04375879a455be4c80bdc95",
+      "license": {
+        "assessment": "Rust LNN/LTC/CfC; Cargo declares MIT but root LICENSE is GPL-3.0; license conflict blocks integration",
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "e60698fedb0423ecc9e5a926a27b7065410d287bd04375879a455be4c80bdc95",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "e60698fedb0423ecc9e5a926a27b7065410d287bd04375879a455be4c80bdc95"
+      },
+      "sha256": "e60698fedb0423ecc9e5a926a27b7065410d287bd04375879a455be4c80bdc95",
+      "source": "lnnrs-master.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "003",
+      "bytes": 29962183,
+      "decision": "Documentation under CC BY 4.0 and code under MIT per repository notices; historical API reference only, retain attribution.",
+      "entries": 3074,
+      "expected_regular_files": 2861,
+      "flagged_entries_reported": null,
+      "id": "eab11bc9bf1d9e7824bfae4c24d98775c4f1f1ae35c5e3de807e02f7e17c6593",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "eab11bc9bf1d9e7824bfae4c24d98775c4f1f1ae35c5e3de807e02f7e17c6593",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "eab11bc9bf1d9e7824bfae4c24d98775c4f1f1ae35c5e3de807e02f7e17c6593"
+      },
+      "sha256": "eab11bc9bf1d9e7824bfae4c24d98775c4f1f1ae35c5e3de807e02f7e17c6593",
+      "source": "skype-docs-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PRESERVED"
+    },
+    {
+      "batch": "intake-48",
+      "bytes": 278598,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 190,
+      "expected_regular_files": null,
+      "flagged_entries_reported": 0,
+      "id": "ec2ef7803c45fe2b45d60db3822d37d6e34b50b2190bad49a559e9d9b7accc70",
+      "license": {
+        "assessment": null,
+        "candidates": [
+          "realtime-voice-component-main/LICENSE"
+        ],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "LOCAL_SCAN_RECEIPT",
+        "hashed_files": 167,
+        "legacy_regular_count_match": null,
+        "regular_files": 167,
+        "rejected_entries": 0,
+        "report": "source-archives/provenance/members/ec2ef7803c45fe2b45d60db3822d37d6e34b50b2190bad49a559e9d9b7accc70.json.gz",
+        "report_sha256": "8f490ce12773b0f550455015295727ec9dc913e1610398414dafd502fa9b01cd"
+      },
+      "reported_crc": null,
+      "reported_sha256": "ec2ef7803c45fe2b45d60db3822d37d6e34b50b2190bad49a559e9d9b7accc70",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": "332285bf41f321353b63ad6d79ac2cab0059a13a",
+        "upstream_commit_evidence": "ZIP_COMMENT_UNVERIFIED",
+        "value": "ec2ef7803c45fe2b45d60db3822d37d6e34b50b2190bad49a559e9d9b7accc70"
+      },
+      "sha256": "ec2ef7803c45fe2b45d60db3822d37d6e34b50b2190bad49a559e9d9b7accc70",
+      "source": "realtime-voice-component-main.zip",
+      "source_evidence": "source-archives/intake/chatplus-intake-48.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "007",
+      "bytes": 16062852,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 363,
+      "expected_regular_files": 285,
+      "flagged_entries_reported": null,
+      "id": "ed57f0fb311ecae61a82a0bba111b588aa14d947fbc98eb4bcc6cd802f75d73f",
+      "license": {
+        "assessment": "Liquid AI official docs/notebooks; CC BY-SA 4.0 documentation; includes LFM inference/training examples and Modal GPU notebook runner",
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "ed57f0fb311ecae61a82a0bba111b588aa14d947fbc98eb4bcc6cd802f75d73f",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "ed57f0fb311ecae61a82a0bba111b588aa14d947fbc98eb4bcc6cd802f75d73f"
+      },
+      "sha256": "ed57f0fb311ecae61a82a0bba111b588aa14d947fbc98eb4bcc6cd802f75d73f",
+      "source": "docs-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "004",
+      "bytes": 1073990,
+      "decision": "Compared with v1.0.2; 133 skills and 24 specialist roles claimed by README, plus optional local Python MCP runtime. Selected core files reviewed; full package audit and runtime tests not executed.",
+      "entries": 344,
+      "expected_regular_files": 344,
+      "flagged_entries_reported": null,
+      "id": "edfabe2a02171df9baa402d4f15850c49dce74520b32c57ce0b89b857bf6a3d5",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": "Apache-2.0; NOTICE included",
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "edfabe2a02171df9baa402d4f15850c49dce74520b32c57ce0b89b857bf6a3d5",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "edfabe2a02171df9baa402d4f15850c49dce74520b32c57ce0b89b857bf6a3d5"
+      },
+      "sha256": "edfabe2a02171df9baa402d4f15850c49dce74520b32c57ce0b89b857bf6a3d5",
+      "source": "awesome-gamedev-agent-plugin-v1.1.0.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "003",
+      "bytes": 200922,
+      "decision": "BSD-style license but explicitly targets Python 2.x and legacy desktop Skype client IPC; not Android-compatible.",
+      "entries": 96,
+      "expected_regular_files": 88,
+      "flagged_entries_reported": null,
+      "id": "eeb1203cde8c6d03339a7cfa6674d7e543d2d1f5b0029bba29ebd861993ef417",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "eeb1203cde8c6d03339a7cfa6674d7e543d2d1f5b0029bba29ebd861993ef417",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "eeb1203cde8c6d03339a7cfa6674d7e543d2d1f5b0029bba29ebd861993ef417"
+      },
+      "sha256": "eeb1203cde8c6d03339a7cfa6674d7e543d2d1f5b0029bba29ebd861993ef417",
+      "source": "Skype4Py-master.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "REVIEWED_NO_CHANGE"
+    },
+    {
+      "batch": "003",
+      "bytes": 4764,
+      "decision": "Unlicensed promotional material for OTP/verification numbers; claims are not independently validated.",
+      "entries": 3,
+      "expected_regular_files": 2,
+      "flagged_entries_reported": null,
+      "id": "f127d1d38117e069c3765bce03e3dc70988e412a0177232ddd05b1573f7e6b82",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "f127d1d38117e069c3765bce03e3dc70988e412a0177232ddd05b1573f7e6b82",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "f127d1d38117e069c3765bce03e3dc70988e412a0177232ddd05b1573f7e6b82"
+      },
+      "sha256": "f127d1d38117e069c3765bce03e3dc70988e412a0177232ddd05b1573f7e6b82",
+      "source": "High-Delivery-Non-VoIP-Numbers-for-Telegram-WhatsApp-Google-OTP-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "QUARANTINED"
+    },
+    {
+      "batch": "002",
+      "bytes": 20369217,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 5810,
+      "expected_regular_files": 4158,
+      "flagged_entries_reported": null,
+      "id": "f37aa98914484a1640cd9f1fb16022d39201db570ab53650c14018468b621ab0",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": "AGPL-3.0/LGPL/BSD",
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "f37aa98914484a1640cd9f1fb16022d39201db570ab53650c14018468b621ab0",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "f37aa98914484a1640cd9f1fb16022d39201db570ab53650c14018468b621ab0"
+      },
+      "sha256": "f37aa98914484a1640cd9f1fb16022d39201db570ab53650c14018468b621ab0",
+      "source": "dcache-master.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "007",
+      "bytes": 6071,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 10,
+      "expected_regular_files": 8,
+      "flagged_entries_reported": null,
+      "id": "f4acec3365bdd8f873220a5a9b57a6ee352f9d5ad99c06850a6ad917768a14d0",
+      "license": {
+        "assessment": "MIT; GPU checks, PyTorch compute, vLLM inference and CUDA vector-add examples",
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "f4acec3365bdd8f873220a5a9b57a6ee352f9d5ad99c06850a6ad917768a14d0",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "f4acec3365bdd8f873220a5a9b57a6ee352f9d5ad99c06850a6ad917768a14d0"
+      },
+      "sha256": "f4acec3365bdd8f873220a5a9b57a6ee352f9d5ad99c06850a6ad917768a14d0",
+      "source": "nvidia-gpu-setup-quickstart-examples-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "002",
+      "bytes": 103315362,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 6332,
+      "expected_regular_files": 6332,
+      "flagged_entries_reported": null,
+      "id": "f54c8ee8ff99ca0a1ded1395594549c6de24c1653470229263f2ee09c6bcfb1b",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "f54c8ee8ff99ca0a1ded1395594549c6de24c1653470229263f2ee09c6bcfb1b",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "f54c8ee8ff99ca0a1ded1395594549c6de24c1653470229263f2ee09c6bcfb1b"
+      },
+      "sha256": "f54c8ee8ff99ca0a1ded1395594549c6de24c1653470229263f2ee09c6bcfb1b",
+      "source": "Rozpakowane_APK.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "006",
+      "bytes": 426220,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 124,
+      "expected_regular_files": 105,
+      "flagged_entries_reported": null,
+      "id": "f58532af9dcaf9076f46479533348e47ad2a14cc1575c0748ceb72df86b4f040",
+      "license": {
+        "assessment": "AGPL-3.0-or-later; training-free model modification; separate safety/license review",
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "f58532af9dcaf9076f46479533348e47ad2a14cc1575c0748ceb72df86b4f040",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "f58532af9dcaf9076f46479533348e47ad2a14cc1575c0748ceb72df86b4f040"
+      },
+      "sha256": "f58532af9dcaf9076f46479533348e47ad2a14cc1575c0748ceb72df86b4f040",
+      "source": "heretic-master.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "004",
+      "bytes": 10409,
+      "decision": "One README catalog of AI security-agent repositories, marked WIP and educational/authorized-use only; no executable agent code is included.",
+      "entries": 2,
+      "expected_regular_files": 1,
+      "flagged_entries_reported": null,
+      "id": "fb26c59f1d2dcd846063b7b9872465519d6c737b4dc90a3b4b08c8c9e1a57930",
+      "license": {
+        "assessment": null,
+        "candidates": [],
+        "claim": "No license file found",
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "fb26c59f1d2dcd846063b7b9872465519d6c737b4dc90a3b4b08c8c9e1a57930",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "fb26c59f1d2dcd846063b7b9872465519d6c737b4dc90a3b4b08c8c9e1a57930"
+      },
+      "sha256": "fb26c59f1d2dcd846063b7b9872465519d6c737b4dc90a3b4b08c8c9e1a57930",
+      "source": "Awesome-AI-Hacking-Agents-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "REVIEWED_NO_CHANGE"
+    },
+    {
+      "batch": "006",
+      "bytes": 12273734,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 278,
+      "expected_regular_files": 218,
+      "flagged_entries_reported": null,
+      "id": "fd94c42678b77a67749505e929024b61ac47c96bc9a4e53ac5777a9732892fdd",
+      "license": {
+        "assessment": "No root Android offensive toolkit; README lists exploit/brute-force/auto-pwn modules; license file not present in inspected root",
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "fd94c42678b77a67749505e929024b61ac47c96bc9a4e53ac5777a9732892fdd",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "fd94c42678b77a67749505e929024b61ac47c96bc9a4e53ac5777a9732892fdd"
+      },
+      "sha256": "fd94c42678b77a67749505e929024b61ac47c96bc9a4e53ac5777a9732892fdd",
+      "source": "PocketPentester-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "007",
+      "bytes": 78171253,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 22,
+      "expected_regular_files": 19,
+      "flagged_entries_reported": null,
+      "id": "ffbc4b704fb391d98ee365024ddddea2c9858a425e8c1a7cded96b0b0b207346",
+      "license": {
+        "assessment": "KubeRay/Kubernetes deployment of Qwen3-Coder-30B-A3B on Akamai GPU nodes; license not confirmed in selected root files",
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "ffbc4b704fb391d98ee365024ddddea2c9858a425e8c1a7cded96b0b0b207346",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "ffbc4b704fb391d98ee365024ddddea2c9858a425e8c1a7cded96b0b0b207346"
+      },
+      "sha256": "ffbc4b704fb391d98ee365024ddddea2c9858a425e8c1a7cded96b0b0b207346",
+      "source": "kuberay-gpu-llm-quickstart-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    },
+    {
+      "batch": "006",
+      "bytes": 1171062,
+      "decision": "No source import until file-level provenance, rights and review are established.",
+      "entries": 145,
+      "expected_regular_files": 129,
+      "flagged_entries_reported": null,
+      "id": "unresolved:006:HTB-Certified-Penetration-Testing-Specialist-main.zip",
+      "license": {
+        "assessment": "Study notes/cheatsheets; no root license found; preserve attribution and verify content rights",
+        "candidates": [],
+        "claim": null,
+        "file_level_verified": false
+      },
+      "members": {
+        "evidence": "MISSING",
+        "report": null
+      },
+      "reported_crc": "PASS",
+      "reported_sha256": "0f2b45fbe9eb35274a7943efade675d82cfc398e54bbb7b3a45f2186a280a10",
+      "revision": {
+        "kind": "UNRESOLVED",
+        "upstream_commit": null,
+        "value": null
+      },
+      "sha256": null,
+      "source": "HTB-Certified-Penetration-Testing-Specialist-main.zip",
+      "source_evidence": "source-archives/archive-manifest.json",
+      "status": "PENDING"
+    }
+  ],
+  "duplicate_submissions": [
+    {
+      "batch": "003",
+      "duplicate_of_batch": "002",
+      "duplicate_of_name": "ion-intl-tel-input-master.zip",
+      "name": "ion-intl-tel-input-master.zip",
+      "sha256": "162dbbb137005190b104186f78db3155653f45af213c223984d8ecd592067aac"
+    },
+    {
+      "batch": "003",
+      "duplicate_of_batch": "002",
+      "duplicate_of_name": "dcache-master.zip",
+      "name": "dcache-master.zip",
+      "sha256": "f37aa98914484a1640cd9f1fb16022d39201db570ab53650c14018468b621ab0"
+    },
+    {
+      "batch": "008",
+      "duplicate_of_batch": "007",
+      "duplicate_of_name": "chat-ui-main.zip",
+      "name": "chat-ui-main.zip",
+      "sha256": "e1902a7eec1e0248b5aa915fa2e092920629f36edbf970e389833bec775f56d1"
+    },
+    {
+      "batch": "008",
+      "duplicate_of_batch": "007",
+      "duplicate_of_name": "docs-main.zip",
+      "name": "docs-main.zip",
+      "sha256": "ed57f0fb311ecae61a82a0bba111b588aa14d947fbc98eb4bcc6cd802f75d73f"
+    },
+    {
+      "batch": "008",
+      "duplicate_of_batch": "007",
+      "duplicate_of_name": "CfC-main.zip",
+      "name": "CfC-main.zip",
+      "sha256": "270be6cb850b083e59b17f4bc8b017bd153bff78640baa0070b315434a8b3490"
+    },
+    {
+      "batch": "008",
+      "duplicate_of_batch": "007",
+      "duplicate_of_name": "ncps-master.zip",
+      "name": "ncps-master.zip",
+      "sha256": "0c031e14fc5814aae08898a9da403750b4aa56b0c56c44bcc067f48bed690c5a"
+    },
+    {
+      "batch": "008",
+      "duplicate_of_batch": "007",
+      "duplicate_of_name": "nvidia-gpu-setup-quickstart-examples-main.zip",
+      "name": "nvidia-gpu-setup-quickstart-examples-main.zip",
+      "sha256": "f4acec3365bdd8f873220a5a9b57a6ee352f9d5ad99c06850a6ad917768a14d0"
+    },
+    {
+      "batch": "008",
+      "duplicate_of_batch": "007",
+      "duplicate_of_name": "serverless-gaming-agent-main.zip",
+      "name": "serverless-gaming-agent-main.zip",
+      "sha256": "b5171653c45d7d0a54346edc89986953de38515b38b7b83ebd7c7d5ba3154953"
+    }
+  ],
+  "integration_files": [
+    {
+      "bytes": 4940,
+      "decision": "Existing first-party adapter or review patch; source-file/license verification pending; do not infer byte equivalence.",
+      "license": {
+        "file_level_verified": false,
+        "upstream_claim": null
+      },
+      "path": "integrations/paula-x/README.md",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "c3ca2269222ea40f9f7d5bbf52a496c3476be22c12b9ead63b0a20c4b8f8b6d4"
+      },
+      "sha256": "81f65a572b419ed6e3772c36151669c7bb0a6aa6d69c5f15117eda0c4e87f0e2",
+      "source": "PAULA_X_PRODUCTION_PACKAGE_v1.0.0.zip",
+      "source_archive_sha256": "c3ca2269222ea40f9f7d5bbf52a496c3476be22c12b9ead63b0a20c4b8f8b6d4",
+      "status": "PENDING"
+    },
+    {
+      "bytes": 4351,
+      "decision": "Existing first-party adapter or review patch; source-file/license verification pending; do not infer byte equivalence.",
+      "license": {
+        "file_level_verified": false,
+        "upstream_claim": null
+      },
+      "path": "integrations/paula-x/patches/v1.0.0/0001-assurance-sqlite-hardening.patch",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "c3ca2269222ea40f9f7d5bbf52a496c3476be22c12b9ead63b0a20c4b8f8b6d4"
+      },
+      "sha256": "a76352536dd8f73aa6d4b1f2f3b1fd8266113b602a4d3babf8039d4ebaf1c95a",
+      "source": "PAULA_X_PRODUCTION_PACKAGE_v1.0.0.zip",
+      "source_archive_sha256": "c3ca2269222ea40f9f7d5bbf52a496c3476be22c12b9ead63b0a20c4b8f8b6d4",
+      "status": "PENDING"
+    },
+    {
+      "bytes": 8314,
+      "decision": "Existing first-party adapter or review patch; source-file/license verification pending; do not infer byte equivalence.",
+      "license": {
+        "file_level_verified": false,
+        "upstream_claim": null
+      },
+      "path": "integrations/paula-x/patches/v1.0.0/0002-authenticated-expired-envelope-deadletter.patch",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "c3ca2269222ea40f9f7d5bbf52a496c3476be22c12b9ead63b0a20c4b8f8b6d4"
+      },
+      "sha256": "fa5f378a5853f5be07f8e21e3ba3d23e253efd3c87804c9f7cefb4bacac24165",
+      "source": "PAULA_X_PRODUCTION_PACKAGE_v1.0.0.zip",
+      "source_archive_sha256": "c3ca2269222ea40f9f7d5bbf52a496c3476be22c12b9ead63b0a20c4b8f8b6d4",
+      "status": "PENDING"
+    },
+    {
+      "bytes": 15587,
+      "decision": "Existing first-party adapter or review patch; source-file/license verification pending; do not infer byte equivalence.",
+      "license": {
+        "file_level_verified": false,
+        "upstream_claim": null
+      },
+      "path": "integrations/paula-x/patches/v1.0.0/0003-voice-output-no-overwrite.patch",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "c3ca2269222ea40f9f7d5bbf52a496c3476be22c12b9ead63b0a20c4b8f8b6d4"
+      },
+      "sha256": "34417c0d816833c6843cdb266e35ae725e1a3ada8cd14c309135f38ab8cb7dff",
+      "source": "PAULA_X_PRODUCTION_PACKAGE_v1.0.0.zip",
+      "source_archive_sha256": "c3ca2269222ea40f9f7d5bbf52a496c3476be22c12b9ead63b0a20c4b8f8b6d4",
+      "status": "PENDING"
+    },
+    {
+      "bytes": 1179,
+      "decision": "Existing first-party adapter or review patch; source-file/license verification pending; do not infer byte equivalence.",
+      "license": {
+        "file_level_verified": false,
+        "upstream_claim": "No license; info.md declares proprietary software"
+      },
+      "path": "integrations/router-scan/README.md",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "8757825e4e9fb2e3b53b057267b6b11b562afa8d890943f4f810d72c811cc382"
+      },
+      "sha256": "de232d51e8c439db408f8c4445ee6e3182954767f670d5efaf19c00b750a30b7",
+      "source": "rs-module-main.zip",
+      "source_archive_sha256": "8757825e4e9fb2e3b53b057267b6b11b562afa8d890943f4f810d72c811cc382",
+      "status": "PENDING"
+    },
+    {
+      "bytes": 324,
+      "decision": "Existing first-party adapter or review patch; source-file/license verification pending; do not infer byte equivalence.",
+      "license": {
+        "file_level_verified": false,
+        "upstream_claim": "No license; info.md declares proprietary software"
+      },
+      "path": "integrations/router-scan/delete.sh",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "8757825e4e9fb2e3b53b057267b6b11b562afa8d890943f4f810d72c811cc382"
+      },
+      "sha256": "1dec28fb8115f22442a3dda9c2d699119d49c492539ba3367c2221be45a8426d",
+      "source": "rs-module-main.zip",
+      "source_archive_sha256": "8757825e4e9fb2e3b53b057267b6b11b562afa8d890943f4f810d72c811cc382",
+      "status": "PENDING"
+    },
+    {
+      "bytes": 408,
+      "decision": "Existing first-party adapter or review patch; source-file/license verification pending; do not infer byte equivalence.",
+      "license": {
+        "file_level_verified": false,
+        "upstream_claim": "No license; info.md declares proprietary software"
+      },
+      "path": "integrations/router-scan/install.sh",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "8757825e4e9fb2e3b53b057267b6b11b562afa8d890943f4f810d72c811cc382"
+      },
+      "sha256": "9304bab015ae98df3550c070f78ed86799ccf925331d28939ff127231c88789b",
+      "source": "rs-module-main.zip",
+      "source_archive_sha256": "8757825e4e9fb2e3b53b057267b6b11b562afa8d890943f4f810d72c811cc382",
+      "status": "PENDING"
+    },
+    {
+      "bytes": 1040,
+      "decision": "Existing first-party adapter or review patch; source-file/license verification pending; do not infer byte equivalence.",
+      "license": {
+        "file_level_verified": false,
+        "upstream_claim": "No license file found"
+      },
+      "path": "integrations/searchsploit/README.md",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "de72e09225e7d679b9d8e36dfd0ed2ca938c0f2ad105f4ca2fa1dc72b03137a7"
+      },
+      "sha256": "7a3e22ab22c3d6d6e583939fe16deee4c9c52453029a37331a4a3a3bc13b14de",
+      "source": "searchsploit-module-main.zip",
+      "source_archive_sha256": "de72e09225e7d679b9d8e36dfd0ed2ca938c0f2ad105f4ca2fa1dc72b03137a7",
+      "status": "PENDING"
+    },
+    {
+      "bytes": 967,
+      "decision": "Existing first-party adapter or review patch; source-file/license verification pending; do not infer byte equivalence.",
+      "license": {
+        "file_level_verified": false,
+        "upstream_claim": "No license file found"
+      },
+      "path": "integrations/searchsploit/delete.sh",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "de72e09225e7d679b9d8e36dfd0ed2ca938c0f2ad105f4ca2fa1dc72b03137a7"
+      },
+      "sha256": "0179c069a6457a1028b0e281dbc52e1217dafed9ac7ccc8d407707e2e6ee3a43",
+      "source": "searchsploit-module-main.zip",
+      "source_archive_sha256": "de72e09225e7d679b9d8e36dfd0ed2ca938c0f2ad105f4ca2fa1dc72b03137a7",
+      "status": "PENDING"
+    },
+    {
+      "bytes": 2441,
+      "decision": "Existing first-party adapter or review patch; source-file/license verification pending; do not infer byte equivalence.",
+      "license": {
+        "file_level_verified": false,
+        "upstream_claim": "No license file found"
+      },
+      "path": "integrations/searchsploit/install.sh",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "de72e09225e7d679b9d8e36dfd0ed2ca938c0f2ad105f4ca2fa1dc72b03137a7"
+      },
+      "sha256": "9747b27f24882c3673e6f3b797f763a0f340ae365b576681939db6e17a2aa0cd",
+      "source": "searchsploit-module-main.zip",
+      "source_archive_sha256": "de72e09225e7d679b9d8e36dfd0ed2ca938c0f2ad105f4ca2fa1dc72b03137a7",
+      "status": "PENDING"
+    },
+    {
+      "bytes": 1095,
+      "decision": "Existing first-party adapter or review patch; source-file/license verification pending; do not infer byte equivalence.",
+      "license": {
+        "file_level_verified": false,
+        "upstream_claim": "Apache-2.0"
+      },
+      "path": "integrations/termux-nethunter/README.md",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "c52b4ba558b3d5bb4882120cf62b88bcd6c6c3d9c87631ef0d4c90224bbff8ca"
+      },
+      "sha256": "764d8441c47dfc0a615d1526cf8191d8a8bbfc68a751d7a6f23e2e87ba49c6f3",
+      "source": "TermuxToNethunter-main.zip",
+      "source_archive_sha256": "c52b4ba558b3d5bb4882120cf62b88bcd6c6c3d9c87631ef0d4c90224bbff8ca",
+      "status": "PENDING"
+    },
+    {
+      "bytes": 3246,
+      "decision": "Existing first-party adapter or review patch; source-file/license verification pending; do not infer byte equivalence.",
+      "license": {
+        "file_level_verified": false,
+        "upstream_claim": "Apache-2.0"
+      },
+      "path": "integrations/termux-nethunter/main.sh",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "c52b4ba558b3d5bb4882120cf62b88bcd6c6c3d9c87631ef0d4c90224bbff8ca"
+      },
+      "sha256": "07c4eeb6615511cff2c48f36cc9311c0e9d0fa33c365d9a1698601154f46afb1",
+      "source": "TermuxToNethunter-main.zip",
+      "source_archive_sha256": "c52b4ba558b3d5bb4882120cf62b88bcd6c6c3d9c87631ef0d4c90224bbff8ca",
+      "status": "PENDING"
+    },
+    {
+      "bytes": 4255,
+      "decision": "Existing first-party adapter or review patch; source-file/license verification pending; do not infer byte equivalence.",
+      "license": {
+        "file_level_verified": false,
+        "upstream_claim": null
+      },
+      "path": "integrations/zenoh/README.md",
+      "revision": {
+        "kind": "archive_sha256",
+        "upstream_commit": null,
+        "value": "3d1b9e16d47b248b64e95ae621d5bf257477da89383ebf018b582f050191945b"
+      },
+      "sha256": "e79d02f7391d05f824505e4e222dc81959d5899da427f3e844057a5e3a078846",
+      "source": "zenoh-main.zip",
+      "source_archive_sha256": "3d1b9e16d47b248b64e95ae621d5bf257477da89383ebf018b582f050191945b",
+      "status": "PENDING"
+    }
+  ],
+  "schema": 1,
+  "summary": {
+    "apk_files": 43,
+    "archive_member_reports": 48,
+    "hashed_zip_members": 174327,
+    "invalid_archive_receipts": 1,
+    "legacy_count_conflicts": 0,
+    "missing_apk_files": 1,
+    "missing_member_reports": 60,
+    "rejected_zip_entries": 40538,
+    "unique_archives": 108,
+    "zip_commit_hints": 44
+  }
+}
