@@ -22,7 +22,7 @@ gdy cokolwiek czeka.
 | # | Bramka | Kryterium | Stan 2026-12-30 |
 |---|---|---|---|
 | 1 | Testy | pełny przebieg lokalny wszystkich modułów zielony | OK — 234/234 (224 + 10 bramek wydania) |
-| 2 | 16 KB | `check_16kb.py` na zbudowanym APK: PT_LOAD ≥ 16384 B każdej .so; flaga `-Wl,-z,max-page-size=16384` w CMake | CZEKA — konfiguracja gotowa, weryfikacja na APK po przebudowie |
+| 2 | 16 KB | `check_16kb.py` na zbudowanym APK: PT_LOAD ≥ 16384 B każdej .so; flaga `-Wl,-z,max-page-size=16384` w CMake | CZEKA — konfiguracja gotowa; próby przebudowy 2026-12-30 wieczorem (offline, -Xmx640m/-Xmx512m, 1 worker, bez daemona) padły na starcie daemona Gradle przy ok. 200–330 MB wolnej pamięci, APK nie powstał; flagi niskopamięciowe w `gamebuilder/android/gradle.properties`, kolejna próba wymaga zgody Andrzeja i pamięci |
 | 3 | Play AI policy | oznaczenie treści AI PL/EN, zgłaszanie w aplikacji, filtr, provenance assetów AI, log audytu | OK w kodzie (`gamebuilder/policy.py`, UI); potwierdzenie na urządzeniu z bramką 8 |
 | 4 | NOTICE | 37/37 pozycji przypiętych wersją, NOTICE kompletny, nic copyleft w APK | OK |
 | 5 | Prywatność | sejf Keystore, eksport/import z SHA-256 fail-closed, usuwanie z potwierdzeniem, brak sekretów w repo, bez LICENSE | OK |

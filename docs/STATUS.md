@@ -89,11 +89,22 @@ po intake 2026-12-30 jest 37/37 przypiętych i 0 do intake,
 bramka nie blokuje żadnej pozycji, NOTICE ma 37 wpisów —
 testy zaktualizowane do tego stanu.
 
-Przebudowa APK 2026-12-30: jedna próba niskopamięciowa
-(Gradle 8.9 offline, `-Xmx768m`, 1 worker, bez daemona) —
-daemon Gradle padł przy starcie (pamięć środowiska), APK
-z nawigacją modułów nadal niezbudowany. Kod jest na main,
-kompilacja do potwierdzenia przy kolejnym buildzie.
+Przebudowa APK 2026-12-30: próby niskopamięciowe (Gradle 8.9
+offline, lokalny mirror/cache, `-Xmx640m` i `-Xmx512m`, 1 worker,
+bez daemona, Kotlin incremental off) — daemon Gradle pada przy
+starcie ("first result from the daemon was empty") przy ok.
+200–330 MB wolnej pamięci środowiska; APK z nawigacją modułów
+nadal niezbudowany, bramka 16 KB na żywym APK nadal CZEKA.
+Przygotowane, by build przeszedł przy większej pamięci: flagi
+niskopamięciowe wpisane w `gamebuilder/android/gradle.properties`
+(jvmargs 512m, workers=1, parallel off, incremental off), projekt
+złożony lokalnie z najnowszym `MainActivity.kt` (1015 linii),
+`ModelEngine.kt` i `AudioContract.kt`. Kolejna próba buildu
+wymaga zgody Andrzeja (karta akceptacji wygasła 2026-12-30
+wieczorem) i środowiska z pamięcią; podział `MainActivity.kt`
+na pliki modułów rozważany dopiero, gdyby kompilator padał
+na pamięci po starcie daemona — na razie pada daemon, nie
+kompilator. Kod jest na main.
 
 ## Własne zamienniki — przeglądarka i workflow
 
