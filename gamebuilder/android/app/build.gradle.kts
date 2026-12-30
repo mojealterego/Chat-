@@ -28,6 +28,28 @@ android {
     }
     packaging { jniLibs { useLegacyPackaging = false } }
     buildFeatures { compose = true }
+    // Warstwa natywna llama.cpp JNI (rdzen czatu) jest opt-in:
+    // wymaga NDK + CMake i checkoutu llama.cpp na commicie f7b4d5d.
+    // Bez wlasciwosci build dziala jak dotad (czat na mocku).
+    //   ./gradlew :app:assembleDebug -Pchatplus.native=true \
+    //       -Pchatplus.llamaDir=/sciezka/do/llama.cpp
+    if (providers.gradleProperty("chatplus.native").orNull == "true") {
+        externalNativeBuild {
+            cmake {
+                path = file("src/main/cpp/CMakeLists.txt")
+                version = "3.22.1"
+            }
+        }
+        defaultConfig {
+            externalNativeBuild {
+                cmake {
+                    val llamaDir = providers.gradleProperty("chatplus.llamaDir").orNull
+                    if (llamaDir != null) arguments += "-DLLAMA_CPP_DIR=$llamaDir"
+                    cppFlags += "-std=c++17"
+                }
+            }
+        }
+    }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
 }

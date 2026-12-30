@@ -13,6 +13,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -94,6 +95,7 @@ private fun GameBuilderScreen() {
         AppBuilderCard()
         PreviewCard(project.rawJson)
         AgentsCard()
+        ChatCard()
         Text("Podglad JSON IR", style = MaterialTheme.typography.titleMedium)
         Text(
             project.rawJson,
@@ -386,6 +388,41 @@ private fun AppBuilderCard() {
                     "w docs/INTEGRACJA-WSZYSTKICH.md.",
                 style = MaterialTheme.typography.bodySmall
             )
+        }
+    }
+}
+
+@Composable
+private fun ChatCard() {
+    // Czat lokalny (rdzen): kontrakt ModelEngine jak chatcore/contracts.py.
+    // Domyslnie mock deterministyczny; prawdziwy silnik llama.cpp JNI
+    // (commit f7b4d5d) wlaczy sie po intake wag GGUF (SHA-256 w katalogu)
+    // i buildzie natywnym — patrz NATIVE-LLAMA.md. Fail-closed: bez
+    // modelu nie udajemy odpowiedzi.
+    val engine = remember { MockModelEngine() }
+    val native = remember { LlamaCppModelEngine(null, null) }
+    var history by remember { mutableStateOf(listOf<Pair<String, String>>()) }
+    var input by remember { mutableStateOf("") }
+    Card(modifier = Modifier.padding(vertical = 8.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text("Czat lokalny (Chat+)", style = MaterialTheme.typography.titleLarge)
+            Text("Silnik: ${engine.name}; llama.cpp: " +
+                native.modelStatus()["state"])
+            history.forEach { (role, text) ->
+                Text("${if (role == "user") "Ty" else "Chat+"}: $text")
+            }
+            OutlinedTextField(
+                value = input,
+                onValueChange = { input = it },
+                label = { Text("Wiadomosc") })
+            Button(onClick = {
+                val text = input.trim()
+                if (text.isNotEmpty()) {
+                    val answer = engine.generate(buildChatPrompt(history, text))
+                    history = history + ("user" to text) + ("assistant" to answer)
+                    input = ""
+                }
+            }) { Text("Wyslij") }
         }
     }
 }
