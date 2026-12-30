@@ -62,6 +62,36 @@ Priorytet: 5 = najwyższy.
 | 40 | mini-mobile-7 | `6affefc` 29.11 | Shell | brak | prywatna sieć LTE/5G (Open5GS, UERANSIM, Kamailio, srsRAN) | nie kopiować do czasu licencji; ewentualnie osobne lab testów sieci | 1 |
 | 41 | MetaGPT | `cc5b39e` 29.11 (fork) | Python | MIT | framework multi-agentowy, orkiestracja ról/workflow | adaptować wzorce/wybrane moduły jako narzędzie Python; nota MIT; dostosować do GGUF | 4 |
 
+| 42 | Meta3D | master `d5494fd` 29.11 (fork) | ReScript/JS, root 27 poz. | MIT (Meta3D authors) | platforma Web3D low-code: edytor/silnik 3D w przeglądarce | referencja; ewentualny moduł 3D jako WebView z atrybucją, nie rdzeń czatu | 2 |
+| 43 | mersenne-twister-predictor | master `a731316` 29.11 (fork) | Python, root 8 poz. | **brak pliku LICENSE** | predykcja MT19937 z 624 liczb (CTF, audyt RNG) | **własny zamiennik / nie kopiować** — brak licencji; co najwyżej narzędzie testowe od zera | 1 |
+| 44 | mdas_mongodb | master `cbc0caf` 29.11 (fork) | Docker/MongoDB, root 5 poz. | **brak pliku LICENSE** | obraz MongoDB + dataset restauracji do zajęć MDAS | **odrzucić** — brak licencji i związku z czatem; baza lokalna własna (Room/SQLite) | 1 |
+| 45 | MCQ-Generator-Using-Langchain-and-OpenAI | `8d0256a` 29.11 (fork) | Python/Jupyter, root 12 poz. | MIT (Gaurav-Jaiswal-1) | generator pytań MCQ z PDF przez LangChain/OpenAI | referencja/wzorzec narzędzia Python (quiz z dokumentu) z atrybucją; podmienić OpenAI na lokalny GGUF | 3 |
+| 46 | mcpo | `d8778f6` 29.11 (fork) | Python, root 12 poz. | MIT (Open WebUI) | proxy MCP→OpenAPI/REST z auth i autodokumentacją narzędzi | **włączyć z atrybucją** jako sidecar/narzędzie hosta łączące serwery MCP z klientem czatu; nie do APK | 4 |
+| 47 | mcp-server-phone | `66a2c98` 29.11 (fork) | TypeScript, root 29 poz. | MIT (VirtualSMS) | serwer MCP: numery telefonów, SMS-weryfikacja, proxy (usługa płatna) | referencja protokołu MCP; ewentualnie własny cienki klient z kluczem użytkownika, nie osadzać | 2 |
+| 48 | MCP-Server-Eleven-Labs | `8931ed9` 29.11 (własne, prywatne) | TypeScript, root 23 poz. | MIT (fotografandrzejmikulski-bit) | własny serwer MCP ElevenLabs (TTS/głos) z audytami i testami | **włączyć z atrybucją** jako opcjonalny sidecar głosowy; uwaga: `.env` i `.env.example` w korzeniu (tylko nazwy, nie kopiować) | 4 |
+| 49 | mcp-server | `a49b7c3` 29.11 (fork) | TypeScript, root 14 poz. | MIT (SMS SERVICES PTE. LTD.) | serwer MCP numerów/SMS (200+ krajów, usługa płatna) | referencja; duplikat funkcji mcp-server-phone, nie osadzać | 2 |
+| 50 | material-design-icons | master `3ccf481` 29.11 (fork) | ikony (SVG/font/PNG), root 13 poz. | Apache-2.0 (Google) | Material Symbols — ikony UI Androida | **włączyć z atrybucją** wybrane ikony do UI Chat+ (NOTICE/licencja przy zasobach) | 4 |
+| 51 | MaxVideoAi | `d209bf7` 29.11 (fork) | TypeScript, root 47 poz., pliki korzenia ~2 MB | **BSL 1.1** (Adrien Millot) + NOTICE | platforma generowania/porównywania wideo AI (Sora/Veo/Kling…) | **odrzucić kod** — BSL: tylko użytek niekomercyjny do Change Date 2028-10-10 (potem Apache-2.0); co najwyżej referencja UX porównywarki modeli | 1 |
+| 52 | localmind | `6d90b72` 29.11 (fork) | Dart/Flutter, root 21 poz. | MIT (Abdul Momin Sakib) | mobilny czat z lokalnymi GGUF/LiteRT on-device + klient MCP + Ollama/LM Studio/OpenRouter | **włączyć z atrybucją selektywnie / referencja projektowa** — najbliższy wzorzec UX i MCP w aplikacji mobilnej; port koncepcji do Kotlin/Compose | 5 |
+| 53 | llama.cpp | master `f7b4d5d` 29.11 (fork) | C/C++, root 58 poz. | MIT (ggml authors); `licenses/` osobno | silnik inferencji GGUF — rdzeń lokalnych modeli Chat+ | **włączyć z atrybucją** jako zależność natywna (JNI/CMake), przypięta wersja + NOTICE; `vendor/` wg własnych licencji | 5 |
+| 54 | LocalAI | master `6323f28` 29.11 (fork) | Go, root 55 poz. | MIT (Ettore Di Giacinto) | lokalny silnik AI zgodny z OpenAI API (LLM/wizja/głos/obraz) | referencja/wzorzec API i galerii modeli; opcjonalny backend hosta, nie do APK; uwaga: `.env` w korzeniu (tylko nazwa) | 4 |
+| 55 | llmedge | `d59a644` 29.11 (fork) | Kotlin/Android, root 28 poz. | Apache-2.0; submoduły llama/whisper/stable-diffusion.cpp osobno | biblioteka Android: GGUF on-device przez llama.cpp JNI, pobieranie z HF, KV-cache, STT/TTS, OCR | **włączyć z atrybucją** jako kandydat na warstwę inferencji Android (zweryfikować submoduły i `CREDITS.md`); uwaga: `local.properties` w korzeniu (tylko nazwa) | 5 |
+| 56 | lean4 | master `0ec1c28` 29.11 (fork) | Lean/C++, root 27 poz. | Apache-2.0 (+ `LICENSES/`) | język i prover Lean 4 | referencja; narzędzie hosta do weryfikacji formalnej, nie do APK | 2 |
+| 57 | langgraph | `4c416a0` 29.11 (fork) | Python, root 12 poz. | MIT (LangChain, Inc.) | grafy agentów: trwały stan, checkpointy, human-in-the-loop | **włączyć z atrybucją** jako narzędzie Python orkiestracji agentów / wzorzec maszyny stanów czatu | 4 |
+| 58 | langchain | master `33e3336` 29.11 (fork) | Python, root 17 poz. | MIT (LangChain, Inc.) | framework integracji LLM, narzędzi i RAG | włączyć z atrybucją selektywnie jako zależność narzędzi Python (nie vendorować całości); endpoint lokalny GGUF zamiast chmury | 3 |
+| 59 | langflow | `dd60bf8` 29.11 (fork) | Python+TS, root 46 poz., pliki korzenia ~3,7 MB | MIT (Langflow) | wizualny builder agentów/workflow AI | referencja UX buildera przepływów; ewentualnie narzędzie hosta; uwaga: `.env.example`, `.secrets.baseline` (tylko nazwy) | 3 |
+| 60 | hhvm | master `3660b3c` 29.11 (fork) | C++, root 32 poz. | PHP License 3.01 + Zend Engine License 2.0 (brak zwykłego LICENSE) | maszyna wirtualna Hack/PHP | **odrzucić** — brak związku z czatem/GGUF; licencje niestandardowe; uwaga: pliki `*.kms-ciphertext` w korzeniu (tylko nazwy) | 1 |
+| 61 | hermes-mobile | dev `e948777` 29.11 (fork, brak main jako domyślnej) | Kotlin/Compose, root 21 poz. | Apache-2.0 | natywny klient Android czatu z agentem (streaming, sesje, cron, Material You) | **włączyć z atrybucją selektywnie / referencja** — wzorzec UI i protokołu klienta czatu Android; uwaga: `.envrc` w korzeniu (tylko nazwa) | 5 |
+| 62 | mcp-coding-agent | `d2da672` 29.11 (własne) | Python, root 13 poz. | **brak pliku LICENSE** (kod własny) | własny Agents Builder przez MCP: orkiestracja agentów kodujących, cykl plan→test→naprawa | **włączyć jako kod własny** (narzędzie Python/MCP do budowy Chat+); dodać LICENSE projektu; uwaga: `.env.example` (tylko nazwa) | 4 |
+| 63 | mcp | `1405e76` 29.11 (fork) | JSON/katalog, root 5 poz. | Apache-2.0 (IBM) | katalog serwerów/klientów MCP IBM (`mcp.json`) | referencja/katalog do wyboru serwerów MCP z atrybucją; sam w sobie bez kodu | 3 |
+| 64 | MaxKB | v2 `d265938` 29.11 (fork, gałąź domyślna v2) | Python+Vue, root 19 poz. | **GPL-3.0** | platforma agentów enterprise z bazą wiedzy/RAG | **własny zamiennik / nie kopiować kodu** — copyleft GPL-3.0 niezgodny z włączeniem do Chat+; tylko koncepcje RAG/bazy wiedzy od zera | 2 |
+| 65 | maui | `66a7111` 29.11 (fork) | C#/.NET, root 40 poz. | MIT (.NET Foundation) + THIRD-PARTY-NOTICES | framework UI multiplatform (.NET MAUI) | referencja; Chat+ jest Kotlin/Compose — nie włączać | 1 |
+| 66 | MATS-Grants | `9bae77e` 29.11 (własne) | Python, root 10 poz. | **brak pliku LICENSE** (kod własny) | dossier badawcze MATS + prototyp testów reprezentacji (scheming/oversight) | referencja badawcza; ewentualne narzędzia ewaluacji bezpieczeństwa modeli jako kod własny; dodać LICENSE | 2 |
+| 67 | mathlib4 | master `1eca142` 29.11 (fork) | Lean, root 32 poz. | Apache-2.0 | biblioteka matematyki Lean 4 | referencja; korpus do weryfikacji formalnej na hoście, nie do APK | 2 |
+| 68 | mathematics_in_lean | master `c6bf9de` 29.11 (fork) | Lean/HTML, root 17 poz., pliki korzenia ~1,25 MB | Apache-2.0 | podręcznik Mathematics in Lean (+ PDF) | referencja/dokumentacja; treści tylko z atrybucją Apache-2.0 | 1 |
+| 69 | mathematics_dataset | master `76942cd` 29.11 (fork) | Python, root 6 poz. | Apache-2.0 (DeepMind) | generator zadań matematycznych Q&A | **włączyć z atrybucją** jako narzędzie Python generowania danych testowych/quizów dla czatu | 3 |
+| 70 | mathematics_conjectures | `a38b950` 29.11 (fork) | Jupyter, root 6 poz. | Apache-2.0 (kod); dane/wagi CC BY 4.0 wg README | notebooki DeepMind: intuicja matematyczna + ML (teoria reprezentacji/węzłów) | referencja badawcza; dane tylko z atrybucją CC BY 4.0, nie do APK | 1 |
+
 ## Zasady licencyjne
 
 - Z pierwszych 18 repo żadne nie ma zweryfikowanej licencji własnej w korzeniu
@@ -93,6 +123,41 @@ Priorytet: 5 = najwyższy.
   MyGirlGPT/TelegramBot) i `.env.example`; treści nie pobierano. Przy kopiowaniu wykluczać
   `.env*`, `*secret*`, klucze, keystore'y i katalogi typu `vps/secrets/`;
   w raportach tylko nazwy plików, nigdy wartości.
+
+### Kolejne 29 repo (42–70)
+- **Zgodne, włączenie z atrybucją:** MIT — Meta3D, MCQ-Generator,
+  mcpo, mcp-server-phone, MCP-Server-Eleven-Labs (własne), mcp-server,
+  localmind, llama.cpp, LocalAI, langgraph, langchain, langflow, maui;
+  Apache-2.0 — material-design-icons, llmedge, lean4, hermes-mobile,
+  mcp (IBM), mathlib4, mathematics_in_lean, mathematics_dataset,
+  mathematics_conjectures (kod). Przy Apache-2.0 zachować NOTICE i oznaczać
+  zmiany; submoduły/vendor (llama.cpp `vendor/`+`licenses/`, llmedge
+  submoduły cpp, lean4 `LICENSES/`) wg ich własnych licencji.
+- **Niezgodne / wykluczone z kopiowania:**
+  - **MaxKB — GPL-3.0 (copyleft):** kodu nie włączać do Chat+; własny
+    zamiennik koncepcji RAG/bazy wiedzy.
+  - **MaxVideoAi — BSL 1.1:** wyłącznie użytek niekomercyjny/badawczy do
+    Change Date 2028-10-10, potem Apache-2.0; do tego czasu kod odrzucony
+    dla produktu.
+  - **mersenne-twister-predictor i mdas_mongodb — brak licencji (forki
+    cudze):** nie kopiować; własny zamiennik albo odrzucenie.
+  - **hhvm — PHP 3.01 + Zend 2.0:** licencje niestandardowe i brak związku
+    z projektem; odrzucić.
+  - **mathematics_conjectures:** kod Apache-2.0, ale dane/wagi CC BY 4.0 —
+    osobna atrybucja przy ewentualnym użyciu danych.
+- **Kod własny bez pliku LICENSE:** mcp-coding-agent, MATS-Grants
+  (MCP-Server-Eleven-Labs ma MIT). Traktować jako własny Andrzeja, ale przed
+  włączeniem dodać LICENSE zgodny z decyzją dla całego Chat+.
+- **Sekrety — tylko nazwy plików w korzeniu, treści nie pobierano:**
+  `.env` (MCP-Server-Eleven-Labs, LocalAI), `.env.example`
+  (MCP-Server-Eleven-Labs, langflow, mcp-coding-agent), `.envrc`
+  (hermes-mobile), `.secrets.baseline` (langflow), `local.properties`
+  (llmedge), `gpg-key.kms-ciphertext` i `main-repo-push-key.kms-ciphertext`
+  (hhvm). Przy kopiowaniu wykluczać `.env*`, `local.properties`, klucze
+  i ciphertexty.
+- Usługi płatne za serwerami MCP (mcp-server-phone, mcp-server,
+  ElevenLabs): licencja kodu MIT nie obejmuje usługi — klucz/konto
+  użytkownika i osobne warunki dostawcy.
 
 ## Kolejność włączania (punkt po punkcie, zapisy na main)
 
@@ -127,3 +192,24 @@ Priorytet: 5 = najwyższy.
 Każdy włączony komponent dostaje `components/<nazwa>/PROVENANCE.md`:
 źródło (repo, HEAD, data), licencja, co skopiowano, co zastąpiono własną
 wersją i dlaczego, testy.
+
+
+## Aktualizacja 30.12.2026 — paczki i repo 42–70
+
+Rejestr ma **70 repozytoriów** (41 + 29). Paczki z intake (10 ZIP,
+rozpisane w `intake/<paczka>/TRESC.md`, indeks `intake/INDEX.md`):
+NewGPT (włączyć, prio 5 — szkielet Android+GGUF), AG2 (własny zamiennik
+wzorca agentów, prio 4), awesome-private-ai (dokumentacja CC0, prio 3),
+blood-dev i ARGON AV i autogen (własny zamiennik/referencja, prio 2),
+Depth-Anything-3, DSH-Spicy, h3-lora-porn, qwen21-nsfw-pose-skill
+(odrzucone, prio 1 — GPU/NSFW/brak związku z czatem GGUF).
+Samych ZIP-ów ani wag modeli nie ma na main.
+
+Kolejność włączania zaktualizowana o priorytety 42–70 i paczki:
+warstwa czatu i inferencja najpierw (NewGPT, llama.cpp, llmedge,
+localmind, hermes-mobile, Omega-Chat/Omega-Atomic-Chat, paulaai2),
+potem MCP (OMEGA-MCP-Server, mcpo, MCP-Server-Eleven-Labs,
+mcp-coding-agent, mobile-mcp), agenci (AG2 jako własny zamiennik,
+langgraph, MetaGPT), katalog modeli i RAG własny (MaxKB GPL tylko
+koncepcje), ikony material-design-icons, reszta referencja/dokumentacja.
+Odrzucone: MaxVideoAi (BSL), hhvm, mdas_mongodb, maui i paczki prio 1.

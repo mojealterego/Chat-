@@ -25,5 +25,6 @@ nie zostaje tylko jako załącznik.
 
 ## Status
 
-Brak materiałów — Andrzej prześle paczki/PDF-y osobno. Nie wymyślamy
-ich treści z wyprzedzeniem.
+30.12.2026 Andrzej przesłał 10 paczek ZIP — rozpisane w
+`intake/<paczka>/TRESC.md`, indeks z SHA-256 w `intake/INDEX.md`.
+Samych ZIP-ów ani wag modeli nie ma na main.
