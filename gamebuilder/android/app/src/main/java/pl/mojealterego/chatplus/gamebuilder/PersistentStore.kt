@@ -56,6 +56,21 @@ internal interface MemoryStore {
     suspend fun deleteFact(id: String, confirm: String): Boolean
 }
 
+internal data class LocalTask(
+    val id: String, val title: String,
+    val dueEpochMinute: Long? = null,
+    val priority: String = "normal",
+    val recurrence: String = "none",
+    val done: Boolean = false)
+
+internal interface TaskStore {
+    val tasks: Flow<List<LocalTask>>
+    suspend fun addTask(task: LocalTask): Boolean
+    suspend fun completeTask(id: String): Boolean
+    suspend fun reopenTask(id: String): Boolean
+    suspend fun deleteTask(id: String, confirm: String): Boolean
+}
+
 internal interface ChatSessionStore {
     val history: Flow<List<ChatMessage>>
     suspend fun append(messages: List<ChatMessage>)
@@ -66,7 +81,7 @@ private val Context.chatPlusDataStore: DataStore<Preferences> by
     preferencesDataStore(name = "chatplus")
 
 internal class DataStorePersistentStore(context: Context) :
-    SettingsStore, ChatSessionStore, MemoryStore {
+    SettingsStore, ChatSessionStore, MemoryStore, TaskStore {
 
     private val store = context.applicationContext.chatPlusDataStore
 
@@ -204,6 +219,60 @@ internal class DataStorePersistentStore(context: Context) :
         return done
     }
 
+    override val tasks: Flow<List<LocalTask>> = store.data
+        .catch { error ->
+            if (error is IOException) emit(emptyPreferences())
+            else throw error
+        }
+        .map { prefs -> decodeTasks(prefs[KEY_TASKS] ?: "") }
+
+    // Sekrety w tytule odrzucane fail-closed (tasks.py).
+    override suspend fun addTask(task: LocalTask): Boolean {
+        val title = task.title.trim()
+        if (title.isEmpty() || title.length > 200 ||
+            SECRET_PATTERN.containsMatchIn(title) ||
+            task.priority !in setOf("low", "normal", "high")) {
+            return false
+        }
+        store.edit { prefs ->
+            val next = (decodeTasks(prefs[KEY_TASKS] ?: "") +
+                task.copy(title = title)).takeLast(MAX_TASKS)
+            prefs[KEY_TASKS] = encodeTasks(next)
+        }
+        return true
+    }
+
+    override suspend fun completeTask(id: String): Boolean =
+        updateTask(id) { it.copy(done = true) }
+
+    override suspend fun reopenTask(id: String): Boolean =
+        updateTask(id) { it.copy(done = false) }
+
+    private suspend fun updateTask(
+        id: String, change: (LocalTask) -> LocalTask): Boolean {
+        var done = false
+        store.edit { prefs ->
+            val tasks = decodeTasks(prefs[KEY_TASKS] ?: "")
+            done = tasks.any { it.id == id }
+            prefs[KEY_TASKS] = encodeTasks(tasks.map {
+                if (it.id == id) change(it) else it })
+        }
+        return done
+    }
+
+    override suspend fun deleteTask(
+        id: String, confirm: String): Boolean {
+        if (confirm != "USUN") return false
+        var done = false
+        store.edit { prefs ->
+            val tasks = decodeTasks(prefs[KEY_TASKS] ?: "")
+            done = tasks.any { it.id == id }
+            prefs[KEY_TASKS] = encodeTasks(
+                tasks.filterNot { it.id == id })
+        }
+        return done
+    }
+
     override suspend fun clear() {
         store.edit { prefs -> prefs.remove(KEY_HISTORY) }
     }
@@ -217,6 +286,35 @@ internal class DataStorePersistentStore(context: Context) :
         private val KEY_FACTS = stringPreferencesKey("memory_facts")
         private val KEY_PENDING =
             stringPreferencesKey("memory_pending")
+        private val KEY_TASKS =
+            stringPreferencesKey("tasks_local")
+        internal const val MAX_TASKS = 1000
+        private val SECRET_PATTERN = Regex(
+            "(api[_-]?key|haslo|password|token|secret)\\s*[:=]",
+            RegexOption.IGNORE_CASE)
+
+        internal fun encodeTasks(tasks: List<LocalTask>): String =
+            tasks.joinToString("\u001E") { task ->
+                listOf(escape(task.id), escape(task.title),
+                    task.dueEpochMinute?.toString() ?: "",
+                    task.priority, task.recurrence,
+                    if (task.done) "1" else "0")
+                    .joinToString("\u001F")
+            }
+
+        internal fun decodeTasks(raw: String): List<LocalTask> {
+            if (raw.isEmpty()) return emptyList()
+            return raw.split("\u001E").mapNotNull { record ->
+                val parts = record.split("\u001F")
+                if (parts.size != 6 || parts[1].isBlank()) null
+                else LocalTask(
+                    id = unescape(parts[0]),
+                    title = unescape(parts[1]),
+                    dueEpochMinute = parts[2].toLongOrNull(),
+                    priority = parts[3], recurrence = parts[4],
+                    done = parts[5] == "1")
+            }.takeLast(MAX_TASKS)
+        }
         internal const val MAX_FACTS = 500
 
         internal fun encodeFacts(facts: List<MemoryFact>): String =

@@ -57,7 +57,7 @@ private enum class ChatModule(val key: String) {
     FOTO("modul.foto"), WIDEO("modul.wideo"), GLOS("modul.glos"),
     MODELE("modul.modele"), MCP("modul.mcp"),
     CHMURA("modul.chmura"), SZUKAJ("modul.szukaj"),
-    PAMIEC("modul.pamiec"),
+    PAMIEC("modul.pamiec"), ZADANIA("modul.zadania"),
     INTEGRACJA("modul.integracja"),
     PRYWATNOSC("modul.prywatnosc"), USTAWIENIA("modul.ustawienia"),
     WYDAJNOSC("modul.wydajnosc"),
@@ -146,6 +146,9 @@ internal fun ChatPlusApp() {
             }
             ChatModule.PAMIEC -> ModuleScreen {
                 MemoryCard(language, store)
+            }
+            ChatModule.ZADANIA -> ModuleScreen {
+                TasksCard(language, store)
             }
             ChatModule.INTEGRACJA -> ModuleScreen { IntegracjaCard(language) }
             ChatModule.PRYWATNOSC -> ModuleScreen { PrywatnoscCard(language) }

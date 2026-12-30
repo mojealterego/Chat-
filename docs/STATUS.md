@@ -429,3 +429,23 @@ zapis DataStore (`MemoryStore` w `PersistentStore.kt`, klucze
 (katalog 238/238). Testy logiki i audytu statycznego 9/9
 (`test_pamiec.py`); lacznie 348/348 (339 + 9 nowych).
 APK bez forsowania. Bez LICENSE.
+
+## Zadania i przypomnienia lokalne
+
+`chatcore/tasks.py`: lista zadan offline (terminy ISO, data bez
+godziny = 9:00, priorytety low/normal/high, powtarzalnosc
+dzienna/tygodniowa/miesieczna z nastepnym wystapieniem po
+ukonczeniu, grupy zalegle/dzis/nadchodzace/bez terminu/zrobione,
+usuwanie za potwierdzeniem `USUN`, sekrety odrzucane,
+eksport/import i hash stanu). Plan powiadomien: przypomnienie
+domyslnie 60 minut przed terminem, zalegle jako natychmiastowe;
+kontrakt Androida: kanal `chatplus_tasks`, uprawnienie
+POST_NOTIFICATIONS, harmonogram WorkManager, dokladne alarmy
+tylko za zgoda SCHEDULE_EXACT_ALARM. Ekran Zadania w Androidzie
+(`TasksCard.kt`, modul `modul.zadania`): dodawanie z terminem
+jutro/tydzien/bez terminu i priorytetem, ukonczenie/cofniecie/
+usuwanie, oznaczenia ZALEGLE/DZIS; zapis DataStore (`TaskStore`
+w `PersistentStore.kt`, klucz `tasks_local`), teksty
+`karta.zadania.*` PL/EN (katalog 258/258). Testy logiki i
+audytu statycznego 9/9 (`test_zadania.py`); lacznie 357/357
+(348 + 9 nowych). APK bez forsowania. Bez LICENSE.
