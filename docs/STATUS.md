@@ -363,3 +363,18 @@ modul MCP w nawigacji obok Modeli. Odpowiednik logiki:
 (`test_mcp_android.py`); lacznie 313/313 (303 + 10 nowych).
 APK bez forsowania — kompilacja i transport na urzadzeniu
 czekaja na pamiec srodowiska. Bez LICENSE.
+
+## Wdrozenie decyzji ze scalenia PDF (Silnik AI 2027 / Bridge)
+
+`chatcore/transactions.py`: dziennik transakcji JSON IR Game/App
+(migawki, undo/redo, hash stanu SHA-256 kanonicznego JSON,
+lancuch hashy wpisow, eksport/import z weryfikacja).
+`chatcore/project_query.py`: kompaktowe zapytania projektu dla LLM
+(selekcja kolekcji scen/ekranow/wezlow/assetow po typie/id/tresci,
+projekcja pol, limit, selektor tekstowy, podsumowanie) zamiast
+calego dokumentu. `chatcore/cloud_adapter.py`: opcjonalny adapter
+chmurowy BYOK domyslnie wylaczony (klucz tylko resolver
+Keystore/env, confirmOverUsd, budzet sesji, circuit breaker,
+retry, cache, walidacja wyjscia, mock offline). Testy 9/9
+(`test_pdf_wdrozenie.py`); lacznie 322/322 (313 + 9 nowych).
+Bez LICENSE, kod z PDF-ow nie kopiowany.
