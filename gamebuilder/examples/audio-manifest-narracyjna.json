@@ -1,0 +1,69 @@
+{
+  "engine": "mock-silence",
+  "format": "gamebuilder-audio-manifest/1",
+  "items": [
+    {
+      "ai_generated": false,
+      "cached": false,
+      "consent": "glos syntetyczny (nie-osoba), zgoda nie wymagana",
+      "engine": "mock-silence",
+      "est_seconds": 3.27,
+      "file": "2e8857d2d8fa4c11.wav",
+      "file_sha256": "86e9a956c926f7555a4542ad8ea3c674118ae0d19994701957c316ca60569287",
+      "id": "rozdzial1:0",
+      "placeholder": true,
+      "scene": "rozdzial1",
+      "speaker": "narrator",
+      "text_sha256": "2e8857d2d8fa4c11e4bbe7653220847e3da3bd327cbe379dabf8bf0d212a470b",
+      "voice_id": "narrator-pl-synthetic"
+    },
+    {
+      "ai_generated": false,
+      "cached": false,
+      "consent": "glos syntetyczny (nie-osoba), zgoda nie wymagana",
+      "engine": "mock-silence",
+      "est_seconds": 2.4,
+      "file": "850bbd0c3082ba15.wav",
+      "file_sha256": "85a810b013b84d083b344b8276adb18eb6e439905531ce5676713759d078c7bd",
+      "id": "rozdzial2:0",
+      "placeholder": true,
+      "scene": "rozdzial2",
+      "speaker": "narrator",
+      "text_sha256": "850bbd0c3082ba1535cbae5c10063f20fbbaac08f991dc4de3cbfeaa3f4aac04",
+      "voice_id": "narrator-pl-synthetic"
+    },
+    {
+      "ai_generated": false,
+      "cached": false,
+      "consent": "glos syntetyczny (nie-osoba), zgoda nie wymagana",
+      "engine": "mock-silence",
+      "est_seconds": 2.87,
+      "file": "54151cedabbfb3c1.wav",
+      "file_sha256": "0cb281c1258558c912321d976fe8f0751bf32b835a416bf84e892d807d557de5",
+      "id": "qte-scena:0",
+      "placeholder": true,
+      "scene": "qte-scena",
+      "speaker": "narrator",
+      "text_sha256": "54151cedabbfb3c1bbbd63b5cf3cf1389174932e7234286caa7ce687c0809d12",
+      "voice_id": "narrator-pl-synthetic"
+    },
+    {
+      "ai_generated": false,
+      "cached": false,
+      "consent": "glos syntetyczny (nie-osoba), zgoda nie wymagana",
+      "engine": "mock-silence",
+      "est_seconds": 2.93,
+      "file": "ece9990f4b390ff1.wav",
+      "file_sha256": "9e45b49d8ecc5b5e9275ef0387335f77480c610bbd24b70aebe3ba6fbb403335",
+      "id": "po-ucieczce:0",
+      "placeholder": true,
+      "scene": "po-ucieczce",
+      "speaker": "narrator",
+      "text_sha256": "ece9990f4b390ff142b2079d65308409573feabab3ee8f0839afbef256a364e8",
+      "voice_id": "narrator-pl-synthetic"
+    }
+  ],
+  "placeholder": true,
+  "project": "latarnia",
+  "total_est_seconds": 11.47
+}

@@ -1,6 +1,6 @@
 # Game Builder — moduł Chat+
 
-Punkty 1-7 planu MVP z `docs/GAME-BUILDER-SCALENIE.md`: fundament.
+Punkty 1-8 planu MVP z `docs/GAME-BUILDER-SCALENIE.md`: fundament.
 Koszt 0 zł, bez kont i zakupów. Kod własny, napisany od zera;
 żaden cudzy kod nie jest kopiowany bez zweryfikowanej licencji
 (patrz `INTAKE-LICENCJE.md`), komponenty GPL tylko za zaporą IPC/MCP.
@@ -32,6 +32,9 @@ python3 gamebuilder/godot_export.py --check /tmp/latarnia-godot
 python3 gamebuilder/oxg.py pack gamebuilder/examples/mala-gra-2d.json /tmp/latarnia.oxg
 python3 gamebuilder/oxg.py verify /tmp/latarnia.oxg
 python3 gamebuilder/templates.py list
+python3 gamebuilder/audio.py normalize "Spotkanie o 12:30, np. 3,5 km stad."
+python3 gamebuilder/audio.py queue gamebuilder/examples/kreator-narracyjna.json
+python3 gamebuilder/audio.py synth gamebuilder/examples/kreator-narracyjna.json /tmp/audio
 ```
 
 Kod wyjścia walidatora: 0 = projekt poprawny (ostrzeżenia dopuszczalne),
@@ -114,9 +117,30 @@ Kod wyjścia walidatora: 0 = projekt poprawny (ostrzeżenia dopuszczalne),
   paczki .oxg to binarki ZIP, generowane lokalnie
   (`templates.py pack <id> <plik.oxg>`), nie idą przez push tekstowy.
 
+- `audio.py` — punkt 8: audio lokalne. Normalizacja tekstu PL
+  pod TTS (liczby słownie, daty ISO, godziny, skróty, jednostki,
+  interpunkcja pauzowa), kolejka dialogów z JSON IR (pole
+  `dialogue` sceny albo opis scen dialogue/cutscene/ending;
+  etykiety wyborów tylko na życzenie), mock TTS generujący
+  deterministyczny WAV ciszy (placeholder-first) i manifest
+  z hashami/provenance. Adaptery kontraktowe Piper/Kokoro/
+  Chatterbox odmawiają syntezy do czasu intake licencji i bez
+  lokalnej binarki/modelu — nic nie pobieramy; Piper (GPL-3.0
+  deklarowane) wyłącznie proces zewnętrzny za zaporą IPC.
+  Rejestr zgód głosowych fail-closed: głos syntetyczny bez zgody,
+  klonowany/nagrany tylko z ważną zgodą o zakresie
+  synthesis/cloning/commercial (sprawdzaną przed pierwszą
+  syntezą paczki); schemat JSON IR ma `voices` i `dialogue`,
+  walidator wymaga `consent_ref` dla głosów osób.
+  `examples/audio-manifest-narracyjna.json` — manifest mocka
+  dla przykładu Kreatora (same WAV-y generowane lokalnie).
+- `android/.../AudioContract.kt` — punkt 8: kontrakt odtwarzania
+  Oboe (kwestie, głosy, zgody, silnik cichy placeholder);
+  zależność Oboe/NDK po intake i teście na urządzeniu (16 KB).
+
 ## Następny punkt
 
-Punkt 8 planu: audio lokalne (normalizacja PL, TTS lokalny po
-intake licencji, zgody głosowe w schemacie, podgląd Oboe).
+Punkt 9 planu: pionowy wycinek narracyjny (jeden rozdział
+szablonu na Godocie, treść poza publicznym repo).
 Eksport Android/Web z Godota i przebudowa APK czekają na
 środowisko/urządzenie; paczka `.oxg` jest gotowa offline.

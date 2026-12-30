@@ -282,6 +282,28 @@ def validate(doc):
             rep.error(f"asset {aid}: brak license")
         if asset.get("origin") == "generated_ai" and aid not in ai_ids:
             rep.error(f"asset {aid}: generated_ai bez wpisu w provenance.ai_assets")
+
+    # Glosy i dialogi (punkt 8): glos osoby (cloned/recorded) wymaga
+    # consent_ref do rejestru zgod; kwestie dialogowe odwolujace sie
+    # do voice_id musza wskazywac zadeklarowany glos.
+    voice_by_id = _check_ids(doc.get("voices", []), "voices", rep)
+    for vid, voice in voice_by_id.items():
+        if voice.get("kind") not in ("synthetic", "cloned", "recorded"):
+            rep.error(f"glos {vid}: nieznany kind {voice.get('kind')!r}")
+        if voice.get("kind") in ("cloned", "recorded") \
+                and not voice.get("consent_ref"):
+            rep.error(f"glos {vid}: {voice.get('kind')} bez consent_ref "
+                      "(zgoda glosowa wymagana)")
+    for sid, scene in scene_by_id.items():
+        for line in scene.get("dialogue", []):
+            if not isinstance(line, dict) or not line.get("speaker") \
+                    or not line.get("text"):
+                rep.error(f"scena {sid}: kwestia dialogue bez speaker/text")
+                continue
+            vid = line.get("voice_id")
+            if vid and vid not in voice_by_id:
+                rep.error(f"scena {sid}: dialogue odwoluje sie do "
+                          f"niezadeklarowanego glosu {vid!r}")
     return rep
 
 

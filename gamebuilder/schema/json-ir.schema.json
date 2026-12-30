@@ -122,6 +122,33 @@
         "description": {
           "type": "string"
         },
+        "dialogue": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "speaker": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "text": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "voice_id": {
+                "pattern": "^[a-z0-9][a-z0-9_-]*$",
+                "type": "string",
+                "description": "Odwolanie do voices[].id; brak = glos narratora syntetycznego."
+              }
+            },
+            "required": [
+              "speaker",
+              "text"
+            ],
+            "type": "object"
+          },
+          "type": "array",
+          "description": "Kwestie dialogowe sceny do syntezy TTS (punkt 8); bez pola kolejka audio bierze description scen dialogue/cutscene/ending."
+        },
         "fail_forward": {
           "type": "string"
         },
@@ -278,6 +305,40 @@
     "start_scene": {
       "minLength": 1,
       "type": "string"
+    },
+    "voices": {
+      "default": [],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "consent_ref": {
+            "type": "string",
+            "description": "Odwolanie do wpisu w rejestrze zgod glosowych; wymagane dla kind cloned/recorded (walidator, punkt 8)."
+          },
+          "id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]*$",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "synthetic",
+              "cloned",
+              "recorded"
+            ]
+          },
+          "speaker": {
+            "type": "string",
+            "description": "Postac obslugiwana tym glosem w kolejce dialogow."
+          }
+        },
+        "required": [
+          "id",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "type": "array",
+      "description": "Glosy projektu (punkt 8): synthetic = nie-osoba, bez zgody; cloned/recorded = glos osoby, tylko z wazna zgoda w rejestrze."
     },
     "variables": {
       "default": [],

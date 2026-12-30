@@ -21,6 +21,8 @@ komponentów, więc budowa nie czeka na intake.
 | Qwen3-TTS | Apache-2.0 | do intake przed punktem 8 |
 | Kokoro-82M | Apache-2.0 | do intake przed punktem 8 |
 | Steam Audio | Apache-2.0 | do intake przed punktem 8 |
+| Piper TTS | GPL-3.0 (deklarowane) | tylko proces zewnętrzny za zaporą IPC, kod nigdy w aplikacji; głosy mają własne licencje — intake przed użyciem |
+| Oboe | Apache-2.0 (deklarowane) | do intake przed zależnością NDK/prefab w aplikacji Android |
 
 ## Zablokowane w eksporcie komercyjnym (decyzje ze scalenia)
 
