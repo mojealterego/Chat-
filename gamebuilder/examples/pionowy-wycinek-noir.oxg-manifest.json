@@ -1,0 +1,53 @@
+{
+  "project": {
+    "id": "mgla-nad-przystania",
+    "title": "Mgła nad przystanią",
+    "archetype": "narrative",
+    "style": "noir",
+    "tier": "tier1_2d",
+    "language": "pl"
+  },
+  "scenes": [
+    "menu",
+    "rozdzial1",
+    "rozdzial2",
+    "qte-scena",
+    "po-ucieczce",
+    "ending-wolnosc",
+    "ending-zostajesz",
+    "ending-ugoda"
+  ],
+  "endings": [
+    "ending-wolnosc",
+    "ending-zostajesz",
+    "ending-ugoda"
+  ],
+  "release_gate_ok": true,
+  "gate_errors": [],
+  "gate_warnings": [
+    "projekt bez tresci AI: oznaczenie i zglaszanie nie sa wymagane",
+    "placeholdery w paczce: ['tlo', 'bohater'] (placeholder-first)",
+    "GDD: sekcja mechaniki: todo (do uzupelnienia)",
+    "GDD: sekcja sterowanie: todo (do uzupelnienia)",
+    "GDD: sekcja struktura: todo (do uzupelnienia)",
+    "GDD: sekcja poziomy: todo (do uzupelnienia)",
+    "GDD: sekcja postacie: todo (do uzupelnienia)",
+    "GDD: sekcja narracja: todo (do uzupelnienia)",
+    "GDD: sekcja qte: todo (do uzupelnienia)",
+    "GDD: sekcja grafika: todo (do uzupelnienia)",
+    "GDD: sekcja audio: todo (do uzupelnienia)",
+    "GDD: sekcja ekonomia: todo (do uzupelnienia)",
+    "GDD: sekcja dostepnosc: todo (do uzupelnienia)"
+  ],
+  "playtest": {
+    "ok": true,
+    "ending": "ending-ugoda",
+    "steps": [
+      "graj",
+      "szczerze",
+      "negocjacje"
+    ]
+  },
+  "oxg_files": 33,
+  "pack_command": "python3 gamebuilder/oxg.py pack gamebuilder/examples/pionowy-wycinek-noir.json mgla-nad-przystania.oxg"
+}

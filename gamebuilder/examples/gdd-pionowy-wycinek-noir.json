@@ -1,0 +1,174 @@
+{
+  "gdd_version": "1.0",
+  "project": {
+    "id": "mgla-nad-przystania",
+    "title": "Mgła nad przystanią",
+    "archetype": "narrative",
+    "style": "noir",
+    "tier": "tier1_2d",
+    "language": "pl"
+  },
+  "brief": "Pionowy wycinek narracyjny: detektyw Mara Wrona, zaginiony latarnik, DAG dialogów, wybór niewidoczny, QTE fail-forward, trzy zakończenia.",
+  "sections": [
+    {
+      "id": "wizja",
+      "title": "Wizja i obietnica gry",
+      "status": "draft",
+      "content": "Pionowy wycinek narracyjny: detektyw Mara Wrona, zaginiony latarnik, DAG dialogów, wybór niewidoczny, QTE fail-forward, trzy zakończenia.",
+      "checks": [
+        "Jedno zdanie: co gracz robi i co czuje?",
+        "Czym gra rozni sie od podobnych tytulow?"
+      ]
+    },
+    {
+      "id": "odbiorcy",
+      "title": "Odbiorcy i platforma",
+      "status": "draft",
+      "content": "Platforma docelowa wg tieru tier1_2d; jezyk: pl.",
+      "checks": [
+        "Dla kogo (wiek, doswiadczenie)?",
+        "Telefon, web czy desktop; sesja ile minut?"
+      ]
+    },
+    {
+      "id": "filary",
+      "title": "Filary rozgrywki",
+      "status": "draft",
+      "content": "Archetyp: narrative, styl: noir.",
+      "checks": [
+        "3-5 filarow, kazdy weryfikowalny w prototypie.",
+        "Co swiadomie wycinamy (scopecheck)?"
+      ]
+    },
+    {
+      "id": "mechaniki",
+      "title": "Mechaniki podstawowe",
+      "status": "todo",
+      "content": "",
+      "checks": [
+        "Petla rozgrywki krok po kroku.",
+        "Warunki wygranej, porazki i fail-forward."
+      ]
+    },
+    {
+      "id": "sterowanie",
+      "title": "Sterowanie i ergonomia",
+      "status": "todo",
+      "content": "",
+      "checks": [
+        "Dotyk, klawiatura, pad — mapowanie akcji.",
+        "Jedna reka? Rozmiar celow dotykowych?"
+      ]
+    },
+    {
+      "id": "struktura",
+      "title": "Struktura gry i graf scen",
+      "status": "todo",
+      "content": "",
+      "checks": [
+        "Graf scen JSON IR: start, rozgalezienia, zakonczenia.",
+        "Czy graf narracyjny jest DAG bez slepych uliczek?"
+      ]
+    },
+    {
+      "id": "poziomy",
+      "title": "Poziomy / rozdzialy",
+      "status": "todo",
+      "content": "",
+      "checks": [
+        "Lista poziomow lub rozdzialow z celem kazdego.",
+        "Krzywa trudnosci i tempo wprowadzania mechanik."
+      ]
+    },
+    {
+      "id": "postacie",
+      "title": "Postacie i swiat",
+      "status": "todo",
+      "content": "",
+      "checks": [
+        "Bohater, antagonisci, swiadkowie — role, nie biografie.",
+        "Zasady swiata, ktorych gra nie lamie."
+      ]
+    },
+    {
+      "id": "narracja",
+      "title": "Narracja i dialogi",
+      "status": "todo",
+      "content": "",
+      "checks": [
+        "Wybory jawne i niewidoczne (sledzone zmienne stanu).",
+        "Kazdy wybor zmienia cos w stanie gry albo wycinamy."
+      ]
+    },
+    {
+      "id": "qte",
+      "title": "QTE i interakcje specjalne",
+      "status": "todo",
+      "content": "",
+      "checks": [
+        "Kazde QTE ma sciezke porazki (fail-forward), nie game over.",
+        "Okno czasowe i alternatywa dostepnosci (przytrzymaj)."
+      ]
+    },
+    {
+      "id": "grafika",
+      "title": "Grafika i kierunek artystyczny",
+      "status": "todo",
+      "content": "",
+      "checks": [
+        "Styl, paleta, placeholder-first przy koszcie 0 zl.",
+        "Budzety assetow na scene wg tieru (walidator QD)."
+      ]
+    },
+    {
+      "id": "audio",
+      "title": "Audio: muzyka, SFX, dubbing",
+      "status": "todo",
+      "content": "",
+      "checks": [
+        "Zrodla dzwieku i licencje; dubbing tylko ze zgodami.",
+        "Normalizacja tekstu PL przed TTS."
+      ]
+    },
+    {
+      "id": "ekonomia",
+      "title": "Ekonomia i monetyzacja",
+      "status": "todo",
+      "content": "",
+      "checks": [
+        "Waluty, ceny, zrodla i ujscia — bez petli nieskonczonych.",
+        "Reklamy/IAP tylko wezly BYOK, confirmOverUsd."
+      ]
+    },
+    {
+      "id": "technologia",
+      "title": "Technologia i eksport",
+      "status": "draft",
+      "content": "JSON IR jako wspolny format; eksport MVP: Godot; placeholder-first, koszt startu 0 zl.",
+      "checks": [
+        "Silnik docelowy (MVP: Godot), JSON IR jako kontrakt.",
+        "Budzety: rozmiar paczki, FPS, RAM, 16 KB page size."
+      ]
+    },
+    {
+      "id": "dostepnosc",
+      "title": "Dostepnosc i bezpieczenstwo tresci",
+      "status": "todo",
+      "content": "",
+      "checks": [
+        "Napisy, daltonizm, tryb przytrzymaj zamiast klikaj.",
+        "Oznaczenie tresci AI, zglaszanie, filtry (Play policy)."
+      ]
+    },
+    {
+      "id": "qa_wydanie",
+      "title": "Ryzyka, QA i bramka wydania",
+      "status": "draft",
+      "content": "Walidator JSON IR + walidatory QD musza przejsc przed eksportem; provenance kazdego assetu AI.",
+      "checks": [
+        "Failmodes: co moze pojsc zle i jak to wykrywamy.",
+        "Playtest, provenance assetow, checklista wydania."
+      ]
+    }
+  ]
+}

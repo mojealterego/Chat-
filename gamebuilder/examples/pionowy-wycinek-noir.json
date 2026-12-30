@@ -1,0 +1,179 @@
+{
+  "ir_version": "1.0",
+  "project": {
+    "id": "mgla-nad-przystania",
+    "title": "Mgła nad przystanią",
+    "archetype": "narrative",
+    "style": "noir",
+    "tier": "tier1_2d",
+    "language": "pl"
+  },
+  "start_scene": "menu",
+  "variables": [
+    {
+      "id": "zaufanie",
+      "type": "int",
+      "initial": 0
+    },
+    {
+      "id": "odwaga",
+      "type": "bool",
+      "initial": false
+    }
+  ],
+  "logic_nodes": [
+    {
+      "id": "qte-ucieczka",
+      "kind": "qte",
+      "params": {
+        "window_ms": 3000,
+        "hold_alternative": true
+      }
+    },
+    {
+      "id": "haptyka-serca",
+      "kind": "haptics",
+      "params": {
+        "pattern": "heartbeat",
+        "stress_param": "zaufanie"
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "tlo",
+      "kind": "sprite",
+      "origin": "placeholder",
+      "license": "own",
+      "size_mb": 0.5
+    },
+    {
+      "id": "bohater",
+      "kind": "sprite",
+      "origin": "placeholder",
+      "license": "own",
+      "size_mb": 0.5
+    }
+  ],
+  "scenes": [
+    {
+      "id": "menu",
+      "kind": "menu",
+      "title": "Mgła nad przystanią",
+      "choices": [
+        {
+          "id": "graj",
+          "label": "Rozpocznij śledztwo",
+          "target": "rozdzial1"
+        }
+      ],
+      "description": "Detektyw Mara Wrona wraca do portowego miasteczka, w którym zaginął latarnik."
+    },
+    {
+      "id": "rozdzial1",
+      "kind": "dialogue",
+      "title": "Rozdział 1: Przystań o świcie",
+      "description": "Kapitan promu twierdzi, że latarnik sam wsiadł na łódź. Mara wyczuwa, że coś ukrywa.",
+      "assets": [
+        "tlo",
+        "bohater"
+      ],
+      "choices": [
+        {
+          "id": "szczerze",
+          "label": "Pytasz kapitana wprost",
+          "target": "rozdzial2"
+        },
+        {
+          "id": "wymijajaco",
+          "label": "Udajesz turystkę",
+          "target": "rozdzial2"
+        },
+        {
+          "id": "milczenie",
+          "label": "Milczysz i słuchasz",
+          "target": "rozdzial2",
+          "invisible": true,
+          "condition": "zaufanie >= 0"
+        }
+      ]
+    },
+    {
+      "id": "rozdzial2",
+      "kind": "dialogue",
+      "title": "Rozdział 2: Magazyn numer 9",
+      "description": "W magazynie Mara znajduje dziennik latarnika i ślady świeżej farby. Za drzwiami słychać kroki.",
+      "assets": [
+        "tlo",
+        "bohater"
+      ],
+      "logic": [
+        "haptyka-serca"
+      ],
+      "choices": [
+        {
+          "id": "ucieczka",
+          "label": "Uciekasz z dziennikiem",
+          "target": "qte-scena"
+        },
+        {
+          "id": "zostajesz",
+          "label": "Zostajesz i stawiasz czoła",
+          "target": "ending-zostajesz",
+          "condition": "odwaga == true"
+        },
+        {
+          "id": "negocjacje",
+          "label": "Negocjujesz z kapitanem",
+          "target": "ending-ugoda"
+        }
+      ]
+    },
+    {
+      "id": "qte-scena",
+      "kind": "cutscene",
+      "title": "Ucieczka po nabrzeżu (QTE)",
+      "description": "Mara biegnie między skrzyniami. Porażka zmienia scenę, nie kończy gry.",
+      "assets": [
+        "tlo",
+        "bohater"
+      ],
+      "logic": [
+        "qte-ucieczka"
+      ],
+      "fail_forward": "po-ucieczce",
+      "next": "ending-wolnosc"
+    },
+    {
+      "id": "po-ucieczce",
+      "kind": "dialogue",
+      "title": "Po ucieczce",
+      "description": "Mara gubi pościg, ale traci dziennik. Kapitan proponuje ugodę.",
+      "next": "ending-ugoda"
+    },
+    {
+      "id": "ending-wolnosc",
+      "kind": "ending",
+      "title": "Zakończenie: Światło latarni",
+      "description": "Mara odnajduje latarnika w starej wieży i zapala światło nad przystanią."
+    },
+    {
+      "id": "ending-zostajesz",
+      "kind": "ending",
+      "title": "Zakończenie: Zostajesz",
+      "description": "Mara zostaje w miasteczku i przejmuje latarnię, dopóki prawda nie wyjdzie na jaw."
+    },
+    {
+      "id": "ending-ugoda",
+      "kind": "ending",
+      "title": "Zakończenie: Ugoda",
+      "description": "Kapitan wyznaje część prawdy. Reszta zostaje w mgle — do następnego rozdziału."
+    }
+  ],
+  "provenance": {
+    "created_by": "gamebuilder-pionowy-wycinek",
+    "template": "narracyjna-noir",
+    "ai_assets": [],
+    "content": "treść własna przykładowa, fikcyjna"
+  }
+}
