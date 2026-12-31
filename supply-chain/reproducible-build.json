@@ -1,0 +1,67 @@
+{
+  "algorithm": "SHA-256",
+  "inputs": [
+    {
+      "bytes": 1328,
+      "path": "android/app/build.gradle.kts",
+      "sha256": "f636ce71f73a716ce85f483bb79821eb40ce30bb38256d811f4d6cdbd1ef5085"
+    },
+    {
+      "bytes": 149,
+      "path": "build.gradle.kts",
+      "sha256": "c6e823e62d3f7903e288d2d7f459f547cb41ec82b0d676d60592f58896f6bbd9"
+    },
+    {
+      "bytes": 2744,
+      "path": "gamebuilder/android/app/build.gradle.kts",
+      "sha256": "28f7e01d3b8ed253edf953c9744038e950350799f7310442527abd523ccce5be"
+    },
+    {
+      "bytes": 334,
+      "path": "gamebuilder/android/build.gradle.kts",
+      "sha256": "9c5daedf6f27ba6c3ca9c41229f6395d6107a7d07587c053f1048cfffe7db006"
+    },
+    {
+      "bytes": 339,
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "f34e21a981617b8ab59ecbb41b541b35dcf724e01c246e1c0fc8c5420cb66ec0"
+    },
+    {
+      "bytes": 6191,
+      "path": "supply-chain/dependencies.json",
+      "sha256": "299e894f9dd765fbc33efd6e3d2ecec520c52cc0839eda80447a7143983cb8f6"
+    },
+    {
+      "bytes": 8237,
+      "path": "supply-chain/omega-lock.json",
+      "sha256": "a89d55344875089b955260685330f196f18192fffb041bdcfb4ae5a7b2875891"
+    },
+    {
+      "bytes": 4645,
+      "path": "tools/omega_repro_build.py",
+      "sha256": "1c81fccf895af43133b8b4310e1fa97959b05ed0cfc4cc8c48aba3d4a20e7f57"
+    },
+    {
+      "bytes": 9989,
+      "path": "tools/omega_supply_chain.py",
+      "sha256": "33cf49bfd48245de19555ded96b80d30011e1e2eb410aa345ae0ba5e4e0fb8e9"
+    }
+  ],
+  "lockfile": {
+    "path": "supply-chain/omega-lock.json",
+    "sha256": "a89d55344875089b955260685330f196f18192fffb041bdcfb4ae5a7b2875891"
+  },
+  "reproducibility_policy": {
+    "network_during_build": false,
+    "normalized_json": true,
+    "sorted_inputs": true,
+    "timestamps_from_source": false
+  },
+  "schema": 1,
+  "source_commit": "b1769017333ad75eb1209e0f39a092938cdb3e36",
+  "toolchain": {
+    "gradle": "UNAVAILABLE",
+    "java": "openjdk 21.0.13.1 2026-11-17",
+    "python": "3.12.16"
+  }
+}
