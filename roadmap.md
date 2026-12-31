@@ -336,3 +336,110 @@ Report: `docs/integrations/batch-008-technical-review.md`.
 - [ ] 18.10 Wykonać testy Android/desktop/GPU/HIL oraz pełny render demonstracyjny.
 
 Raport: [Production Agents](docs/PRODUCTION-AGENTS.md).
+
+## 19. Master Production Platform — Photo Studio, Cinema Studio i Game Factory
+
+Cel: jedna spójna platforma agentowa w Chat+, która planuje, wykonuje, weryfikuje i wersjonuje produkcję obrazu, filmu oraz gry. Repozytoria pozostają osobnymi projektami; połączenie odbywa się przez kontrakty, adaptery MCP, manifesty artefaktów i jawny provenance.
+
+### 19.1 Wspólny rdzeń produkcyjny
+- [ ] 19.1.1 Wersjonowany ProductionProjectManifest dla filmu, zdjęcia i gry.
+- [ ] 19.1.2 AssetRegistry: identyfikator, typ, format, hash, źródło, licencja, autor, zależności, wersja i status walidacji.
+- [ ] 19.1.3 Immutable provenance dla promptu, modelu, parametrów, wejść, wyjść i operatora/agenta.
+- [ ] 19.1.4 Checkpointy jobów, wznowienie po awarii, retry z idempotencją i recovery bez ponownego generowania zatwierdzonych artefaktów.
+- [ ] 19.1.5 Statusy DRAFT, READY, RUNNING, REVIEW, APPROVED, REJECTED, FAILED, RECOVERABLE i RELEASED.
+- [ ] 19.1.6 Budżety czasu, pamięci, GPU/NPU, dysku i kosztu BYOK.
+- [ ] 19.1.7 Audyt bezpieczeństwa: sekrety, egress, prywatne aktywa, zgody człowieka i blokada nieautoryzowanej publikacji.
+Kryterium: migracja manifestu, odtwarzanie stanu po przerwaniu i test idempotencji muszą przejść deterministycznie.
+
+### 19.2 Professional Photo Studio
+- [ ] 19.2.1 Import RAW/JPEG/PNG/TIFF/WebP z zachowaniem metadanych i hashy.
+- [ ] 19.2.2 Edycja niedestrukcyjna: ekspozycja, balans bieli, krzywe, HSL, grading, maski, warstwy, blend modes i historia zmian.
+- [ ] 19.2.3 Retusz: selekcja obiektów, usuwanie elementów, rekonstrukcja tła, skóra, włosy, odbicia i perspektywa.
+- [ ] 19.2.4 Generowanie oraz edycja obrazu z zachowaniem tożsamości, pozy, oświetlenia i spójności serii.
+- [ ] 19.2.5 Batch processing i automatyczny dobór presetów przez agenta.
+- [ ] 19.2.6 Kontrola jakości: rozdzielczość, artefakty, clipping, banding, profil kolorów i eksport do druku/web/social.
+- [ ] 19.2.7 UI projektu: canvas, timeline zmian, porównanie przed/po, maski, wersje i akceptacja człowieka.
+Kryterium: każda edycja musi być odwracalna, reprodukowalna z manifestu i możliwa do zatwierdzenia przed eksportem.
+
+### 19.3 Professional Cinema Studio — preprodukcja
+- [ ] 19.3.1 Brief → bible projektu: temat, gatunek, ton, odbiorcy, ograniczenia i budżet.
+- [ ] 19.3.2 Scenariusz z wersjonowaniem scen, ujęć, dialogów, rekwizytów, lokacji i ciągłości.
+- [ ] 19.3.3 Storyboard, shot-list, plan kamery, światła, obiektywu, ruchu i osi montażowej.
+- [ ] 19.3.4 Character Bible: wygląd, głos, osobowość, kostium, emocje, relacje i identyfikator tożsamości.
+- [ ] 19.3.5 Location Bible: geometria, oświetlenie, pora dnia, pogoda, rekwizyty i ciągłość.
+- [ ] 19.3.6 Automatyczne wykrywanie sprzeczności scenariusza, storyboardu, postaci i timeline'u.
+Kryterium: plan filmu musi być kompletny przed odblokowaniem generacji klipów.
+
+### 19.4 Cinema Studio — generacja avatarów i klipów
+- [ ] 19.4.1 Avatar Director: twarz, ciało, ubiór, głos, mimika i ruch.
+- [ ] 19.4.2 Generowanie klipów o długości maksymalnie 30 sekund.
+- [ ] 19.4.3 Kontrola referencji: postać, lokacja, rekwizyt, kamera i styl.
+- [ ] 19.4.4 Lip-sync, facial animation, body motion, dialog i ambient.
+- [ ] 19.4.5 Warianty ujęć z porównaniem jakości i wyborem człowieka.
+- [ ] 19.4.6 Walidacja klipu: długość, FPS, rozdzielczość, audio, ciągłość tożsamości i integralność pliku.
+- [ ] 19.4.7 Kolejkowanie generacji, retry, cache i wznowienie po awarii.
+- [ ] 19.4.8 Źródło modelu, prompt, parametry i prawa do aktywów w provenance.
+Kryterium: żaden klip bez kompletnego manifestu nie może trafić do montażu.
+
+### 19.5 Cinema Studio — postprodukcja i film do 2 godzin
+- [ ] 19.5.1 Timeline z klipami, dialogiem, muzyką, SFX, napisami, przejściami i wersjami.
+- [ ] 19.5.2 Automatyczny montaż według scenariusza z ręczną korektą.
+- [ ] 19.5.3 Continuity checker: twarz, kostium, lokacja, rekwizyty, czas, kierunek ruchu i dialog.
+- [ ] 19.5.4 Audio postproduction: czyszczenie, miks, dubbing, muzyka, normalizacja i eksport wielościeżkowy.
+- [ ] 19.5.5 VFX/compositing, color grading, napisy i lokalizacja.
+- [ ] 19.5.6 Render segmentowany z checkpointami i wznowieniem.
+- [ ] 19.5.7 Film końcowy do 7200 sekund z walidacją wszystkich segmentów.
+- [ ] 19.5.8 Eksport master, proxy, trailer, short clips i paczki archiwalnej.
+- [ ] 19.5.9 Cinema QA i Release Manager jako obowiązkowe bramki końcowe.
+Kryterium: każdy segment, ścieżka i wybór montażowy musi być odtwarzalny z manifestu.
+
+### 19.6 Game Factory — pełna produkcja gry
+- [ ] 19.6.1 Game Bible, core loop, mechaniki, ekonomia, narracja i kryteria ukończenia.
+- [ ] 19.6.2 Graf świata, postaci, questów, dialogów i konsekwencji.
+- [ ] 19.6.3 Generacja assetów 2D/3D, materiałów, animacji, VFX, audio i UI z rejestrem wersji.
+- [ ] 19.6.4 Adaptery Godot, Unity, Unreal oraz neutralny eksport projektu.
+- [ ] 19.6.5 Gameplay Programmer, NPC AI, Level Designer, Technical Artist i Build Engineer.
+- [ ] 19.6.6 Testy scen, gameplayu, assetów, save/load, wydajności i kompatybilności.
+- [ ] 19.6.7 Playtest Agent z raportem reprodukowalnych błędów.
+- [ ] 19.6.8 Performance, Accessibility, QA i Release jako bramki.
+- [ ] 19.6.9 Eksport buildów desktop/mobile/web oraz paczki offline.
+Kryterium: RELEASED dopiero po działającym buildzie, regresji i raporcie QA.
+
+### 19.7 Zespół agentów i nadzór
+- [ ] 19.7.1 Showrunner/Game Director jako agent nadrzędny.
+- [ ] 19.7.2 Planner rozdzielający zadania według kompetencji i zasobów.
+- [ ] 19.7.3 Agenci obrazu, video, audio, VFX, montażu, kodu, assetów, testów i publikacji.
+- [ ] 19.7.4 Supervisor wykrywający pętle, konflikty i regresje.
+- [ ] 19.7.5 Human-in-the-loop przy fabule, tożsamości, publikacji, kosztach i materiałach wrażliwych.
+- [ ] 19.7.6 Pamięć projektu przez Omnitemporal-memory oraz indeks wiedzy przez Knowledge-projects.
+- [ ] 19.7.7 Dynamiczny routing modeli lokalnych i BYOK z limitem kosztów.
+
+### 19.8 Integracja naszych repozytoriów
+- [ ] 19.8.1 Omega-Atomic-Chat, Omega-Chat, paulaai2 — UI, rozmowa, głos i persony.
+- [ ] 19.8.2 OMEGA-MCP-Server, ocaf-runtime, Server — narzędzia, orkiestracja, wykonanie i izolacja.
+- [ ] 19.8.3 Omnitemporal-memory, Digital-Life, Super-Brain — pamięć, planowanie, agenci i ciągłość.
+- [ ] 19.8.4 Knowledge-projects, AI-New, Projekt-ALETHEIA-AI- — modele, wiedza, routing i badania.
+- [ ] 19.8.5 Art-Mat-Engine-, Matematyka, New-Math-Engine, Problemy-milenijne — narzędzia formalne i proceduralne.
+- [ ] 19.8.6 Ai-game-factory, ai-game-builder, Genesis, OMEGA-Fusion — produkcja gier, silniki, światy i eksport.
+- [ ] 19.8.7 Sms-gateway — powiadomienia, workflow i komunikacja.
+- [ ] 19.8.8 Każda integracja przez jawny kontrakt, test adaptera, provenance i regresję; bez kopiowania całych repozytoriów.
+
+### 19.9 Testy i bramki ukończenia
+- [ ] 19.9.1 Unit/integration/E2E dla każdego kontraktu.
+- [ ] 19.9.2 Awarie: timeout, utrata sieci, brak GPU, brak dysku, przerwany render, uszkodzony asset i konflikt wersji.
+- [ ] 19.9.3 Testy obciążeniowe kolejki produkcyjnej i współbieżności.
+- [ ] 19.9.4 PASS-SIM dla środowiska deterministycznego.
+- [ ] 19.9.5 PASS-HIL dla Androida, desktopu, GPU i realnych silników.
+- [ ] 19.9.6 Pełny render filmu demonstracyjnego i pełny build gry.
+- [ ] 19.9.7 Raport z hashami artefaktów, logami, metrykami p50/p95/p99, pamięcią, CPU/GPU i ograniczeniami.
+
+### Kolejność realizacji
+1. 19.1 — manifest, registry i recovery.
+2. 19.2 — Professional Photo Studio.
+3. 19.3–19.4 — preprodukcja filmu i generacja klipów.
+4. 19.5 — montaż, postprodukcja i film do 2 godzin.
+5. 19.6 — pełny Game Factory.
+6. 19.7–19.8 — zespoły agentów i integracje repozytoriów.
+7. 19.9 — pełna walidacja, HIL i demonstracja końcowa.
+
+Nie przechodzimy do kolejnego punktu bez spełnienia kryteriów poprzedniego.
