@@ -183,11 +183,13 @@ class OmegaResolver:
             raise SupplyChainError(f"coordinate nie jest przypięty: {key}")
         if record.get("verification_status") != "VERIFIED":
             raise SupplyChainError(f"artefakt nie ma zweryfikowanego lock wpisu: {key}")
+        if record.get("artifact_extension") == "virtual":
+            raise SupplyChainError(f"coordinate wirtualny nie jest artefaktem: {key}")
         if self.store.has(record):
             return self.store.path_for(record["sha256"])
         if offline:
             raise SupplyChainError(f"brak artefaktu w offline store: {key}")
-        urls = record.get("urls", [])
+        urls = [record["artifact_url"]] if record.get("artifact_url") else record.get("urls", [])
         if not urls:
             raise SupplyChainError(f"brak URL artefaktu: {key}")
         last_error = None
@@ -201,8 +203,11 @@ class OmegaResolver:
 
     def _download(self, base_url: str, coordinate: ArtifactCoordinate,
                   record: dict) -> None:
-        base = base_url.rstrip("/") + "/"
-        url = urllib.parse.urljoin(base, coordinate.repository_path)
+        if base_url.rstrip("/").endswith((".pom", ".jar", ".aar")):
+            url = base_url
+        else:
+            base = base_url.rstrip("/") + "/"
+            url = urllib.parse.urljoin(base, coordinate.repository_path)
         parsed = urllib.parse.urlparse(url)
         if parsed.scheme != "https" or not parsed.hostname:
             raise SupplyChainError("repozytorium artefaktów musi używać HTTPS")
@@ -231,6 +236,13 @@ def verify_lock(lock: dict) -> dict:
             raise SupplyChainError("coordinate nie jest kanoniczny")
         if record.get("verification_status") == "VERIFIED":
             _digest(record.get("sha256"), "sha256")
+            if type(record.get("size")) is not int or record["size"] < 0:
+                raise SupplyChainError("zweryfikowany artefakt musi mieć poprawny size")
+            if record.get("sha512") is not None and not re.fullmatch(
+                    r"[0-9a-f]{128}", record["sha512"]):
+                raise SupplyChainError("sha512 ma niepoprawny format")
+            if record.get("artifact_url") and not str(record["artifact_url"]).startswith("https://"):
+                raise SupplyChainError("artifact_url musi używać HTTPS")
         elif record.get("sha256") is not None:
             raise SupplyChainError("UNRESOLVED artefakt nie może mieć fikcyjnego sha256")
         if record.get("verification_status") not in {"VERIFIED", "UNRESOLVED"}:

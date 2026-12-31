@@ -24,5 +24,33 @@ Omega tests: 13/13 PASS
 pełna regresja: 304 testy PASS
 ```
 
-Rzeczywiste checksumy, podpisy i wykonanie Android Gradle build pozostają
-oddzielną bramką ścisłą, ponieważ środowisko nie ma Gradle/Android SDK.
+## 0.7b — materializacja rzeczywistych artefaktów
+
+`tools/omega_materialize.py` rozróżnia rzeczywiste typy artefaktów: AndroidX
+`.aar`, BOM-y `.pom`, markery pluginów `.pom` i biblioteki JVM `.jar`. Pobiera
+wyłącznie dokładne wpisy lockfile, sprawdza HTTPS/redirect hosta, rozmiar,
+SHA-256/SHA-512 i oficjalny sidecar SHA-256, a następnie zapisuje bajty pod
+ich SHA-256 w `supply-chain/store/`.
+
+Stan ostatniej materializacji:
+
+```text
+22 wpisy lockfile
+16 artefaktów pobranych, w tym 12 VERIFIED przez oficjalny SHA-256 sidecar
+4 VIRTUAL (wersja dostarczana przez BOM)
+6 UNRESOLVED (brak sidecara SHA-256 albo artefakt nie istnieje pod wersją)
+12 plików w content-addressed store
+```
+
+Raport maszynowy: `supply-chain/omega-materialization.json`.
+
+`signature_status=NOT_REQUIRED` oznacza wyłącznie, że integralność została
+potwierdzona oficjalnym SHA-256 sidecarem. Nie jest to twierdzenie o
+weryfikacji podpisu OpenPGP. Markery pluginów, dla których portal publikuje
+tylko SHA-1 bez przypiętego klucza publicznego, pozostają UNRESOLVED. Strict
+gate pozostaje zamknięty do czasu uzyskania niezależnego dowodu dla wszystkich
+pozostałych wpisów oraz ustalenia zaufanego łańcucha kluczy podpisu.
+
+Wykonanie `assemble` przez prawdziwy Gradle/Android SDK jest osobną bramką;
+repozytorium nadal nie zawiera `gradlew` ani Android SDK, więc plan Omega jest
+PASS, a wykonanie HIL/Gradle pozostaje NOT_RUN.

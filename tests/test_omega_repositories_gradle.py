@@ -11,6 +11,7 @@ from omega_repositories import (
     OmegaPluginPortalRepository,
     OmegaRepositoryChain,
 )
+from omega_materialize import artifact_extension, material_coordinate
 from omega_supply_chain import ArtifactCoordinate, SupplyChainError
 
 
@@ -44,6 +45,16 @@ class OmegaRepositoriesGradleTests(unittest.TestCase):
         self.assertTrue(first.offline)
         self.assertEqual(first.dependencies, 24)
         self.assertTrue(all("--offline" in command for command in first.commands))
+
+    def test_materializer_uses_real_repository_artifact_types(self):
+        self.assertEqual(artifact_extension(ArtifactCoordinate.parse(
+            "androidx.core:core-ktx:1.17.0")), "aar")
+        self.assertEqual(artifact_extension(ArtifactCoordinate.parse(
+            "androidx.compose:compose-bom:2026.09.00")), "pom")
+        self.assertEqual(artifact_extension(ArtifactCoordinate.parse(
+            "plugin:org.jetbrains.kotlin.android:2.0.21")), "pom")
+        self.assertEqual(material_coordinate(ArtifactCoordinate.parse(
+            "com.squareup.okhttp3:okhttp:4.12.0")).extension, "jar")
 
 
 if __name__ == "__main__":

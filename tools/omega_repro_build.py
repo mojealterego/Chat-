@@ -99,6 +99,7 @@ DEFAULT_INPUTS = [
     "supply-chain/dependencies.json",
     "supply-chain/omega-lock.json",
     "tools/omega_supply_chain.py",
+    "tools/omega_materialize.py",
     "tools/omega_repro_build.py",
 ]
 
