@@ -13,6 +13,7 @@ python3 tools/sbom_notice.py --check
 echo "[0.7/11] Supply-chain manifest and wrapper checksum"
 python3 tools/supply_chain_gate.py
 python3 tools/omega_repro_build.py --check
+python3 tools/omega_gradle.py
 
 echo "[1/11] Python regression tests"
 python3 -m unittest discover -s tests -v
