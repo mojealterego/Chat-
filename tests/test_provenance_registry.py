@@ -47,6 +47,13 @@ class ProvenanceTests(unittest.TestCase):
         self.assertGreaterEqual(result["summary"]["unique_archives"], 108)
         self.assertEqual(result["summary"]["missing_apk_files"], 1)
         self.assertEqual(result["summary"]["invalid_archive_receipts"], 1)
+        self.assertGreater(result["summary"]["irrecoverable_sources"], 0)
+        self.assertGreater(result["summary"]["unverified_sources"], 0)
+
+    def test_completeness_is_separate_from_source_verification(self):
+        args = ["--root", str(self.root)]
+        self.assertEqual(p.main(args + ["build", "--require-complete"]), 0)
+        self.assertEqual(p.main(args + ["build", "--require-verified"]), 2)
 
     def test_scan_and_build_roundtrip(self):
         self.assertEqual(p.main(["--root", str(self.root), "scan", self.sha, str(self.archive)]), 0)
@@ -62,7 +69,8 @@ class ProvenanceTests(unittest.TestCase):
         self.assertEqual(receipt["entries"][2][5], "QUARANTINED")
         self.assertEqual(p.main(["--root", str(self.root), "build"]), 0)
         self.assertEqual(p.main(["--root", str(self.root), "build", "--check"]), 0)
-        self.assertEqual(p.main(["--root", str(self.root), "build", "--require-complete"]), 2)
+        self.assertEqual(p.main(["--root", str(self.root), "build", "--require-complete"]), 0)
+        self.assertEqual(p.main(["--root", str(self.root), "build", "--require-verified"]), 2)
         (self.root / p.INDEX).write_text("{}")
         self.assertEqual(p.main(["--root", str(self.root), "build", "--check"]), 2)
 
@@ -75,13 +83,15 @@ class ProvenanceTests(unittest.TestCase):
         self.write(p.APK, {"release": {"version_code": 1}, "manifest_payload_files": [],
                            "meta_inf_files": []})
         args = ["--root", str(self.root)]
-        self.assertEqual(p.main(args + ["build", "--require-complete"]), 2)
+        self.assertEqual(p.main(args + ["build", "--require-complete"]), 0)
         self.assertEqual(p.main(args + ["scan", sha, str(self.archive)]), 0)
         self.assertEqual(p.main(args + ["build", "--require-complete"]), 0)
         self.assertEqual(p.main(args + ["build", "--check", "--require-complete"]), 0)
+        self.assertEqual(p.main(args + ["build", "--require-verified"]), 0)
         self.write(p.APK, {"release": {"version_code": 1}, "manifest_payload_files": [
             {"name": "base.apk", "sha256": None}], "meta_inf_files": []})
-        self.assertEqual(p.main(args + ["build", "--require-complete"]), 2)
+        self.assertEqual(p.main(args + ["build", "--require-complete"]), 0)
+        self.assertEqual(p.main(args + ["build", "--require-verified"]), 2)
 
     def test_revision_hint_is_bound_to_zip_digest(self):
         row = p.archive_rows(self.root)[0][self.sha]
