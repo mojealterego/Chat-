@@ -6,7 +6,10 @@ pod TTS (gamebuilder/audio.py), deduplikacja zadań po hashu,
 zgody głosowe fail-closed sprawdzane przed kolejkowaniem syntezy
 klonu oraz manifest wyników z hashami. Prawdziwy silnik (whisper.cpp/
 Kokoro po intake licencji, Piper jako proces zewnętrzny) wpina się
-tym samym interfejsem; mock offline nie udaje rozpoznawania mowy.
+tym samym interfejsem; mock offline kolejki plików nie udaje
+rozpoznawania mowy. Mowa na żywo z mikrofonu idzie prawdziwym STT
+systemowym Androida (chatcore/stt_system.py, SystemStt.kt), a
+synteza prawdziwym TTS systemowym (chatcore/tts_system.py).
 """
 from __future__ import annotations
 

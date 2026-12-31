@@ -65,8 +65,14 @@ internal fun McpCard(language: String) {
                         }
                     }) {
                         Text(tool.name + " [" + tr(language,
-                            "karta.mcp.ryzyko." +
-                                tool.risk.name.lowercase()) + "]")
+                            when (tool.risk) {
+                                McpToolRisk.LOKALNE ->
+                                    "karta.mcp.ryzyko.lokalne"
+                                McpToolRisk.WYSYLKA ->
+                                    "karta.mcp.ryzyko.wysylka"
+                                McpToolRisk.PLATNE ->
+                                    "karta.mcp.ryzyko.platne"
+                            }) + "]")
                     }
                 }
             }

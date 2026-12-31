@@ -133,8 +133,8 @@ class TestDashboardLogic(unittest.TestCase):
 
     def test_i18n_i_audyt_ui_pierwszy_modul(self):
         self.assertEqual(validate_catalog(), [])
-        self.assertEqual(len(STRINGS["pl"]), 303)
-        self.assertEqual(len(STRINGS["en"]), 303)
+        self.assertEqual(len(STRINGS["pl"]), 344)
+        self.assertEqual(len(STRINGS["en"]), 344)
         main = (KT / "MainActivity.kt").read_text()
         self.assertLess(main.index('PULPIT("modul.pulpit")'),
                         main.index('CZAT("modul.czat")'))

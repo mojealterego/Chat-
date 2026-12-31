@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- STT systemowe (SystemStt.kt): mikrofon tylko po akcji
+         uzytkownika w module Glos; audio nie jest nagrywane ani
+         zapisywane przez aplikacje. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Widocznosc uslugi rozpoznawania mowy (Android 11+), zeby
+         SpeechRecognizer.isRecognitionAvailable dzialalo uczciwie. -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
     <application
         android:label="Chat+ Game Builder"
         android:theme="@style/Theme.GameBuilder"

@@ -26,6 +26,7 @@ class TestNativeLlama(unittest.TestCase):
         cls.jni = read(ANDROID / "app/src/main/cpp/chatplus_llama_jni.cpp")
         cls.engine = read(KT / "ModelEngine.kt")
         cls.main = read(KT / "MainActivity.kt")
+        cls.chat = read(KT / "AppChatCards.kt")
         cls.gradle = read(ANDROID / "app/build.gradle.kts")
         cls.doc = read(ANDROID / "NATIVE-LLAMA.md")
 
@@ -67,9 +68,9 @@ class TestNativeLlama(unittest.TestCase):
     def test_native_build_opt_in_and_chat_screen(self):
         self.assertIn("chatplus.native", self.gradle)
         self.assertIn("externalNativeBuild", self.gradle)
-        self.assertIn("ChatCard()", self.main)
-        self.assertIn("MockModelEngine()", self.main)
-        self.assertIn("LlamaCppModelEngine(null, null)", self.main)
+        self.assertIn("ChatCard(language", self.main)
+        self.assertIn("MockModelEngine()", self.chat)
+        self.assertIn("LlamaCppModelEngine(null, null)", self.chat)
 
 
 if __name__ == "__main__":

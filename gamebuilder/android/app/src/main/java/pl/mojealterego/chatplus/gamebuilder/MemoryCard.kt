@@ -119,6 +119,15 @@ internal fun MemoryCard(language: String, store: MemoryStore) {
             facts.forEach { fact ->
                 Text("- " + fact.text)
                 A11yOutlinedButton(onClick = {
+                    scope.launch {
+                        store.setFactPinned(fact.id, !fact.pinned)
+                    }
+                }) {
+                    Text(tr(language, if (fact.pinned)
+                        "karta.pamiec.odepnij"
+                        else "karta.pamiec.przypnij"))
+                }
+                A11yOutlinedButton(onClick = {
                     editingId = fact.id
                     draft = fact.text
                 }) { Text(tr(language, "karta.pamiec.edytuj")) }

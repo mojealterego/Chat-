@@ -138,7 +138,9 @@ kompilator. Kod jest na main.
 - Potok głosu własny (`chatcore/voice_pipeline.py`): kolejka
   STT/TTS z deduplikacją, normalizacja PL pod TTS, zgody głosowe
   fail-closed przed kolejkowaniem klonu, manifest wyników
-  z SHA-256; mock offline nie udaje rozpoznawania mowy.
+  z SHA-256; mock offline kolejki plików WAV nie udaje
+  rozpoznawania mowy (mowa na żywo: prawdziwe STT systemowe,
+  sekcja na końcu).
 - Ekrany Foto/Wideo/Głos w Androidzie rozwinięte z kart
   kontraktów do list operacji z wyborem grupy (kod;
   przebudowa APK jak wcześniej czeka na pamięć środowiska).
@@ -194,8 +196,12 @@ kompilator. Kod jest na main.
    DeepSeek-R1 / Falcon-H1), build natywny llama.cpp JNI/NDK —
    dopiero wtedy prawdziwa inferencja; do tego czasu mock
    fail-closed, bez udawania odpowiedzi.
-3. TTS: intake licencji Kokoro/Chatterbox albo Piper jako proces
-   zewnętrzny; zgody głosowe już egzekwowane.
+3. TTS i STT: prawdziwe silniki systemowe Androida wdrożone
+   (2026-12-31, sekcje niżej); Kokoro/Chatterbox/whisper.cpp albo
+   Piper jako proces zewnętrzny zostają opcjonalnymi silnikami
+   offline/wyższej jakości po intake licencji i wag. Zgody
+   głosowe egzekwowane; transkrypcja plików WAV w kolejce nadal
+   mock offline.
 4. LICENSE własnego kodu Chat+: Andrzej zdecydował
    2026-12-30 — kontynuować **bez LICENSE**; pliku LICENSE
    nie dodajemy, temat zamknięty do ewentualnej zmiany decyzji.
@@ -529,6 +535,117 @@ bramki człowieka i limity: klip video maksymalnie 30 sekund, film maksymalnie
 Status tego etapu: **PASS-SIM — 9/9 testów lokalnych**.
 Rzeczywiste generowanie mediów, render, inferencja, Android, GPU i HIL:
 **NOT_RUN**.
+
+## Prawdziwy TTS systemowy (2026-12-31)
+
+Moduł Głos ma prawdziwą syntezę mowy zamiast samego mocka:
+`SystemTts.kt` na `android.speech.tts.TextToSpeech` (offline,
+bez wag, bez intake licencji, koszt 0 zł) — inicjalizacja,
+język PL/EN zgodny z ustawieniami, kolejka wypowiedzi
+QUEUE_ADD/QUEUE_FLUSH z dzieleniem na fragmenty ≤180 znaków,
+stop i shutdown przy opuszczeniu ekranu, uczciwe stany braku
+silnika / braku danych językowych / języka nieobsługiwanego /
+błędu (nic nie jest udawane ani po cichu zamieniane na inny
+język). Karta `VoiceCard.kt` w module Głos: pole tekstu,
+Powiedz/Stop, linia stanu; teksty `karta.glos.tts.*` PL/EN
+(katalog 317/317). Klon głosu nadal tylko z aktywną zgodą
+fail-closed; głos systemowy zgody nie wymaga. Logika stanów i
+kolejki jako wykonywalny model `chatcore/tts_system.py`.
+Testy nowe 16/16 (`test_tts_system.py`: logika + audyt
+statyczny Androida). W tym samym punkcie naprawiono 5 porażek
+sprzed TTS (deklarowane wcześniej 384/384 nie odtwarzało się
+na HEAD 8389a97): test sekretów DataStore dopuszcza wyłącznie
+obronny wzorzec odrzucający sekrety (żaden prawdziwy sekret
+w magazynie), liczba modułów w teście i18n 23 zgodnie ze
+stanem repo, klucze ryzyka MCP jawne w `McpCard.kt` zamiast
+składania dynamicznego oraz dopisany brakujący przycisk
+Przypnij/Odepnij faktów pamięci (`setFactPinned`), symbole
+między plikami jako `internal` w `ModelEngine.kt`, test
+natywny zaktualizowany do `ChatCard(language, ...)` i silników
+w `AppChatCards.kt`. Pełny przebieg po naprawie (unittest):
+chatcore 308/308, Game Builder 84/84, App Builder 17/17,
+łącznie 409/409. Kompilacja Kotlin i
+zachowanie na telefonie nadal czekają na przebudowę APK
+(pamięć środowiska) i test na urządzeniu — bramki wydania bez
+zmian (6 przeszło / 4 czeka / 0 fail wg docs/WYDANIE.md).
+STT domknięte tego samego dnia sekcją poniżej. Bez LICENSE.
+
+## Prawdziwe STT systemowe (2026-12-31)
+
+Moduł Głos ma prawdziwe rozpoznawanie mowy na żywo zamiast samego
+mocka/kontraktu: `SystemStt.kt` na
+`android.speech.SpeechRecognizer` (bez wag, bez intake licencji,
+koszt 0 zł) — język PL/EN zgodny z ustawieniami (`pl-PL`/`en-US`,
+zmiana języka w trakcie sesji ją anuluje), wyniki częściowe na
+żywo i końcowe do edytowalnego pola, Stop (`stopListening`, wynik
+końcowy jeszcze wraca) i Anuluj (`cancel`, bez wyniku), `destroy`
+przy opuszczeniu ekranu. Uczciwe stany: brak usługi rozpoznawania,
+brak uprawnienia mikrofonu, błąd sieci, brak dopasowania, język
+nieobsługiwany, błąd usługi — nic nie jest udawane. Uprawnienie
+`RECORD_AUDIO` (jedyne w manifeście aplikacji, do tego `<queries>`
+widoczności usługi `RecognitionService`) prosimy wyłącznie po
+kliknięciu Słuchaj, nigdy przy wejściu na ekran. Audio nie jest
+nagrywane ani zapisywane przez aplikację (bufor usługi celowo
+ignorowany); to, czy usługa systemowa przetwarza mowę lokalnie czy
+sieciowo, zależy od urządzenia i jest powiedziane wprost w karcie.
+Karta STT w `VoiceCard.kt`: Słuchaj/Stop/Anuluj przez wrappery
+dostępności, nagłówek semantyczny, linia stanu i wynik częściowy
+jako `liveRegion` dla TalkBack; teksty `karta.glos.stt.*` PL/EN
+(katalog 334/334). Logika stanów jako wykonywalny model
+`chatcore/stt_system.py` (mapowanie kodów błędów usługi, fail-closed
+bez uprawnienia/usługi). Testy nowe 18/18 (`test_stt_system.py`:
+logika + audyt statyczny Androida, w tym brak mocka STT w module
+Głos, uprawnienie tylko po akcji użytkownika i brak nagrywania).
+Pełny przebieg po zmianie (unittest): chatcore 326/326, Game
+Builder 84/84, App Builder 17/17, łącznie 427/427. Nadal mockiem:
+inferencja GGUF (czat; wagi + build natywny llama.cpp JNI/NDK)
+oraz transkrypcja plików WAV w kolejce `voice_pipeline.py`
+(whisper.cpp po intake licencji i wag). Kompilacja Kotlin i
+zachowanie na telefonie nadal czekają na przebudowę APK (pamięć
+środowiska) i test na urządzeniu — bramki wydania bez zmian.
+Bez LICENSE. Zapis na GitHub/main czeka na decyzję Andrzeja
+(razem z porannym TTS); praca wyłącznie lokalna.
+
+## Pętla głosowa czatu (2026-12-31 wieczorem)
+
+Moduł Głos domknięty w pętlę z czatem: rozpoznany i edytowalny
+tekst z prawdziwego STT systemowego wysyłany jest przyciskiem
+„Wyślij do czatu" do tej samej, współdzielonej historii czatu,
+którą pokazuje moduł Czat (`chatHistory` + `onAppend` do
+DataStore z aktywności głównej, wspólny helper `chatExchange`
+w `AppChatCards.kt` używany przez `ChatCard` i `VoiceCard`) —
+wiadomość głosowa pojawia się w module Czat jak zwykła wiadomość
+użytkownika, a odpowiedź daje obecny silnik czatu: mock
+fail-closed jawnie oznaczony `[mock, tura N]` w treści, bez
+udawania inferencji GGUF (numer tury liczony z historii, spójnie
+dla czatu tekstowego i głosowego). Pusty tekst nie wysyła nic,
+w trakcie słuchania wysyłka jest zablokowana. Ostatnią odpowiedź
+asystenta z historii odsłuchuje karta TTS tym samym prawdziwym
+TTS systemowym (przycisk „Odsłuchaj ostatnią odpowiedź", język
+PL/EN z ustawień, Stop zatrzymuje kolejkę; brak odpowiedzi albo
+niegotowy silnik to uczciwy komunikat, nic nie jest mówione po
+cichu). Uprawnienie mikrofonu nadal wyłącznie po kliknięciu
+Słuchaj, audio nadal nie jest nagrywane ani zapisywane. Teksty
+`karta.glos.petla.*` PL/EN (10 kluczy, katalog 344/344,
+`Strings.kt` zregenerowane 1:1 z `chatcore/i18n.py`), TalkBack:
+wrappery przycisków (48 dp, `enabled` w `A11yButton`), nagłówki
+semantyczne, `liveRegion` dla stanu wysyłki/odsłuchu i ostatniej
+odpowiedzi. Logika jako wykonywalny model `chatcore/voice_loop.py`
+(na modelach `stt_system.py`/`tts_system.py` i silniku
+`chatcore/chat.py`). Testy nowe 18/18 (`test_voice_loop.py`:
+logika + audyt statyczny Androida); pełny przebieg po zmianie
+(unittest, faktycznie uruchomiony): chatcore 344/344, Game
+Builder 84/84, App Builder 17/17, łącznie 445/445 (baseline
+427/427 przed pętlą). Nadal mockiem: inferencja GGUF (czat; wagi
++ build natywny llama.cpp JNI/NDK) oraz transkrypcja plików WAV
+w kolejce `voice_pipeline.py` (whisper.cpp po intake licencji
+i wag). Kompilacji Kotlin/APK nie forsowano (brak JDK w
+środowisku, mało pamięci) — weryfikacja audytem statycznym
+testami jak dotychczas; zachowanie na telefonie czeka na
+przebudowę APK i test na urządzeniu, bramki wydania bez zmian
+(6 przeszło / 4 czeka / 0 fail). Bez LICENSE, kod własny, bez
+sekretów. Zapis na GitHub/main nadal czeka na decyzję Andrzeja
+(razem z TTS+STT z tego dnia); praca wyłącznie lokalna.
 
 ## Adapter AgentRuntime dla produkcji
 

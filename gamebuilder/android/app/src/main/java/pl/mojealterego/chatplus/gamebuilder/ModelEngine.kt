@@ -11,19 +11,26 @@ import java.security.MessageDigest
  * zależnością natywną przypiętą commitem f7b4d5d, nie kopią w repo
  * (NOTICE w korzeniu, docs/PRZYPINANIE-WERSJI.md poz. 53).
  */
-interface ModelEngine {
+internal interface ModelEngine {
     val name: String
     fun generate(prompt: String, maxTokens: Int = 512): String
     fun modelStatus(): Map<String, String>
 }
 
-/** Deterministyczny mock: ten sam tekst co chatcore/chat.py. */
-class MockModelEngine : ModelEngine {
+/**
+ * Deterministyczny mock: ten sam tekst co chatcore/chat.py.
+ * Numer tury liczony z historii w prompcie (jak MockChatEngine),
+ * nie z licznika instancji - dzieki temu modul Czat i petla
+ * glosowa modulu Glos, wspoldzielace historie, numeruja tury
+ * spojnie niezaleznie od tego, ktory ekran wysyla wiadomosc.
+ */
+internal class MockModelEngine : ModelEngine {
     override val name = "mock"
-    private var turns = 0
 
     override fun generate(prompt: String, maxTokens: Int): String {
-        turns += 1
+        val turns = prompt.lineSequence()
+            .count { it.startsWith("Użytkownik:") }
+            .coerceAtLeast(1)
         val user = prompt.substringAfterLast("Użytkownik:").substringBefore("\nAsystent:").trim()
         return "[mock, tura $turns] Rozumiem: „$user”. Prawdziwa odpowiedź " +
             "pojawi się po podłączeniu modelu GGUF z katalogu."
@@ -44,7 +51,7 @@ class MockModelEngine : ModelEngine {
  * odpowiedź. Biblioteka natywna buduje się tylko z właściwością
  * Gradle chatplus.native=true (patrz NATIVE-LLAMA.md).
  */
-class LlamaCppModelEngine(
+internal class LlamaCppModelEngine(
     private val modelFile: File?,
     private val expectedSha256: String?
 ) : ModelEngine {
@@ -123,7 +130,7 @@ class LlamaCppModelEngine(
 }
 
 /** Prompt jak chatcore/chat.py build_prompt. */
-fun buildChatPrompt(history: List<Pair<String, String>>, userText: String): String {
+internal fun buildChatPrompt(history: List<Pair<String, String>>, userText: String): String {
     val lines = mutableListOf(
         "System: Jesteś Chat+, lokalnym asystentem. Odpowiadaj po polsku, konkretnie.")
     history.forEach { (role, text) ->

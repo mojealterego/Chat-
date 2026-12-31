@@ -142,7 +142,13 @@ internal fun ChatPlusApp() {
             ChatModule.APP -> ModuleScreen { AppBuilderCard(language) }
             ChatModule.FOTO -> ModuleScreen { FotoCard(language) }
             ChatModule.WIDEO -> ModuleScreen { WideoCard(language) }
-            ChatModule.GLOS -> ModuleScreen { GlosCard(language) }
+            ChatModule.GLOS -> ModuleScreen {
+                // Petla glosowa: ta sama historia czatu co modul
+                // Czat (chatHistory + append do DataStore).
+                VoiceCard(language, chatHistory) { messages ->
+                    scope.launch { store.append(messages) }
+                }
+            }
             ChatModule.MODELE -> ModuleScreen { ModeleCard(language) }
             ChatModule.MCP -> ModuleScreen { McpCard(language) }
             ChatModule.CHMURA -> ModuleScreen { CloudByokCard(language) }

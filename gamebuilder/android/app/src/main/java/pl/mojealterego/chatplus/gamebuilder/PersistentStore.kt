@@ -53,6 +53,7 @@ internal interface MemoryStore {
     suspend fun approveFact(id: String): Boolean
     suspend fun rejectFact(id: String): Boolean
     suspend fun editFact(id: String, text: String): Boolean
+    suspend fun setFactPinned(id: String, pinned: Boolean): Boolean
     suspend fun deleteFact(id: String, confirm: String): Boolean
 }
 
@@ -227,6 +228,18 @@ internal class DataStorePersistentStore(context: Context) :
             done = facts.any { it.id == id }
             prefs[KEY_FACTS] = encodeFacts(facts.map {
                 if (it.id == id) it.copy(text = text) else it })
+        }
+        return done
+    }
+
+    override suspend fun setFactPinned(
+        id: String, pinned: Boolean): Boolean {
+        var done = false
+        store.edit { prefs ->
+            val facts = decodeFacts(prefs[KEY_FACTS] ?: "")
+            done = facts.any { it.id == id }
+            prefs[KEY_FACTS] = encodeFacts(facts.map {
+                if (it.id == id) it.copy(pinned = pinned) else it })
         }
         return done
     }

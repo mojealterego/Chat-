@@ -75,6 +75,35 @@ internal fun AppBuilderCard(language: String) {
     }
 }
 
+/**
+ * Jedna wymiana czatu: wiadomosc uzytkownika + odpowiedz obecnego
+ * silnika, jako para do dopisania do wspoldzielonej historii
+ * (DataStore aktywnosci glownej). Uzywana przez modul Czat
+ * i petle glosowa modulu Glos (VoiceCard) - ta sama historia, ten
+ * sam silnik. Silnik to nadal deterministyczny mock fail-closed
+ * oznaczony [mock] w tresci odpowiedzi; prawdziwa inferencja GGUF
+ * po intake wag i buildzie natywnym llama.cpp. Pusty tekst daje
+ * pusta liste (nic nie dopisujemy).
+ */
+internal fun chatExchange(
+    history: List<ChatMessage>,
+    rawText: String
+): List<ChatMessage> {
+    val text = rawText.trim()
+    if (text.isEmpty()) return emptyList()
+    val pairs = history.map { it.role to it.text }
+    val answer = MockModelEngine().generate(buildChatPrompt(pairs, text))
+    return listOf(
+        ChatMessage("user", text),
+        ChatMessage("assistant", answer))
+}
+
+/** Ostatnia niepusta odpowiedz asystenta z historii albo null. */
+internal fun lastAssistantText(history: List<ChatMessage>): String? =
+    history.asReversed()
+        .firstOrNull { it.role == "assistant" && it.text.isNotBlank() }
+        ?.text?.trim()
+
 @Composable
 internal fun ChatCard(
     language: String,
@@ -106,13 +135,9 @@ internal fun ChatCard(
                     contentDescription =
                         tr(language, "a11y.wiadomosc") })
             A11yButton(onClick = {
-                val text = input.trim()
-                if (text.isNotEmpty()) {
-                    val pairs = history.map { it.role to it.text }
-                    val answer = engine.generate(buildChatPrompt(pairs, text))
-                    onAppend(listOf(
-                        ChatMessage("user", text),
-                        ChatMessage("assistant", answer)))
+                val messages = chatExchange(history, input)
+                if (messages.isNotEmpty()) {
+                    onAppend(messages)
                     input = ""
                 }
             }) { Text(tr(language, "akcja.wyslij")) }

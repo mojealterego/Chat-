@@ -61,7 +61,14 @@ class TestDataStoreAndroid(unittest.TestCase):
         self.assertIn("emptyPreferences()", self.store)
 
     def test_brak_sekretow_w_magazynie(self):
-        lowered = self.store.lower()
+        # Jedyny dozwolony wystep tych slow: obronny SECRET_PATTERN
+        # odrzucajacy sekrety w tytulach/tresci (fail-closed).
+        # Poza nim magazyn nie moze miec pol/kluczy sekretow.
+        self.assertIn("SECRET_PATTERN", self.store)
+        cleaned = re.sub(r"private val SECRET_PATTERN = Regex\(.*?IGNORE_CASE\)",
+                         "", self.store, flags=re.S)
+        cleaned = cleaned.replace("SECRET_PATTERN", "")
+        lowered = cleaned.lower()
         for word in ("password", "token", "secret", "api_key"):
             self.assertNotIn(word, lowered)
 
@@ -72,7 +79,10 @@ class TestDataStoreAndroid(unittest.TestCase):
         self.assertIn("store.update", self.main)
         self.assertIn("store.append(messages)", self.main)
         self.assertIn("history: List<ChatMessage>", self.chat)
-        self.assertIn("onAppend(listOf(", self.chat)
+        # Para user/assistant z wspolnego chatExchange (modul Czat
+        # i petla glosowa modulu Glos) dopisywana przez onAppend.
+        self.assertIn("chatExchange(history, input)", self.chat)
+        self.assertIn("onAppend(messages)", self.chat)
         self.assertNotIn("var history by remember", self.chat)
         self.assertNotIn('var language by remember', self.main)
 

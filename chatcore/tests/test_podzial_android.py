@@ -70,7 +70,8 @@ class TestPodzialAndroid(unittest.TestCase):
             for sym, owner in decl_file.items():
                 if owner != name and re.search(r"\b" + sym + r"\b", src):
                     self.assertTrue(
-                        re.search(r"^internal (?:fun|object|class|data class)\s+"
+                        re.search(r"^internal (?:fun|object|class|data class|"
+                                  r"enum class|interface)\s+"
                                   + sym + r"\b", srcs[owner], re.M),
                         f"{sym} uzywany w {name}, deklaracja w {owner}")
 
