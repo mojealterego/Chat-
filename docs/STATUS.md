@@ -516,3 +516,16 @@ rejestr 235/235, NOTICE 37 pozycji, katalog PL/EN 303/303,
 brak pliku LICENSE (decyzja Andrzeja), brak plików sekretów.
 Naprawione w audycie: lista modułów w README i STATUS (23).
 APK bez forsowania. Bez LICENSE.
+
+
+## Production Agents — Cinema Studio i Game Builder
+
+Dodano `chatcore/production_agents.py` oraz testy kontraktu.
+Katalog obejmuje 17 ról Cinema Studio i 17 ról Game Buildera. Orchestrator
+blokuje zadania bez zależności, wymaga artefaktu przed akceptacją, egzekwuje
+bramki człowieka i limity: klip video maksymalnie 30 sekund, film maksymalnie
+7200 sekund.
+
+Status tego etapu: **PASS-SIM — 9/9 testów lokalnych**.
+Rzeczywiste generowanie mediów, render, inferencja, Android, GPU i HIL:
+**NOT_RUN**.
