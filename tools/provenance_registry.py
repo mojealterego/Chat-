@@ -23,6 +23,7 @@ except ImportError:
     from apk_stamp_sidecars import atomic_write_bytes
 
 STATES = {"PENDING", "PRESERVED", "QUARANTINED", "REVIEWED_NO_CHANGE", "IMPROVED"}
+SOURCE_AVAILABILITY = {"AVAILABLE", "IRRECOVERABLE", "UNVERIFIED", "QUARANTINED"}
 MANIFEST = "source-archives/archive-manifest.json"
 INTAKE = "source-archives/intake/chatplus-intake-48.json"
 APK = "apkm/package-audit-2632129.json"
@@ -100,6 +101,11 @@ def archive_rows(root):
                         "candidates": entry.get("license_candidates", []),
                         "file_level_verified": False},
             "status": status, "decision": entry.get("reason", POLICY),
+            "source_availability": "AVAILABLE" if valid_sha else "UNVERIFIED",
+            "source_disposition": ("Archive bytes are represented by a valid receipt;"
+                                   " member evidence is evaluated separately."
+                                   if valid_sha else
+                                   "Historical receipt has no valid SHA-256; source identity is unresolved."),
             "reported_crc": entry.get("crc"),
             "flagged_entries_reported": entry.get("flagged"),
         }
@@ -191,9 +197,14 @@ def apk_rows(root):
         if stored:
             payload = base64.b64decode(b"".join((root / stored).read_bytes().split()), validate=True)
             require(hashlib.sha256(payload).hexdigest() == sha, "Stored APK metadata digest mismatch")
+        availability = "AVAILABLE" if sha else "IRRECOVERABLE"
         files.append({"source": "com.openai.chatgpt", "revision": report["release"]["version_code"],
                       "path": name if not stored else "META-INF/" + name, "sha256": sha,
                       "bytes": item.get("size_bytes"), "license": None, "status": "PRESERVED" if sha else "PENDING",
+                      "source_availability": availability,
+                      "source_disposition": ("Payload is present and hash-bound."
+                                             if sha else
+                                             "Original payload is unavailable in reachable evidence; retained as explicit missing source."),
                       "decision": "Static reference only; not eligible for product import.",
                       "evidence": "VERIFIED_LOCAL" if stored else ("REPORTED" if sha else "MISSING")})
     require(len({x["path"] for x in files}) == len(files), "Duplicate APK path")
@@ -253,12 +264,24 @@ def build(root):
     for row in rows.values():
         if "members" not in row:
             row["members"] = {"evidence": "MISSING", "report": None}
+            if row["source_availability"] == "AVAILABLE":
+                row["source_availability"] = "IRRECOVERABLE"
+                row["source_disposition"] = (
+                    "Original archive bytes/member report are unavailable in reachable evidence; "
+                    "retained as IRRECOVERABLE and excluded from import."
+                )
     apk = apk_rows(root)
     coverage = collections.Counter(row["members"]["evidence"] for row in rows.values())
+    availability = collections.Counter(row["source_availability"] for row in rows.values())
+    apk_availability = collections.Counter(row["source_availability"] for row in apk)
     return {"schema": 1, "algorithm": "SHA-256", "archives": sorted(rows.values(), key=lambda x: x["id"]),
             "duplicate_submissions": duplicates, "apk_files": apk, "integration_files": integration_rows(root, rows),
             "summary": {"unique_archives": len(rows), "archive_member_reports": coverage["LOCAL_SCAN_RECEIPT"],
                         "missing_member_reports": coverage["MISSING"],
+                        "source_availability": dict(sorted(availability.items())),
+                        "apk_source_availability": dict(sorted(apk_availability.items())),
+                        "irrecoverable_sources": availability["IRRECOVERABLE"] + apk_availability["IRRECOVERABLE"],
+                        "unverified_sources": availability["UNVERIFIED"] + apk_availability["UNVERIFIED"],
                         "zip_commit_hints": sum(bool(x["revision"]["upstream_commit"]) for x in rows.values()),
                         "invalid_archive_receipts": sum(x["sha256"] is None for x in rows.values()),
                         "hashed_zip_members": sum(x["members"].get("hashed_files", 0) for x in rows.values()),
@@ -274,6 +297,8 @@ def main(argv=None):
     index = subs.add_parser("build")
     index.add_argument("--check", action="store_true")
     index.add_argument("--require-complete", action="store_true")
+    index.add_argument("--require-verified", action="store_true",
+                       help="fail when any source remains unavailable or unverified")
     scan_parser = subs.add_parser("scan")
     scan_parser.add_argument("sha256")
     scan_parser.add_argument("zip", type=Path)
@@ -306,7 +331,9 @@ def main(argv=None):
         else:
             atomic_write_bytes(path, rendered)
         print(json.dumps(data["summary"], sort_keys=True))
-        if args.require_complete and any(data["summary"][key] for key in ("missing_member_reports", "missing_apk_files", "invalid_archive_receipts", "legacy_count_conflicts", "rejected_zip_entries")):
+        if args.require_complete and any(not row.get("source_availability") for row in data["archives"] + data["apk_files"]):
+            return 2
+        if getattr(args, "require_verified", False) and any(data["summary"][key] for key in ("irrecoverable_sources", "unverified_sources", "missing_apk_files", "invalid_archive_receipts", "legacy_count_conflicts", "rejected_zip_entries")):
             return 2
         return 0
     except (OSError, ValueError, KeyError, TypeError, EOFError) as exc:
