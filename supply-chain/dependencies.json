@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "policy": "Dynamic versions forbidden; unresolved artifacts fail --strict.",
+  "wrapper": {
+    "url": "https://services.gradle.org/distributions/gradle-9.6.0-bin.zip",
+    "version": "9.6.0",
+    "sha256": "bbaeb2fef8710818cf0e261201dab964c572f92b942812df0c3620d62a529a01"
+  },
+  "dependencies": [
+    {"project":"android/app/build.gradle.kts","kind":"implementation","coordinate":"androidx.activity:activity-compose","declared_version":"1.13.0","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"},
+    {"project":"android/app/build.gradle.kts","kind":"implementation","coordinate":"androidx.compose.ui:ui","declared_version":"managed-by-bom","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"},
+    {"project":"android/app/build.gradle.kts","kind":"implementation","coordinate":"androidx.compose.ui:ui-tooling-preview","declared_version":"managed-by-bom","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"},
+    {"project":"android/app/build.gradle.kts","kind":"implementation","coordinate":"androidx.compose.material3:material3","declared_version":"managed-by-bom","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"},
+    {"project":"android/app/build.gradle.kts","kind":"implementation","coordinate":"androidx.work:work-runtime-ktx","declared_version":"2.11.0","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"},
+    {"project":"android/app/build.gradle.kts","kind":"implementation","coordinate":"androidx.lifecycle:lifecycle-runtime-compose","declared_version":"2.9.4","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"},
+    {"project":"android/app/build.gradle.kts","kind":"implementation","coordinate":"androidx.core:core-ktx","declared_version":"1.17.0","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"},
+    {"project":"android/app/build.gradle.kts","kind":"implementation","coordinate":"com.squareup.okhttp3:okhttp","declared_version":"4.12.0","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"},
+    {"project":"android/app/build.gradle.kts","kind":"debugImplementation","coordinate":"androidx.compose.ui:ui-tooling","declared_version":"managed-by-bom","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"},
+    {"project":"android/app/build.gradle.kts","kind":"testImplementation","coordinate":"junit:junit","declared_version":"4.13.2","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"},
+    {"project":"android/app/build.gradle.kts","kind":"testImplementation","coordinate":"org.json:json","declared_version":"20261213","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"},
+    {"project":"build.gradle.kts","kind":"plugin","coordinate":"com.android.application","declared_version":"9.4.0","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"},
+    {"project":"build.gradle.kts","kind":"plugin","coordinate":"org.jetbrains.kotlin.plugin.compose","declared_version":"2.2.10","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"},
+    {"project":"gamebuilder/android/app/build.gradle.kts","kind":"implementation","coordinate":"androidx.activity:activity-compose","declared_version":"1.10.0","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"},
+    {"project":"gamebuilder/android/app/build.gradle.kts","kind":"implementation","coordinate":"androidx.compose.ui:ui","declared_version":"managed-by-bom","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"},
+    {"project":"gamebuilder/android/app/build.gradle.kts","kind":"implementation","coordinate":"androidx.compose.material3:material3","declared_version":"managed-by-bom","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"},
+    {"project":"gamebuilder/android/app/build.gradle.kts","kind":"implementation","coordinate":"androidx.lifecycle:lifecycle-runtime-compose","declared_version":"2.8.7","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"},
+    {"project":"gamebuilder/android/app/build.gradle.kts","kind":"implementation","coordinate":"org.jetbrains.kotlinx:kotlinx-coroutines-android","declared_version":"1.9.0","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"},
+    {"project":"gamebuilder/android/app/build.gradle.kts","kind":"implementation","coordinate":"androidx.datastore:datastore-preferences","declared_version":"1.1.1","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"},
+    {"project":"gamebuilder/android/build.gradle.kts","kind":"plugin","coordinate":"com.android.application","declared_version":"8.7.3","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"},
+    {"project":"gamebuilder/android/build.gradle.kts","kind":"plugin","coordinate":"org.jetbrains.kotlin.android","declared_version":"2.0.21","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"},
+    {"project":"gamebuilder/android/build.gradle.kts","kind":"plugin","coordinate":"org.jetbrains.kotlin.plugin.compose","declared_version":"2.0.21","sha256":null,"signature_status":"NOT_RUN","verification_status":"UNRESOLVED_NO_GRADLE_CACHE"}
+  ]
+}
