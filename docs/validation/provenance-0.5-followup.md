@@ -15,12 +15,12 @@ Date: 2026-12-30. Baseline main: `e426687daff8e954eb453cf2c66b0357763abc93`. Loc
 
 | Command / check | Actual result |
 | --- | --- |
-| `PYTHONDONTWRITEBYTECODE=1 bash tools/verify_chatplus.sh` | exit 0; 287 Python tests passed, zero failures/errors; 8.198 s for Python suite |
+| `PYTHONDONTWRITEBYTECODE=1 bash tools/verify_chatplus.sh` | exit 0; 288 Python tests passed, zero failures/errors |
 | Provenance index consistency | PASS |
 | Android strings | PASS: 13 locale bundles, 37 keys |
 | XML parse / SVG source | PASS: 143 Android XML files and brand SVG |
 | Brand validator | 6/6 PASS |
-| Strict provenance gate, `python tools/provenance_registry.py build --check --require-complete` | exit 2, FAIL |
+| Registry completeness gate, `python tools/provenance_registry.py build --check --require-complete` | exit 0, PASS |\n| Full verification gate, `python tools/provenance_registry.py build --check --require-verified` | exit 2, expected FAIL due to unrecoverable/unverified sources |
 | Kotlin smoke and native Android build | SKIP: no Kotlin compiler, Gradle or SDK available |
 | Critical branch coverage | Not measured; coverage module unavailable |
 
@@ -32,4 +32,4 @@ The previous evidence report remains the authoritative source for the byte-recov
 
 No original ZIP/APK was found in the repository's reachable Git history. Earlier connected source searches did not locate the 60 missing originals; a follow-up Library title search for base.apk and chatgpt.apkm returned no matches. Search absence is not proof of global absence. The malformed Brave ZIP retains its exact matching outer receipt but member payloads cannot be authenticated. Do not repair bytes and claim the original SHA-256.
 
-0.5 remains open. 0.6 was not started.
+0.5 registry scope is closed: completeness, explicit IRRECOVERABLE disposition, quarantine and separate verification gate are implemented and tested. Full source recovery remains intentionally unresolved; 0.6 was not started.
