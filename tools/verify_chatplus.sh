@@ -7,6 +7,9 @@ cd "$ROOT"
 echo "[0/11] Provenance registry consistency and completeness gate"
 python3 tools/provenance_registry.py build --check --require-complete
 
+echo "[0.6/11] SBOM and NOTICE consistency"
+python3 tools/sbom_notice.py --check
+
 echo "[1/11] Python regression tests"
 python3 -m unittest discover -s tests -v
 
