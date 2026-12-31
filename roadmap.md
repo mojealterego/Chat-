@@ -328,7 +328,9 @@ Report: `docs/integrations/batch-008-technical-review.md`.
 - [x] 18.4 Dodać zależności, statusy zadań, artefakty i bramki HITL.
 - [x] 18.5 Ustalić limit klipu video do 30 sekund i montaż filmu do 7200 sekund.
 - [x] 18.6 Dodać testy kontraktu 9/9 lokalnie.
-- [ ] 18.7 Podpiąć wykonawców do `AgentRuntime` i `OMEGA-MCP-Server`.
+- [x] 18.7 Podpiąć wykonawców do istniejącego `AgentRuntime`; dodać adapter MCP i bramkę fail-closed dla błędów narzędzi.
+- [x] 18.7a Dodać testy adaptera: 6/6 nowych, 15/15 łącznie dla kontraktów produkcyjnych.
+- [ ] 18.7b Podłączyć konkretny transport/serwery `OMEGA-MCP-Server` po potwierdzeniu ich aktualnego kontraktu.
 - [ ] 18.8 Dodać manifesty assetów, provenance, checkpointy i recovery renderu.
 - [ ] 18.9 Podpiąć rzeczywiste generatory avatarów/video, audio, VFX i renderery.
 - [ ] 18.10 Wykonać testy Android/desktop/GPU/HIL oraz pełny render demonstracyjny.
