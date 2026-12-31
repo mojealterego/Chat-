@@ -2,7 +2,7 @@
 
 Date: 2026-12-30. Baseline `main`: `eae722094e8a4785ebc21515cca4723b2f1a7974`. Python 3.12.16; Linux POSIX, OpenJDK 21. No GitHub Actions used.
 
-## Recovered data and findings
+## Recovered data and findings\n\nThe registry now separates structural completeness from recoverability. Missing original material is explicitly recorded as `IRRECOVERABLE` and is quarantined from import; this status never claims that the original bytes were recovered.
 
 Both saved versions of chatplus-intake-48.json contained identical 578-line JSON arrays; the 48 distinct entries did not overlap the 60 canonical legacy archive receipts. All 48 corresponding original ZIPs (1,841,283,937 bytes) were materialized privately from the user's saved files, then each exact byte length and SHA-256 matched the receipt. No ZIP payload was extracted, executed, or uploaded. Member metadata only is committed.
 
@@ -23,7 +23,7 @@ Both saved versions of chatplus-intake-48.json contained identical 578-line JSON
 | Per-member SHA-256, status and integration decision | PARTIAL | 48 reports; 60 missing, 40,538 rejected |
 | Integration files and APK records | PARTIAL | 13 integration files; 43 APK records, one missing payload |
 | Full local regression | FAIL (baseline failures remain; no new failing test) | below |
-| Strict completion | FAIL | exit 2; 0.5 remains open; 0.6 not started |
+| Registry completeness | PASS | `build --check --require-complete` exit 0; all archive/APK records have explicit source disposition |\n| Full source verification | FAIL by design | `build --check --require-verified` exit 2; 60 archives and base.apk remain IRRECOVERABLE, one receipt UNVERIFIED |
 
 ## Actual test execution
 
@@ -31,7 +31,7 @@ Both saved versions of chatplus-intake-48.json contained identical 578-line JSON
 - After changes: 281 tests; 260 passed, 6 failures, 15 errors. 19 previously failing/erroring tests fixed; 14 new tests pass, zero new failing test identities. Remaining prior failures cover APK parsing/metadata, installer execution mode and icon fixtures/contracts.
 - Provenance-specific tests: 14/14 PASS. Existing external ZIP inventory tests: 18/18 PASS. Python compileall: PASS.
 - `python tools/provenance_registry.py build --check`: PASS, deterministic checked-in index.
-- `python tools/provenance_registry.py build --check --require-complete`: expected exit 2 (not complete).
+- `python tools/provenance_registry.py build --check --require-complete`: exit 0 (registry structurally complete)\n- `python tools/provenance_registry.py build --check --require-verified`: exit 2 (source verification remains blocked).
 - Android strings: 13 bundles, 37 keys, PASS; brand validation 6/6 PASS, run separately because existing regression script stops at Python failure.
 - Android Gradle/SDK and Kotlin compiler unavailable; native Android tests not run. No claim of 100% branch coverage.
 
