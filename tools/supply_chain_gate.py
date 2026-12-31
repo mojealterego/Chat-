@@ -14,9 +14,16 @@ import json
 import re
 from pathlib import Path
 
+try:
+    from tools.omega_supply_chain import verify_lock
+except ImportError:  # pragma: no cover
+    from omega_supply_chain import verify_lock
+
 MANIFEST = "supply-chain/dependencies.json"
+OMEGA_LOCK = "supply-chain/omega-lock.json"
 WRAPPER = "gradle/wrapper/gradle-wrapper.properties"
 COORDINATE = re.compile(r'(?P<scope>implementation|api|testImplementation|debugImplementation|runtimeOnly)\("(?P<coordinate>[^"()]+)"\)')
+PLATFORM = re.compile(r'implementation\(platform\("(?P<coordinate>[^"()]+)"\)\)')
 PLUGIN = re.compile(r'id\("(?P<id>[^"()]+)"\) version "(?P<version>[^"()]+)"')
 
 
@@ -34,6 +41,14 @@ def declared_dependencies(root: Path) -> list[dict]:
             result.append({"project": project, "kind": "plugin",
                            "coordinate": match.group("id"),
                            "declared_version": match.group("version")})
+        for match in PLATFORM.finditer(text):
+            value = match.group("coordinate")
+            parts = value.split(":")
+            if len(parts) != 3 or any(not part for part in parts):
+                raise ValueError(f"niepoprawny BOM w {project}: {value}")
+            result.append({"project": project, "kind": "platform",
+                           "coordinate": ":".join(parts[:2]),
+                           "declared_version": parts[2]})
         for match in COORDINATE.finditer(text):
             value = match.group("coordinate")
             parts = value.split(":")
@@ -78,13 +93,15 @@ def validate(root: Path, strict: bool = False) -> dict:
         raise ValueError("manifest wrappera nie odpowiada gradle-wrapper.properties")
     if any(not item.get("verification_status") for item in expected):
         raise ValueError("brak verification_status przy zależności")
+    omega_lock = verify_lock(load_json(root / OMEGA_LOCK))
     unresolved = [item for item in expected
                   if item.get("verification_status") != "VERIFIED"
                   or not re.fullmatch(r"[0-9a-f]{64}", item.get("sha256", ""))]
     if strict and unresolved:
         raise ValueError(f"{len(unresolved)} zależności bez zweryfikowanego checksum/signature")
-    return {"declared_dependencies": len(actual), "unresolved": len(unresolved),
-            "wrapper": wrapper_data["version"], "status": "PASS" if not strict or not unresolved else "FAIL"}
+    return {"declared_dependencies": len(actual), "omega_lock_artifacts": omega_lock["artifacts"],
+            "unresolved": len(unresolved), "wrapper": wrapper_data["version"],
+            "status": "PASS" if not strict or not unresolved else "FAIL"}
 
 
 def main(argv=None) -> int:
