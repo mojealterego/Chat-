@@ -4,6 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from agents_runtime import Limits
 from production_agents import JobStatus, ProductionKind, ProductionOrchestrator
 from production_runtime import ProductionRuntime
 
@@ -48,7 +49,9 @@ class ProductionRuntimeTests(unittest.TestCase):
 
     def test_paid_tool_requires_confirmation_via_agent_runtime(self):
         plan = self.o.create_plan("r5", ProductionKind.CINEMA, "Film")
-        result = self.runtime.run_job(plan, "showrunner",
+        paid_runtime = ProductionRuntime(
+            self.o, limits=Limits(max_steps=4, max_cost_usd=2.0))
+        result = paid_runtime.run_job(plan, "showrunner",
                                       lambda _: {"artifact_id": "x"},
                                       cost_usd=1.0)
         self.assertFalse(result.ok)
