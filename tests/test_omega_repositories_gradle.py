@@ -55,6 +55,12 @@ class OmegaRepositoriesGradleTests(unittest.TestCase):
             "plugin:org.jetbrains.kotlin.android:2.0.21")), "pom")
         self.assertEqual(material_coordinate(ArtifactCoordinate.parse(
             "com.squareup.okhttp3:okhttp:4.12.0")).extension, "jar")
+        self.assertEqual(str(material_coordinate(ArtifactCoordinate.parse(
+            "plugin:com.android.application:9.4.0"))),
+                         "com.android.tools.build:gradle:9.4.0")
+        self.assertEqual(str(material_coordinate(ArtifactCoordinate.parse(
+            "plugin:org.jetbrains.kotlin.plugin.compose:2.2.10"))),
+                         "org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.2.10")
 
     def test_bom_parser_returns_exact_managed_versions(self):
         pom = b'''<project xmlns="http://maven.apache.org/POM/4.0.0"><dependencyManagement><dependencies>

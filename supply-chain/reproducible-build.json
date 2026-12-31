@@ -27,34 +27,54 @@
       "sha256": "f34e21a981617b8ab59ecbb41b541b35dcf724e01c246e1c0fc8c5420cb66ec0"
     },
     {
-      "bytes": 17488,
+      "bytes": 30376,
       "path": "supply-chain/dependencies.json",
-      "sha256": "e1ed7bdb7a422a421217c92786109f67e3b2c0dbe249cbe1ad708d87705c2ea2"
+      "sha256": "9b8bf49154ca6964a532fdf7938b1eacada818b936d4fe8744fa8ab9f34789fa"
     },
     {
-      "bytes": 20518,
+      "bytes": 7554,
+      "path": "supply-chain/keys/junit-marc-philipp.asc",
+      "sha256": "c818db746a4c0f1c0e203791e2474362959a27628c779832294ee7b33bdacdd1"
+    },
+    {
+      "bytes": 12819,
+      "path": "supply-chain/keys/kotlin-jetbrains.asc",
+      "sha256": "dd4e4696a9cea1c666733a72d9a136b2375980bfcb4167d90634e82ba7719e50"
+    },
+    {
+      "bytes": 26315,
       "path": "supply-chain/omega-lock.json",
-      "sha256": "e8eff665cdea3a99f716a87de4a1188cb612f6bdd541d23138c8c94df60abf4e"
+      "sha256": "57e44919f8b227e51ae3eec02941551af55eacefd5981ea9df26512980ad7fd9"
     },
     {
-      "bytes": 12857,
+      "bytes": 16635,
       "path": "tools/omega_materialize.py",
-      "sha256": "13133a9e98b0db952661f0677d41df711f189c27f2601b4ef76fd7e790996953"
+      "sha256": "4b2aa08b65e02015d144c60ea6e4acca57645d799cf7bd903bba265237741dc0"
     },
     {
-      "bytes": 4679,
+      "bytes": 3599,
+      "path": "tools/omega_repositories.py",
+      "sha256": "22924c2373ef58300308d66cfe09e4f856b353838e5170bb71d4709e8a30000f"
+    },
+    {
+      "bytes": 4842,
       "path": "tools/omega_repro_build.py",
-      "sha256": "e295626aa07200281b6802b728c2376dcc096918498d0135762bd117b20480d9"
+      "sha256": "8b22c2aeb4eadc9693693ed4ab5b875e8dab86e5b49e7bc7c9f2f24e79a2ca90"
     },
     {
-      "bytes": 10850,
+      "bytes": 12740,
       "path": "tools/omega_supply_chain.py",
-      "sha256": "ac35183f14224900c65303b194ce091d3be5aa2b9e64bdcd2d42d4581cdca876"
+      "sha256": "7613cecb0ace10f6ccba8e685ef71dc115b57918892751307818e255be7016ad"
+    },
+    {
+      "bytes": 5956,
+      "path": "tools/supply_chain_gate.py",
+      "sha256": "1dc861b9b291782b44669925ad58d641608feae582c08f1f8cf68abb785d9927"
     }
   ],
   "lockfile": {
     "path": "supply-chain/omega-lock.json",
-    "sha256": "e8eff665cdea3a99f716a87de4a1188cb612f6bdd541d23138c8c94df60abf4e"
+    "sha256": "57e44919f8b227e51ae3eec02941551af55eacefd5981ea9df26512980ad7fd9"
   },
   "reproducibility_policy": {
     "network_during_build": false,
@@ -63,7 +83,7 @@
     "timestamps_from_source": false
   },
   "schema": 1,
-  "source_commit": "3e0dc5df2fee634fce928ab43488dfef793128af",
+  "source_commit": "fdaa8ceb7d8b851468d9107bab614a8a03506021",
   "toolchain": {
     "gradle": "UNAVAILABLE",
     "java": "openjdk 21.0.13.1 2026-11-17",

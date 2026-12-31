@@ -14,16 +14,17 @@ class SupplyChainGateTests(unittest.TestCase):
         result = supply_chain_gate.validate(ROOT)
         self.assertEqual(result["status"], "PASS")
         self.assertEqual(result["declared_dependencies"], 24)
-        self.assertEqual(result["unresolved"], 6)
+        self.assertEqual(result["unresolved"], 0)
 
     def test_gradle_wrapper_has_pinned_checksum(self):
         wrapper = supply_chain_gate.wrapper(ROOT)
         self.assertEqual(wrapper["version"], "9.6.0")
         self.assertEqual(len(wrapper["sha256"]), 64)
 
-    def test_strict_gate_rejects_unresolved_artifacts(self):
-        with self.assertRaisesRegex(ValueError, "6 zależności"):
-            supply_chain_gate.validate(ROOT, strict=True)
+    def test_strict_gate_accepts_materialized_artifacts(self):
+        result = supply_chain_gate.validate(ROOT, strict=True)
+        self.assertEqual(result["status"], "PASS")
+        self.assertEqual(result["unresolved"], 0)
 
 
 if __name__ == "__main__":

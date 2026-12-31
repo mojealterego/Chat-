@@ -33,7 +33,8 @@
       "verification_method": "official-sha256-sidecar",
       "checksum_source": "https://dl.google.com/dl/android/maven2/androidx/activity/activity-compose/1.10.0/activity-compose-1.10.0.aar.sha256",
       "artifact_url": "https://dl.google.com/dl/android/maven2/androidx/activity/activity-compose/1.10.0/activity-compose-1.10.0.aar",
-      "artifact_extension": "aar"
+      "artifact_extension": "aar",
+      "resolved_artifact_coordinate": "androidx.activity:activity-compose:1.10.0@aar"
     },
     {
       "coordinate": "androidx.activity:activity-compose:1.13.0",
@@ -49,7 +50,8 @@
       "verification_method": "official-sha256-sidecar",
       "checksum_source": "https://dl.google.com/dl/android/maven2/androidx/activity/activity-compose/1.13.0/activity-compose-1.13.0.aar.sha256",
       "artifact_url": "https://dl.google.com/dl/android/maven2/androidx/activity/activity-compose/1.13.0/activity-compose-1.13.0.aar",
-      "artifact_extension": "aar"
+      "artifact_extension": "aar",
+      "resolved_artifact_coordinate": "androidx.activity:activity-compose:1.13.0@aar"
     },
     {
       "coordinate": "androidx.compose.material3:material3:managed-by-bom",
@@ -109,7 +111,8 @@
       "verification_method": "official-sha256-sidecar",
       "checksum_source": "https://dl.google.com/dl/android/maven2/androidx/compose/compose-bom/2024.12.01/compose-bom-2024.12.01.pom.sha256",
       "artifact_url": "https://dl.google.com/dl/android/maven2/androidx/compose/compose-bom/2024.12.01/compose-bom-2024.12.01.pom",
-      "artifact_extension": "pom"
+      "artifact_extension": "pom",
+      "resolved_artifact_coordinate": "androidx.compose:compose-bom:2024.12.01@pom"
     },
     {
       "coordinate": "androidx.compose:compose-bom:2026.09.00",
@@ -125,7 +128,8 @@
       "verification_method": "official-sha256-sidecar",
       "checksum_source": "https://dl.google.com/dl/android/maven2/androidx/compose/compose-bom/2026.09.00/compose-bom-2026.09.00.pom.sha256",
       "artifact_url": "https://dl.google.com/dl/android/maven2/androidx/compose/compose-bom/2026.09.00/compose-bom-2026.09.00.pom",
-      "artifact_extension": "pom"
+      "artifact_extension": "pom",
+      "resolved_artifact_coordinate": "androidx.compose:compose-bom:2026.09.00@pom"
     },
     {
       "coordinate": "androidx.core:core-ktx:1.17.0",
@@ -141,7 +145,8 @@
       "verification_method": "official-sha256-sidecar",
       "checksum_source": "https://dl.google.com/dl/android/maven2/androidx/core/core-ktx/1.17.0/core-ktx-1.17.0.aar.sha256",
       "artifact_url": "https://dl.google.com/dl/android/maven2/androidx/core/core-ktx/1.17.0/core-ktx-1.17.0.aar",
-      "artifact_extension": "aar"
+      "artifact_extension": "aar",
+      "resolved_artifact_coordinate": "androidx.core:core-ktx:1.17.0@aar"
     },
     {
       "coordinate": "androidx.datastore:datastore-preferences:1.1.1",
@@ -157,7 +162,8 @@
       "verification_method": "official-sha256-sidecar",
       "checksum_source": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences/1.1.1/datastore-preferences-1.1.1.aar.sha256",
       "artifact_url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences/1.1.1/datastore-preferences-1.1.1.aar",
-      "artifact_extension": "aar"
+      "artifact_extension": "aar",
+      "resolved_artifact_coordinate": "androidx.datastore:datastore-preferences:1.1.1@aar"
     },
     {
       "coordinate": "androidx.lifecycle:lifecycle-runtime-compose:2.8.7",
@@ -173,7 +179,8 @@
       "verification_method": "official-sha256-sidecar",
       "checksum_source": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-compose/2.8.7/lifecycle-runtime-compose-2.8.7.aar.sha256",
       "artifact_url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-compose/2.8.7/lifecycle-runtime-compose-2.8.7.aar",
-      "artifact_extension": "aar"
+      "artifact_extension": "aar",
+      "resolved_artifact_coordinate": "androidx.lifecycle:lifecycle-runtime-compose:2.8.7@aar"
     },
     {
       "coordinate": "androidx.lifecycle:lifecycle-runtime-compose:2.9.4",
@@ -189,7 +196,8 @@
       "verification_method": "official-sha256-sidecar",
       "checksum_source": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-compose/2.9.4/lifecycle-runtime-compose-2.9.4.aar.sha256",
       "artifact_url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-compose/2.9.4/lifecycle-runtime-compose-2.9.4.aar",
-      "artifact_extension": "aar"
+      "artifact_extension": "aar",
+      "resolved_artifact_coordinate": "androidx.lifecycle:lifecycle-runtime-compose:2.9.4@aar"
     },
     {
       "coordinate": "androidx.work:work-runtime-ktx:2.11.0",
@@ -205,7 +213,8 @@
       "verification_method": "official-sha256-sidecar",
       "checksum_source": "https://dl.google.com/dl/android/maven2/androidx/work/work-runtime-ktx/2.11.0/work-runtime-ktx-2.11.0.aar.sha256",
       "artifact_url": "https://dl.google.com/dl/android/maven2/androidx/work/work-runtime-ktx/2.11.0/work-runtime-ktx-2.11.0.aar",
-      "artifact_extension": "aar"
+      "artifact_extension": "aar",
+      "resolved_artifact_coordinate": "androidx.work:work-runtime-ktx:2.11.0@aar"
     },
     {
       "coordinate": "com.squareup.okhttp3:okhttp:4.12.0",
@@ -221,18 +230,26 @@
       "verification_method": "official-sha256-sidecar",
       "checksum_source": "https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp/4.12.0/okhttp-4.12.0.jar.sha256",
       "artifact_url": "https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp/4.12.0/okhttp-4.12.0.jar",
-      "artifact_extension": "jar"
+      "artifact_extension": "jar",
+      "resolved_artifact_coordinate": "com.squareup.okhttp3:okhttp:4.12.0"
     },
     {
       "coordinate": "junit:junit:4.13.2",
-      "size": null,
-      "sha256": null,
+      "size": 384581,
+      "sha256": "8e495b634469d64fb8acfa3495a065cbacc8a0fff55ce1e31007be4c16dc57d3",
       "urls": [
         "https://repo.maven.apache.org/maven2"
       ],
-      "verification_status": "UNRESOLVED",
-      "signature_status": "NOT_RUN",
-      "source": "declared Gradle input; artifact resolution pending"
+      "verification_status": "VERIFIED",
+      "signature_status": "VERIFIED",
+      "source": "declared Gradle input; artifact resolution pending",
+      "sha512": "a31b9950f929a7e5a600d89787ef40e42a8a8e2392e210d0c0f45b3572937670a18a524f1815508cd1152cd1eaa7275cb7430ba45c053be365c83c231bccd3f0",
+      "verification_method": "detached-pgp-signature",
+      "signature_source": "https://repo.maven.apache.org/maven2/junit/junit/4.13.2/junit-4.13.2.jar.asc",
+      "signer_fingerprint": "FF6E2C001948C5F2F38B0CC385911F425EC61B51",
+      "artifact_url": "https://repo.maven.apache.org/maven2/junit/junit/4.13.2/junit-4.13.2.jar",
+      "artifact_extension": "jar",
+      "resolved_artifact_coordinate": "junit:junit:4.13.2"
     },
     {
       "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0",
@@ -249,7 +266,8 @@
       "verification_method": "official-sha256-sidecar",
       "checksum_source": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.9.0/kotlinx-coroutines-android-1.9.0.jar.sha256",
       "artifact_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.9.0/kotlinx-coroutines-android-1.9.0.jar",
-      "artifact_extension": "jar"
+      "artifact_extension": "jar",
+      "resolved_artifact_coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0"
     },
     {
       "coordinate": "org.json:json:20261213",
@@ -265,67 +283,101 @@
       "verification_method": "official-sha256-sidecar",
       "checksum_source": "https://repo.maven.apache.org/maven2/org/json/json/20261213/json-20261213.jar.sha256",
       "artifact_url": "https://repo.maven.apache.org/maven2/org/json/json/20261213/json-20261213.jar",
-      "artifact_extension": "jar"
+      "artifact_extension": "jar",
+      "resolved_artifact_coordinate": "org.json:json:20261213"
     },
     {
       "coordinate": "plugin:com.android.application:8.7.3",
-      "size": null,
-      "sha256": null,
+      "size": 12429787,
+      "sha256": "abb4f9e92c9838bd9989ba05968ec892189e16e23f42adba2e063843da04070d",
       "urls": [
         "https://plugins.gradle.org/m2",
         "https://repo.maven.apache.org/maven2"
       ],
-      "verification_status": "UNRESOLVED",
-      "signature_status": "NOT_RUN",
-      "source": "declared Gradle input; artifact resolution pending"
+      "verification_status": "VERIFIED",
+      "signature_status": "NOT_REQUIRED",
+      "source": "declared Gradle input; artifact resolution pending",
+      "sha512": "ceff85cb665966cfc2d07f33e594cf4fa47efa7e7b396cab68f6cda75539ac412db54d15e4529f308f46fb515fb9b98954e0e4179bd6599b2c22cb9dda8be3f1",
+      "verification_method": "official-sha256-sidecar",
+      "checksum_source": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/8.7.3/gradle-8.7.3.jar.sha256",
+      "artifact_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/8.7.3/gradle-8.7.3.jar",
+      "artifact_extension": "jar",
+      "resolved_artifact_coordinate": "com.android.tools.build:gradle:8.7.3"
     },
     {
       "coordinate": "plugin:com.android.application:9.4.0",
-      "size": null,
-      "sha256": null,
+      "size": 12137130,
+      "sha256": "606a2136d291e69ba18c9b21672ff62de0af65c1eb3a9f69c0e7da6a490348ca",
       "urls": [
         "https://plugins.gradle.org/m2",
         "https://repo.maven.apache.org/maven2"
       ],
-      "verification_status": "UNRESOLVED",
-      "signature_status": "NOT_RUN",
-      "source": "declared Gradle input; artifact resolution pending"
+      "verification_status": "VERIFIED",
+      "signature_status": "NOT_REQUIRED",
+      "source": "declared Gradle input; artifact resolution pending",
+      "sha512": "d71f9e52bd873a674a3d058a44e3d3d729bb914785fa4c42d55e2e34a14b0ab1ab904200409e0707f430aa91de54ffab31b63b7d5415334ea438a6758e93d025",
+      "verification_method": "official-sha256-sidecar",
+      "checksum_source": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.4.0/gradle-9.4.0.jar.sha256",
+      "artifact_url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.4.0/gradle-9.4.0.jar",
+      "artifact_extension": "jar",
+      "resolved_artifact_coordinate": "com.android.tools.build:gradle:9.4.0"
     },
     {
       "coordinate": "plugin:org.jetbrains.kotlin.android:2.0.21",
-      "size": null,
-      "sha256": null,
+      "size": 14959240,
+      "sha256": "7c07f7c1545c08984afd4ba504c0eb356032a7cb3181f1952c76f76362ee4358",
       "urls": [
         "https://plugins.gradle.org/m2",
         "https://repo.maven.apache.org/maven2"
       ],
-      "verification_status": "UNRESOLVED",
-      "signature_status": "NOT_RUN",
-      "source": "declared Gradle input; artifact resolution pending"
+      "verification_status": "VERIFIED",
+      "signature_status": "VERIFIED",
+      "source": "declared Gradle input; artifact resolution pending",
+      "sha512": "e480597150e0579d40fc2298a10160577a777c0859a5974ca689978859af92781aeaea1711d95a9c21be92343f85e4f214c3aba5a3872ed64a5c170c4d6364ec",
+      "verification_method": "detached-pgp-signature",
+      "signature_source": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.0.21/kotlin-gradle-plugin-2.0.21.jar.asc",
+      "signer_fingerprint": "6F538074CCEBF35F28AF9B066A0975F8B1127B83",
+      "artifact_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.0.21/kotlin-gradle-plugin-2.0.21.jar",
+      "artifact_extension": "jar",
+      "resolved_artifact_coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.21"
     },
     {
       "coordinate": "plugin:org.jetbrains.kotlin.plugin.compose:2.0.21",
-      "size": null,
-      "sha256": null,
+      "size": 41371,
+      "sha256": "68d4c74f6da0d5e12bb7255b8d6ddbd8868f0a249d4dfdf4ece70f6d3fbf5d03",
       "urls": [
         "https://plugins.gradle.org/m2",
         "https://repo.maven.apache.org/maven2"
       ],
-      "verification_status": "UNRESOLVED",
-      "signature_status": "NOT_RUN",
-      "source": "declared Gradle input; artifact resolution pending"
+      "verification_status": "VERIFIED",
+      "signature_status": "VERIFIED",
+      "source": "declared Gradle input; artifact resolution pending",
+      "sha512": "bc25f161366be75fac237aa3df0f383c9e907a7b0d5b1c7a4a0573310b4332b616ff3c0c71579510fd9f94a9ea54385c7c39442cfe0ebf01a0d30c746934bf84",
+      "verification_method": "detached-pgp-signature",
+      "signature_source": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/compose-compiler-gradle-plugin/2.0.21/compose-compiler-gradle-plugin-2.0.21.jar.asc",
+      "signer_fingerprint": "6F538074CCEBF35F28AF9B066A0975F8B1127B83",
+      "artifact_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/compose-compiler-gradle-plugin/2.0.21/compose-compiler-gradle-plugin-2.0.21.jar",
+      "artifact_extension": "jar",
+      "resolved_artifact_coordinate": "org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.0.21"
     },
     {
       "coordinate": "plugin:org.jetbrains.kotlin.plugin.compose:2.2.10",
-      "size": null,
-      "sha256": null,
+      "size": 49918,
+      "sha256": "736d595884c87f3fb88df50c0d6fdfd0b651f5117aefacaeabeb19c4f3b15b1a",
       "urls": [
         "https://plugins.gradle.org/m2",
         "https://repo.maven.apache.org/maven2"
       ],
-      "verification_status": "UNRESOLVED",
-      "signature_status": "NOT_RUN",
-      "source": "declared Gradle input; artifact resolution pending"
+      "verification_status": "VERIFIED",
+      "signature_status": "VERIFIED",
+      "source": "declared Gradle input; artifact resolution pending",
+      "sha512": "c8c8dc32471db7c94ae62d973ab31f004ee425078991746f60448ea7bd90f01bdc363308d52556664f44330e823035dd2ce854a19651133807130dfa34b2b3b7",
+      "verification_method": "detached-pgp-signature",
+      "signature_source": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/compose-compiler-gradle-plugin/2.2.10/compose-compiler-gradle-plugin-2.2.10.jar.asc",
+      "signer_fingerprint": "6F538074CCEBF35F28AF9B066A0975F8B1127B83",
+      "artifact_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/compose-compiler-gradle-plugin/2.2.10/compose-compiler-gradle-plugin-2.2.10.jar",
+      "artifact_extension": "jar",
+      "resolved_artifact_coordinate": "org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.2.10"
     },
     {
       "coordinate": "androidx.compose.ui:ui:1.12.1",
@@ -341,7 +393,8 @@
       "verification_method": "official-sha256-sidecar",
       "checksum_source": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui/1.12.1/ui-1.12.1.aar.sha256",
       "artifact_url": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui/1.12.1/ui-1.12.1.aar",
-      "artifact_extension": "aar"
+      "artifact_extension": "aar",
+      "resolved_artifact_coordinate": "androidx.compose.ui:ui:1.12.1@aar"
     },
     {
       "coordinate": "androidx.compose.ui:ui-tooling-preview:1.12.1",
@@ -357,7 +410,8 @@
       "verification_method": "official-sha256-sidecar",
       "checksum_source": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling-preview/1.12.1/ui-tooling-preview-1.12.1.aar.sha256",
       "artifact_url": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling-preview/1.12.1/ui-tooling-preview-1.12.1.aar",
-      "artifact_extension": "aar"
+      "artifact_extension": "aar",
+      "resolved_artifact_coordinate": "androidx.compose.ui:ui-tooling-preview:1.12.1@aar"
     },
     {
       "coordinate": "androidx.compose.material3:material3:1.4.0",
@@ -373,7 +427,8 @@
       "verification_method": "official-sha256-sidecar",
       "checksum_source": "https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3/1.4.0/material3-1.4.0.aar.sha256",
       "artifact_url": "https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3/1.4.0/material3-1.4.0.aar",
-      "artifact_extension": "aar"
+      "artifact_extension": "aar",
+      "resolved_artifact_coordinate": "androidx.compose.material3:material3:1.4.0@aar"
     },
     {
       "coordinate": "androidx.compose.ui:ui-tooling:1.12.1",
@@ -389,7 +444,8 @@
       "verification_method": "official-sha256-sidecar",
       "checksum_source": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling/1.12.1/ui-tooling-1.12.1.aar.sha256",
       "artifact_url": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling/1.12.1/ui-tooling-1.12.1.aar",
-      "artifact_extension": "aar"
+      "artifact_extension": "aar",
+      "resolved_artifact_coordinate": "androidx.compose.ui:ui-tooling:1.12.1@aar"
     },
     {
       "coordinate": "androidx.compose.ui:ui:1.7.6",
@@ -405,7 +461,8 @@
       "verification_method": "official-sha256-sidecar",
       "checksum_source": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui/1.7.6/ui-1.7.6.aar.sha256",
       "artifact_url": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui/1.7.6/ui-1.7.6.aar",
-      "artifact_extension": "aar"
+      "artifact_extension": "aar",
+      "resolved_artifact_coordinate": "androidx.compose.ui:ui:1.7.6@aar"
     },
     {
       "coordinate": "androidx.compose.material3:material3:1.3.1",
@@ -421,7 +478,8 @@
       "verification_method": "official-sha256-sidecar",
       "checksum_source": "https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3/1.3.1/material3-1.3.1.aar.sha256",
       "artifact_url": "https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3/1.3.1/material3-1.3.1.aar",
-      "artifact_extension": "aar"
+      "artifact_extension": "aar",
+      "resolved_artifact_coordinate": "androidx.compose.material3:material3:1.3.1@aar"
     }
   ]
 }

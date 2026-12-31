@@ -123,6 +123,38 @@ def verify_openssl_signature(data_path: Path, signature_path: Path,
         raise SupplyChainError("podpis artefaktu jest niepoprawny")
 
 
+def verify_pgp_signature(data_path: Path, signature_path: Path,
+                         public_key_path: Path, fingerprint: str) -> None:
+    """Verify a detached OpenPGP signature against one pinned full fingerprint."""
+    if not re.fullmatch(r"[0-9A-Fa-f]{40}", fingerprint):
+        raise SupplyChainError("fingerprint klucza PGP musi mieć 40 znaków")
+    with tempfile.TemporaryDirectory(prefix="omega-gnupg-") as home:
+        env = dict(os.environ)
+        env["GNUPGHOME"] = home
+        try:
+            imported = subprocess.run(
+                ["gpg", "--batch", "--no-autostart", "--import", str(public_key_path)],
+                check=False, capture_output=True, text=True, env=env, timeout=15)
+            listed = subprocess.run(
+                ["gpg", "--batch", "--no-autostart", "--with-colons",
+                 "--fingerprint", fingerprint], check=False, capture_output=True,
+                text=True, env=env, timeout=15)
+            if imported.returncode not in {0, 2} or fingerprint.upper() not in listed.stdout.upper():
+                raise SupplyChainError("nie udało się zaimportować przypiętego klucza PGP")
+            result = subprocess.run(
+                ["gpg", "--batch", "--no-autostart", "--status-fd", "1", "--verify",
+                 str(signature_path), str(data_path)],
+                check=False, capture_output=True, text=True, env=env, timeout=15)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise SupplyChainError(f"weryfikacja PGP niedostępna: {exc}") from exc
+    expected = fingerprint.lower()
+    valid = any(line.startswith("[GNUPG:] VALIDSIG ") and
+                line.split()[2].lower() == expected
+                for line in result.stdout.splitlines())
+    if result.returncode != 0 or not valid:
+        raise SupplyChainError("podpis PGP jest niepoprawny albo pochodzi z innego klucza")
+
+
 class OmegaArtifactStore:
     """Content-addressed, atomic, no-overwrite artifact store."""
 

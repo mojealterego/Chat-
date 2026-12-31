@@ -95,6 +95,9 @@ def validate(root: Path, strict: bool = False) -> dict:
         raise ValueError("brak verification_status przy zależności")
     omega_lock = verify_lock(load_json(root / OMEGA_LOCK))
     def verified(item: dict) -> bool:
+        if (item.get("resolved_verification_status") == "VERIFIED" and
+                re.fullmatch(r"[0-9a-f]{64}", item.get("resolved_sha256", ""))):
+            return True
         if item.get("verification_status") == "VERIFIED":
             return bool(re.fullmatch(r"[0-9a-f]{64}", item.get("sha256", "")))
         if item.get("declared_version") == "managed-by-bom":

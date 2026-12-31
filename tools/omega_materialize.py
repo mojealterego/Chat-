@@ -27,10 +27,15 @@ from pathlib import Path
 from omega_repositories import OmegaRepositoryChain
 from omega_supply_chain import (MAX_ARTIFACT_BYTES, ArtifactCoordinate,
                                 OmegaArtifactStore, SupplyChainError,
-                                sha256_bytes, sha512_bytes)
+                                sha256_bytes, sha512_bytes,
+                                verify_pgp_signature)
 
 HEX64 = re.compile(r"[0-9a-fA-F]{64}")
 HEX128 = re.compile(r"[0-9a-fA-F]{128}")
+FULL_FINGERPRINTS = {
+    "junit": "FF6E2C001948C5F2F38B0CC385911F425EC61B51",
+    "kotlin": "6F538074CCEBF35F28AF9B066A0975F8B1127B83",
+}
 
 
 def artifact_extension(coordinate: ArtifactCoordinate) -> str:
@@ -42,8 +47,30 @@ def artifact_extension(coordinate: ArtifactCoordinate) -> str:
 
 
 def material_coordinate(coordinate: ArtifactCoordinate) -> ArtifactCoordinate:
+    if coordinate.extension == "plugin":
+        if coordinate.name == "com.android.application":
+            return ArtifactCoordinate("com.android.tools.build", "gradle",
+                                      coordinate.version)
+        if coordinate.name == "org.jetbrains.kotlin.android":
+            return ArtifactCoordinate("org.jetbrains.kotlin", "kotlin-gradle-plugin",
+                                      coordinate.version)
+        if coordinate.name == "org.jetbrains.kotlin.plugin.compose":
+            return ArtifactCoordinate("org.jetbrains.kotlin",
+                                      "compose-compiler-gradle-plugin",
+                                      coordinate.version)
+        raise SupplyChainError(f"brak mapowania implementacji pluginu {coordinate}")
     return ArtifactCoordinate(coordinate.group, coordinate.name, coordinate.version,
                               coordinate.classifier, artifact_extension(coordinate))
+
+
+def signature_key_for(coordinate: ArtifactCoordinate) -> tuple[Path, str] | None:
+    if coordinate.group == "junit":
+        return (Path(__file__).resolve().parents[1] /
+                "supply-chain/keys/junit-marc-philipp.asc", FULL_FINGERPRINTS["junit"])
+    if coordinate.group == "org.jetbrains.kotlin":
+        return (Path(__file__).resolve().parents[1] /
+                "supply-chain/keys/kotlin-jetbrains.asc", FULL_FINGERPRINTS["kotlin"])
+    return None
 
 
 def _pom_dependencies(data: bytes) -> dict[tuple[str, str], str]:
@@ -172,8 +199,9 @@ def materialize(root: Path, timeout: float = 20.0) -> dict:
             item.update({"status": "VIRTUAL", "reason": "version supplied by BOM"})
             return record, item
         concrete = material_coordinate(coordinate)
-        url = chain.artifact_url(coordinate) if coordinate.extension == "plugin" else chain.artifact_url(concrete)
-        item.update({"url": url, "extension": concrete.extension})
+        url = chain.artifact_url(concrete)
+        item.update({"url": url, "extension": concrete.extension,
+                     "resolved_artifact_coordinate": str(concrete)})
         try:
             data = download(url, timeout)
             item.update({"size": len(data), "sha256": sha256_bytes(data),
@@ -193,11 +221,37 @@ def materialize(root: Path, timeout: float = 20.0) -> dict:
                                "signature_status": "NOT_REQUIRED",
                                "verification_method": "official-sha256-sidecar",
                                "checksum_source": url + ".sha256",
-                               "artifact_url": url, "artifact_extension": concrete.extension})
+                               "artifact_url": url, "artifact_extension": concrete.extension,
+                               "resolved_artifact_coordinate": str(concrete)})
                 store.put(data, record)
                 item["status"] = "VERIFIED"
             else:
-                item["reason"] = "brak oficjalnego SHA-256 sidecar; podpis wymaga zaufanego klucza"
+                key = signature_key_for(concrete)
+                if key:
+                    signature_url = url + ".asc"
+                    signature_data = download(signature_url, timeout)
+                    with tempfile.NamedTemporaryFile(prefix="omega-artifact-", delete=True) as artifact, \
+                            tempfile.NamedTemporaryFile(prefix="omega-signature-", delete=True) as signature:
+                        artifact.write(data)
+                        artifact.flush()
+                        signature.write(signature_data)
+                        signature.flush()
+                        verify_pgp_signature(Path(artifact.name), Path(signature.name), key[0], key[1])
+                    record.update({"size": len(data), "sha256": item["sha256"],
+                                   "sha512": item["sha512"],
+                                   "verification_status": "VERIFIED",
+                                   "signature_status": "VERIFIED",
+                                   "verification_method": "detached-pgp-signature",
+                                   "signature_source": signature_url,
+                                   "signer_fingerprint": key[1],
+                                   "artifact_url": url, "artifact_extension": concrete.extension,
+                                   "resolved_artifact_coordinate": str(concrete)})
+                    store.put(data, record)
+                    item.update({"status": "VERIFIED", "signature_status": "VERIFIED",
+                                 "signature_source": signature_url,
+                                 "signer_fingerprint": key[1]})
+                else:
+                    item["reason"] = "brak oficjalnego SHA-256 sidecar i zaufanego podpisu PGP"
         except (OSError, urllib.error.URLError, SupplyChainError) as exc:
             item["reason"] = str(exc)
         return record, item
@@ -212,27 +266,33 @@ def materialize(root: Path, timeout: float = 20.0) -> dict:
     manifest_path = root / "supply-chain/dependencies.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     for dependency in manifest.get("dependencies", []):
-        if dependency.get("declared_version") != "managed-by-bom":
-            continue
-        match = next((item for item in resolved_boms
-                      if item["project"] == dependency["project"] and
-                      item["declared_coordinate"] ==
-                      f'{dependency["coordinate"]}:managed-by-bom'), None)
-        if not match:
-            continue
-        resolved = by_coordinate.get(match["coordinate"])
+        if dependency.get("declared_version") == "managed-by-bom":
+            match = next((item for item in resolved_boms
+                          if item["project"] == dependency["project"] and
+                          item["declared_coordinate"] ==
+                          f'{dependency["coordinate"]}:managed-by-bom'), None)
+            resolved = by_coordinate.get(match["coordinate"]) if match else None
+        else:
+            key = (f'plugin:{dependency["coordinate"]}:{dependency["declared_version"]}'
+                   if dependency.get("kind") == "plugin" else
+                   f'{dependency["coordinate"]}:{dependency["declared_version"]}')
+            match = None
+            resolved = by_coordinate.get(key)
         if resolved and resolved.get("verification_status") == "VERIFIED":
             dependency.update({
-                "resolved_coordinate": match["coordinate"],
-                "resolved_version": match["coordinate"].rsplit(":", 1)[1],
+                "resolved_coordinate": resolved.get("resolved_artifact_coordinate",
+                                                     match["coordinate"] if match else key),
+                "resolved_version": (match["coordinate"].rsplit(":", 1)[1]
+                                     if match else dependency["declared_version"]),
                 "resolved_sha256": resolved["sha256"],
                 "resolved_sha512": resolved.get("sha512"),
                 "resolved_size": resolved["size"],
                 "resolved_verification_status": "VERIFIED",
                 "resolved_signature_status": resolved["signature_status"],
-                "resolved_checksum_source": resolved["checksum_source"],
+                "resolved_checksum_source": (resolved.get("checksum_source") or
+                                             resolved.get("signature_source")),
                 "resolved_artifact_extension": resolved["artifact_extension"],
-                "bom_source": match["bom"],
+                "bom_source": match["bom"] if match else None,
             })
     report.sort(key=lambda item: item["coordinate"])
     output = {

@@ -41,7 +41,8 @@ class OmegaGoogleMavenRepository(OmegaRepository):
 
     def artifact_url(self, coordinate: ArtifactCoordinate) -> str:
         if not (coordinate.group.startswith("androidx") or
-                coordinate.group.startswith("com.google")):
+                coordinate.group.startswith("com.google") or
+                coordinate.group == "com.android.tools.build"):
             raise SupplyChainError(f"Google Maven nie obsługuje grupy {coordinate.group}")
         return super().artifact_url(coordinate)
 
@@ -73,7 +74,9 @@ class OmegaRepositoryChain:
     def select(self, coordinate: ArtifactCoordinate) -> OmegaRepository:
         if coordinate.extension == "plugin":
             return self.plugins
-        if coordinate.group.startswith("androidx") or coordinate.group.startswith("com.google"):
+        if (coordinate.group.startswith("androidx") or
+                coordinate.group.startswith("com.google") or
+                coordinate.group == "com.android.tools.build"):
             return self.google
         return self.maven
 

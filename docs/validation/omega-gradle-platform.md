@@ -38,21 +38,26 @@ Stan ostatniej materializacji:
 
 ```text
 22 wpisy lockfile
-22 artefakty pobrane, w tym 18 VERIFIED przez oficjalny SHA-256 sidecar
+24 artefakty zweryfikowane: 20 przez oficjalny SHA-256 sidecar i 4 przez
+detached PGP signature z przypiętym pełnym fingerprintem
 4 VIRTUAL (wersja dostarczana przez BOM)
-6 UNRESOLVED (brak sidecara SHA-256 albo artefakt nie istnieje pod wersją)
-18 plików w lokalnym content-addressed store
+0 UNRESOLVED
+24 pliki w lokalnym content-addressed store
 ```
 
 Raport maszynowy: `supply-chain/omega-materialization.json`.
 
-`signature_status=NOT_REQUIRED` oznacza wyłącznie, że integralność została
-potwierdzona oficjalnym SHA-256 sidecarem. Nie jest to twierdzenie o
-weryfikacji podpisu OpenPGP. Markery pluginów, dla których portal publikuje
-tylko SHA-1 bez przypiętego klucza publicznego, pozostają UNRESOLVED. Strict
-gate pozostaje zamknięty do czasu uzyskania niezależnego dowodu dla wszystkich
-pozostałych wpisów oraz ustalenia zaufanego łańcucha kluczy podpisu.
+`signature_status=NOT_REQUIRED` oznacza, że integralność została potwierdzona
+oficjalnym SHA-256 sidecarem. JUnit i implementacje Kotlin są dodatkowo
+zweryfikowane podpisem PGP przeciwko przypiętym pełnym fingerprintom w
+`supply-chain/keys/`. Markery pluginów są deterministycznie mapowane na
+konkretne artefakty implementacyjne: AGP na
+`com.android.tools.build:gradle`, Kotlin Android na
+`org.jetbrains.kotlin:kotlin-gradle-plugin`, a Compose na
+`org.jetbrains.kotlin:compose-compiler-gradle-plugin`.
+
+Wynik strict gate: **PASS — 0 nierozwiązanych deklaracji**.
 
 Wykonanie `assemble` przez prawdziwy Gradle/Android SDK jest osobną bramką;
-repozytorium nadal nie zawiera `gradlew` ani Android SDK, więc plan Omega jest
-PASS, a wykonanie HIL/Gradle pozostaje NOT_RUN.
+repozytorium nadal nie zawiera `gradlew` ani Android SDK, więc plan Omega i
+bramka supply-chain są PASS, a wykonanie HIL/Gradle pozostaje NOT_RUN.

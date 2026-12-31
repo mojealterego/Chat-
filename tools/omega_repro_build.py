@@ -100,6 +100,10 @@ DEFAULT_INPUTS = [
     "supply-chain/omega-lock.json",
     "tools/omega_supply_chain.py",
     "tools/omega_materialize.py",
+    "tools/omega_repositories.py",
+    "tools/supply_chain_gate.py",
+    "supply-chain/keys/junit-marc-philipp.asc",
+    "supply-chain/keys/kotlin-jetbrains.asc",
     "tools/omega_repro_build.py",
 ]
 
