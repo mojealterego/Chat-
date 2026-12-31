@@ -541,3 +541,18 @@ Dodano także adapter `run_mcp_job` oparty o kontrakt `call_tool`.
 Weryfikacja świeżego checkoutu: **PASS-SIM — 15/15 testów**:
 9 testów orkiestratora + 6 testów adaptera. Rzeczywisty transport
 OMEGA-MCP-Server, generatory mediów, render, GPU, Android i HIL: **NOT_RUN**.
+
+## Korekta roadmapy — APK Mobile-First
+
+APK nie jest już etapem końcowym. Nowa kolejność wymaga budowy i testowania natywnej aplikacji Android od pierwszego etapu:
+
+1. baza APK i smoke test;
+2. ProductionOrchestrator/AgentRuntime oraz ekran projektów i agentów;
+3. Photo Studio;
+4. Cinema Studio od briefu do klipu 30 s i timeline;
+5. montaż filmu do 7200 s;
+6. Game Factory i buildy;
+7. integracje repozytoriów;
+8. Android HIL, desktop/GPU HIL i pełne demonstracje.
+
+Każdy kolejny etap musi dostarczyć kod, testy, funkcję dostępną w APK, log dowodu i artefakt builda. Brak emulatora/urządzenia oznacza NOT RUN lub PASS-SIM, nigdy PASS-HIL.
