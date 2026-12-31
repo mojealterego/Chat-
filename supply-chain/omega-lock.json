@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "format": "omega-lock-v1",
+  "repositories": [
+    {
+      "id": "google-maven",
+      "url": "https://dl.google.com/dl/android/maven2",
+      "kind": "google-maven"
+    },
+    {
+      "id": "maven-central",
+      "url": "https://repo.maven.apache.org/maven2",
+      "kind": "maven"
+    },
+    {
+      "id": "plugin-portal",
+      "url": "https://plugins.gradle.org/m2",
+      "kind": "plugin-portal"
+    }
+  ],
+  "artifacts": [
+    {
+      "coordinate": "androidx.activity:activity-compose:1.10.0",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://dl.google.com/dl/android/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    },
+    {
+      "coordinate": "androidx.activity:activity-compose:1.13.0",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://dl.google.com/dl/android/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    },
+    {
+      "coordinate": "androidx.compose.material3:material3:managed-by-bom",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://dl.google.com/dl/android/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    },
+    {
+      "coordinate": "androidx.compose.ui:ui-tooling-preview:managed-by-bom",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://dl.google.com/dl/android/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    },
+    {
+      "coordinate": "androidx.compose.ui:ui-tooling:managed-by-bom",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://dl.google.com/dl/android/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    },
+    {
+      "coordinate": "androidx.compose.ui:ui:managed-by-bom",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://dl.google.com/dl/android/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    },
+    {
+      "coordinate": "androidx.compose:compose-bom:2024.12.01",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://dl.google.com/dl/android/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    },
+    {
+      "coordinate": "androidx.compose:compose-bom:2026.09.00",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://dl.google.com/dl/android/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    },
+    {
+      "coordinate": "androidx.core:core-ktx:1.17.0",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://dl.google.com/dl/android/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    },
+    {
+      "coordinate": "androidx.datastore:datastore-preferences:1.1.1",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://dl.google.com/dl/android/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-runtime-compose:2.8.7",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://dl.google.com/dl/android/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-runtime-compose:2.9.4",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://dl.google.com/dl/android/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    },
+    {
+      "coordinate": "androidx.work:work-runtime-ktx:2.11.0",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://dl.google.com/dl/android/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    },
+    {
+      "coordinate": "com.squareup.okhttp3:okhttp:4.12.0",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://repo.maven.apache.org/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    },
+    {
+      "coordinate": "junit:junit:4.13.2",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://repo.maven.apache.org/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://plugins.gradle.org/m2",
+        "https://repo.maven.apache.org/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    },
+    {
+      "coordinate": "org.json:json:20261213",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://repo.maven.apache.org/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    },
+    {
+      "coordinate": "plugin:com.android.application:8.7.3",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://plugins.gradle.org/m2",
+        "https://repo.maven.apache.org/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    },
+    {
+      "coordinate": "plugin:com.android.application:9.4.0",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://plugins.gradle.org/m2",
+        "https://repo.maven.apache.org/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    },
+    {
+      "coordinate": "plugin:org.jetbrains.kotlin.android:2.0.21",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://plugins.gradle.org/m2",
+        "https://repo.maven.apache.org/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    },
+    {
+      "coordinate": "plugin:org.jetbrains.kotlin.plugin.compose:2.0.21",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://plugins.gradle.org/m2",
+        "https://repo.maven.apache.org/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    },
+    {
+      "coordinate": "plugin:org.jetbrains.kotlin.plugin.compose:2.2.10",
+      "size": null,
+      "sha256": null,
+      "urls": [
+        "https://plugins.gradle.org/m2",
+        "https://repo.maven.apache.org/maven2"
+      ],
+      "verification_status": "UNRESOLVED",
+      "signature_status": "NOT_RUN",
+      "source": "declared Gradle input; artifact resolution pending"
+    }
+  ]
+}
+
