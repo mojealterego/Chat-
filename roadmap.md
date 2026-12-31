@@ -9,7 +9,7 @@
 - [x] 0.3 Zachowanie oryginalnych APK/ZIP jako materiału do statycznej analizy; brak rebrandingu podpisanych APK.
 - [x] 0.4 Audyt ZIP bez wykonywania kodu oraz inwentarze SHA-256 dla dotychczasowych partii.
 - [x] 0.5 Ustalić jednolity rejestr provenance: źródło, commit/revision, licencja, SHA-256, status per plik, decyzja integracyjna. **REGISTRY COMPLETENESS PASS:** 108 archiwów, 48 raportów per-file, jawne statusy `AVAILABLE`/`IRRECOVERABLE`/`UNVERIFIED`, kwarantanna oraz oddzielna bramka `--require-verified`. Pełna odzyskiwalność źródeł pozostaje osobnym, jawnie niezaliczonym warunkiem; brakujące oryginały nie są oznaczane jako odzyskane. [Dowody](docs/validation/provenance-0.5.md), [regresja 288/288](docs/validation/provenance-0.5-followup.md), [lista brakujących oryginałów](docs/validation/provenance-0.5-missing-sources.md).
-- [ ] 0.6 Dodać SBOM i licencje NOTICE dla każdego importowanego komponentu.
+- [x] 0.6 Dodać deterministyczny SBOM CycloneDX 1.5 i walidację NOTICE dla 37 przypiętych komponentów; bramka odrzuca brak licencji, wersji, atrybucji i dryf rejestru. Dowód: [provenance-0.6-sbom.md](docs/validation/provenance-0.6-sbom.md).
 - [ ] 0.7 Dodać bramkę supply-chain: pinned revisions, checksum/signature, dependency audit, reproducible build.
 - [ ] 0.8 Ustalić limity rozmiarów, retencji, magazynowania i politykę Git LFS dla dużych materiałów źródłowych.
 
