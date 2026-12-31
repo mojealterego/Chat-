@@ -1,0 +1,1429 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "github:Agents-for-Humans-Hackathon@a1d7d73",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "Agents-for-Humans-Hackathon",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "agenci/pamięć"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "3"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "3"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (intake 30.12.2026; LICENSE zweryfikowany w pliku: MIT)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "Agents-for-Humans-Hackathon — licencja MIT, autorzy: Andrzej Mikulski; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "a1d7d73"
+    },
+    {
+      "bom-ref": "github:Librechat-Mobile@98c7703",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "Librechat-Mobile",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "rdzeń czatu/LLM"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "2"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (intake 30.12.2026; LICENSE zweryfikowany w pliku: MIT)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "Librechat-Mobile — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "98c7703"
+    },
+    {
+      "bom-ref": "github:Llamatik@1872245",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "Llamatik",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "głos"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "1"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "5"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (intake 30.12.2026; LICENSE zweryfikowany w pliku: MIT)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "Llamatik — licencja MIT, autorzy: Ferran Pons; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "1872245"
+    },
+    {
+      "bom-ref": "github:MCP-Server-Eleven-Labs@8931ed9",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "MCP-Server-Eleven-Labs",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "MCP"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "2"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "MCP-Server-Eleven-Labs — licencja MIT, autorzy: fotografandrzejmikulski-bit; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "8931ed9"
+    },
+    {
+      "bom-ref": "github:MMVC_Trainer@2f6db66",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "MMVC_Trainer",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "głos"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "3"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "3"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "MMVC_Trainer — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "2f6db66"
+    },
+    {
+      "bom-ref": "github:Meta3D@d5494fd",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "Meta3D",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "Game Builder"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "2"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "Meta3D — licencja MIT, autorzy: Meta3D authors; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "d5494fd"
+    },
+    {
+      "bom-ref": "github:MetaGPT@cc5b39e",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "MetaGPT",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "agenci/pamięć"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "2"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "MetaGPT — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "cc5b39e"
+    },
+    {
+      "bom-ref": "github:OMEGA-Professional-Studio-PS@f784232",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "name": "OMEGA-Professional-Studio-PS",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "foto"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "1"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "OMEGA-Professional-Studio-PS — licencja MIT OR Apache-2.0, autorzy: PhotoCraft; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "f784232"
+    },
+    {
+      "bom-ref": "github:Omega-Studio@7782aae",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "Omega-Studio",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "agenci/pamięć"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "2"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (intake 30.12.2026; LICENSE zweryfikowany w pliku: Apache-2.0)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "Omega-Studio — licencja Apache-2.0; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "7782aae"
+    },
+    {
+      "bom-ref": "github:Omega-X-Evolution-@cdb67fe",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "Omega-X-Evolution-",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "modele/RAG"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "2"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "Omega-X-Evolution- — licencja Apache-2.0, autorzy: baza ShinkaEvolve; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "cdb67fe"
+    },
+    {
+      "bom-ref": "github:compose-multiplatform@7b5bcca",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "compose-multiplatform",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "App Builder"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "3"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "3"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (intake 30.12.2026; LICENSE.txt zweryfikowany w pliku: Apache-2.0)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "compose-multiplatform — licencja Apache-2.0, autorzy: JetBrains; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "7b5bcca"
+    },
+    {
+      "bom-ref": "github:elevenlabs-android@a01b967",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "elevenlabs-android",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "głos"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "2"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (intake 30.12.2026; LICENSE zweryfikowany w pliku: MIT)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "elevenlabs-android — licencja MIT, autorzy: ElevenLabs; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "a01b967"
+    },
+    {
+      "bom-ref": "github:hermes-mobile@e948777",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "hermes-mobile",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "agenci/pamięć"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "1"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "5"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "hermes-mobile — licencja Apache-2.0; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "e948777"
+    },
+    {
+      "bom-ref": "github:langchain@33e3336",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "langchain",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "modele/RAG"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "3"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "3"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "langchain — licencja MIT, autorzy: LangChain, Inc.; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "33e3336"
+    },
+    {
+      "bom-ref": "github:langgraph@4c416a0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "langgraph",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "agenci/pamięć"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "2"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "langgraph — licencja MIT, autorzy: LangChain, Inc.; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "4c416a0"
+    },
+    {
+      "bom-ref": "github:lean4@0ec1c28",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "lean4",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "ikony/dokumentacja"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "2"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "lean4 — licencja Apache-2.0, autorzy: + `LICENSES/`; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "0ec1c28"
+    },
+    {
+      "bom-ref": "github:llama.cpp@f7b4d5d",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "llama.cpp",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "modele/RAG"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "1"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "5"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "llama.cpp — licencja MIT, autorzy: ggml authors; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "f7b4d5d"
+    },
+    {
+      "bom-ref": "github:llmedge@d59a644",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "llmedge",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "głos"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "1"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "5"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "llmedge — licencja Apache-2.0; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "d59a644"
+    },
+    {
+      "bom-ref": "github:local-llms-on-android@6f6ccfb",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "local-llms-on-android",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "rdzeń czatu/LLM"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "1"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "5"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (intake 30.12.2026; LICENSE zweryfikowany w pliku: MIT)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "local-llms-on-android — licencja MIT, autorzy: dinesh_s; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "6f6ccfb"
+    },
+    {
+      "bom-ref": "github:localmind@6d90b72",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "localmind",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "MCP"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "1"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "5"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "localmind — licencja MIT, autorzy: Abdul Momin Sakib; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "6d90b72"
+    },
+    {
+      "bom-ref": "github:lucidrag@cf0c6e7",
+      "licenses": [
+        {
+          "expression": "Unlicense"
+        }
+      ],
+      "name": "lucidrag",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "modele/RAG"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "2"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (intake 30.12.2026; LICENSE zweryfikowany w pliku: Unlicense)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "lucidrag — licencja Unlicense; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "cf0c6e7"
+    },
+    {
+      "bom-ref": "github:material-design-icons@3ccf481",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "material-design-icons",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "ikony/dokumentacja"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "2"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "material-design-icons — licencja Apache-2.0, autorzy: Google; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "3ccf481"
+    },
+    {
+      "bom-ref": "github:mathematics_conjectures@a38b950",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "mathematics_conjectures",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "ikony/dokumentacja"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "1"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "mathematics_conjectures — licencja Apache-2.0, autorzy: kod; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "a38b950"
+    },
+    {
+      "bom-ref": "github:mathematics_dataset@76942cd",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "mathematics_dataset",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "ikony/dokumentacja"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "3"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "3"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "mathematics_dataset — licencja Apache-2.0, autorzy: DeepMind; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "76942cd"
+    },
+    {
+      "bom-ref": "github:mathematics_in_lean@c6bf9de",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "mathematics_in_lean",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "ikony/dokumentacja"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "1"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "mathematics_in_lean — licencja Apache-2.0; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "c6bf9de"
+    },
+    {
+      "bom-ref": "github:mathlib4@1eca142",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "mathlib4",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "ikony/dokumentacja"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "2"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "mathlib4 — licencja Apache-2.0; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "1eca142"
+    },
+    {
+      "bom-ref": "github:maui@66a7111",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "maui",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "App Builder"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "1"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "maui — licencja MIT, autorzy: .NET Foundation; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "66a7111"
+    },
+    {
+      "bom-ref": "github:mcp-server@a49b7c3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "mcp-server",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "MCP"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "2"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "mcp-server — licencja MIT, autorzy: SMS SERVICES PTE. LTD.; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "a49b7c3"
+    },
+    {
+      "bom-ref": "github:mcp-server-phone@66a2c98",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "mcp-server-phone",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "MCP"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "2"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "mcp-server-phone — licencja MIT, autorzy: VirtualSMS; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "66a2c98"
+    },
+    {
+      "bom-ref": "github:mcpo@d8778f6",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "mcpo",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "MCP"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "2"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "mcpo — licencja MIT, autorzy: Open WebUI; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "d8778f6"
+    },
+    {
+      "bom-ref": "github:mobile-mcp@f097d50",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "mobile-mcp",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "MCP"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "2"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "mobile-mcp — licencja Apache-2.0; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "f097d50"
+    },
+    {
+      "bom-ref": "github:mobile-use@84d53ce",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "mobile-use",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "agenci/pamięć"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "2"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "mobile-use — licencja Apache-2.0; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "84d53ce"
+    },
+    {
+      "bom-ref": "github:mujoco@0eaa683",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "mujoco",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "Game Builder"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "1"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "mujoco — licencja Apache-2.0; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "0eaa683"
+    },
+    {
+      "bom-ref": "github:multidim-image-augmentation@ae6328c",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "multidim-image-augmentation",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "foto"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "1"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "multidim-image-augmentation — licencja Apache-2.0, autorzy: google-deepmind; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "ae6328c"
+    },
+    {
+      "bom-ref": "github:n8n-nodes-futureagi@b8bb094",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "n8n-nodes-futureagi",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "ikony/dokumentacja"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "3"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "3"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (commit z rejestru COMPONENTS.md)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "n8n-nodes-futureagi — licencja MIT; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "b8bb094"
+    },
+    {
+      "bom-ref": "github:open-router-android-client@c1b6018",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "open-router-android-client",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "rdzeń czatu/LLM"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "2"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (intake 30.12.2026; LICENSE zweryfikowany w pliku: MIT)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "open-router-android-client — licencja MIT, autorzy: Nu11Object; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "c1b6018"
+    },
+    {
+      "bom-ref": "github:stable-diffusion.cpp@88411ef",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "stable-diffusion.cpp",
+      "properties": [
+        {
+          "name": "chatplus:module",
+          "value": "foto"
+        },
+        {
+          "name": "chatplus:wave",
+          "value": "2"
+        },
+        {
+          "name": "chatplus:priority",
+          "value": "4"
+        },
+        {
+          "name": "chatplus:pin-status",
+          "value": "przypięta (intake 30.12.2026; LICENSE zweryfikowany w pliku: MIT)"
+        },
+        {
+          "name": "chatplus:integration-status",
+          "value": "PINNED_NOT_IMPORTED"
+        },
+        {
+          "name": "chatplus:attribution",
+          "value": "stable-diffusion.cpp — licencja MIT, autorzy: leejet; zachować tekst licencji i atrybucję przy dystrybucji"
+        }
+      ],
+      "scope": "optional",
+      "type": "library",
+      "version": "88411ef"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "chatplus",
+      "name": "Chat+",
+      "type": "application",
+      "version": "0.2.0"
+    },
+    "tools": [
+      {
+        "name": "sbom_notice.py",
+        "vendor": "mojealterego",
+        "version": "1"
+      }
+    ]
+  },
+  "serialNumber": "urn:uuid:5eb6d2dc-4967-40c7-2be1-086c4e13131a",
+  "specVersion": "1.5",
+  "version": 1
+}
