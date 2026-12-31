@@ -1,0 +1,50 @@
+import unittest
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+from omega_gradle import OmegaGradle
+from omega_repositories import (
+    OmegaGoogleMavenRepository,
+    OmegaPluginPortalRepository,
+    OmegaRepositoryChain,
+)
+from omega_supply_chain import ArtifactCoordinate, SupplyChainError
+
+
+class OmegaRepositoriesGradleTests(unittest.TestCase):
+    def test_google_maven_routes_androidx_only(self):
+        repo = OmegaGoogleMavenRepository()
+        coordinate = ArtifactCoordinate.parse("androidx.core:core-ktx:1.17.0")
+        self.assertIn("dl.google.com", repo.artifact_url(coordinate))
+        with self.assertRaises(SupplyChainError):
+            repo.artifact_url(ArtifactCoordinate.parse("com.squareup.okhttp3:okhttp:4.12.0"))
+
+    def test_plugin_portal_resolves_marker_coordinate(self):
+        coordinate = ArtifactCoordinate.parse("plugin:com.android.application:9.4.0")
+        url = OmegaPluginPortalRepository().artifact_url(coordinate)
+        self.assertIn("com/android/application/com.android.application.gradle.plugin/9.4.0", url)
+
+    def test_chain_selects_three_repository_classes(self):
+        chain = OmegaRepositoryChain()
+        self.assertEqual(chain.route("androidx.core:core-ktx:1.17.0")["repository"],
+                         "omega-google-maven")
+        self.assertEqual(chain.route("com.squareup.okhttp3:okhttp:4.12.0")["repository"],
+                         "omega-maven")
+        self.assertEqual(chain.route("plugin:com.android.application:9.4.0")["repository"],
+                         "omega-plugin-portal")
+
+    def test_gradle_plan_is_offline_and_deterministic(self):
+        runner = OmegaGradle(ROOT)
+        first = runner.plan(("assemble", "test"))
+        second = runner.plan(("assemble", "test"))
+        self.assertEqual(first, second)
+        self.assertTrue(first.offline)
+        self.assertEqual(first.dependencies, 24)
+        self.assertTrue(all("--offline" in command for command in first.commands))
+
+
+if __name__ == "__main__":
+    unittest.main()
