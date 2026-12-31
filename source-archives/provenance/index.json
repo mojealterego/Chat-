@@ -10,6 +10,8 @@
       "revision": 2632129,
       "sha256": "59b706c92cf23da65a07f58abf8bbbdc5a47bec34c040e6c87f2ff5348125cae",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -21,6 +23,8 @@
       "revision": 2632129,
       "sha256": "e69395ef85d72b842eb48439def2981c21d7c6597200c29c03dcf02df2a1e3b2",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -32,6 +36,8 @@
       "revision": 2632129,
       "sha256": "92c184bb271582fef0250c44e42858b61f41ff384507682b5fd4fc51773ee994",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -43,6 +49,8 @@
       "revision": 2632129,
       "sha256": "0ab63a55c82087447e9f9d9b55cc2125a2ea788595df3d114d53e9af3dda0be0",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -54,6 +62,8 @@
       "revision": 2632129,
       "sha256": null,
       "source": "com.openai.chatgpt",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original payload is unavailable in reachable evidence; retained as explicit missing source.",
       "status": "PENDING"
     },
     {
@@ -65,6 +75,8 @@
       "revision": 2632129,
       "sha256": "4e2fd1df4ed6e215262bdfff54c272c83176ba8bf58e0392b2123d6acb762d14",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -76,6 +88,8 @@
       "revision": 2632129,
       "sha256": "47e2c39139e5003db2b178fd74199facc476ead2b9722df432f02e9d99f2c0f6",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -87,6 +101,8 @@
       "revision": 2632129,
       "sha256": "7ef4ab73f397aa9b4950895c807af86a5b2f87e4e5a0649a44e6bb1b7600485a",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -98,6 +114,8 @@
       "revision": 2632129,
       "sha256": "7461cc2fb0a1ff52957ac873ecf43790def73a30e057f8395d7c92dabcda3121",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -109,6 +127,8 @@
       "revision": 2632129,
       "sha256": "0938af2ee7eb0bf201cbbc401d2cc73d4113e2b1bcb1ee71106d7c975ec4fe46",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -120,6 +140,8 @@
       "revision": 2632129,
       "sha256": "d9813add2789e7f58d3bfac4c6353aaea95fc7cb15a805ec54fa25fe7439de00",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -131,6 +153,8 @@
       "revision": 2632129,
       "sha256": "47b7ee7eb2eb179de9a0cea32ac595c4a45224ecf72b2551524da5107c1af27a",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -142,6 +166,8 @@
       "revision": 2632129,
       "sha256": "95343c4ae26d29533816b0207a6af5b84d14acd7479b4e5e9d1b4c4bd53e57a0",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -153,6 +179,8 @@
       "revision": 2632129,
       "sha256": "ed97cdd80bacf9704cc96bf696b8121b187639068ae8c4a033d53d0144961b92",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -164,6 +192,8 @@
       "revision": 2632129,
       "sha256": "e4461e49ae533c7ee3f728d1c3dac15a211c9d7e9df933e261407cd0821c6705",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -175,6 +205,8 @@
       "revision": 2632129,
       "sha256": "8217352718768c1d2ca93061d036b3f2a8ce4010a50f056190b952a81a5e385a",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -186,6 +218,8 @@
       "revision": 2632129,
       "sha256": "6722f47b5f85656f3e10ca3f1a5c3fa3bb24ddb0b33f613b935c5163ea1da560",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -197,6 +231,8 @@
       "revision": 2632129,
       "sha256": "eb60eb9258f2caae7ef03ae877954935b61bc6a47a9b92f3587c2c1aa2734d71",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -208,6 +244,8 @@
       "revision": 2632129,
       "sha256": "6c2b7fd6cc39cdbf18d5a7432a70867f5348f437825b6d0a41b9a59d1f90f48b",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -219,6 +257,8 @@
       "revision": 2632129,
       "sha256": "1222f3753c842b820fb5ed91323abcdece2851a19e9a50eae74a15dec4cf8aee",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -230,6 +270,8 @@
       "revision": 2632129,
       "sha256": "2162a9ccdc8df62405c4ca4848cf6e70baec874e9086fcd984f5b7d149836eb4",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -241,6 +283,8 @@
       "revision": 2632129,
       "sha256": "84d47e3d29369d1718b80465537b47e3d147762c110a3af8459dcfa79abf6a27",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -252,6 +296,8 @@
       "revision": 2632129,
       "sha256": "9ef8f6134d46bc4e117e3fe3e8ddb44043676dfab0dcba82930af01f2a3a8063",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -263,6 +309,8 @@
       "revision": 2632129,
       "sha256": "4c67b0bec0204054876f87e6bf3544a9ff40c16683eaa0a0af414313c99d7fd6",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -274,6 +322,8 @@
       "revision": 2632129,
       "sha256": "8dd1f10cacad885601f49afb01be18d6ece453c0384b62c0966c0bf15daf2551",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -285,6 +335,8 @@
       "revision": 2632129,
       "sha256": "22d9dc985d1316dfcf0d0be47af0bf37a99ea6feca8b79a8c398769b4cbb8519",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -296,6 +348,8 @@
       "revision": 2632129,
       "sha256": "46b2932c03163ee8baf7366bf80de70c02235fd033c8a3b6a9a4303a351848f8",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -307,6 +361,8 @@
       "revision": 2632129,
       "sha256": "dfb20dfad16dd4ae57536dfb27880b596047b016ea759f7c1b40f3fc9cd7d2e3",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -318,6 +374,8 @@
       "revision": 2632129,
       "sha256": "4b59e741d3702268cf983f2cb99863310d46f98bed3a46d65df0425165a15c8b",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -329,6 +387,8 @@
       "revision": 2632129,
       "sha256": "8d51c6aca6fb1b855b375ec2554401bbd0994ab1548e85c2c96893b4cddb144f",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -340,6 +400,8 @@
       "revision": 2632129,
       "sha256": "34423518a1842b2e23b8b6f7a73c1452cb26b39722b45ce89fec2be09218f7d6",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -351,6 +413,8 @@
       "revision": 2632129,
       "sha256": "04f7f5e26f072455c315bdcee98e2d4577d32b046ac3011fefe748774b3d9e94",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -362,6 +426,8 @@
       "revision": 2632129,
       "sha256": "017db113b5f48ad338108f086d49b0105c075aa5a1b15a09d8ac3b9e4aa5e9d7",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -373,6 +439,8 @@
       "revision": 2632129,
       "sha256": "992366e047e138ffc39fac00baee4a661f57d12ff19dc919241032757e012905",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -384,6 +452,8 @@
       "revision": 2632129,
       "sha256": "cc732907faef5b6baa7f46d2a43d3f80b6f0aa9674998b4228003a1cc29450d6",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -395,6 +465,8 @@
       "revision": 2632129,
       "sha256": "e34f1569301caaf1050ffc945bd7f10666a0a5032bbcf57136522d70ca871bf8",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -406,6 +478,8 @@
       "revision": 2632129,
       "sha256": "725adb2b0d669f692dfb8a2cd5eae33cb39efbe4189a8fd887d038dad13d611c",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -417,6 +491,8 @@
       "revision": 2632129,
       "sha256": "8c99e2791b859150481191aeda04c1cb9c17d760192e285c0e79033aa04c17ac",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -428,6 +504,8 @@
       "revision": 2632129,
       "sha256": "bf673b29268336025561d7da861d5848563447754cdcadc1c51427df51e9dba9",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -439,6 +517,8 @@
       "revision": 2632129,
       "sha256": "e2f7fa5a50a9737dcdebbe87f93a1136e5a922db872611491e78a46ca2f16fec",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -450,6 +530,8 @@
       "revision": 2632129,
       "sha256": "07eaa61176ef3271ca84ab4de360e3a9aa9ed0a7ee491823b6e444ef99add1d0",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -461,6 +543,8 @@
       "revision": 2632129,
       "sha256": "7c860c9fb39a250c3f8ec92ed9502c7f4d930b59d520269868d2b6dd0401c969",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     },
     {
@@ -472,6 +556,8 @@
       "revision": 2632129,
       "sha256": "bd27af4ba7296cc98176f6945b528f0d50d7fd0b6619bf44b8fede16614ac665",
       "source": "com.openai.chatgpt",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Payload is present and hash-bound.",
       "status": "PRESERVED"
     }
   ],
@@ -511,6 +597,8 @@
       },
       "sha256": "03f83de8d2fd89d1c9a83eb10ce3e7ac8907a965b0afa95fdc6b834e69f206dd",
       "source": "whimsicalart-master.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -541,6 +629,8 @@
       },
       "sha256": "040f0315ce4f3bba69225be176273537d702adb2baddea498801c37918104259",
       "source": "senacula-shapestudio-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -571,6 +661,8 @@
       },
       "sha256": "0531aed2cd1cf540b35fcd79b3c15ad88c023ef8b3c571ee720c3c40374ab627",
       "source": "skypeopensource2-master.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "QUARANTINED"
     },
@@ -610,6 +702,8 @@
       },
       "sha256": "05c3ce3024ff3f72b826d17940c33cc01c291344bc0f10b1633357529964aa71",
       "source": "gem5-stable.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -640,6 +734,8 @@
       },
       "sha256": "07105de65d37fe5363a7d11fa3be83668fcba9d095b1e642501517db0e8f17c0",
       "source": "episodic-memory-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -678,6 +774,8 @@
       },
       "sha256": "08ed95c2378f77fef688274cd00ae00557ddfadce15b3bb2ff937b324817aa61",
       "source": "WebVoc-master.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -718,6 +816,8 @@
       },
       "sha256": "0a559df50a3cc95785fb8f33c623468c39be33074f48e32c35303d5e31a80665",
       "source": "elan-4.4.0.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -756,6 +856,8 @@
       },
       "sha256": "0b418e19354e756d4a8449bd64b1d22279d4d30fba3ecf226d069e02c5d19dc1",
       "source": "gmn-helpers-master.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -786,6 +888,8 @@
       },
       "sha256": "0c031e14fc5814aae08898a9da403750b4aa56b0c56c44bcc067f48bed690c5a",
       "source": "ncps-master.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -824,6 +928,8 @@
       },
       "sha256": "0d16a389c5d8bacb04b9bc3481df0abbdafb36b9557c92b34094f75a2318867b",
       "source": "ds4-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -862,6 +968,8 @@
       },
       "sha256": "0da3ac01406d8a7b814ae868ea642b48599778396cc9a3dd892f99156939156f",
       "source": "acl-anthology-master.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -898,6 +1006,8 @@
       },
       "sha256": "105a53e96200837897e26a86d236fd3c60cfa7fffc1eff296394b01c4f3d36f2",
       "source": "AETHER_STUDIO_AUTONOMOUS_PRODUCTION_COMPLEX_AS-2026_v1.0.0.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -928,6 +1038,8 @@
       },
       "sha256": "162dbbb137005190b104186f78db3155653f45af213c223984d8ecd592067aac",
       "source": "ion-intl-tel-input-master.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -958,6 +1070,8 @@
       },
       "sha256": "1b2371043859807354aa1579aa92e3a9e0701c775a8329c3af13ae8a5b40c934",
       "source": "Antigravity-Android-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -988,6 +1102,8 @@
       },
       "sha256": "203be12addfb32b3de5e7d533f0cde5f9e62f46408f0a85216f58283c4cb300a",
       "source": "awesome-gamedev-agent-plugin-v1.0.2.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "REVIEWED_NO_CHANGE"
     },
@@ -1027,6 +1143,8 @@
       },
       "sha256": "22ff32d83382138e4cdf3bc67532ed77420da9e347d45101918ed3d7f3e87344",
       "source": "lean4-4.37.0-rc1.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -1065,6 +1183,8 @@
       },
       "sha256": "25c268868268d4bbbf3977afc17aacb4820c1f6954b8ac3a7100168868f8cdcf",
       "source": "LiteRT-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -1095,6 +1215,8 @@
       },
       "sha256": "262948b9d97f6614566cfd8ce7ffe763eed617542259a59461c19870b8ac4d90",
       "source": "antigravity-sdk-python-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -1133,6 +1255,8 @@
       },
       "sha256": "2680e5bab0a72cf41d8d683d5b7ecd6a5d2a0b6b66a6f360323ee9dc3b402c88",
       "source": "generic-neuromotor-interface-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -1163,6 +1287,8 @@
       },
       "sha256": "270be6cb850b083e59b17f4bc8b017bd153bff78640baa0070b315434a8b3490",
       "source": "CfC-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -1201,6 +1327,8 @@
       },
       "sha256": "287eda5870440d7f099396140e9c280ba76bcd7e1fa42d78f25be6788b4e2463",
       "source": "woodpecker-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -1239,6 +1367,8 @@
       },
       "sha256": "2c37dbb31cb8aad81dace75781f6121daf6583e77a69a7eccd42d88996ee1174",
       "source": "ramulator2-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -1269,6 +1399,8 @@
       },
       "sha256": "2e6d3559e57bace42f3d6b728cd8bf13bf2e95e0eccdb5de045f1f7ffdb05895",
       "source": "antigravity-cli-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -1299,6 +1431,8 @@
       },
       "sha256": "2f69f6dabcaff75dab29be5d32539e5a3d215f46ddea1aac3256c6004ddb77fd",
       "source": "twilio-chatgpt-installable-plugin-v1.0.1.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -1329,6 +1463,8 @@
       },
       "sha256": "3135f345a19e51b9aadce4d5d766e9bd863dc495321b75a261514643cf4d0831",
       "source": "OpenHack-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -1367,6 +1503,8 @@
       },
       "sha256": "3620c2b3fab08d4ce157335f65ccb27ebc905288cea9c326419604ab73ac3b8f",
       "source": "VibeApp-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -1405,6 +1543,8 @@
       },
       "sha256": "3815e922edc57c201e4c031311e58cb758745ea2884708d7232588e1fa4b45dc",
       "source": "LTNtorch-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -1443,6 +1583,8 @@
       },
       "sha256": "3b5c06f8ff3dc04f19d16c54bbc57f733cd5b36104929265a3458a2e5423ae40",
       "source": "forgejo-forgejo.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -1479,6 +1621,8 @@
       },
       "sha256": "3c30b80e7ab9e164268c18e46bbf38589224ae486d68bcb4c985ca98816fc189",
       "source": "all.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -1518,6 +1662,8 @@
       },
       "sha256": "3c951ca3289efcdff78e246502611b3475f839407a6c47cfff04d325ff6c7bcd",
       "source": "AbsentMotion-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -1548,6 +1694,8 @@
       },
       "sha256": "3d1b9e16d47b248b64e95ae621d5bf257477da89383ebf018b582f050191945b",
       "source": "zenoh-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -1586,6 +1734,8 @@
       },
       "sha256": "3ee35ad5e2e9ae96072e2c6b4b1f13c3b9855df5afb729446645e69a49145693",
       "source": "MaterialFiles-master.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -1624,6 +1774,8 @@
       },
       "sha256": "3ee72c270d062c6ef861adfcb4fa925228368945d2edb9094d3e9191f37687e8",
       "source": "Operit-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -1663,6 +1815,8 @@
       },
       "sha256": "3f462665ad968760fa89b8b51fc6c3accf52050e2ae2010b6140ee08a8764674",
       "source": "opencut-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -1701,6 +1855,8 @@
       },
       "sha256": "497a7add6ad50134d64b7227517ca34731db9f33d666f4e8ecfbd0ed7abbf946",
       "source": "platform-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -1731,6 +1887,8 @@
       },
       "sha256": "4d0506c77a4fcc8cae66b7123eb0e451c60609233eed2dc38d4692b0057649ea",
       "source": "strykerapp-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "QUARANTINED"
     },
@@ -1761,6 +1919,8 @@
       },
       "sha256": "4d55d93f266f1cb21f3041527a666ad016f4ae15d4f103f70e827ad7e280c3c2",
       "source": "Skype-Clone-master.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "REVIEWED_NO_CHANGE"
     },
@@ -1791,6 +1951,8 @@
       },
       "sha256": "505b2bb158d83af18a5bb6352b58c341657ae493ffb72c09a867633b1cb9c883",
       "source": "speculative-decoding-example-vllm-blackwell-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -1821,6 +1983,8 @@
       },
       "sha256": "52aac4bc97c5662c49bfff29be1f6de5eaa56d08362ccaef2550aa7a7cde2f64",
       "source": "pentest-labs-master.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -1851,6 +2015,8 @@
       },
       "sha256": "55db54afda07150d589c683da21a415e415bb978de2d2045b0b625b2b3836940",
       "source": "opengame-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -1881,6 +2047,8 @@
       },
       "sha256": "56245157437646e4ba661421c8a36462f5645bb85a2118372bfe06e92596f5fc",
       "source": "AETHER-FORGE-MCP-Core-v0.1.0.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -1917,6 +2085,8 @@
       },
       "sha256": "5bdd88f0f3ee1b5487ca1e73b24e62c4ad3223dd305eee6ccb032a15c3dc2bef",
       "source": "EndToEndTraceability-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -1947,6 +2117,8 @@
       },
       "sha256": "5e7c215efc5481d6f2ca448be0581dedcaa7083e9ff87a89903f514050524d82",
       "source": "open-iov-master.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -1985,6 +2157,8 @@
       },
       "sha256": "5ff9723866aaf0e4c9508d09d103e90d4ad2e718e9438d046a73b4690de15f9e",
       "source": "executorch-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -2015,6 +2189,8 @@
       },
       "sha256": "63c5a7bd96549ae72c3e07f8a57849d3eb501e0c5322fc43587211f9eb04e6bd",
       "source": "universal-brain-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -2045,6 +2221,8 @@
       },
       "sha256": "63e11a037dc10cf016fa1f22e3fad1e6a3bd2c452bb5dc0ba7d2cba7efe28c71",
       "source": "mini-mobile-7-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -2083,6 +2261,8 @@
       },
       "sha256": "65dfb93789d0fc4ed3b24d2153a1ceef991ca7a6c2fccfc4554b8d4639215a5c",
       "source": "DroidRunner-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -2121,6 +2301,8 @@
       },
       "sha256": "6a9483c4b97a63f2e4d14bce63cd9484f3d49f4a1da1ad310c38e350b2e7670f",
       "source": "awesome-private-ai-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -2159,6 +2341,8 @@
       },
       "sha256": "6c6c94e415396c99c353edd647a1af0df4ef2b61be311e5649e617c657274433",
       "source": "app-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -2197,6 +2381,8 @@
       },
       "sha256": "740f129f820dce79346f3a7738eb269d6792a19a516cea81aabf5d7a381799d7",
       "source": "qai-appbuilder-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -2227,6 +2413,8 @@
       },
       "sha256": "75560283fe0366521eb3f0f63e7e6b64e3a183a7ea4118b2527d734951093503",
       "source": "PAULA.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -2265,6 +2453,8 @@
       },
       "sha256": "756c28b901405406e112e1b34c828b712bcb63cee39313c1a3a3002304334865",
       "source": "calcom-docker-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -2303,6 +2493,8 @@
       },
       "sha256": "76411c71c444a72a9049e630c1608ef6f7e8852790076890075bef4907ee5577",
       "source": "geniex-qairt-plugin-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -2341,6 +2533,8 @@
       },
       "sha256": "78094ff948232ca1126bf4c61d78844418ad21d1a31c8098988ec5878d24fb45",
       "source": "kria-dfx-hw-xlnx_rel_v2022.1.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -2371,6 +2565,8 @@
       },
       "sha256": "793bff5decb02a234e3ddcf63a73cbf6835e282b905416859083d7eaa9e10600",
       "source": "mobile-mcp-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -2401,6 +2597,8 @@
       },
       "sha256": "7d148dc63d31a2c119d9b59246f86c7658242ea241b611c23ce5b100862a91a9",
       "source": "chatbot-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -2440,6 +2638,8 @@
       },
       "sha256": "7d5a451805d0e8ff68811b6a8b6a81b0d95fb3ecafac43315270b5ee4ad9da7a",
       "source": "manim-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -2478,6 +2678,8 @@
       },
       "sha256": "81cbeff78532ccce9226c30941fac50233842c7c41ecabc7dffc15584fda0719",
       "source": "quote4-master.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -2508,6 +2710,8 @@
       },
       "sha256": "8757825e4e9fb2e3b53b057267b6b11b562afa8d890943f4f810d72c811cc382",
       "source": "rs-module-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "QUARANTINED"
     },
@@ -2538,6 +2742,8 @@
       },
       "sha256": "8e8f1266567270b8264c27a1ecd13960b6f5d3e842714180fa55577cdd4be7c2",
       "source": "GameFactory-3A-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -2568,6 +2774,8 @@
       },
       "sha256": "94f600f9ab6f29f25975baa2a9010e12278675304da227c5a2c2c22aa547ea74",
       "source": "cve-2022-27255-stryker-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "QUARANTINED"
     },
@@ -2598,6 +2806,8 @@
       },
       "sha256": "95d4f43b7ea6c08a63bfb1bfd1efe34c1396d37584ab6f0d2996c161e8668496",
       "source": "awesome-gamedev-agent-skills-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -2634,6 +2844,8 @@
       },
       "sha256": "9c1442c3c5efcfcf9d9185a9fcc9823c03c987de1f9784d62eb61125004de833",
       "source": "brave-core-master (1).zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -2670,6 +2882,8 @@
       },
       "sha256": "9c317b8ac976e58e72d802a0f44a5931e7063a222824360f426e134ea1b22167",
       "source": "NewGPT-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -2710,6 +2924,8 @@
       },
       "sha256": "9db0d1952a9d2678841dfcfb405375129cbb644debdce1c91421da0d09f8dc7f",
       "source": "rust-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -2750,6 +2966,8 @@
       },
       "sha256": "9e5f8cbbdf9e036fab6c70aaf2f6f258be8794534a802c862a33e3ff6e7d2882",
       "source": "libuv-1.x.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -2780,6 +2998,8 @@
       },
       "sha256": "a54bf8a38751adf0b611e35040a88b11ebba54ec16f8e7d063b4395d6560d41f",
       "source": "DGX_B200_OMEGAX_PAKIET_WIELOTOMOWY_V2.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -2810,6 +3030,8 @@
       },
       "sha256": "acddc61478153336f08be4e2b44b0ac6b9bc4c57a4b3db1f61a3ef8fef87e1be",
       "source": "universal-brain-model-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -2848,6 +3070,8 @@
       },
       "sha256": "ae89d1aacb8465a3afe154224b3925de5e7f57910a7a3a09a78b6ffaaf61b95a",
       "source": "rocq-master.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -2884,6 +3108,8 @@
       },
       "sha256": "b0207e1b252ef74f33d9d2db83007a37307ca84de408b268577fa3d1ea9e06a4",
       "source": "huihui-deepseek-v4-space.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -2922,6 +3148,8 @@
       },
       "sha256": "b14da7e6493741794776897a2be3c28f16e5ddb7ecc5729acd3f6c666e0a5535",
       "source": "geocode-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -2961,6 +3189,8 @@
       },
       "sha256": "b469ef743e28e3369f8b5b6e48f206d7baf9058f443a1d3a9b520ad6206687d7",
       "source": "language-server-protocol-gh-pages.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -2991,6 +3221,8 @@
       },
       "sha256": "b5171653c45d7d0a54346edc89986953de38515b38b7b83ebd7c7d5ba3154953",
       "source": "serverless-gaming-agent-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -3031,6 +3263,8 @@
       },
       "sha256": "bb74707b1a51dbd6f7c5ce31210ea375251d2fe4ed451e1d61c3dd9551d110f4",
       "source": "photocraft-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -3061,6 +3295,8 @@
       },
       "sha256": "bd0ce9db18c40d62cf91cdee952cec9e3f7ff3061f39a363cc9c7be1a204e542",
       "source": "sms-man-virtual-numbers-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -3091,6 +3327,8 @@
       },
       "sha256": "c0d02424f307e7e7a10496df45d521dcc3a0a7593017a544f1ddb47270c5b856",
       "source": "WASD-Engine-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "QUARANTINED"
     },
@@ -3121,6 +3359,8 @@
       },
       "sha256": "c3ca2269222ea40f9f7d5bbf52a496c3476be22c12b9ead63b0a20c4b8f8b6d4",
       "source": "PAULA_X_PRODUCTION_PACKAGE_v1.0.0.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -3157,6 +3397,8 @@
       },
       "sha256": "c4295067b9a37a8e5ad575f71264e7e1cb0189393fa0b229ba18b1f756b58548",
       "source": "nomad-manual-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -3187,6 +3429,8 @@
       },
       "sha256": "c52b4ba558b3d5bb4882120cf62b88bcd6c6c3d9c87631ef0d4c90224bbff8ca",
       "source": "TermuxToNethunter-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "QUARANTINED"
     },
@@ -3225,6 +3469,8 @@
       },
       "sha256": "c53eafcab8fbb9d2228251960ac2c527aa4d0193c68c82be855ec059ceb81c3a",
       "source": "cf-images-r2-cache-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -3255,6 +3501,8 @@
       },
       "sha256": "c740816815751c764a6ad0e72cdebceedf37b7981a1ded58fd7eb9607215203c",
       "source": "OnlineSimBot-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "QUARANTINED"
     },
@@ -3293,6 +3541,8 @@
       },
       "sha256": "c74a3b677b68a4b261a6dfb3280fca0e76dcf1875d9a9bca7052da9c7b14e6cd",
       "source": "rocq-platform-starter-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -3323,6 +3573,8 @@
       },
       "sha256": "c81c5cf2030eae47071849b5e8675756efec0f75975eba1177951e649986bff7",
       "source": "Antigravity-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -3353,6 +3605,8 @@
       },
       "sha256": "ce33d170ba4473c723e7c2a33d678cb670faa1bb01625c0ea8eb3758ae1f4234",
       "source": "base.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -3391,6 +3645,8 @@
       },
       "sha256": "d1c1267a5c0ff0103c6d42f7ccb5bc37318469bd8277a85721f4ea390a3a166d",
       "source": "ToolNeuron-re-write.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -3421,6 +3677,8 @@
       },
       "sha256": "d49c7d79428dd1d262c2ff1adb4e2175fc87071b8fd63a7c26ed565d88c79583",
       "source": "OfficeDocs-SkypeForBusiness-live.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PRESERVED"
     },
@@ -3451,6 +3709,8 @@
       },
       "sha256": "d88db44f5be66a23d8e6c16c663c95a5af53e995ea1a642f1cfbbb8814b397e2",
       "source": "VirtualPhoneNumber-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "REVIEWED_NO_CHANGE"
     },
@@ -3489,6 +3749,8 @@
       },
       "sha256": "d95d661f47778634d78b8c81db6433032e0c636717ba826a085806d38eaef1d0",
       "source": "cwm-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -3519,6 +3781,8 @@
       },
       "sha256": "de72e09225e7d679b9d8e36dfd0ed2ca938c0f2ad105f4ca2fa1dc72b03137a7",
       "source": "searchsploit-module-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "QUARANTINED"
     },
@@ -3549,6 +3813,8 @@
       },
       "sha256": "e1902a7eec1e0248b5aa915fa2e092920629f36edbf970e389833bec775f56d1",
       "source": "chat-ui-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -3579,6 +3845,8 @@
       },
       "sha256": "e23a3292e3fbad8d8a9857d01d636878a64300da0f330c7e10039507977f036a",
       "source": "Atomic-Chat-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -3609,6 +3877,8 @@
       },
       "sha256": "e4c0a3185319232943ecf13ad7535d89b1e9b8449976b6183f78f9beea40b2ea",
       "source": "walker-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "QUARANTINED"
     },
@@ -3639,6 +3909,8 @@
       },
       "sha256": "e5636554d61fa8c94ef0ef347734c9a938f6152d4ce27ba715df372563fe9814",
       "source": "everything-game-dev-code-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -3669,6 +3941,8 @@
       },
       "sha256": "e60698fedb0423ecc9e5a926a27b7065410d287bd04375879a455be4c80bdc95",
       "source": "lnnrs-master.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -3699,6 +3973,8 @@
       },
       "sha256": "eab11bc9bf1d9e7824bfae4c24d98775c4f1f1ae35c5e3de807e02f7e17c6593",
       "source": "skype-docs-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PRESERVED"
     },
@@ -3737,6 +4013,8 @@
       },
       "sha256": "ec2ef7803c45fe2b45d60db3822d37d6e34b50b2190bad49a559e9d9b7accc70",
       "source": "realtime-voice-component-main.zip",
+      "source_availability": "AVAILABLE",
+      "source_disposition": "Archive bytes are represented by a valid receipt; member evidence is evaluated separately.",
       "source_evidence": "source-archives/intake/chatplus-intake-48.json",
       "status": "PENDING"
     },
@@ -3767,6 +4045,8 @@
       },
       "sha256": "ed57f0fb311ecae61a82a0bba111b588aa14d947fbc98eb4bcc6cd802f75d73f",
       "source": "docs-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -3797,6 +4077,8 @@
       },
       "sha256": "edfabe2a02171df9baa402d4f15850c49dce74520b32c57ce0b89b857bf6a3d5",
       "source": "awesome-gamedev-agent-plugin-v1.1.0.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -3827,6 +4109,8 @@
       },
       "sha256": "eeb1203cde8c6d03339a7cfa6674d7e543d2d1f5b0029bba29ebd861993ef417",
       "source": "Skype4Py-master.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "REVIEWED_NO_CHANGE"
     },
@@ -3857,6 +4141,8 @@
       },
       "sha256": "f127d1d38117e069c3765bce03e3dc70988e412a0177232ddd05b1573f7e6b82",
       "source": "High-Delivery-Non-VoIP-Numbers-for-Telegram-WhatsApp-Google-OTP-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "QUARANTINED"
     },
@@ -3887,6 +4173,8 @@
       },
       "sha256": "f37aa98914484a1640cd9f1fb16022d39201db570ab53650c14018468b621ab0",
       "source": "dcache-master.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -3917,6 +4205,8 @@
       },
       "sha256": "f4acec3365bdd8f873220a5a9b57a6ee352f9d5ad99c06850a6ad917768a14d0",
       "source": "nvidia-gpu-setup-quickstart-examples-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -3947,6 +4237,8 @@
       },
       "sha256": "f54c8ee8ff99ca0a1ded1395594549c6de24c1653470229263f2ee09c6bcfb1b",
       "source": "Rozpakowane_APK.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -3977,6 +4269,8 @@
       },
       "sha256": "f58532af9dcaf9076f46479533348e47ad2a14cc1575c0748ceb72df86b4f040",
       "source": "heretic-master.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -4007,6 +4301,8 @@
       },
       "sha256": "fb26c59f1d2dcd846063b7b9872465519d6c737b4dc90a3b4b08c8c9e1a57930",
       "source": "Awesome-AI-Hacking-Agents-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "REVIEWED_NO_CHANGE"
     },
@@ -4037,6 +4333,8 @@
       },
       "sha256": "fd94c42678b77a67749505e929024b61ac47c96bc9a4e53ac5777a9732892fdd",
       "source": "PocketPentester-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -4067,6 +4365,8 @@
       },
       "sha256": "ffbc4b704fb391d98ee365024ddddea2c9858a425e8c1a7cded96b0b0b207346",
       "source": "kuberay-gpu-llm-quickstart-main.zip",
+      "source_availability": "IRRECOVERABLE",
+      "source_disposition": "Original archive bytes/member report are unavailable in reachable evidence; retained as IRRECOVERABLE and excluded from import.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     },
@@ -4097,6 +4397,8 @@
       },
       "sha256": null,
       "source": "HTB-Certified-Penetration-Testing-Specialist-main.zip",
+      "source_availability": "UNVERIFIED",
+      "source_disposition": "Historical receipt has no valid SHA-256; source identity is unresolved.",
       "source_evidence": "source-archives/archive-manifest.json",
       "status": "PENDING"
     }
@@ -4398,14 +4700,25 @@
   "schema": 1,
   "summary": {
     "apk_files": 43,
+    "apk_source_availability": {
+      "AVAILABLE": 42,
+      "IRRECOVERABLE": 1
+    },
     "archive_member_reports": 48,
     "hashed_zip_members": 174327,
     "invalid_archive_receipts": 1,
+    "irrecoverable_sources": 60,
     "legacy_count_conflicts": 0,
     "missing_apk_files": 1,
     "missing_member_reports": 60,
     "rejected_zip_entries": 40538,
+    "source_availability": {
+      "AVAILABLE": 48,
+      "IRRECOVERABLE": 59,
+      "UNVERIFIED": 1
+    },
     "unique_archives": 108,
+    "unverified_sources": 1,
     "zip_commit_hints": 44
   }
 }
