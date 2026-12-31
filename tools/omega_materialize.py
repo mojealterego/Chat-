@@ -19,6 +19,7 @@ import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
@@ -43,6 +44,63 @@ def artifact_extension(coordinate: ArtifactCoordinate) -> str:
 def material_coordinate(coordinate: ArtifactCoordinate) -> ArtifactCoordinate:
     return ArtifactCoordinate(coordinate.group, coordinate.name, coordinate.version,
                               coordinate.classifier, artifact_extension(coordinate))
+
+
+def _pom_dependencies(data: bytes) -> dict[tuple[str, str], str]:
+    root = ET.fromstring(data)
+    namespace = {"m": root.tag.split("}")[0].strip("{")}
+    result = {}
+    dependencies = root.find("m:dependencyManagement/m:dependencies", namespace)
+    for dependency in list(dependencies) if dependencies is not None else []:
+        def value(name: str) -> str:
+            node = dependency.find("m:" + name, namespace)
+            return (node.text or "").strip() if node is not None else ""
+        group = value("groupId")
+        artifact = value("artifactId")
+        version = value("version")
+        if group and artifact and version and "$" not in version:
+            result[(group, artifact)] = version
+    return result
+
+
+def resolve_bom_dependencies(root: Path, lock: dict) -> list[dict]:
+    """Resolve managed declarations using the BOM selected in each Gradle project."""
+    manifest = json.loads((root / "supply-chain/dependencies.json").read_text(encoding="utf-8"))
+    records = {record["coordinate"]: record for record in lock.get("artifacts", [])}
+    store = OmegaArtifactStore(root / "supply-chain/store")
+    boms = {}
+    for item in manifest.get("dependencies", []):
+        if item.get("kind") == "platform":
+            boms[item["project"]] = f'{item["coordinate"]}:{item["declared_version"]}'
+    resolved = []
+    for item in manifest.get("dependencies", []):
+        if item.get("declared_version") != "managed-by-bom":
+            continue
+        bom_coordinate = boms.get(item["project"])
+        bom_record = records.get(bom_coordinate or "")
+        if not bom_record or bom_record.get("verification_status") != "VERIFIED":
+            continue
+        try:
+            bom_path = store.path_for(bom_record["sha256"])
+            if bom_path.is_file():
+                data = bom_path.read_bytes()
+            else:
+                data = download(bom_record["artifact_url"], 20.0)
+                if sha256_bytes(data) != bom_record["sha256"]:
+                    continue
+            versions = _pom_dependencies(data)
+        except (OSError, ET.ParseError, KeyError, TypeError):
+            continue
+        group, artifact = item["coordinate"].split(":", 1)
+        version = versions.get((group, artifact))
+        if version:
+            resolved.append({
+                "project": item["project"],
+                "coordinate": f"{item['coordinate']}:{version}",
+                "declared_coordinate": f"{item['coordinate']}:managed-by-bom",
+                "bom": bom_coordinate,
+            })
+    return resolved
 
 
 def read_sidecar(url: str, pattern: re.Pattern[str], timeout: float) -> str | None:
@@ -89,7 +147,23 @@ def materialize(root: Path, timeout: float = 20.0) -> dict:
     chain = OmegaRepositoryChain()
     store = OmegaArtifactStore(root / "supply-chain/store")
     report = []
-    records = lock.get("artifacts", [])
+    records = list(lock.get("artifacts", []))
+    resolved_boms = resolve_bom_dependencies(root, lock)
+    existing = {record["coordinate"] for record in records}
+    for resolution in resolved_boms:
+        if resolution["coordinate"] in existing:
+            continue
+        concrete = ArtifactCoordinate.parse(resolution["coordinate"])
+        records.append({
+            "coordinate": str(concrete),
+            "size": None,
+            "sha256": None,
+            "urls": [chain.select(concrete).base_url],
+            "verification_status": "UNRESOLVED",
+            "signature_status": "NOT_RUN",
+            "source": "resolved from verified Compose BOM",
+        })
+        existing.add(resolution["coordinate"])
 
     def process(record: dict) -> tuple[dict, dict]:
         coordinate = ArtifactCoordinate.parse(record["coordinate"])
@@ -133,6 +207,33 @@ def materialize(root: Path, timeout: float = 20.0) -> dict:
         for future in as_completed(futures):
             record, item = future.result()
             report.append(item)
+    lock["artifacts"] = records
+    by_coordinate = {record["coordinate"]: record for record in records}
+    manifest_path = root / "supply-chain/dependencies.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for dependency in manifest.get("dependencies", []):
+        if dependency.get("declared_version") != "managed-by-bom":
+            continue
+        match = next((item for item in resolved_boms
+                      if item["project"] == dependency["project"] and
+                      item["declared_coordinate"] ==
+                      f'{dependency["coordinate"]}:managed-by-bom'), None)
+        if not match:
+            continue
+        resolved = by_coordinate.get(match["coordinate"])
+        if resolved and resolved.get("verification_status") == "VERIFIED":
+            dependency.update({
+                "resolved_coordinate": match["coordinate"],
+                "resolved_version": match["coordinate"].rsplit(":", 1)[1],
+                "resolved_sha256": resolved["sha256"],
+                "resolved_sha512": resolved.get("sha512"),
+                "resolved_size": resolved["size"],
+                "resolved_verification_status": "VERIFIED",
+                "resolved_signature_status": resolved["signature_status"],
+                "resolved_checksum_source": resolved["checksum_source"],
+                "resolved_artifact_extension": resolved["artifact_extension"],
+                "bom_source": match["bom"],
+            })
     report.sort(key=lambda item: item["coordinate"])
     output = {
         "schema": 1,
@@ -144,11 +245,14 @@ def materialize(root: Path, timeout: float = 20.0) -> dict:
             "virtual": sum(x["status"] == "VIRTUAL" for x in report),
             "unresolved": sum(x["status"] == "UNRESOLVED" for x in report),
             "downloaded": sum("size" in x for x in report),
+            "bom_resolved": len(resolved_boms),
         },
     }
     (root / "supply-chain/omega-materialization.json").write_text(
         json.dumps(output, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8")
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+                             encoding="utf-8")
     lock_path.write_text(json.dumps(lock, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return output
 

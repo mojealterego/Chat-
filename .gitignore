@@ -11,6 +11,7 @@ local.properties
 *.gguf.part
 local-models/
 model-cache/
+supply-chain/store/
 
 # Signing material and credentials — never commit these
 *.jks

@@ -27,19 +27,19 @@
       "sha256": "f34e21a981617b8ab59ecbb41b541b35dcf724e01c246e1c0fc8c5420cb66ec0"
     },
     {
-      "bytes": 13082,
+      "bytes": 17488,
       "path": "supply-chain/dependencies.json",
-      "sha256": "461eb30feee7abc2dc2bfb647010e8445e718e67f2f8f369171a870f3353df9d"
+      "sha256": "e1ed7bdb7a422a421217c92786109f67e3b2c0dbe249cbe1ad708d87705c2ea2"
     },
     {
-      "bytes": 15215,
+      "bytes": 20518,
       "path": "supply-chain/omega-lock.json",
-      "sha256": "cb1bdbf9bdb8570455029c0349d10e523d311fc4d3b72ef7ae9916035f220aaf"
+      "sha256": "e8eff665cdea3a99f716a87de4a1188cb612f6bdd541d23138c8c94df60abf4e"
     },
     {
-      "bytes": 7901,
+      "bytes": 12857,
       "path": "tools/omega_materialize.py",
-      "sha256": "19c6b64030ba5933a4535a6c387da87f29526d4fc20782fb91529cd552d57d0b"
+      "sha256": "13133a9e98b0db952661f0677d41df711f189c27f2601b4ef76fd7e790996953"
     },
     {
       "bytes": 4679,
@@ -54,7 +54,7 @@
   ],
   "lockfile": {
     "path": "supply-chain/omega-lock.json",
-    "sha256": "cb1bdbf9bdb8570455029c0349d10e523d311fc4d3b72ef7ae9916035f220aaf"
+    "sha256": "e8eff665cdea3a99f716a87de4a1188cb612f6bdd541d23138c8c94df60abf4e"
   },
   "reproducibility_policy": {
     "network_during_build": false,
@@ -63,7 +63,7 @@
     "timestamps_from_source": false
   },
   "schema": 1,
-  "source_commit": "09611d6674cf1387f6f29b5ed4426ce7386594a4",
+  "source_commit": "3e0dc5df2fee634fce928ab43488dfef793128af",
   "toolchain": {
     "gradle": "UNAVAILABLE",
     "java": "openjdk 21.0.13.1 2026-11-17",

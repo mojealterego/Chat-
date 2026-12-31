@@ -30,16 +30,18 @@ pełna regresja: 304 testy PASS
 `.aar`, BOM-y `.pom`, markery pluginów `.pom` i biblioteki JVM `.jar`. Pobiera
 wyłącznie dokładne wpisy lockfile, sprawdza HTTPS/redirect hosta, rozmiar,
 SHA-256/SHA-512 i oficjalny sidecar SHA-256, a następnie zapisuje bajty pod
-ich SHA-256 w `supply-chain/store/`.
+ich SHA-256 w lokalnym `supply-chain/store/`. Binarny store nie jest
+źródłowo wersjonowany; repozytorium przechowuje lockfile i może odtworzyć
+store przez materializer bez ryzyka obcięcia binariów w API Git.
 
 Stan ostatniej materializacji:
 
 ```text
 22 wpisy lockfile
-16 artefaktów pobranych, w tym 12 VERIFIED przez oficjalny SHA-256 sidecar
+22 artefakty pobrane, w tym 18 VERIFIED przez oficjalny SHA-256 sidecar
 4 VIRTUAL (wersja dostarczana przez BOM)
 6 UNRESOLVED (brak sidecara SHA-256 albo artefakt nie istnieje pod wersją)
-12 plików w content-addressed store
+18 plików w lokalnym content-addressed store
 ```
 
 Raport maszynowy: `supply-chain/omega-materialization.json`.

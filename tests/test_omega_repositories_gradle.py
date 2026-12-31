@@ -11,7 +11,7 @@ from omega_repositories import (
     OmegaPluginPortalRepository,
     OmegaRepositoryChain,
 )
-from omega_materialize import artifact_extension, material_coordinate
+from omega_materialize import _pom_dependencies, artifact_extension, material_coordinate
 from omega_supply_chain import ArtifactCoordinate, SupplyChainError
 
 
@@ -55,6 +55,12 @@ class OmegaRepositoriesGradleTests(unittest.TestCase):
             "plugin:org.jetbrains.kotlin.android:2.0.21")), "pom")
         self.assertEqual(material_coordinate(ArtifactCoordinate.parse(
             "com.squareup.okhttp3:okhttp:4.12.0")).extension, "jar")
+
+    def test_bom_parser_returns_exact_managed_versions(self):
+        pom = b'''<project xmlns="http://maven.apache.org/POM/4.0.0"><dependencyManagement><dependencies>
+        <dependency><groupId>androidx.compose.ui</groupId><artifactId>ui</artifactId><version>1.12.1</version></dependency>
+        </dependencies></dependencyManagement></project>'''
+        self.assertEqual(_pom_dependencies(pom)[("androidx.compose.ui", "ui")], "1.12.1")
 
 
 if __name__ == "__main__":

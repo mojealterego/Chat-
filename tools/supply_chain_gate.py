@@ -94,9 +94,14 @@ def validate(root: Path, strict: bool = False) -> dict:
     if any(not item.get("verification_status") for item in expected):
         raise ValueError("brak verification_status przy zależności")
     omega_lock = verify_lock(load_json(root / OMEGA_LOCK))
-    unresolved = [item for item in expected
-                  if item.get("verification_status") != "VERIFIED"
-                  or not re.fullmatch(r"[0-9a-f]{64}", item.get("sha256", ""))]
+    def verified(item: dict) -> bool:
+        if item.get("verification_status") == "VERIFIED":
+            return bool(re.fullmatch(r"[0-9a-f]{64}", item.get("sha256", "")))
+        if item.get("declared_version") == "managed-by-bom":
+            return (item.get("resolved_verification_status") == "VERIFIED" and
+                    bool(re.fullmatch(r"[0-9a-f]{64}", item.get("resolved_sha256", ""))))
+        return False
+    unresolved = [item for item in expected if not verified(item)]
     if strict and unresolved:
         raise ValueError(f"{len(unresolved)} zależności bez zweryfikowanego checksum/signature")
     return {"declared_dependencies": len(actual), "omega_lock_artifacts": omega_lock["artifacts"],
