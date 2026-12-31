@@ -529,3 +529,15 @@ bramki człowieka i limity: klip video maksymalnie 30 sekund, film maksymalnie
 Status tego etapu: **PASS-SIM — 9/9 testów lokalnych**.
 Rzeczywiste generowanie mediów, render, inferencja, Android, GPU i HIL:
 **NOT_RUN**.
+
+## Adapter AgentRuntime dla produkcji
+
+Dodano `chatcore/production_runtime.py`. Adapter wymaga statusu READY,
+uruchamia wykonawcę przez `AgentRuntime`, wymaga poprawnego
+`artifact_id` i pozostawia wynik w REVIEW. Błędy wykonawcy, brak artefaktu,
+błędna ścieżka artefaktu i brak zgody kosztowej są fail-closed jako REJECTED.
+Dodano także adapter `run_mcp_job` oparty o kontrakt `call_tool`.
+
+Weryfikacja świeżego checkoutu: **PASS-SIM — 15/15 testów**:
+9 testów orkiestratora + 6 testów adaptera. Rzeczywisty transport
+OMEGA-MCP-Server, generatory mediów, render, GPU, Android i HIL: **NOT_RUN**.
