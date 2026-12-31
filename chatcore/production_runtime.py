@@ -66,6 +66,14 @@ class ProductionRuntime:
         result = runtime.run_task(brief or f"Wykonaj rolę {role_id}", planner)
         execution = ProductionExecution(role_id, result.task_id, result.ok,
                                         trace=result.trace, blocked=result.blocked)
+        tool_errors = [entry.get("error") for entry in result.trace
+                       if entry.get("type") == "tool" and entry.get("error")]
+        if tool_errors:
+            execution.ok = False
+            execution.blocked = tool_errors[-1]
+            job.status = JobStatus.REJECTED
+            job.error = tool_errors[-1]
+            return execution
         artifact_id = output.get("artifact_id", "")
         if not result.ok:
             job.status = JobStatus.REJECTED
