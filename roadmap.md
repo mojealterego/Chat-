@@ -131,7 +131,7 @@
 - [ ] 8.6 Blue Team: secrets, injection, path traversal, zip slip/bomb, symlinks, TOCTOU, race conditions, SSRF, unsafe shell, parser native.
 - [ ] 8.7 Raporty PASS/FAIL z komendą, środowiskiem, commit SHA, czasem i artefaktami.
 - [ ] 8.8 Rollback migracji i wersji modeli/adapterów.
-- [ ] 8.9 APK dopiero po zamknięciu wymaganych bramek i pełnej regresji.
+- [ ] 8.9 Każdy etap APK przechodzi własne bramki i regresję inkrementalnie; nie odkładać budowy aplikacji do końca roadmapy. Pełne wydanie następuje dopiero po zamknięciu wszystkich wymaganych bramek.
 
 ## 9. Zasady przyjmowania kolejnych paczek
 
