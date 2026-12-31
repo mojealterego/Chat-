@@ -433,13 +433,77 @@ Kryterium: RELEASED dopiero po działającym buildzie, regresji i raporcie QA.
 - [ ] 19.9.6 Pełny render filmu demonstracyjnego i pełny build gry.
 - [ ] 19.9.7 Raport z hashami artefaktów, logami, metrykami p50/p95/p99, pamięcią, CPU/GPU i ograniczeniami.
 
-### Kolejność realizacji
-1. 19.1 — manifest, registry i recovery.
-2. 19.2 — Professional Photo Studio.
-3. 19.3–19.4 — preprodukcja filmu i generacja klipów.
-4. 19.5 — montaż, postprodukcja i film do 2 godzin.
-5. 19.6 — pełny Game Factory.
-6. 19.7–19.8 — zespoły agentów i integracje repozytoriów.
-7. 19.9 — pełna walidacja, HIL i demonstracja końcowa.
+## 20. Korekta kolejności — Mobile-First / APK od początku
 
-Nie przechodzimy do kolejnego punktu bez spełnienia kryteriów poprzedniego.
+Poprzednia kolejność, w której APK pojawiało się dopiero na końcu, zostaje unieważniona. Aplikacja natywna Android jest produktem głównym i rozwija się od pierwszego etapu. Backend, agenci, Photo Studio, Cinema Studio i Game Factory muszą mieć działający punkt wejścia w aplikacji oraz testowalny kontrakt mobilny.
+
+### 20.1 Etap zerowy — działająca baza APK
+- [ ] 20.1.1 Ustalić natywny projekt Android Kotlin/Compose jako główny klient Chat+.
+- [ ] 20.1.2 Uruchomić pusty, ale produkcyjnie skonfigurowany build debug/release na emulatorze.
+- [ ] 20.1.3 Dodać nawigację: Chat, Projekty, Photo Studio, Cinema Studio, Game Factory, Agenci, Ustawienia.
+- [ ] 20.1.4 Dodać lokalny Project Store, kolejkę zadań, statusy i obsługę błędów offline.
+- [ ] 20.1.5 Dodać kontrakt API/MCP oraz wersjonowanie kompatybilności klient-serwer.
+Kryterium: pierwszy APK uruchamia się i przechodzi smoke test na emulatorze; status PASS-HIL dopiero po teście na urządzeniu.
+
+### 20.2 Rdzeń mobilny równolegle z backendem
+- [ ] 20.2.1 Połączyć APK z ProductionOrchestrator i AgentRuntime.
+- [ ] 20.2.2 Dodać ekran planu produkcji, graf zależności, READY/RUNNING/REVIEW/REJECTED/DONE.
+- [ ] 20.2.3 Dodać podgląd logów, artefaktów, provenance i checkpointów.
+- [ ] 20.2.4 Dodać bezpieczne potwierdzenia człowieka dla generacji, kosztów i publikacji.
+- [ ] 20.2.5 Każdy commit backendu musi mieć test klienta mobilnego lub jawny powód braku.
+Kryterium: użytkownik może utworzyć projekt i przeprowadzić deterministyczny job od APK do REVIEW.
+
+### 20.3 Photo Studio jako pierwszy kompletny moduł mobilny
+- [ ] 20.3.1 Import z aparatu, galerii, plików i udostępniania systemowego.
+- [ ] 20.3.2 Canvas, warstwy, maski, historia i podgląd przed/po.
+- [ ] 20.3.3 Niedestrukcyjna edycja i zapis manifestu.
+- [ ] 20.3.4 Kolejka generowania/edycji z widocznym postępem i wznowieniem.
+- [ ] 20.3.5 Eksport obrazu i synchronizacja z AssetRegistry.
+- [ ] 20.3.6 Testy Compose, testy integracyjne oraz emulator/HIL.
+Kryterium: działający APK Photo Studio przed rozpoczęciem pełnego Cinema Studio.
+
+### 20.4 Cinema Studio rozwijane przy każdym podsystemie
+- [ ] 20.4.1 Ekran briefu, scenariusza, Character Bible i Location Bible.
+- [ ] 20.4.2 Storyboard i shot-list z edycją mobilną.
+- [ ] 20.4.3 Kolejka klipów avatar/video do 30 sekund.
+- [ ] 20.4.4 Podgląd, odrzucenie, akceptacja i wersjonowanie klipów.
+- [ ] 20.4.5 Timeline montażowy z segmentami, audio, napisami i VFX.
+- [ ] 20.4.6 Render segmentowany i podgląd filmu do 7200 sekund.
+- [ ] 20.4.7 Export master/proxy/trailer oraz release gate w APK.
+Kryterium: każda funkcja backendowa Cinema Studio jest dostępna w APK przed przejściem do następnej funkcji.
+
+### 20.5 Game Factory w aplikacji mobilnej
+- [ ] 20.5.1 Ekran Game Bible, świata, postaci, questów i grafu narracji.
+- [ ] 20.5.2 Zarządzanie generacją assetów i wersjami.
+- [ ] 20.5.3 Sterowanie agentami silnika i kolejką buildów.
+- [ ] 20.5.4 Podgląd scen, logów, testów i raportów playtestu.
+- [ ] 20.5.5 Pobieranie/export projektu na desktop oraz paczki offline.
+- [ ] 20.5.6 Mobilne bramki QA, Performance, Accessibility i Release.
+Kryterium: z APK można zainicjować projekt gry, obserwować agentów i odebrać zweryfikowany build/artifact.
+
+### 20.6 Integracja repozytoriów — kontrakty mobilne
+- [ ] 20.6.1 Każde repozytorium z sekcji 19.8 dostaje adapter lub klient kontraktu.
+- [ ] 20.6.2 Omega-Chat/paulaai2: warstwa rozmowy, głosu i person.
+- [ ] 20.6.3 OMEGA-MCP-Server/ocaf-runtime/Server: wykonanie zadań i narzędzi.
+- [ ] 20.6.4 Omnitemporal-memory/Digital-Life/Super-Brain: pamięć i planowanie.
+- [ ] 20.6.5 Knowledge-projects/AI-New/ALETHEIA: modele, wiedza i routing.
+- [ ] 20.6.6 Game Builder/Genesis/OMEGA-Fusion: assety, silniki i buildy.
+- [ ] 20.6.7 Każdy adapter ma test PASS-SIM i późniejszy test Android/HIL.
+
+### 20.7 Wymóg APK dla wszystkich kolejnych etapów
+- [ ] Żaden etap 19.x nie może być oznaczony jako ukończony wyłącznie testem backendowym.
+- [ ] Każdy etap musi dostarczyć: kod, testy, ekran/akcję w APK, log dowodu i artefakt builda.
+- [ ] APK może być rozwijane inkrementalnie; nie wolno odkładać integracji mobilnej do końca.
+- [ ] Brak emulatora lub urządzenia oznacza NOT RUN/PASS-SIM, nigdy PASS-HIL.
+
+### 20.8 Kolejność nadrzędna
+1. APK baza + smoke test.
+2. ProductionOrchestrator/AgentRuntime + ekran projektów i agentów.
+3. Photo Studio z działającym edytorem.
+4. Cinema Studio: brief → klip 30 s → timeline → segment renderu.
+5. Cinema Studio: audio/VFX/QA → film do 7200 s.
+6. Game Factory: projekt → assety → agentów → build.
+7. Integracje wszystkich repozytoriów przez adaptery.
+8. Emulator, Android HIL, desktop/GPU HIL, pełny film i pełny build gry.
+
+Ta sekcja 20 zastępuje wcześniejszą kolejność realizacji. APK nie jest etapem końcowym — jest testowany i rozwijany na każdym etapie.
