@@ -318,3 +318,19 @@ Raport: docs/integrations/batch-008-ecosystem-assessment.md.
 - [ ] 17.17 Product integration after all user source batches are supplied.
 
 Report: `docs/integrations/batch-008-technical-review.md`.
+
+
+## 18. Production Agents — Cinema Studio i Game Builder
+
+- [x] 18.1 Dodać wspólny kontrakt `ProductionOrchestrator` dla produkcji filmu i gry.
+- [x] 18.2 Dodać katalog ról Cinema Studio: scenariusz, storyboard, avatar/video, audio, montaż, VFX, color grading, QA i release.
+- [x] 18.3 Dodać katalog ról Game Buildera: director, narrative, systems, level, engine, gameplay, audio, playtest, performance, accessibility, QA i release.
+- [x] 18.4 Dodać zależności, statusy zadań, artefakty i bramki HITL.
+- [x] 18.5 Ustalić limit klipu video do 30 sekund i montaż filmu do 7200 sekund.
+- [x] 18.6 Dodać testy kontraktu 9/9 lokalnie.
+- [ ] 18.7 Podpiąć wykonawców do `AgentRuntime` i `OMEGA-MCP-Server`.
+- [ ] 18.8 Dodać manifesty assetów, provenance, checkpointy i recovery renderu.
+- [ ] 18.9 Podpiąć rzeczywiste generatory avatarów/video, audio, VFX i renderery.
+- [ ] 18.10 Wykonać testy Android/desktop/GPU/HIL oraz pełny render demonstracyjny.
+
+Raport: [Production Agents](docs/PRODUCTION-AGENTS.md).
