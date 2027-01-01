@@ -20,6 +20,8 @@ python3 tools/omega_toolchain.py plan
 python3 tools/omega_network.py health
 echo "[0.8/11] Omega storage, retention and Git LFS policy"
 python3 tools/omega_storage_policy.py validate
+echo "[1.1-1.10/11] Omega platform architecture, contracts, reliability and test pyramid"
+python3 tools/omega_platform_gate.py
 
 echo "[1/11] Python regression tests"
 python3 -m unittest discover -s tests -v
