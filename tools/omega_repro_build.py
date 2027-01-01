@@ -111,6 +111,9 @@ DEFAULT_INPUTS = [
     "supply-chain/keys/junit-marc-philipp.asc",
     "supply-chain/keys/kotlin-jetbrains.asc",
     "tools/omega_repro_build.py",
+    "chatcore/platform_core.py",
+    "tools/omega_platform_gate.py",
+    "tests/test_platform_core.py",
 ]
 
 
