@@ -17,6 +17,7 @@ python3 tools/omega_gradle.py
 echo "[0.7c/11] Omega Java/Gradle/Android SDK toolchain lock"
 python3 tools/omega_toolchain.py validate
 python3 tools/omega_toolchain.py plan
+python3 tools/omega_network.py health
 
 echo "[1/11] Python regression tests"
 python3 -m unittest discover -s tests -v

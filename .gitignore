@@ -12,6 +12,8 @@ local.properties
 local-models/
 model-cache/
 supply-chain/store/
+supply-chain/local-maven/
+.omega/
 
 # Signing material and credentials — never commit these
 *.jks

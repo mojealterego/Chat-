@@ -1,5 +1,5 @@
 pluginManagement {
-    repositories { google(); mavenCentral(); gradlePluginPortal() }
+    repositories { maven { url = uri(file("$rootDir/../../supply-chain/local-maven")) }; google(); mavenCentral(); gradlePluginPortal() }
     resolutionStrategy {
         eachPlugin {
             when (requested.id.id) {
@@ -15,7 +15,7 @@ pluginManagement {
 }
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-    repositories { google(); mavenCentral() }
+    repositories { maven { url = uri(file("$rootDir/../../supply-chain/local-maven")) }; google(); mavenCentral() }
 }
 rootProject.name = "ChatPlusGameBuilder"
 include(":app")

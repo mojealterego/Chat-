@@ -60,3 +60,18 @@ Pierwszy HIL build dotarł do resolvera pluginów i został zatrzymany przez
 `Network is unreachable` w JVM dla `dl.google.com`; własny shell bootstrap
 pobrał i zweryfikował wszystkie archiwa. Jest to jawny `HIL_BLOCKED_NETWORK`,
 nie PASS kompilacji.
+
+## Omega Connected Network
+
+`tools/omega_network.py mirror` pobiera artefakty przez host-side `curl`,
+sprawdza lockfile Omega i tworzy `supply-chain/local-maven`. Build uruchamia
+się jawnie przez:
+
+```text
+python3 tools/omega_network.py mirror
+./gradlew --offline :android:app:testDebugUnitTest :android:app:assembleDebug
+```
+
+W tym trybie JVM nie łączy się z `dl.google.com`. Mirror zawiera indeks
+`omega-mirror-index.json`, a brakujący artefakt kończy build błędem zamiast
+cichego wyjścia do sieci.

@@ -101,6 +101,7 @@ DEFAULT_INPUTS = [
     "gamebuilder/android/settings.gradle.kts",
     "toolchain/omega-toolchain.lock.json",
     "tools/omega_toolchain.py",
+    "tools/omega_network.py",
     "supply-chain/dependencies.json",
     "supply-chain/omega-lock.json",
     "tools/omega_supply_chain.py",

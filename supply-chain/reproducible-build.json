@@ -22,9 +22,9 @@
       "sha256": "9c5daedf6f27ba6c3ca9c41229f6395d6107a7d07587c053f1048cfffe7db006"
     },
     {
-      "bytes": 844,
+      "bytes": 984,
       "path": "gamebuilder/android/settings.gradle.kts",
-      "sha256": "578ddc5f1a4df7b62bafa09570ba2eaf0fbfd1517207e1cd8b59ce631fb81bf3"
+      "sha256": "2918384a63169701438d35de34b2172e5f6332d7a95a834f481dd62eeeae41c7"
     },
     {
       "bytes": 339,
@@ -37,9 +37,9 @@
       "sha256": "236675ff68a00f91d564d65d49f46c3a9d58c29bc86aefc0e81719e7c80ba642"
     },
     {
-      "bytes": 888,
+      "bytes": 1030,
       "path": "settings.gradle.kts",
-      "sha256": "00aacfaad7c80150ece907dad22dc93c720cda0684d202aed913bb93835e07b6"
+      "sha256": "9cdb74435584e3c4bf1e90ad0d7665e2bd1f49f941ab8a92262a4c2a5f55c45c"
     },
     {
       "bytes": 30376,
@@ -72,14 +72,19 @@
       "sha256": "4b2aa08b65e02015d144c60ea6e4acca57645d799cf7bd903bba265237741dc0"
     },
     {
+      "bytes": 5566,
+      "path": "tools/omega_network.py",
+      "sha256": "08283cffd2132da599096e76d22673457a11c7b647dbebe8fb83b4bdba8bae1b"
+    },
+    {
       "bytes": 3599,
       "path": "tools/omega_repositories.py",
       "sha256": "22924c2373ef58300308d66cfe09e4f856b353838e5170bb71d4709e8a30000f"
     },
     {
-      "bytes": 5006,
+      "bytes": 5036,
       "path": "tools/omega_repro_build.py",
-      "sha256": "caac9547c307373f3096410f00fc01e0997316a32997aa89ff78390db93132a6"
+      "sha256": "e594625544071b18a19a299de2b4b55369515cc5fa8b5702d0a70d6990442161"
     },
     {
       "bytes": 12740,
@@ -108,7 +113,7 @@
     "timestamps_from_source": false
   },
   "schema": 1,
-  "source_commit": "6d59adbc62848fa4a3488f2b79e4c264d8f99916",
+  "source_commit": "78a4065a2553501ed0ebcc8a81a77e3f6fe726b3",
   "toolchain": {
     "gradle": "UNAVAILABLE",
     "java": "openjdk 21.0.13.1 2026-11-17",
