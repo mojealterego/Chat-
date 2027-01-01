@@ -17,16 +17,16 @@
 
 ## 1. Repozytorium i architektura platformy
 
-- [ ] 1.1 Zdefiniować moduły Clean Architecture: domain, application/use-cases, data/adapters, platform, UI.
-- [ ] 1.2 Zdefiniować stabilne kontrakty: `InferenceEngine`, `ModelRepository`, `AgentRuntime`, `ToolExecutor`, `MessagingProvider`, `ObjectStorage`.
-- [ ] 1.3 Dodać wspólny model stanów UI: Idle, Loading, Success, Empty, Error, Cancelled, Offline.
-- [ ] 1.4 Dodać wspólny mechanizm błędów, retry policy, cancellation, timeout i idempotency keys.
-- [ ] 1.5 Dodać lokalną kolejkę operacji offline-first, synchronizację i jawne rozwiązywanie konfliktów.
-- [ ] 1.6 Dodać bezpieczne logowanie z redakcją tokenów, promptów, numerów telefonu i danych osobowych.
-- [ ] 1.7 Dodać metryki p50/p95/p99, pamięć, CPU/GPU, energię, temperaturę, sieć i klatki UI.
-- [ ] 1.8 Zbudować lokalny zestaw symulatorów: offline, timeout, 429, 5xx, przerwane pobieranie, brak miejsca, brak pamięci, konflikt i restart procesu.
-- [ ] 1.9 Ustalić test pyramid: unit, contract, integration, instrumentation, E2E; krytyczna logika 100% pokrycia.
-- [ ] 1.10 Dodać wewnętrzny skrypt walidacyjny i raport artefaktów; CI jest dodatkową kontrolą, nie jedynym źródłem prawdy.
+- [x] 1.1 Zdefiniować moduły Clean Architecture: domain, application/use-cases, data/adapters, platform, UI. [Dowód](docs/architecture/platform-1x.md)
+- [x] 1.2 Zdefiniować stabilne kontrakty: `InferenceEngine`, `ModelRepository`, `AgentRuntime`, `ToolExecutor`, `MessagingProvider`, `ObjectStorage`. [Dowód](docs/architecture/platform-1x.md)
+- [x] 1.3 Dodać wspólny model stanów UI: Idle, Loading, Success, Empty, Error, Cancelled, Offline.
+- [x] 1.4 Dodać wspólny mechanizm błędów, retry policy, cancellation, timeout i idempotency keys.
+- [x] 1.5 Dodać lokalną kolejkę operacji offline-first, synchronizację i jawne rozwiązywanie konfliktów.
+- [x] 1.6 Dodać bezpieczne logowanie z redakcją tokenów, promptów, numerów telefonu i danych osobowych.
+- [x] 1.7 Dodać metryki p50/p95/p99, pamięć, CPU/GPU, energię, temperaturę, sieć i klatki UI.
+- [x] 1.8 Zbudować lokalny zestaw symulatorów: offline, timeout, 429, 5xx, przerwane pobieranie, brak miejsca, brak pamięci, konflikt i restart procesu.
+- [x] 1.9 Ustalić test pyramid: unit, contract, integration, instrumentation, E2E; krytyczna logika 100% pokrycia.
+- [x] 1.10 Dodać wewnętrzny skrypt walidacyjny i raport artefaktów; CI jest dodatkową kontrolą, nie jedynym źródłem prawdy.
 
 ## 2. Modele AI — GGUF, Hugging Face i inferencja lokalna
 
