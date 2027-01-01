@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "format": "omega-storage-policy-v1",
+  "repository": {
+    "tracked_file_max_bytes": 52428800,
+    "tracked_total_max_bytes": 2147483648,
+    "lfs_pointer_max_bytes": 4096,
+    "lfs_threshold_bytes": 52428800,
+    "forbidden_tracked_extensions": [".gguf", ".safetensors", ".onnx", ".bin", ".apk", ".aab"]
+  },
+  "retention": {
+    "source": {"days": null, "class": "immutable"},
+    "provenance": {"days": null, "class": "immutable"},
+    "cache": {"days": 14, "class": "rebuildable"},
+    "build": {"days": 7, "class": "rebuildable"},
+    "test": {"days": 30, "class": "rebuildable"},
+    "quarantine": {"days": 365, "class": "review"}
+  },
+  "storage_roots": {
+    "source": ["android", "chatcore", "gamebuilder", "tools", "docs", "source-archives"],
+    "cache": [".gradle", ".omega", "supply-chain/store", "supply-chain/local-maven", "model-cache"],
+    "build": ["android/**/build", "gamebuilder/**/build"],
+    "test": [".test-artifacts"],
+    "quarantine": ["quarantine"]
+  },
+  "lfs": {
+    "required_for_extensions": [".gguf", ".safetensors", ".onnx", ".bin", ".apk", ".aab", ".zip"],
+    "pointer_version": 1,
+    "max_pointer_bytes": 4096,
+    "allow_missing_lfs_binary": true
+  }
+}
