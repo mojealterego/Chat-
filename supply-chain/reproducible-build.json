@@ -113,7 +113,7 @@
     "timestamps_from_source": false
   },
   "schema": 1,
-  "source_commit": "78a4065a2553501ed0ebcc8a81a77e3f6fe726b3",
+  "source_commit": "45e78207a42143c87f24739c3ac2de7baa15d5cc",
   "toolchain": {
     "gradle": "UNAVAILABLE",
     "java": "openjdk 21.0.13.1 2026-11-17",
