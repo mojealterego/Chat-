@@ -9,7 +9,7 @@
     {
       "bytes": 149,
       "path": "build.gradle.kts",
-      "sha256": "c6e823e62d3f7903e288d2d7f459f547cb41ec82b0d676d60592f58896f6bbd9"
+      "sha256": "c785a186354b01b5229118b4545d0ebf35e61b526439a275538d1fbeb3528525"
     },
     {
       "bytes": 2744,
@@ -22,14 +22,29 @@
       "sha256": "9c5daedf6f27ba6c3ca9c41229f6395d6107a7d07587c053f1048cfffe7db006"
     },
     {
+      "bytes": 844,
+      "path": "gamebuilder/android/settings.gradle.kts",
+      "sha256": "578ddc5f1a4df7b62bafa09570ba2eaf0fbfd1517207e1cd8b59ce631fb81bf3"
+    },
+    {
       "bytes": 339,
       "path": "gradle/wrapper/gradle-wrapper.properties",
       "sha256": "f34e21a981617b8ab59ecbb41b541b35dcf724e01c246e1c0fc8c5420cb66ec0"
     },
     {
+      "bytes": 139,
+      "path": "gradlew",
+      "sha256": "236675ff68a00f91d564d65d49f46c3a9d58c29bc86aefc0e81719e7c80ba642"
+    },
+    {
+      "bytes": 888,
+      "path": "settings.gradle.kts",
+      "sha256": "00aacfaad7c80150ece907dad22dc93c720cda0684d202aed913bb93835e07b6"
+    },
+    {
       "bytes": 30376,
       "path": "supply-chain/dependencies.json",
-      "sha256": "9b8bf49154ca6964a532fdf7938b1eacada818b936d4fe8744fa8ab9f34789fa"
+      "sha256": "8a2068f16dc9fbe0255a7437c8aead1a36f09e464c0263780d2857449f9c42dc"
     },
     {
       "bytes": 7554,
@@ -47,6 +62,11 @@
       "sha256": "57e44919f8b227e51ae3eec02941551af55eacefd5981ea9df26512980ad7fd9"
     },
     {
+      "bytes": 2277,
+      "path": "toolchain/omega-toolchain.lock.json",
+      "sha256": "bc4dbb96868eaef338eed9e43f516d68f95a28c853b8075c59f643a77e484b09"
+    },
+    {
       "bytes": 16635,
       "path": "tools/omega_materialize.py",
       "sha256": "4b2aa08b65e02015d144c60ea6e4acca57645d799cf7bd903bba265237741dc0"
@@ -57,14 +77,19 @@
       "sha256": "22924c2373ef58300308d66cfe09e4f856b353838e5170bb71d4709e8a30000f"
     },
     {
-      "bytes": 4842,
+      "bytes": 5006,
       "path": "tools/omega_repro_build.py",
-      "sha256": "8b22c2aeb4eadc9693693ed4ab5b875e8dab86e5b49e7bc7c9f2f24e79a2ca90"
+      "sha256": "caac9547c307373f3096410f00fc01e0997316a32997aa89ff78390db93132a6"
     },
     {
       "bytes": 12740,
       "path": "tools/omega_supply_chain.py",
       "sha256": "7613cecb0ace10f6ccba8e685ef71dc115b57918892751307818e255be7016ad"
+    },
+    {
+      "bytes": 13626,
+      "path": "tools/omega_toolchain.py",
+      "sha256": "cc849b6442cc72331f89e44d08c09b540cb14d98eaceaa16290fd940ade5b8ac"
     },
     {
       "bytes": 5956,
@@ -83,7 +108,7 @@
     "timestamps_from_source": false
   },
   "schema": 1,
-  "source_commit": "fdaa8ceb7d8b851468d9107bab614a8a03506021",
+  "source_commit": "6d59adbc62848fa4a3488f2b79e4c264d8f99916",
   "toolchain": {
     "gradle": "UNAVAILABLE",
     "java": "openjdk 21.0.13.1 2026-11-17",

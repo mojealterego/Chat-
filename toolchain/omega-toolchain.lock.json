@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "format": "omega-toolchain-lock-v1",
+  "platform": "linux-x86_64",
+  "java": {
+    "version": "21.0.13+2",
+    "distribution": "Eclipse Temurin JDK 21",
+    "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz",
+    "sha256": "bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e",
+    "size": 207869899,
+    "checksum_source": "https://api.adoptium.net/v3/assets/latest/21/hotspot?architecture=x64&heap_size=normal&image_type=jdk&os=linux&vendor=eclipse",
+    "allowed_hosts": ["github.com", "release-assets.githubusercontent.com"]
+  },
+  "gradle": {
+    "version": "9.6.0",
+    "url": "https://services.gradle.org/distributions/gradle-9.6.0-bin.zip",
+    "sha256": "bbaeb2fef8710818cf0e261201dab964c572f92b942812df0c3620d62a529a01",
+    "size": 140681093,
+    "allowed_hosts": ["services.gradle.org", "github.com", "release-assets.githubusercontent.com"]
+  },
+  "android_sdk": {
+    "repository_index": "https://dl.google.com/android/repository/repository2-3.xml",
+    "packages": [
+      {
+        "id": "cmdline-tools;17.0",
+        "version": "17.0",
+        "url": "https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip",
+        "sha1": "004febf4fc1c08a429c3a8bb9811ce5b48c69652",
+        "sha256": "c71a5ad028f8cd0ed744b0876beb0007f93d082a7ba3e215685bb2b6420da9d3",
+        "size": 172115615,
+        "allowed_hosts": ["dl.google.com"]
+      },
+      {
+        "id": "platforms;android-37.0",
+        "version": "37.0",
+        "url": "https://dl.google.com/android/repository/platform-37.0_r02.zip",
+        "sha1": "ed8ebf7f8822a4de5686d427f237d2fa30ff7410",
+        "sha256": "840b23e827f96e64aea4c89a1194aac3dc5f6bad37edb231c5c795d890330e8d",
+        "size": 67281901,
+        "allowed_hosts": ["dl.google.com"]
+      },
+      {
+        "id": "build-tools;37.0.0",
+        "version": "37.0.0",
+        "url": "https://dl.google.com/android/repository/build-tools_r37_linux.zip",
+        "sha1": "70954e99f4c3d9d46ee70fa32624672fe7cd6ebe",
+        "sha256": "01af179347cbcd9c208b7f8171f7b21f6dd1d2f85bcd15e88caa51d5d7b86060",
+        "size": 66135704,
+        "allowed_hosts": ["dl.google.com"]
+      }
+    ]
+  }
+}
