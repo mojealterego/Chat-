@@ -74,6 +74,13 @@ internal class LlamaCppModelEngine(
         "sha256" to (expectedSha256 ?: "do uzupełnienia przy intake wag")
     )
 
+    fun cancel(): Result<Unit> = runCatching { nativeCancel() }
+
+    fun release(): Result<Unit> = runCatching {
+        nativeFree()
+        loaded = false
+    }
+
     private fun ensureLoaded() {
         if (loaded) return
         val file = modelFile ?: throw IllegalStateException(
@@ -99,6 +106,7 @@ internal class LlamaCppModelEngine(
 
     private external fun nativeLoad(modelPath: String): Int
     private external fun nativeGenerate(prompt: String, maxTokens: Int): String?
+    private external fun nativeCancel()
     private external fun nativeStatus(): String
     private external fun nativeFree()
 
