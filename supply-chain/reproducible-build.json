@@ -12,6 +12,26 @@
       "sha256": "f4417b9b72f61b5092a8a95ae361cf4a67aa8cce4b4eb99c704b69ffc86cf85c"
     },
     {
+      "bytes": 1801,
+      "path": "android/app/src/main/java/io/github/mojealterego/chatplus/domain/inference/FakeInferenceEngine.kt",
+      "sha256": "16569b45d97b701cec6f5d0e69c76d0654a6a4cfda94fa889a56d2d0b3c9d01d"
+    },
+    {
+      "bytes": 571,
+      "path": "android/app/src/main/java/io/github/mojealterego/chatplus/domain/inference/InferenceBackend.kt",
+      "sha256": "7d8bdc8553a744753613b573068696b6f7cd73a128e4cf0682493efc196cc53c"
+    },
+    {
+      "bytes": 757,
+      "path": "android/app/src/main/java/io/github/mojealterego/chatplus/domain/inference/InferenceEngine.kt",
+      "sha256": "9fc0a3d3dc4c691a30e0505e28914aca6610d83495977bb8db71b075040a6912"
+    },
+    {
+      "bytes": 1182,
+      "path": "android/app/src/main/java/io/github/mojealterego/chatplus/domain/inference/InferencePreflight.kt",
+      "sha256": "f4fd7eeac04337e524025ada1233bf85fd86ec427bfbe72c1579e5eaedda74cd"
+    },
+    {
       "bytes": 848,
       "path": "android/app/src/main/java/io/github/mojealterego/chatplus/domain/model/ModelLicensePolicy.kt",
       "sha256": "4f05523ca8dc17a66e48080bf7eb56d2968f1f56a55f13372ffc611ac92ae4ff"
@@ -27,6 +47,11 @@
       "sha256": "c785a186354b01b5229118b4545d0ebf35e61b526439a275538d1fbeb3528525"
     },
     {
+      "bytes": 6066,
+      "path": "chatcore/inference_runtime.py",
+      "sha256": "033b9abd6db2c9c338efa6be4196256b66f660b5041cea45f1b711fa87abd575"
+    },
+    {
       "bytes": 9733,
       "path": "chatcore/model_download.py",
       "sha256": "38b61d3a0b31ed3cff86c428a79965613b5df4aec4588bb08a2dcc0855307ffc"
@@ -40,6 +65,16 @@
       "bytes": 2744,
       "path": "gamebuilder/android/app/build.gradle.kts",
       "sha256": "28f7e01d3b8ed253edf953c9744038e950350799f7310442527abd523ccce5be"
+    },
+    {
+      "bytes": 5178,
+      "path": "gamebuilder/android/app/src/main/cpp/chatplus_llama_jni.cpp",
+      "sha256": "063049cbe9097463425dfd972b62ec7651135c7f66d3d700c309f9508f67b228"
+    },
+    {
+      "bytes": 5727,
+      "path": "gamebuilder/android/app/src/main/java/pl/mojealterego/chatplus/gamebuilder/ModelEngine.kt",
+      "sha256": "d8f95948bf504d5d61ac98f64e58ad98b337361b9a6bccc9af7c3e102f407cb0"
     },
     {
       "bytes": 334,
@@ -87,6 +122,11 @@
       "sha256": "57e44919f8b227e51ae3eec02941551af55eacefd5981ea9df26512980ad7fd9"
     },
     {
+      "bytes": 3315,
+      "path": "tests/test_inference_runtime.py",
+      "sha256": "5fc781567dc17d3fc4d0c3ad0f290a68fb05fe0d09c8b62a721764b94a63711c"
+    },
+    {
       "bytes": 5127,
       "path": "tests/test_model_download.py",
       "sha256": "dc135855d0733c868ce77602d9c2b5d19855cd84ac5a8480883ccd3529890a4c"
@@ -100,6 +140,11 @@
       "bytes": 2277,
       "path": "toolchain/omega-toolchain.lock.json",
       "sha256": "bc4dbb96868eaef338eed9e43f516d68f95a28c853b8075c59f643a77e484b09"
+    },
+    {
+      "bytes": 622,
+      "path": "tools/omega_inference_benchmark.py",
+      "sha256": "a4a69a9c062011c44e533ca9c5a679a36b2c036ad3809735c7fd40be3f9f36b3"
     },
     {
       "bytes": 16635,
@@ -122,9 +167,9 @@
       "sha256": "22924c2373ef58300308d66cfe09e4f856b353838e5170bb71d4709e8a30000f"
     },
     {
-      "bytes": 5500,
+      "bytes": 6194,
       "path": "tools/omega_repro_build.py",
-      "sha256": "2724e6341ad5b4a5a63f20f2555989b8528c7c64febb1751ae0776f704e7f87c"
+      "sha256": "1772e4673e32ec53a1d53e55ec9cdd36cb0b0e9506cd913876d62b68e605f268"
     },
     {
       "bytes": 12740,
@@ -153,7 +198,7 @@
     "timestamps_from_source": false
   },
   "schema": 1,
-  "source_commit": "1d5e3993eaee61772dbbd29f3de03a515e7d4c41",
+  "source_commit": "3dc24ab4901ec34ceddea20bcff55e36952bbbbf",
   "toolchain": {
     "gradle": "UNAVAILABLE",
     "java": "openjdk 21.0.13.1 2026-11-17",
