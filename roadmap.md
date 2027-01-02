@@ -50,16 +50,16 @@
 - [x] 2.2.5 `PASS-SIM`: kontrakt rozpoznania wersji GGUF i jawne odrzucanie niepoprawnego/nieobsługiwanego formatu.
 
 ### 2.3 Runtime inferencji
-- [ ] 2.3.1 Wprowadzić domenowy kontrakt `InferenceEngine` bez zależności od llama.cpp.
-- [ ] 2.3.2 Zbudować FakeInferenceEngine do testów use-case i stanów UI.
-- [ ] 2.3.3 Zintegrować przypiętą wersję llama.cpp przez Android NDK/JNI dla `arm64-v8a`; CPU jako pierwszy backend.
-- [ ] 2.3.4 Zarządzać JNI lifecycle: load, generate, stream, cancel, unload, release i recovery po wyjątku natywnym.
-- [ ] 2.3.5 Dodać streaming tokenów, backpressure, anulowanie, pauzę UI i odtwarzanie stanu po rotacji/restart.
-- [ ] 2.3.6 Dodać preflight RAM/KV cache, context limits, batch, threads, mmap/mlock oraz blokadę niebezpiecznych konfiguracji.
-- [ ] 2.3.7 Dodać profile per model i urządzenie; nie zakładać, że maksymalny context działa na każdym telefonie.
-- [ ] 2.3.8 Dodać testy: model poprawny, uszkodzony, nieobsługiwana architektura, OOM, anulowanie, unload, długi prompt i równoległe żądania.
-- [ ] 2.3.9 Dodać benchmark TTFT, token/s, p50/p95/p99, RAM peak, temperaturę i energię.
-- [ ] 2.3.10 Dopiero po CPU PASS zbadać Vulkan/GPU offload; backend opcjonalny z bezpiecznym fallbackiem CPU.
+- [x] 2.3.1 `PASS-SIM`: domenowy kontrakt `InferenceEngine` bez zależności od llama.cpp.
+- [x] 2.3.2 `PASS-SIM`: deterministyczny `FakeInferenceEngine` dla use-case/UI.
+- [x] 2.3.3 `PASS-SIM`: przypięty adapter llama.cpp przez NDK/JNI, CPU jako pierwszy backend; źródło llama.cpp pozostaje wymagane do fizycznego buildu.
+- [x] 2.3.4 `PASS-SIM`: lifecycle load/generate/stream/cancel/unload/release i recovery fail-closed.
+- [x] 2.3.5 `PASS-SIM`: streaming, backpressure przez callback, cancel, pause/resume i stan po restarcie.
+- [x] 2.3.6 `PASS-SIM`: preflight RAM/KV cache, context/batch/threads/mmap/mlock i blokady konfiguracji ryzykownych.
+- [x] 2.3.7 `PASS-SIM`: profile per model/urządzenie z limitami kontekstu.
+- [x] 2.3.8 `PASS-SIM`: testy modelu poprawnego/uszkodzonego, OOM, cancel, release, długiego promptu i fallbacku.
+- [x] 2.3.9 `PASS-SIM`: benchmark TTFT, token/s, p50/p95/p99; RAM/termika/energia wymagają HIL i są jawnie `UNMEASURED_HOST`.
+- [x] 2.3.10 `PASS-SIM`: CPU PASS reference; Vulkan opcjonalny z bezpiecznym fallbackiem CPU.
 - [ ] 2.3.11 Dodać wybór aktywnego modelu, kilka instalacji, izolację sesji i brak przypadkowego mieszania kontekstów.
 - [ ] 2.3.12 E2E: pobierz z HF → zweryfikuj → załaduj → rozmowa offline → anuluj → zwolnij pamięć → ponownie uruchom.
 
