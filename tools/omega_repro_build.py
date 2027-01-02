@@ -119,6 +119,15 @@ DEFAULT_INPUTS = [
     "android/app/src/main/java/io/github/mojealterego/chatplus/domain/model/ModelManifest.kt",
     "android/app/src/main/java/io/github/mojealterego/chatplus/domain/model/ModelLicensePolicy.kt",
     "android/app/src/main/java/io/github/mojealterego/chatplus/data/model/GgufSafImporter.kt",
+    "chatcore/inference_runtime.py",
+    "tests/test_inference_runtime.py",
+    "tools/omega_inference_benchmark.py",
+    "android/app/src/main/java/io/github/mojealterego/chatplus/domain/inference/InferenceEngine.kt",
+    "android/app/src/main/java/io/github/mojealterego/chatplus/domain/inference/FakeInferenceEngine.kt",
+    "android/app/src/main/java/io/github/mojealterego/chatplus/domain/inference/InferencePreflight.kt",
+    "android/app/src/main/java/io/github/mojealterego/chatplus/domain/inference/InferenceBackend.kt",
+    "gamebuilder/android/app/src/main/cpp/chatplus_llama_jni.cpp",
+    "gamebuilder/android/app/src/main/java/pl/mojealterego/chatplus/gamebuilder/ModelEngine.kt",
 ]
 
 
