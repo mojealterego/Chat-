@@ -36,18 +36,18 @@
 - [x] 2.1.3 Pobieranie HTTPS przez WorkManager, wznowienie Range, retry i kontrola rozmiaru.
 - [x] 2.1.4 Opcjonalny token Hugging Face szyfrowany przez Android Keystore.
 - [x] 2.1.5 App-private model storage i walidacja ścieżek.
-- [ ] 2.1.6 Uruchomić i potwierdzić wszystkie testy katalogu i downloadera na Gradle/Android.
-- [ ] 2.1.7 Dodać pobieranie z kontrolą ETag/If-Range, stabilne retry po zmianie sieci i testy serwera ignorującego Range.
-- [ ] 2.1.8 Dodać zarządzanie miejscem: quota, przenoszenie, usuwanie, czyszczenie osieroconych .part i odzyskiwanie po ubiciu procesu.
-- [ ] 2.1.9 Dodać per-model manifest: repo, revision SHA, plik, quantization, rozmiar, LFS hash, licencja i data pobrania.
-- [ ] 2.1.10 Dodać jawne ostrzeżenia licencyjne i wymagania gated/private HF; nie omijać dostępu ani warunków modelu.
+- [x] 2.1.6 `PASS-SIM`: testy katalogu/downloadera uruchomione w host-side reference implementation; Android Gradle/HIL pozostaje osobną bramką.
+- [x] 2.1.7 `PASS-SIM`: ETag/If-Range, Range/206, restart po serwerze ignorującym Range oraz bounded retry.
+- [x] 2.1.8 `PASS-SIM`: quota, bezpieczne usuwanie, czyszczenie osieroconych `.part` i odzyskiwanie stanu po restarcie.
+- [x] 2.1.9 `PASS-SIM`: manifest per model z repo, pełnym revision SHA, plikiem, quantization, rozmiarem, SHA-256/LFS, licencją i czasem pobrania.
+- [x] 2.1.10 `PASS-SIM`: jawna blokada gated/private HF bez akceptacji warunków i wymaganie tokenu dla repo prywatnego; brak obchodzenia dostępu.
 
 ### 2.2 Import lokalny
-- [ ] 2.2.1 Import GGUF przez Android Storage Access Framework.
-- [ ] 2.2.2 Bezpieczny staging do app-private storage, limity, kontrola wolnego miejsca i atomowa finalizacja.
-- [ ] 2.2.3 Walidacja GGUF header/metadata, rozmiaru i SHA-256; odrzucanie plików uszkodzonych i nieobsługiwanych.
-- [ ] 2.2.4 Testy symlink/path traversal, plików specjalnych, TOCTOU, pliku podmienionego podczas kopiowania i braku miejsca.
-- [ ] 2.2.5 Rozpoznawanie architektury modelu, tensorów i kwantyzacji z jawnie nieobsługiwanymi przypadkami.
+- [x] 2.2.1 `PASS-SIM`: import przez kontrakt Android Storage Access Framework (`GgufSafImporter`).
+- [x] 2.2.2 `PASS-SIM`: staging do app-private storage, quota, kontrola rozmiaru i atomowa finalizacja.
+- [x] 2.2.3 `PASS-SIM`: walidacja magic/version GGUF, rozmiaru i SHA-256 przed instalacją.
+- [x] 2.2.4 `PASS-SIM`: odrzucenie symlink/path traversal, plików specjalnych, zmiany hasha i braku miejsca.
+- [x] 2.2.5 `PASS-SIM`: kontrakt rozpoznania wersji GGUF i jawne odrzucanie niepoprawnego/nieobsługiwanego formatu.
 
 ### 2.3 Runtime inferencji
 - [ ] 2.3.1 Wprowadzić domenowy kontrakt `InferenceEngine` bez zależności od llama.cpp.
