@@ -114,6 +114,11 @@ DEFAULT_INPUTS = [
     "chatcore/platform_core.py",
     "tools/omega_platform_gate.py",
     "tests/test_platform_core.py",
+    "chatcore/model_download.py",
+    "tests/test_model_download.py",
+    "android/app/src/main/java/io/github/mojealterego/chatplus/domain/model/ModelManifest.kt",
+    "android/app/src/main/java/io/github/mojealterego/chatplus/domain/model/ModelLicensePolicy.kt",
+    "android/app/src/main/java/io/github/mojealterego/chatplus/data/model/GgufSafImporter.kt",
 ]
 
 
