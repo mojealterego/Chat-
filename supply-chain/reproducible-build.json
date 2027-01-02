@@ -7,9 +7,29 @@
       "sha256": "f636ce71f73a716ce85f483bb79821eb40ce30bb38256d811f4d6cdbd1ef5085"
     },
     {
+      "bytes": 3361,
+      "path": "android/app/src/main/java/io/github/mojealterego/chatplus/data/model/GgufSafImporter.kt",
+      "sha256": "f4417b9b72f61b5092a8a95ae361cf4a67aa8cce4b4eb99c704b69ffc86cf85c"
+    },
+    {
+      "bytes": 848,
+      "path": "android/app/src/main/java/io/github/mojealterego/chatplus/domain/model/ModelLicensePolicy.kt",
+      "sha256": "4f05523ca8dc17a66e48080bf7eb56d2968f1f56a55f13372ffc611ac92ae4ff"
+    },
+    {
+      "bytes": 1275,
+      "path": "android/app/src/main/java/io/github/mojealterego/chatplus/domain/model/ModelManifest.kt",
+      "sha256": "f501bb0e1379e01c024f50520f65637b1064fd20eff5dba58ef272d8a193d612"
+    },
+    {
       "bytes": 149,
       "path": "build.gradle.kts",
       "sha256": "c785a186354b01b5229118b4545d0ebf35e61b526439a275538d1fbeb3528525"
+    },
+    {
+      "bytes": 9733,
+      "path": "chatcore/model_download.py",
+      "sha256": "38b61d3a0b31ed3cff86c428a79965613b5df4aec4588bb08a2dcc0855307ffc"
     },
     {
       "bytes": 11693,
@@ -67,6 +87,11 @@
       "sha256": "57e44919f8b227e51ae3eec02941551af55eacefd5981ea9df26512980ad7fd9"
     },
     {
+      "bytes": 5127,
+      "path": "tests/test_model_download.py",
+      "sha256": "dc135855d0733c868ce77602d9c2b5d19855cd84ac5a8480883ccd3529890a4c"
+    },
+    {
       "bytes": 3547,
       "path": "tests/test_platform_core.py",
       "sha256": "62ecb8c73eb4d565e6d90bff50094e19cb95e6b0f99546f42c41d5543f4686f8"
@@ -97,9 +122,9 @@
       "sha256": "22924c2373ef58300308d66cfe09e4f856b353838e5170bb71d4709e8a30000f"
     },
     {
-      "bytes": 5140,
+      "bytes": 5500,
       "path": "tools/omega_repro_build.py",
-      "sha256": "4f875c32d254b7f01892e376119a58b70870901622e84e06d2cc62bc428820a7"
+      "sha256": "2724e6341ad5b4a5a63f20f2555989b8528c7c64febb1751ae0776f704e7f87c"
     },
     {
       "bytes": 12740,
@@ -128,7 +153,7 @@
     "timestamps_from_source": false
   },
   "schema": 1,
-  "source_commit": "3a3381391435e31d232b18e1ebdba5e26409773c",
+  "source_commit": "1d5e3993eaee61772dbbd29f3de03a515e7d4c41",
   "toolchain": {
     "gradle": "UNAVAILABLE",
     "java": "openjdk 21.0.13.1 2026-11-17",
