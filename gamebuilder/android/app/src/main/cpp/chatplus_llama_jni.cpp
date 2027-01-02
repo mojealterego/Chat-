@@ -14,6 +14,7 @@
 #include <jni.h>
 #include <string>
 #include <vector>
+#include <atomic>
 
 #ifdef CHATPLUS_LLAMA_AVAILABLE
 #include "llama.h"
@@ -21,6 +22,7 @@
 namespace {
 llama_model* g_model = nullptr;
 llama_context* g_ctx = nullptr;
+std::atomic<bool> g_cancel_requested{false};
 }  // namespace
 #endif
 
@@ -31,6 +33,7 @@ Java_pl_mojealterego_chatplus_gamebuilder_LlamaCppModelEngine_nativeLoad(
         JNIEnv* env, jobject /*thiz*/, jstring model_path) {
 #ifdef CHATPLUS_LLAMA_AVAILABLE
     if (g_model != nullptr) return 0;
+    g_cancel_requested.store(false);
     const char* path = env->GetStringUTFChars(model_path, nullptr);
     if (path == nullptr) return -1;
     llama_backend_init();
@@ -86,6 +89,7 @@ Java_pl_mojealterego_chatplus_gamebuilder_LlamaCppModelEngine_nativeGenerate(
     std::string out;
     int generated = 0;
     while (generated < max_tokens) {
+        if (g_cancel_requested.load()) break;
         if (llama_decode(g_ctx, batch) != 0) break;
         llama_token id = llama_sampler_sample(sampler, g_ctx, -1);
         if (llama_vocab_is_eog(vocab, id)) break;
@@ -104,10 +108,19 @@ Java_pl_mojealterego_chatplus_gamebuilder_LlamaCppModelEngine_nativeGenerate(
 #endif
 }
 
+JNIEXPORT void JNICALL
+Java_pl_mojealterego_chatplus_gamebuilder_LlamaCppModelEngine_nativeCancel(
+        JNIEnv* /*env*/, jobject /*thiz*/) {
+#ifdef CHATPLUS_LLAMA_AVAILABLE
+    g_cancel_requested.store(true);
+#endif
+}
+
 JNIEXPORT jstring JNICALL
 Java_pl_mojealterego_chatplus_gamebuilder_LlamaCppModelEngine_nativeStatus(
         JNIEnv* env, jobject /*thiz*/) {
 #ifdef CHATPLUS_LLAMA_AVAILABLE
+    g_cancel_requested.store(true);
     return env->NewStringUTF(g_model != nullptr
             ? "llama.cpp f7b4d5d: model zaladowany (GGUF mmap)"
             : "llama.cpp f7b4d5d: brak modelu (intake wag GGUF)");
