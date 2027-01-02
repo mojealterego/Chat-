@@ -24,6 +24,9 @@ echo "[1.1-1.10/11] Omega platform architecture, contracts, reliability and test
 python3 tools/omega_platform_gate.py
 echo "[2.1.6-2.2.5/11] Omega model downloader, quota, manifests and SAF/GGUF policy"
 python3 -m unittest tests.test_model_download
+echo "[2.3.1-2.3.10/11] Omega inference runtime and CPU benchmark"
+python3 -m unittest tests.test_inference_runtime
+python3 tools/omega_inference_benchmark.py
 
 echo "[1/11] Python regression tests"
 python3 -m unittest discover -s tests -v
